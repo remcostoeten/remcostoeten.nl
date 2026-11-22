@@ -739,6 +739,25 @@ export function RecordsEmpty() {
 		]
 	},
 	{
+		slug: 'gpui-empty-states',
+		name: 'GPUI Empty States',
+		packageName: 'gpui-empty-states',
+		tagline: 'Empty states for GPUI apps in Rust.',
+		description:
+			'A Rust crate with one EmptyState element for GPUI and 14 isometric illustrations that are recolored from your theme and can loop.',
+		keywords: ['GPUI', 'Rust', 'GPUI components', 'empty state'],
+		docsUrl: 'https://docs.rs/gpui-empty-states',
+		sourceUrl: 'https://github.com/remcostoeten/gpui-empty-states',
+		install: 'cargo add gpui-empty-states',
+		quickStartFile: 'src/projects.rs',
+		quickStart: `EmptyState::new("projects", "No projects to show")
+    .description("Create a project or start from a template.")
+    .illustration(Illustration::Projects)
+    .looping(IllustrationLoop::Float)`,
+		api: [],
+		apiExamples: []
+	},
+	{
 		slug: 'animated-icons',
 		name: 'Animated Icons',
 		packageName: 'remcostoeten.nl/r/animated-icons.json',

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex" />
+		<link
+			rel="canonical"
+			href="https://www.remcostoeten.nl/packages/gpui-empty-states"
+		/>
+		<title>gpui-empty-states running in the browser</title>
+		<style>
+			html,
+			body {
+				margin: 0;
+				height: 100%;
+				overflow: hidden;
+				background: #0a0a0a;
+				color: #8a8a8a;
+				font: 13px ui-sans-serif, system-ui, sans-serif;
+			}
+			p {
+				position: absolute;
+				inset: 0;
+				display: grid;
+				place-items: center;
+				margin: 0;
+				padding: 24px;
+				text-align: center;
+			}
+		</style>
+	</head>
+	<body>
+		<p id="status">Loading the GPUI build</p>
+		<script type="module">
+			import init from './editor.js'
+
+			const status = document.getElementById('status')
+			init()
+				.then(() => status.remove())
+				.catch(error => {
+					status.textContent = `The GPUI build could not start: ${error}`
+				})
+		</script>
+	</body>
+</html>

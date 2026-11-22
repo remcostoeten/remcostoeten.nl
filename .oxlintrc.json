@@ -25,6 +25,8 @@
 		"node_modules/**",
 		"out/**",
 		"build/**",
-		".kuizer/**"
+		".kuizer/**",
+		"public/gpui-empty-states/demo/**",
+		"gpui-cargo-emptystates/**"
 	]
 }

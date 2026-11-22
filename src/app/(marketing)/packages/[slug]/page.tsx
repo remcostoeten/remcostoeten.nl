@@ -20,7 +20,11 @@ import {
 
 type Props = { params: Promise<{ slug: string }> }
 
-const staticRoutes = new Set(['empty-states', 'animated-icons'])
+const staticRoutes = new Set([
+	'empty-states',
+	'animated-icons',
+	'gpui-empty-states'
+])
 
 export const instant = true
 

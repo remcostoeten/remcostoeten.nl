@@ -6,6 +6,7 @@ import { Section } from '@/components/ui/section'
 import { DrawArrow } from '@/components/ui/micro-glyphs'
 import { developerPackages } from '@/features/packages/data'
 import { EmptyStateTiles } from './empty-states/tiles'
+import { GpuiTiles } from './gpui-empty-states/tiles'
 import { demoEntries } from './empty-states/entries'
 import { IconTicker } from './animated-icons/icon-ticker'
 import { iconEntries } from './animated-icons/entries'
@@ -13,22 +14,30 @@ import { InstallCommand } from './install-command'
 
 type ResourcePreview = {
 	count: string
+	label: string
 	render: (href: string) => ReactNode
 }
 
 const previews: Partial<Record<string, ResourcePreview>> = {
 	'empty-states': {
 		count: `${demoEntries.length} states`,
+		label: 'Copyable source',
 		render: href => <EmptyStateTiles href={href} />
 	},
 	'animated-icons': {
 		count: `${iconEntries.length} icons`,
+		label: 'Copyable source',
 		render: href => <IconTicker href={href} />
+	},
+	'gpui-empty-states': {
+		count: '14 illustrations',
+		label: 'Rust crate for GPUI',
+		render: href => <GpuiTiles href={href} />
 	}
 }
 
 const resources = developerPackages.filter(
-	pkg => pkg.registryUrl && !pkg.npmUrl && previews[pkg.slug]
+	pkg => !pkg.npmUrl && previews[pkg.slug]
 )
 
 export function ResourcesSection() {
@@ -56,7 +65,8 @@ export function ResourcesSection() {
 				<code className="rounded-sm border border-border/60 bg-muted/40 px-1 py-px text-[0.85em] text-foreground/80">
 					node_modules
 				</code>
-				.
+				. The empty states also exist as a Rust crate for GPUI desktop
+				apps.
 			</p>
 			{resources.map(resource => {
 				const href = `/packages/${resource.slug}`
@@ -76,7 +86,7 @@ export function ResourcesSection() {
 											aria-hidden="true"
 										/>
 									</span>
-									<span>Copyable source</span>
+									<span>{preview?.label}</span>
 									<span className="text-muted-foreground/60">
 										{preview?.count}
 									</span>

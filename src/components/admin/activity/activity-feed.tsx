@@ -33,6 +33,14 @@ type ActivityItem = {
 	slug?: string
 }
 
+type ActivityFilter = 'all' | ActivityItem['type']
+
+const FILTERS: { key: ActivityFilter; label: string }[] = [
+	{ key: 'all', label: 'All' },
+	{ key: 'comment', label: 'Comments' },
+	{ key: 'contact', label: 'Messages' }
+]
+
 const INITIAL_COUNT = 5
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -60,6 +68,7 @@ export function ActivityFeed({
 	submissions: ActivitySubmission[]
 }) {
 	const [showAll, setShowAll] = useState(false)
+	const [filter, setFilter] = useState<ActivityFilter>('all')
 
 	const activityItems = useMemo(() => {
 		const items: ActivityItem[] = [
@@ -88,15 +97,49 @@ export function ActivityFeed({
 		return items
 	}, [comments, submissions])
 
+	const counts: Record<ActivityFilter, number> = {
+		all: activityItems.length,
+		comment: comments.length,
+		contact: submissions.length
+	}
+
+	const filteredItems =
+		filter === 'all'
+			? activityItems
+			: activityItems.filter(item => item.type === filter)
+
 	const visibleItems = showAll
-		? activityItems
-		: activityItems.slice(0, INITIAL_COUNT)
+		? filteredItems
+		: filteredItems.slice(0, INITIAL_COUNT)
 
 	return (
 		<section className="admin-panel">
 			<div className="admin-panel-header items-center">
 				<h2 className="admin-panel-title">Recent activity</h2>
 				<span className="admin-live-dot" aria-hidden="true" />
+			</div>
+
+			<div
+				role="group"
+				aria-label="Activity type"
+				className="admin-segment mx-5 mb-4 flex-wrap"
+			>
+				{FILTERS.map(entry => (
+					<button
+						key={entry.key}
+						type="button"
+						data-active={filter === entry.key}
+						aria-pressed={filter === entry.key}
+						onClick={() => setFilter(entry.key)}
+						className="admin-segment-item flex min-h-6 items-center gap-2"
+					>
+						{entry.label}
+						<span className="sr-only">, </span>
+						<span className="admin-text-xs tabular-nums text-muted-foreground">
+							{counts[entry.key]}
+						</span>
+					</button>
+				))}
 			</div>
 
 			{visibleItems.length === 0 && (
@@ -165,7 +208,7 @@ export function ActivityFeed({
 				})}
 			</ul>
 
-			{activityItems.length > INITIAL_COUNT && (
+			{filteredItems.length > INITIAL_COUNT && (
 				<button
 					type="button"
 					onClick={() => setShowAll(!showAll)}

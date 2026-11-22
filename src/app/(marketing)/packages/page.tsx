@@ -5,13 +5,15 @@ import { baseUrl, createPageMetadata } from '@/core/metadata/base'
 export const metadata: Metadata = createPageMetadata({
 	title: 'Open-source React packages',
 	description:
-		'Open-source React and TypeScript packages by Remco Stoeten: Spoar analytics, Auth Drawer, use-shortcut, Notifier, empty states and animated icons.',
+		'Open-source React and TypeScript packages by Remco Stoeten: Spoar analytics, Auth Drawer, use-shortcut, Notifier, empty states and animated icons, plus a Rust crate with empty states for GPUI.',
 	keywords: [
 		'React packages',
 		'TypeScript libraries',
 		'npm packages',
 		'open source',
 		'shadcn registry',
+		'GPUI components',
+		'Rust crate',
 		'Remco Stoeten'
 	],
 	image: `${baseUrl}/og?title=${encodeURIComponent('Open-source React packages')}`,

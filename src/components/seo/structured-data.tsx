@@ -218,7 +218,9 @@ export function PersonStructuredData() {
 			'TypeScript',
 			'Tailwind CSS',
 			'Web Performance',
-			'User Interface Design'
+			'User Interface Design',
+			'Rust',
+			'GPUI'
 		],
 		nationality: {
 			'@type': 'Country',
