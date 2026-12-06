@@ -1,0 +1,25 @@
+{
+	"$schema": "https://turborepo.com/schema.json",
+	"tasks": {
+		"lint": {
+			"tags": ["ci"]
+		},
+		"typecheck": {
+			"tags": ["ci"]
+		},
+		"test": {
+			"tags": ["ci"],
+			"env": ["DATABASE_URL", "BETTER_AUTH_URL", "BETTER_AUTH_SECRET"]
+		},
+		"build:next": {
+			"tags": ["ci", "ci:cpus:4"],
+			"env": [
+				"DATABASE_URL",
+				"BETTER_AUTH_URL",
+				"BETTER_AUTH_SECRET",
+				"BUILD_WITHOUT_DATABASE"
+			],
+			"outputs": [".next/**", "!.next/cache/**"]
+		}
+	}
+}

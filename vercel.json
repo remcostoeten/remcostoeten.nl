@@ -49,5 +49,58 @@
 				}
 			]
 		}
-	]
+	],
+	"ci": {
+		"bootstrapping": {
+			"installCommand": "npm install --no-save --no-package-lock --prefix .ci-tools bun@1.3.11 && .ci-tools/node_modules/.bin/bun install --frozen-lockfile",
+			"installEnv": {}
+		},
+		"tasks": [
+			{
+				"name": "test",
+				"env": {
+					"DATABASE_URL": {
+						"constant": {
+							"value": "postgresql://ci:ci@localhost:5432/ci"
+						}
+					},
+					"BETTER_AUTH_URL": {
+						"constant": {
+							"value": "http://localhost:3000"
+						}
+					},
+					"BETTER_AUTH_SECRET": {
+						"constant": {
+							"value": "ci-build-secret-ci-build-secret-ci-build-secret"
+						}
+					}
+				}
+			},
+			{
+				"name": "build:next",
+				"env": {
+					"DATABASE_URL": {
+						"constant": {
+							"value": "postgresql://ci:ci@localhost:5432/ci"
+						}
+					},
+					"BETTER_AUTH_URL": {
+						"constant": {
+							"value": "http://localhost:3000"
+						}
+					},
+					"BETTER_AUTH_SECRET": {
+						"constant": {
+							"value": "ci-build-secret-ci-build-secret-ci-build-secret"
+						}
+					},
+					"BUILD_WITHOUT_DATABASE": {
+						"constant": {
+							"value": "true"
+						}
+					}
+				}
+			}
+		]
+	}
 }

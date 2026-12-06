@@ -58,3 +58,9 @@ dev-menu.config.ts
 .cloudflare/
 
 .dev.vars
+
+# turborepo
+.turbo
+
+# vercel ci
+.ci-tools

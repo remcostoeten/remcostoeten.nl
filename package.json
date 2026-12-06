@@ -129,6 +129,7 @@
 		"oxc-transform-react": "^0.154.0",
 		"oxfmt": "^0.33.0",
 		"oxlint": "^1.43.0",
+		"turbo": "^2.11.7",
 		"vite": "8.3.0",
 		"vitest": "^4.1.2"
 	},
