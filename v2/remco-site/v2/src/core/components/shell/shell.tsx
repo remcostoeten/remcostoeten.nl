@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ShellChrome } from "./shell-chrome";
 import { ThemeToggle } from "./theme-toggle";
 import { VersionToggle } from "./version-toggle";
+import { VimScroll } from "./vim-scroll";
 import "./shell.css";
 
 type Props = {
@@ -12,6 +13,7 @@ export function Shell({ children }: Props) {
   return (
     <div className="ps-col">
       <ShellChrome />
+      <VimScroll />
       <nav aria-label="Site" className="ps-bar">
         <Link aria-label="RS/26, home" className="ps-id" href="/">
           RS<span>/</span>26
