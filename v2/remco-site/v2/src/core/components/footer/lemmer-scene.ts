@@ -1275,13 +1275,7 @@ export function createLemmerScene({ space, foot, canvas, inner, clock, readout }
     return { sprite, len, mast, width, height, wl, ox: 14 };
   }
 
-  function drawSailer(
-    c: CanvasRenderingContext2D,
-    t: number,
-    dt: number,
-    flip: number,
-    settle: number,
-  ) {
+  function drawSailer(c: CanvasRenderingContext2D, t: number, dt: number, settle: number) {
     if (!sail || drawn.ice > 0.98) return;
     const afloat = 1 - drawn.ice;
     if (!reduced) {
@@ -1309,10 +1303,9 @@ export function createLemmerScene({ space, foot, canvas, inner, clock, readout }
         3,
       );
     }
-    c.globalAlpha = (flip < 0 ? 0.42 + 0.3 * (1 + flip) : 1) * afloat;
+    c.globalAlpha = smooth(0.3, 0.9, settle) * afloat;
     c.save();
     c.translate(x0 + sail.width / 2, wl + 3);
-    c.scale(1, flip);
     c.rotate(air.side * Math.min(0.1, air.blow / 420));
     c.translate(-x0 - sail.width / 2, -wl - 3);
     c.drawImage(
@@ -1424,17 +1417,59 @@ export function createLemmerScene({ space, foot, canvas, inner, clock, readout }
     }
   }
 
-  function drawSeam(c: CanvasRenderingContext2D, open: number) {
-    const a = Math.pow(1 - open, 2.2) * 0.9;
+  function drawMirror(c: CanvasRenderingContext2D, t: number, strength: number) {
+    if (strength < 0.01) return;
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const glow = c.createLinearGradient(0, EDGE - 18, 0, EDGE + 18);
-    glow.addColorStop(0, "rgba(250,250,250,0)");
-    glow.addColorStop(0.5, `rgba(250,250,250,${(a * 0.22).toFixed(3)})`);
-    glow.addColorStop(1, "rgba(250,250,250,0)");
-    c.fillStyle = glow;
-    c.fillRect(0, EDGE - 18, W, 36);
-    c.fillStyle = `rgba(250,250,250,${a.toFixed(3)})`;
-    c.fillRect(0, EDGE - 0.5, W, 1);
+    const depth = H - EDGE;
+    for (let y = EDGE; y < H; y += 2) {
+      const d = y - EDGE;
+      const sy = EDGE - d - 2;
+      if (sy < 0) break;
+      const kd = d / depth;
+      c.globalAlpha = 0.72 * (1 - kd * 0.55) * strength;
+      const dx = reduced ? 0 : Math.sin(d * 0.3 - t * 1.4) * (0.4 + kd * 2.2);
+      c.drawImage(off, 0, sy * dpr, off.width, 2 * dpr, dx, y, W, 2);
+    }
+    c.globalAlpha = 1;
+  }
+
+  function drawRising(c: CanvasRenderingContext2D, t: number, k: number) {
+    const band = 34;
+    const cw = 24;
+    const base = EDGE - k * (EDGE + band + 12);
+    const glow = 0.3 * Math.sin(Math.PI * k);
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (let x = 0; x < W; x += cw) {
+      const wave = reduced
+        ? 0
+        : Math.sin(x * 0.018 + t * 1.2) * 7 + Math.sin(x * 0.051 - t * 0.8) * 3;
+      const front = base + wave;
+      const solid = Math.max(0, Math.min(EDGE, front + band));
+      if (solid < EDGE) {
+        c.drawImage(
+          off,
+          x * dpr,
+          solid * dpr,
+          cw * dpr,
+          (EDGE - solid) * dpr,
+          x,
+          solid,
+          cw,
+          EDGE - solid,
+        );
+      }
+      for (let y = Math.max(0, Math.floor(front)); y < solid; y += 2) {
+        const f = (y - front) / band;
+        c.globalAlpha = f * f;
+        const dx = reduced ? 0 : Math.sin(y * 0.35 + t * 5 + x * 0.01) * (1 - f) * 5;
+        c.drawImage(off, x * dpr, y * dpr, cw * dpr, 2 * dpr, x + dx, y, cw, 2);
+      }
+      c.globalAlpha = 1;
+      if (glow > 0.01 && front > 0 && front < EDGE) {
+        c.fillStyle = `rgba(250,250,250,${glow.toFixed(3)})`;
+        c.fillRect(x, front, cw, 1);
+      }
+    }
   }
 
   function drawWater(c: CanvasRenderingContext2D, t: number, settle: number) {
@@ -1499,7 +1534,6 @@ export function createLemmerScene({ space, foot, canvas, inner, clock, readout }
     flipK += (goal - flipK) * (1 - Math.exp(-dt * 5));
     if (reduced || Math.abs(goal - flipK) < 0.001) flipK = goal;
     const k = flipK;
-    const flip = Math.cos(Math.PI * (1 - k));
     const settle = smooth(0.35, 1, k);
     if (!splashed && k > 0.5) splash();
     if (k < 0.3) splashed = false;
@@ -1510,14 +1544,14 @@ export function createLemmerScene({ space, foot, canvas, inner, clock, readout }
     }
     drawWater(ctx, t, settle);
     if (k < 1) {
-      ctx.setTransform(1, 0, 0, flip, 0, EDGE * dpr * (1 - flip));
-      ctx.globalAlpha = flip < 0 ? 0.42 + 0.3 * (1 + flip) : 1;
-    } else ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.drawImage(off, 0, 0);
-    ctx.globalAlpha = 1;
-    if (k < 1) drawSeam(ctx, Math.abs(flip));
+      drawMirror(ctx, t, 1 - settle);
+      drawRising(ctx, t, k);
+    } else {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(off, 0, 0);
+    }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    drawSailer(ctx, t, dt, flip, settle);
+    drawSailer(ctx, t, dt, settle);
     const step = reduced ? 0 : dt;
     const slant = drawn.across * (0.14 + air.blow / 85);
     sky.skate(ctx, t, step, drawn.ice * settle);
