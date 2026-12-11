@@ -1,0 +1,72 @@
+import type { Metadata } from "next";
+import { site } from "@/core/configs/site-config";
+import { pageSEO } from "@/core/lib/seo";
+import type { DeveloperPackage, NpmPackage } from "./data";
+
+type SourceCodeExtras = {
+  license?: string;
+  image?: `/${string}`;
+  dateModified?: string;
+  sameAs?: readonly string[];
+  runtimePlatform?: string;
+};
+
+/**
+ * @name packageMetadata
+ * @description Builds the page metadata for a package page from its data entry.
+ * @example export const metadata = packageMetadata(getDeveloperPackage("notifier"));
+ */
+export function packageMetadata(pkg: DeveloperPackage, image?: `/${string}`): Metadata {
+  return pageSEO({
+    title: pkg.seoTitle ?? `${pkg.name}: ${pkg.tagline.replace(/\.$/, "")}`,
+    description: pkg.seoDescription ?? pkg.description,
+    path: `/packages/${pkg.slug}`,
+    image,
+  });
+}
+
+/**
+ * @name packageJsonLd
+ * @description Serialises SoftwareSourceCode and BreadcrumbList schema for a package page, escaped for inline script use.
+ * @example <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: packageJsonLd(pkg, npm) }} />
+ */
+export function packageJsonLd(
+  pkg: DeveloperPackage,
+  npm: NpmPackage | null,
+  extras: SourceCodeExtras = {},
+) {
+  const pageUrl = `${site.url}/packages/${pkg.slug}`;
+  const isRust = pkg.install.startsWith("cargo");
+  const data = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": `${pageUrl}#software`,
+        name: pkg.name,
+        description: npm?.description ?? pkg.seoDescription ?? pkg.description,
+        url: pageUrl,
+        codeRepository: pkg.sourceUrl,
+        programmingLanguage: isRust ? "Rust" : "TypeScript",
+        runtimePlatform: extras.runtimePlatform ?? (isRust ? "GPUI" : "React"),
+        version: npm?.version,
+        license: npm?.license ?? extras.license,
+        image: extras.image ? `${site.url}${extras.image}` : undefined,
+        dateModified: extras.dateModified,
+        sameAs: extras.sameAs ?? [pkg.npmUrl, pkg.registryUrl, pkg.docsUrl].filter(Boolean),
+        isAccessibleForFree: true,
+        keywords: pkg.keywords.join(", "),
+        author: { "@type": "Person", name: site.name, url: site.url },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+          { "@type": "ListItem", position: 2, name: "Packages", item: `${site.url}/packages` },
+          { "@type": "ListItem", position: 3, name: pkg.name, item: pageUrl },
+        ],
+      },
+    ],
+  };
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}

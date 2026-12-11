@@ -1,0 +1,25 @@
+export const site = {
+  name: "Remco Stoeten",
+  url: "https://www.remcostoeten.nl",
+  title: "Remco Stoeten, Dutch software engineer",
+  description:
+    "Dutch software engineer with a degree in graphic design. Front-end for SaaS, agencies, gov tech and e-learning, now building for the automotive business, plus open source tools like Dora, Skriuw and Kiekje.",
+  jobTitle: "Software Engineer",
+  locale: "en",
+  country: "NL",
+  resume: "/remco-stoeten-frontend-engineer-resume.pdf",
+  email: {
+    user: "stoetenremco.rs",
+    domain: "gmail.com",
+  },
+  links: {
+    github: "https://github.com/remcostoeten",
+    linkedin: "https://www.linkedin.com/in/remco-stoeten",
+    x: "https://x.com/remcostoeten",
+  },
+  profiles: [
+    "https://github.com/remcostoeten",
+    "https://www.linkedin.com/in/remco-stoeten",
+    "https://x.com/remcostoeten",
+  ] as string[],
+} as const;

@@ -1,0 +1,1346 @@
+{
+	"lighthouseVersion": "13.7.0",
+	"requestedUrl": "http://localhost:3917/blog",
+	"finalDisplayedUrl": "http://localhost:3917/blog",
+	"fetchTime": "2026-12-07T19:03:09.899Z",
+	"runWarnings": [],
+	"configSettings": {
+		"formFactor": "mobile",
+		"throttlingMethod": "simulate",
+		"throttling": {
+			"rttMs": 150,
+			"throughputKbps": 1638.4,
+			"requestLatencyMs": 562.5,
+			"downloadThroughputKbps": 1474.5600000000002,
+			"uploadThroughputKbps": 675,
+			"cpuSlowdownMultiplier": 4
+		},
+		"screenEmulation": {
+			"mobile": true,
+			"width": 412,
+			"height": 823,
+			"deviceScaleFactor": 1.75,
+			"disabled": false
+		}
+	},
+	"environment": {
+		"benchmarkIndex": 2283.5
+	},
+	"categories": {
+		"performance": {
+			"id": "performance",
+			"score": 0.86,
+			"auditRefs": [
+				{
+					"id": "first-contentful-paint",
+					"weight": 10,
+					"group": "metrics",
+					"acronym": "FCP"
+				},
+				{
+					"id": "largest-contentful-paint",
+					"weight": 25,
+					"group": "metrics",
+					"acronym": "LCP"
+				},
+				{
+					"id": "total-blocking-time",
+					"weight": 30,
+					"group": "metrics",
+					"acronym": "TBT"
+				},
+				{
+					"id": "cumulative-layout-shift",
+					"weight": 25,
+					"group": "metrics",
+					"acronym": "CLS"
+				},
+				{
+					"id": "speed-index",
+					"weight": 10,
+					"group": "metrics",
+					"acronym": "SI"
+				},
+				{
+					"id": "dom-size-insight",
+					"weight": 0,
+					"group": "insights"
+				},
+				{
+					"id": "interactive",
+					"weight": 0,
+					"group": "hidden",
+					"acronym": "TTI"
+				},
+				{
+					"id": "max-potential-fid",
+					"weight": 0,
+					"group": "hidden"
+				},
+				{
+					"id": "unused-javascript",
+					"weight": 0,
+					"group": "diagnostics"
+				},
+				{
+					"id": "total-byte-weight",
+					"weight": 0,
+					"group": "diagnostics"
+				},
+				{
+					"id": "bootup-time",
+					"weight": 0,
+					"group": "diagnostics"
+				},
+				{
+					"id": "mainthread-work-breakdown",
+					"weight": 0,
+					"group": "diagnostics"
+				},
+				{
+					"id": "long-tasks",
+					"weight": 0,
+					"group": "diagnostics"
+				},
+				{
+					"id": "network-requests",
+					"weight": 0,
+					"group": "hidden"
+				},
+				{
+					"id": "resource-summary",
+					"weight": 0,
+					"group": "hidden"
+				},
+				{
+					"id": "server-response-time",
+					"weight": 0,
+					"group": "hidden"
+				}
+			]
+		},
+		"accessibility": {
+			"id": "accessibility",
+			"score": 0.96,
+			"auditRefs": [
+				{
+					"id": "color-contrast",
+					"weight": 7,
+					"group": "a11y-color-contrast"
+				},
+				{
+					"id": "document-title",
+					"weight": 7,
+					"group": "a11y-names-labels"
+				}
+			]
+		},
+		"best-practices": {
+			"id": "best-practices",
+			"score": 0.96,
+			"auditRefs": [
+				{
+					"id": "deprecations",
+					"weight": 5,
+					"group": "best-practices-general"
+				},
+				{
+					"id": "errors-in-console",
+					"weight": 1,
+					"group": "best-practices-general"
+				},
+				{
+					"id": "inspector-issues",
+					"weight": 1,
+					"group": "best-practices-general"
+				}
+			]
+		},
+		"seo": {
+			"id": "seo",
+			"score": 1,
+			"auditRefs": [
+				{
+					"id": "is-crawlable",
+					"weight": 4.043478260869565,
+					"group": "seo-crawl"
+				},
+				{
+					"id": "document-title",
+					"weight": 1,
+					"group": "seo-content"
+				},
+				{
+					"id": "meta-description",
+					"weight": 1,
+					"group": "seo-content"
+				}
+			]
+		}
+	},
+	"audits": {
+		"first-contentful-paint": {
+			"id": "first-contentful-paint",
+			"title": "First Contentful Paint",
+			"description": "First Contentful Paint marks the time at which the first text or image is painted. [Learn more about the First Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/first-contentful-paint/).",
+			"score": 0.97,
+			"scoreDisplayMode": "numeric",
+			"numericValue": 1413.4972,
+			"numericUnit": "millisecond",
+			"displayValue": "1.4 s",
+			"scoringOptions": {
+				"p10": 1800,
+				"median": 3000
+			}
+		},
+		"largest-contentful-paint": {
+			"id": "largest-contentful-paint",
+			"title": "Largest Contentful Paint",
+			"description": "Largest Contentful Paint marks the time at which the largest text or image is painted. [Learn more about the Largest Contentful Paint metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-largest-contentful-paint/)",
+			"score": 1,
+			"scoreDisplayMode": "numeric",
+			"numericValue": 1413.4972,
+			"numericUnit": "millisecond",
+			"displayValue": "1.4 s",
+			"scoringOptions": {
+				"p10": 2500,
+				"median": 4000
+			}
+		},
+		"speed-index": {
+			"id": "speed-index",
+			"title": "Speed Index",
+			"description": "Speed Index shows how quickly the contents of a page are visibly populated. [Learn more about the Speed Index metric](https://developer.chrome.com/docs/lighthouse/performance/speed-index/).",
+			"score": 0.97,
+			"scoreDisplayMode": "numeric",
+			"numericValue": 2631.876358996974,
+			"numericUnit": "millisecond",
+			"displayValue": "2.6 s",
+			"scoringOptions": {
+				"p10": 3387,
+				"median": 5800
+			}
+		},
+		"total-blocking-time": {
+			"id": "total-blocking-time",
+			"title": "Total Blocking Time",
+			"description": "Sum of all time periods between FCP and Time to Interactive, when task length exceeded 50ms, expressed in milliseconds. [Learn more about the Total Blocking Time metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-total-blocking-time/).",
+			"score": 0.55,
+			"scoreDisplayMode": "numeric",
+			"numericValue": 534.4999999999995,
+			"numericUnit": "millisecond",
+			"displayValue": "530 ms",
+			"scoringOptions": {
+				"p10": 200,
+				"median": 600
+			}
+		},
+		"max-potential-fid": {
+			"id": "max-potential-fid",
+			"title": "Max Potential First Input Delay",
+			"description": "The maximum potential First Input Delay that your users could experience is the duration of the longest task. [Learn more about the Maximum Potential First Input Delay metric](https://developer.chrome.com/docs/lighthouse/performance/lighthouse-max-potential-fid/).",
+			"score": 0.52,
+			"scoreDisplayMode": "numeric",
+			"numericValue": 242,
+			"numericUnit": "millisecond",
+			"displayValue": "240 ms"
+		},
+		"cumulative-layout-shift": {
+			"id": "cumulative-layout-shift",
+			"title": "Cumulative Layout Shift",
+			"description": "Cumulative Layout Shift measures the movement of visible elements within the viewport. [Learn more about the Cumulative Layout Shift metric](https://web.dev/articles/cls).",
+			"score": 1,
+			"scoreDisplayMode": "numeric",
+			"numericValue": 0,
+			"numericUnit": "unitless",
+			"displayValue": "0",
+			"scoringOptions": {
+				"p10": 0.1,
+				"median": 0.25
+			},
+			"details": {
+				"type": "debugdata",
+				"items": [
+					{
+						"cumulativeLayoutShiftMainFrame": 0,
+						"newEngineResult": {
+							"cumulativeLayoutShift": 0,
+							"cumulativeLayoutShiftMainFrame": 0
+						},
+						"newEngineResultDiffered": false
+					}
+				]
+			}
+		},
+		"errors-in-console": {
+			"id": "errors-in-console",
+			"title": "Browser errors were logged to the console",
+			"description": "Errors logged to the console indicate unresolved problems. They can come from network request failures and other browser concerns. [Learn more about this errors in console diagnostic audit](https://developer.chrome.com/docs/lighthouse/best-practices/errors-in-console/)",
+			"score": 0,
+			"scoreDisplayMode": "binary",
+			"details": {
+				"type": "table",
+				"headings": [
+					{
+						"key": "sourceLocation",
+						"valueType": "source-location",
+						"label": "Source"
+					},
+					{
+						"key": "description",
+						"valueType": "code",
+						"label": "Description"
+					}
+				],
+				"items": [
+					{
+						"source": "network",
+						"description": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+						"sourceLocation": {
+							"type": "source-location",
+							"url": "http://localhost:3917/_ra?key=pk_live_4573281993e581ed",
+							"urlProvider": "network",
+							"line": 0,
+							"column": 0
+						}
+					},
+					{
+						"source": "network",
+						"description": "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",
+						"sourceLocation": {
+							"type": "source-location",
+							"url": "http://localhost:3917/_ra?key=pk_live_4573281993e581ed",
+							"urlProvider": "network",
+							"line": 0,
+							"column": 0
+						}
+					}
+				]
+			}
+		},
+		"server-response-time": {
+			"id": "server-response-time",
+			"title": "Initial server response time was short",
+			"description": "Keep the server response time for the main document short because all other requests depend on it. [Learn more about the Time to First Byte metric](https://developer.chrome.com/docs/lighthouse/performance/time-to-first-byte/).",
+			"score": 1,
+			"scoreDisplayMode": "metricSavings",
+			"numericValue": 104,
+			"numericUnit": "millisecond",
+			"displayValue": "Root document took 100 ms",
+			"metricSavings": {
+				"FCP": 0,
+				"LCP": 0
+			},
+			"details": {
+				"type": "opportunity",
+				"headings": [
+					{
+						"key": "url",
+						"valueType": "url",
+						"label": "URL"
+					},
+					{
+						"key": "responseTime",
+						"valueType": "timespanMs",
+						"label": "Time Spent"
+					}
+				],
+				"items": [
+					{
+						"url": "http://localhost:3917/blog",
+						"responseTime": 104
+					}
+				],
+				"overallSavingsMs": 4
+			},
+			"guidanceLevel": 1
+		},
+		"interactive": {
+			"id": "interactive",
+			"title": "Time to Interactive",
+			"description": "Time to Interactive is the amount of time it takes for the page to become fully interactive. [Learn more about the Time to Interactive metric](https://developer.chrome.com/docs/lighthouse/performance/interactive/).",
+			"score": 0.79,
+			"scoreDisplayMode": "numeric",
+			"numericValue": 4823.035999999999,
+			"numericUnit": "millisecond",
+			"displayValue": "4.8 s"
+		},
+		"deprecations": {
+			"id": "deprecations",
+			"title": "Avoids deprecated APIs",
+			"description": "Deprecated APIs will eventually be removed from the browser. [Learn more about deprecated APIs](https://developer.chrome.com/docs/lighthouse/best-practices/deprecations/).",
+			"score": 1,
+			"scoreDisplayMode": "binary",
+			"details": {
+				"type": "table",
+				"headings": [
+					{
+						"key": "value",
+						"valueType": "text",
+						"label": "Deprecation / Warning"
+					},
+					{
+						"key": "source",
+						"valueType": "source-location",
+						"label": "Source"
+					}
+				],
+				"items": []
+			}
+		},
+		"mainthread-work-breakdown": {
+			"id": "mainthread-work-breakdown",
+			"title": "Minimize main-thread work",
+			"description": "Consider reducing the time spent parsing, compiling and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to minimize main-thread work](https://developer.chrome.com/docs/lighthouse/performance/mainthread-work-breakdown/)",
+			"score": 0,
+			"scoreDisplayMode": "metricSavings",
+			"numericValue": 3108.6039999999107,
+			"numericUnit": "millisecond",
+			"displayValue": "3.1 s",
+			"metricSavings": {
+				"TBT": 550
+			},
+			"details": {
+				"type": "table",
+				"headings": [
+					{
+						"key": "groupLabel",
+						"valueType": "text",
+						"label": "Category"
+					},
+					{
+						"key": "duration",
+						"valueType": "ms",
+						"granularity": 1,
+						"label": "Time Spent"
+					}
+				],
+				"items": [
+					{
+						"group": "other",
+						"groupLabel": "Other",
+						"duration": 1082.2319999999934
+					},
+					{
+						"group": "scriptEvaluation",
+						"groupLabel": "Script Evaluation",
+						"duration": 1068.095999999916
+					},
+					{
+						"group": "styleLayout",
+						"groupLabel": "Style & Layout",
+						"duration": 554.7720000000006
+					},
+					{
+						"group": "scriptParseCompile",
+						"groupLabel": "Script Parsing & Compilation",
+						"duration": 171.37200000000004
+					},
+					{
+						"group": "paintCompositeRender",
+						"groupLabel": "Rendering",
+						"duration": 125.62800000000075
+					},
+					{
+						"group": "parseHTML",
+						"groupLabel": "Parse HTML & CSS",
+						"duration": 106.504
+					}
+				],
+				"sortedBy": ["duration"]
+			},
+			"guidanceLevel": 1
+		},
+		"bootup-time": {
+			"id": "bootup-time",
+			"title": "JavaScript execution time",
+			"description": "Consider reducing the time spent parsing, compiling, and executing JS. You may find delivering smaller JS payloads helps with this. [Learn how to reduce Javascript execution time](https://developer.chrome.com/docs/lighthouse/performance/bootup-time/).",
+			"score": 1,
+			"scoreDisplayMode": "metricSavings",
+			"numericValue": 1075.3799999999333,
+			"numericUnit": "millisecond",
+			"displayValue": "1.1 s",
+			"metricSavings": {
+				"TBT": 200
+			},
+			"details": {
+				"type": "table",
+				"headings": [
+					{
+						"key": "url",
+						"valueType": "url",
+						"label": "URL"
+					},
+					{
+						"key": "total",
+						"granularity": 1,
+						"valueType": "ms",
+						"label": "Total CPU Time"
+					},
+					{
+						"key": "scripting",
+						"granularity": 1,
+						"valueType": "ms",
+						"label": "Script Evaluation"
+					},
+					{
+						"key": "scriptParseCompile",
+						"granularity": 1,
+						"valueType": "ms",
+						"label": "Script Parse"
+					}
+				],
+				"items": [
+					{
+						"url": "http://localhost:3917/blog",
+						"total": 1253.068000000001,
+						"scripting": 38.716,
+						"scriptParseCompile": 69.58399999999996
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/03j4g7ley16xe.js",
+						"total": 1003.7639999999329,
+						"scripting": 686.9999999999329,
+						"scriptParseCompile": 14.008000000000001
+					},
+					{
+						"url": "Unattributable",
+						"total": 307.88000000000125,
+						"scripting": 8.315999999999999,
+						"scriptParseCompile": 0
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/1xfegt0iro6k_.js",
+						"total": 185.80000000000044,
+						"scripting": 147.09200000000044,
+						"scriptParseCompile": 7.667999999999999
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/1b3vbebqlmewz.js",
+						"total": 111.54399999999994,
+						"scripting": 28.687999999999978,
+						"scriptParseCompile": 2.028
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/18khgsigwvbm8.js",
+						"total": 72.82000000000002,
+						"scripting": 67.89200000000001,
+						"scriptParseCompile": 4.388
+					}
+				],
+				"summary": {
+					"wastedMs": 1075.3799999999333
+				},
+				"sortedBy": ["total"]
+			},
+			"guidanceLevel": 1
+		},
+		"network-requests": {
+			"id": "network-requests",
+			"title": "Network Requests",
+			"description": "Lists the network requests that were made during page load.",
+			"score": 1,
+			"scoreDisplayMode": "informative",
+			"details": {
+				"type": "table",
+				"headings": [
+					{
+						"key": "url",
+						"valueType": "url",
+						"label": "URL"
+					},
+					{
+						"key": "protocol",
+						"valueType": "text",
+						"label": "Protocol"
+					},
+					{
+						"key": "networkRequestTime",
+						"valueType": "ms",
+						"granularity": 1,
+						"label": "Network Request Time"
+					},
+					{
+						"key": "networkEndTime",
+						"valueType": "ms",
+						"granularity": 1,
+						"label": "Network End Time"
+					},
+					{
+						"key": "transferSize",
+						"valueType": "bytes",
+						"displayUnit": "kb",
+						"granularity": 1,
+						"label": "Transfer Size"
+					},
+					{
+						"key": "resourceSize",
+						"valueType": "bytes",
+						"displayUnit": "kb",
+						"granularity": 1,
+						"label": "Resource Size"
+					},
+					{
+						"key": "statusCode",
+						"valueType": "text",
+						"label": "Status Code"
+					},
+					{
+						"key": "mimeType",
+						"valueType": "text",
+						"label": "MIME Type"
+					},
+					{
+						"key": "resourceType",
+						"valueType": "text",
+						"label": "Resource Type"
+					}
+				],
+				"items": [
+					{
+						"url": "http://localhost:3917/blog",
+						"sessionTargetType": "page",
+						"protocol": "http/1.1",
+						"cache": "none",
+						"rendererStartTime": 0,
+						"networkRequestTime": 2.5139999985694885,
+						"networkEndTime": 117.25499999895692,
+						"finished": true,
+						"transferSize": 158866,
+						"resourceSize": 950179,
+						"statusCode": 200,
+						"mimeType": "text/html",
+						"resourceType": "Document",
+						"priority": "VeryHigh",
+						"experimentalFromMainFrame": true,
+						"entity": "localhost"
+					},
+					{
+						"url": "http://localhost:3917/_next/static/media/70bc3e132a0a741e-s.p.3t6q91iet4nsy.woff2",
+						"sessionTargetType": "page",
+						"protocol": "http/1.1",
+						"cache": "none",
+						"rendererStartTime": 127.42999999970198,
+						"networkRequestTime": 128.21599999815226,
+						"networkEndTime": 132.7119999974966,
+						"finished": true,
+						"transferSize": 40780,
+						"resourceSize": 40480,
+						"statusCode": 200,
+						"mimeType": "font/woff2",
+						"resourceType": "Font",
+						"priority": "High",
+						"isLinkPreload": true,
+						"experimentalFromMainFrame": true,
+						"entity": "localhost"
+					},
+					{
+						"url": "http://localhost:3917/_next/static/media/f06bf9da926bae75-s.p.2874ccu1_u7jf.woff2",
+						"sessionTargetType": "page",
+						"protocol": "http/1.1",
+						"cache": "none",
+						"rendererStartTime": 127.78899999707937,
+						"networkRequestTime": 128.41499999910593,
+						"networkEndTime": 133.4569999985397,
+						"finished": true,
+						"transferSize": 30204,
+						"resourceSize": 29904,
+						"statusCode": 200,
+						"mimeType": "font/woff2",
+						"resourceType": "Font",
+						"priority": "High",
+						"isLinkPreload": true,
+						"experimentalFromMainFrame": true,
+						"entity": "localhost"
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/1f-tdfvoed4mb.js",
+						"sessionTargetType": "page",
+						"protocol": "http/1.1",
+						"cache": "none",
+						"rendererStartTime": 138.6409999988973,
+						"networkRequestTime": 146.14599999785423,
+						"networkEndTime": 149.40099999681115,
+						"finished": true,
+						"transferSize": 2549,
+						"resourceSize": 8308,
+						"statusCode": 200,
+						"mimeType": "application/javascript",
+						"resourceType": "Script",
+						"priority": "Low",
+						"isLinkPreload": true,
+						"experimentalFromMainFrame": true,
+						"entity": "localhost"
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/011_hwxyabzpr.js",
+						"sessionTargetType": "page",
+						"protocol": "http/1.1",
+						"cache": "none",
+						"rendererStartTime": 138.76300000026822,
+						"networkRequestTime": 146.4319999963045,
+						"networkEndTime": 149.66400000080466,
+						"finished": true,
+						"transferSize": 8831,
+						"resourceSize": 31403,
+						"statusCode": 200,
+						"mimeType": "application/javascript",
+						"resourceType": "Script",
+						"priority": "Low",
+						"experimentalFromMainFrame": true,
+						"entity": "localhost"
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/03j4g7ley16xe.js",
+						"sessionTargetType": "page",
+						"protocol": "http/1.1",
+						"cache": "none",
+						"rendererStartTime": 138.83799999952316,
+						"networkRequestTime": 155.5329999960959,
+						"networkEndTime": 175.88999999687076,
+						"finished": true,
+						"transferSize": 74029,
+						"resourceSize": 235006,
+						"statusCode": 200,
+						"mimeType": "application/javascript",
+						"resourceType": "Script",
+						"priority": "Low",
+						"experimentalFromMainFrame": true,
+						"entity": "localhost"
+					}
+				]
+			}
+		},
+		"resource-summary": {
+			"id": "resource-summary",
+			"title": "Resources Summary",
+			"description": "Aggregates all network requests and groups them by type",
+			"score": 1,
+			"scoreDisplayMode": "informative",
+			"details": {
+				"type": "table",
+				"headings": [
+					{
+						"key": "label",
+						"valueType": "text",
+						"label": "Resource Type"
+					},
+					{
+						"key": "requestCount",
+						"valueType": "numeric",
+						"label": "Requests"
+					},
+					{
+						"key": "transferSize",
+						"valueType": "bytes",
+						"label": "Transfer Size"
+					}
+				],
+				"items": [
+					{
+						"resourceType": "total",
+						"label": "Total",
+						"requestCount": 56,
+						"transferSize": 805176
+					},
+					{
+						"resourceType": "script",
+						"label": "Script",
+						"requestCount": 34,
+						"transferSize": 482015
+					},
+					{
+						"resourceType": "document",
+						"label": "Document",
+						"requestCount": 1,
+						"transferSize": 158866
+					},
+					{
+						"resourceType": "other",
+						"label": "Other",
+						"requestCount": 18,
+						"transferSize": 90816
+					},
+					{
+						"resourceType": "font",
+						"label": "Font",
+						"requestCount": 2,
+						"transferSize": 70984
+					},
+					{
+						"resourceType": "stylesheet",
+						"label": "Stylesheet",
+						"requestCount": 1,
+						"transferSize": 2495
+					},
+					{
+						"resourceType": "image",
+						"label": "Image",
+						"requestCount": 0,
+						"transferSize": 0
+					},
+					{
+						"resourceType": "media",
+						"label": "Media",
+						"requestCount": 0,
+						"transferSize": 0
+					},
+					{
+						"resourceType": "third-party",
+						"label": "Third-party",
+						"requestCount": 0,
+						"transferSize": 0
+					}
+				]
+			}
+		},
+		"long-tasks": {
+			"id": "long-tasks",
+			"title": "Avoid long main-thread tasks",
+			"description": "Lists the longest tasks on the main thread, useful for identifying worst contributors to input delay. [Learn how to avoid long main-thread tasks](https://web.dev/articles/optimize-long-tasks)",
+			"score": 1,
+			"scoreDisplayMode": "informative",
+			"displayValue": "12 long tasks found",
+			"metricSavings": {
+				"TBT": 550
+			},
+			"details": {
+				"type": "table",
+				"headings": [
+					{
+						"key": "url",
+						"valueType": "url",
+						"label": "URL"
+					},
+					{
+						"key": "startTime",
+						"valueType": "ms",
+						"granularity": 1,
+						"label": "Start Time"
+					},
+					{
+						"key": "duration",
+						"valueType": "ms",
+						"granularity": 1,
+						"label": "Duration"
+					}
+				],
+				"items": [
+					{
+						"url": "http://localhost:3917/blog",
+						"duration": 242,
+						"startTime": 1772.4972
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/03j4g7ley16xe.js",
+						"duration": 147,
+						"startTime": 3763.4916
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/03j4g7ley16xe.js",
+						"duration": 132,
+						"startTime": 4165.491599999999
+					}
+				],
+				"sortedBy": ["duration"],
+				"skipSumming": ["startTime"]
+			},
+			"guidanceLevel": 1
+		},
+		"color-contrast": {
+			"id": "color-contrast",
+			"title": "Background and foreground colors do not have a sufficient contrast ratio.",
+			"description": "Low-contrast text is difficult or impossible for many users to read. [Learn how to provide sufficient color contrast](https://dequeuniversity.com/rules/axe/4.14/color-contrast).",
+			"score": 0,
+			"scoreDisplayMode": "binary",
+			"details": {
+				"type": "table",
+				"headings": [
+					{
+						"key": "node",
+						"valueType": "node",
+						"subItemsHeading": {
+							"key": "relatedNode",
+							"valueType": "node"
+						},
+						"label": "Failing Elements"
+					}
+				],
+				"items": [
+					{
+						"node": {
+							"type": "node",
+							"lhId": "1-0-SPAN",
+							"path": "1,HTML,1,BODY,2,DIV,1,MAIN,2,MAIN,2,SECTION,0,DIV,1,DIV,0,SPAN",
+							"selector": "section.space-y-6 > div.space-y-3 > div.flex > span",
+							"boundingRect": {
+								"top": 168,
+								"bottom": 184,
+								"left": 29,
+								"right": 324,
+								"width": 295,
+								"height": 16
+							},
+							"snippet": "<span>",
+							"nodeLabel": "Notes, breakdowns, and technical detours.",
+							"explanation": "Fix any of the following:\n  Element has insufficient color contrast of 4.12 (foreground color: #767676, background color: #121212, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+						},
+						"subItems": {
+							"type": "subitems",
+							"items": [
+								{
+									"relatedNode": {
+										"type": "node",
+										"lhId": "1-1-BODY",
+										"path": "1,HTML,1,BODY",
+										"selector": "body.antialiased",
+										"boundingRect": {
+											"top": 0,
+											"bottom": 3260,
+											"left": 0,
+											"right": 412,
+											"width": 412,
+											"height": 3260
+										},
+										"snippet": "<body class=\"antialiased bg-background text-foreground\">",
+										"nodeLabel": "body.antialiased"
+									}
+								}
+							]
+						}
+					},
+					{
+						"node": {
+							"type": "node",
+							"lhId": "1-2-P",
+							"path": "1,HTML,1,BODY,2,DIV,1,MAIN,2,MAIN,2,SECTION,2,SECTION,1,DIV,0,DIV,1,UL,0,LI,0,A,0,DIV,1,DIV,1,P",
+							"selector": "a.group > div.min-w-0 > div.min-w-0 > p.text-xs",
+							"boundingRect": {
+								"top": 2776,
+								"bottom": 2792,
+								"left": 73,
+								"right": 153,
+								"width": 80,
+								"height": 16
+							},
+							"snippet": "<p class=\"text-xs text-muted-foreground/60\">",
+							"nodeLabel": "6 posts",
+							"explanation": "Fix any of the following:\n  Element has insufficient color contrast of 3.36 (foreground color: #686868, background color: #121212, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+						},
+						"subItems": {
+							"type": "subitems",
+							"items": [
+								{
+									"relatedNode": {
+										"type": "node",
+										"lhId": "1-1-BODY",
+										"path": "1,HTML,1,BODY",
+										"selector": "body.antialiased",
+										"boundingRect": {
+											"top": 0,
+											"bottom": 3260,
+											"left": 0,
+											"right": 412,
+											"width": 412,
+											"height": 3260
+										},
+										"snippet": "<body class=\"antialiased bg-background text-foreground\">",
+										"nodeLabel": "body.antialiased"
+									}
+								}
+							]
+						}
+					},
+					{
+						"node": {
+							"type": "node",
+							"lhId": "1-3-P",
+							"path": "1,HTML,1,BODY,2,DIV,1,MAIN,2,MAIN,2,SECTION,2,SECTION,1,DIV,0,DIV,1,UL,1,LI,0,A,0,DIV,1,DIV,1,P",
+							"selector": "a.group > div.min-w-0 > div.min-w-0 > p.text-xs",
+							"boundingRect": {
+								"top": 2845,
+								"bottom": 2861,
+								"left": 73,
+								"right": 130,
+								"width": 57,
+								"height": 16
+							},
+							"snippet": "<p class=\"text-xs text-muted-foreground/60\">",
+							"nodeLabel": "6 posts",
+							"explanation": "Fix any of the following:\n  Element has insufficient color contrast of 3.36 (foreground color: #686868, background color: #121212, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+						},
+						"subItems": {
+							"type": "subitems",
+							"items": [
+								{
+									"relatedNode": {
+										"type": "node",
+										"lhId": "1-1-BODY",
+										"path": "1,HTML,1,BODY",
+										"selector": "body.antialiased",
+										"boundingRect": {
+											"top": 0,
+											"bottom": 3260,
+											"left": 0,
+											"right": 412,
+											"width": 412,
+											"height": 3260
+										},
+										"snippet": "<body class=\"antialiased bg-background text-foreground\">",
+										"nodeLabel": "body.antialiased"
+									}
+								}
+							]
+						}
+					},
+					{
+						"node": {
+							"type": "node",
+							"lhId": "1-4-P",
+							"path": "1,HTML,1,BODY,2,DIV,1,MAIN,2,MAIN,2,SECTION,2,SECTION,1,DIV,0,DIV,1,UL,2,LI,0,A,0,DIV,1,DIV,1,P",
+							"selector": "a.group > div.min-w-0 > div.min-w-0 > p.text-xs",
+							"boundingRect": {
+								"top": 2914,
+								"bottom": 2930,
+								"left": 73,
+								"right": 119,
+								"width": 46,
+								"height": 16
+							},
+							"snippet": "<p class=\"text-xs text-muted-foreground/60\">",
+							"nodeLabel": "2 posts",
+							"explanation": "Fix any of the following:\n  Element has insufficient color contrast of 3.36 (foreground color: #686868, background color: #121212, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+						},
+						"subItems": {
+							"type": "subitems",
+							"items": [
+								{
+									"relatedNode": {
+										"type": "node",
+										"lhId": "1-1-BODY",
+										"path": "1,HTML,1,BODY",
+										"selector": "body.antialiased",
+										"boundingRect": {
+											"top": 0,
+											"bottom": 3260,
+											"left": 0,
+											"right": 412,
+											"width": 412,
+											"height": 3260
+										},
+										"snippet": "<body class=\"antialiased bg-background text-foreground\">",
+										"nodeLabel": "body.antialiased"
+									}
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"document-title": {
+			"id": "document-title",
+			"title": "Document has a `<title>` element",
+			"description": "The title gives screen reader users an overview of the page, and search engine users rely on it heavily to determine if a page is relevant to their search. [Learn more about document titles](https://dequeuniversity.com/rules/axe/4.14/document-title).",
+			"score": 1,
+			"scoreDisplayMode": "binary",
+			"details": {
+				"type": "table",
+				"headings": [
+					{
+						"key": "node",
+						"valueType": "node",
+						"subItemsHeading": {
+							"key": "relatedNode",
+							"valueType": "node"
+						},
+						"label": "Failing Elements"
+					}
+				],
+				"items": []
+			}
+		},
+		"total-byte-weight": {
+			"id": "total-byte-weight",
+			"title": "Avoids enormous network payloads",
+			"description": "Large network payloads cost users real money and are highly correlated with long load times. [Learn how to reduce payload sizes](https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight/).",
+			"score": 1,
+			"scoreDisplayMode": "metricSavings",
+			"numericValue": 813992,
+			"numericUnit": "byte",
+			"displayValue": "Total size was 795 KiB",
+			"details": {
+				"type": "table",
+				"headings": [
+					{
+						"key": "url",
+						"valueType": "url",
+						"label": "URL"
+					},
+					{
+						"key": "totalBytes",
+						"valueType": "bytes",
+						"label": "Transfer Size"
+					}
+				],
+				"items": [
+					{
+						"url": "http://localhost:3917/blog",
+						"totalBytes": 158866
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/03j4g7ley16xe.js",
+						"totalBytes": 74029
+					},
+					{
+						"url": "http://localhost:3917/_next/static/media/70bc3e132a0a741e-s.p.3t6q91iet4nsy.woff2",
+						"totalBytes": 40780
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/1xfegt0iro6k_.js",
+						"totalBytes": 36374
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/1p30d-g_nvcx9.js",
+						"totalBytes": 35627
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/0f1zm5aj8pjyi.js",
+						"totalBytes": 34682
+					},
+					{
+						"url": "http://localhost:3917/_next/static/media/f06bf9da926bae75-s.p.2874ccu1_u7jf.woff2",
+						"totalBytes": 30204
+					},
+					{
+						"url": "http://localhost:3917/?_rsc=C0L3pt9PffxMVGXI",
+						"totalBytes": 28075
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/1meox8eo5_l3z.js",
+						"totalBytes": 27231
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/1yd4kntzzc7jl.js",
+						"totalBytes": 21391
+					}
+				],
+				"sortedBy": ["totalBytes"]
+			},
+			"guidanceLevel": 1
+		},
+		"unused-javascript": {
+			"id": "unused-javascript",
+			"title": "Reduce unused JavaScript",
+			"description": "Reduce unused JavaScript and defer loading scripts until they are required to decrease bytes consumed by network activity. [Learn how to reduce unused JavaScript](https://developer.chrome.com/docs/lighthouse/performance/unused-javascript/).",
+			"score": 0.5,
+			"scoreDisplayMode": "metricSavings",
+			"numericValue": 0,
+			"numericUnit": "millisecond",
+			"displayValue": "Est savings of 111 KiB",
+			"metricSavings": {
+				"FCP": 0,
+				"LCP": 0
+			},
+			"details": {
+				"type": "opportunity",
+				"headings": [
+					{
+						"key": "url",
+						"valueType": "url",
+						"subItemsHeading": {
+							"key": "source",
+							"valueType": "code"
+						},
+						"label": "URL"
+					},
+					{
+						"key": "totalBytes",
+						"valueType": "bytes",
+						"subItemsHeading": {
+							"key": "sourceBytes"
+						},
+						"label": "Transfer Size"
+					},
+					{
+						"key": "wastedBytes",
+						"valueType": "bytes",
+						"subItemsHeading": {
+							"key": "sourceWastedBytes"
+						},
+						"label": "Est Savings"
+					}
+				],
+				"items": [
+					{
+						"url": "http://localhost:3917/_next/static/chunks/1p30d-g_nvcx9.js",
+						"totalBytes": 35247,
+						"wastedBytes": 35195,
+						"wastedPercent": 99.85164740382957
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/0f1zm5aj8pjyi.js",
+						"totalBytes": 34280,
+						"wastedBytes": 34187,
+						"wastedPercent": 99.72924019195936
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/03j4g7ley16xe.js",
+						"totalBytes": 73648,
+						"wastedBytes": 23508,
+						"wastedPercent": 31.91860564075505
+					},
+					{
+						"url": "http://localhost:3917/_next/static/chunks/1yd4kntzzc7jl.js",
+						"totalBytes": 20995,
+						"wastedBytes": 20927,
+						"wastedPercent": 99.67547180844065
+					}
+				],
+				"overallSavingsMs": 0,
+				"overallSavingsBytes": 113817,
+				"sortedBy": ["wastedBytes"]
+			},
+			"guidanceLevel": 1
+		},
+		"inspector-issues": {
+			"id": "inspector-issues",
+			"title": "No issues in the `Issues` panel in Chrome Devtools",
+			"description": "Issues logged to the `Issues` panel in Chrome Devtools indicate unresolved problems. They can come from network request failures, insufficient security controls, and other browser concerns. Open up the Issues panel in Chrome DevTools for more details on each issue.",
+			"score": 1,
+			"scoreDisplayMode": "binary",
+			"details": {
+				"type": "table",
+				"headings": [
+					{
+						"key": "issueType",
+						"valueType": "text",
+						"subItemsHeading": {
+							"key": "url",
+							"valueType": "url"
+						},
+						"label": "Issue type"
+					}
+				],
+				"items": []
+			}
+		},
+		"meta-description": {
+			"id": "meta-description",
+			"title": "Document has a meta description",
+			"description": "Meta descriptions may be included in search results to concisely summarize page content. [Learn more about the meta description](https://developer.chrome.com/docs/lighthouse/seo/meta-description/).",
+			"score": 1,
+			"scoreDisplayMode": "binary"
+		},
+		"is-crawlable": {
+			"id": "is-crawlable",
+			"title": "Page isn’t blocked from indexing",
+			"description": "Search engines are unable to include your pages in search results if they don't have permission to crawl them. [Learn more about crawler directives](https://developer.chrome.com/docs/lighthouse/seo/is-crawlable/).",
+			"score": 1,
+			"scoreDisplayMode": "binary",
+			"warnings": [],
+			"details": {
+				"type": "table",
+				"headings": [
+					{
+						"key": "source",
+						"valueType": "code",
+						"label": "Blocking Directive Source"
+					}
+				],
+				"items": []
+			}
+		},
+		"dom-size-insight": {
+			"id": "dom-size-insight",
+			"title": "Optimize DOM size",
+			"description": "A large DOM can increase the duration of style calculations and layout reflows, impacting page responsiveness. A large DOM will also increase memory usage. [Learn how to avoid an excessive DOM size](https://developer.chrome.com/docs/performance/insights/dom-size).",
+			"score": 1,
+			"scoreDisplayMode": "informative",
+			"numericValue": 602,
+			"numericUnit": "element",
+			"metricSavings": {
+				"INP": 0
+			},
+			"details": {
+				"type": "table",
+				"headings": [
+					{
+						"key": "statistic",
+						"valueType": "text",
+						"label": "Statistic"
+					},
+					{
+						"key": "node",
+						"valueType": "node",
+						"label": "Element"
+					},
+					{
+						"key": "value",
+						"valueType": "numeric",
+						"label": "Value"
+					}
+				],
+				"items": [
+					{
+						"statistic": "Total elements",
+						"value": {
+							"type": "numeric",
+							"granularity": 1,
+							"value": 602
+						}
+					},
+					{
+						"statistic": "DOM depth",
+						"node": {
+							"type": "node",
+							"lhId": "page-4-SPAN",
+							"path": "1,HTML,1,BODY,2,DIV,1,MAIN,2,MAIN,2,SECTION,1,SECTION,1,DIV,0,DIV,1,DIV,0,DIV,0,DIV,0,A,0,DIV,0,DIV,0,DIV,0,DIV,0,DIV,0,SPAN",
+							"selector": "div.flex > div.min-w-0 > div.flex > span.truncate",
+							"boundingRect": {
+								"top": 428,
+								"bottom": 448,
+								"left": 29,
+								"right": 310,
+								"width": 281,
+								"height": 20
+							},
+							"snippet": "<span class=\"truncate text-sm font-medium text-foreground transition-colors group-hover…\">",
+							"nodeLabel": "Scalability #1: Semantic types are awesome"
+						},
+						"value": {
+							"type": "numeric",
+							"granularity": 1,
+							"value": 18
+						}
+					},
+					{
+						"statistic": "Most children",
+						"node": {
+							"type": "node",
+							"lhId": "page-51-BODY",
+							"path": "1,HTML,1,BODY",
+							"selector": "body.antialiased",
+							"boundingRect": {
+								"top": 0,
+								"bottom": 3260,
+								"left": 0,
+								"right": 412,
+								"width": 412,
+								"height": 3260
+							},
+							"snippet": "<body class=\"antialiased bg-background text-foreground\">",
+							"nodeLabel": "body.antialiased"
+						},
+						"value": {
+							"type": "numeric",
+							"granularity": 1,
+							"value": 75
+						}
+					}
+				]
+			},
+			"guidanceLevel": 3
+		}
+	}
+}

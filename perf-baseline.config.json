@@ -1,0 +1,42 @@
+{
+	"description": "perf-baseline settings for remcostoeten.nl. /admin/* needs a signed-in session: remove it from exclude and set auth.storageState to audit it. /dev/* answers 404 in production builds.",
+	"baseUrl": "http://localhost:3000",
+	"autoDiscover": true,
+	"routes": [],
+	"exclude": ["/api/*", "/_next/*", "/admin/*", "/dev/*"],
+	"dynamicRoutes": {},
+	"maxExamplesPerDynamicRoute": null,
+	"devices": ["mobile", "desktop"],
+	"repeat": 3,
+	"concurrency": 1,
+	"screenshots": {
+		"enabled": true,
+		"fullPage": true,
+		"viewport": true,
+		"afterScroll": false
+	},
+	"har": {
+		"enabled": false,
+		"slowRequestMs": 1000
+	},
+	"auth": {
+		"storageState": null,
+		"applyTo": ["/admin/*"]
+	},
+	"lighthouse": {
+		"enabled": true,
+		"throttlingMethod": "simulate",
+		"saveTraces": "median"
+	},
+	"timeouts": {
+		"navigationMs": 60000,
+		"lighthouseMs": 180000,
+		"readinessMs": 15000,
+		"quietWindowMs": 500,
+		"serverStartMs": 90000
+	},
+	"commands": {
+		"build": ["bun", "run", "build:next"],
+		"start": null
+	}
+}

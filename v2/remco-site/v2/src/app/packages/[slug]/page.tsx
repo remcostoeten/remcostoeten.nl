@@ -1,0 +1,141 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { PackageCode } from "@/core/components/packages/code/highlight";
+import {
+  developerPackages,
+  getDeveloperPackage,
+  getNpmPackage,
+  type DeveloperPackage,
+} from "@/core/components/packages/data";
+import { LazyDemo, type DemoName } from "@/core/components/packages/lazy-demo";
+import {
+  ApiDetails,
+  ApiList,
+  InstallLine,
+  PackageLinks,
+} from "@/core/components/packages/package-parts";
+import { packageJsonLd, packageMetadata } from "@/core/components/packages/package-seo";
+import { PageHeader } from "@/core/components/ui/page-header";
+import { notFoundMetadata } from "@/core/lib/seo";
+import { SectionBand } from "@/core/components/ui/section-band";
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+const ownRoutes = new Set(["empty-states", "animated-icons", "gpui-empty-states"]);
+
+const demos: Partial<Record<string, { name: DemoName; lead: string }>> = {
+  "auth-drawer": {
+    name: "auth-drawer",
+    lead: "The real drawer, running on this page against the mock adapter. Sign in, register, OAuth and password reset all work.",
+  },
+  notifier: {
+    name: "notifier",
+    lead: "Save the form to see one notification move from loading to success.",
+  },
+};
+
+export function generateStaticParams() {
+  return developerPackages
+    .filter((pkg) => !ownRoutes.has(pkg.slug))
+    .map((pkg) => ({ slug: pkg.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const pkg = getDeveloperPackage((await params).slug);
+  return pkg ? packageMetadata(pkg) : notFoundMetadata("Package not found");
+}
+
+function DemoSection({ pkg }: { pkg: DeveloperPackage }) {
+  const demo = demos[pkg.slug];
+  if (!demo) return null;
+  return (
+    <>
+      <SectionBand />
+      <section className="ps-sec pk" data-reveal id="demo">
+        <header className="ps-head">
+          <h2>Live demo</h2>
+          <span className="ps-meta">runs on this page</span>
+        </header>
+        <div className="ps-body">
+          <p className="ps-lead">{demo.lead}</p>
+          <LazyDemo className="min-h-24" name={demo.name}>
+            <p className="font-mono text-[11px] text-muted-foreground">Loading demo…</p>
+          </LazyDemo>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export default async function PackagePage({ params }: Props) {
+  const pkg = getDeveloperPackage((await params).slug);
+  if (!pkg || ownRoutes.has(pkg.slug)) notFound();
+
+  const npm = pkg.npmUrl ? await getNpmPackage(pkg.packageName) : null;
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: packageJsonLd(pkg, npm) }}
+      />
+      <PageHeader
+        lead={pkg.description}
+        meta={npm?.version ? `${pkg.packageName} · v${npm.version}` : pkg.packageName}
+        title={pkg.name}
+        trail={[
+          { href: "/packages", label: "Packages" },
+          { href: `/packages/${pkg.slug}`, label: pkg.name },
+        ]}
+      />
+      <div className="pk px-6 pb-6">
+        <PackageLinks pkg={pkg} />
+      </div>
+      <DemoSection pkg={pkg} />
+      <SectionBand />
+      <section className="ps-sec pk" data-reveal id="quick-start">
+        <header className="ps-head">
+          <h2>Quick start</h2>
+          <span className="ps-meta">{pkg.tagline}</span>
+        </header>
+        <div className="ps-body">
+          <InstallLine command={pkg.install} label={`Copy install command for ${pkg.name}`} />
+          <PackageCode className="mt-4" code={pkg.quickStart} fileName={pkg.quickStartFile} />
+        </div>
+      </section>
+      <SectionBand />
+      <section className="ps-sec pk" data-reveal id="api">
+        <header className="ps-head">
+          <h2>API</h2>
+          <span className="ps-meta">start with one call</span>
+        </header>
+        <div className="ps-body">
+          {pkg.apiIntro ? <p className="ps-lead">{pkg.apiIntro}</p> : null}
+          <div className="space-y-8">
+            {pkg.apiExamples.map((example) => (
+              <div key={example.title}>
+                <h3 className="pk-h3">{example.title}</h3>
+                <p className="mt-1.5 max-w-[58ch] text-[13px] leading-relaxed text-muted-foreground">
+                  {example.description}
+                </p>
+                <PackageCode className="mt-3" code={example.code} fileName={example.fileName} />
+              </div>
+            ))}
+          </div>
+          <ApiList pkg={pkg} />
+          <ApiDetails pkg={pkg} />
+          <p className="mt-8 text-[13px] text-muted-foreground">
+            More packages on the{" "}
+            <Link className="text-foreground underline underline-offset-3" href="/packages">
+              packages overview
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+    </>
+  );
+}

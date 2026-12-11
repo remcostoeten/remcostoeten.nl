@@ -1,0 +1,542 @@
+@import "tailwindcss";
+@source not "../v1";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-figtree: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-jetbrains_mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-serif: var(--font-newsreader), serif;
+  --font-reckless: var(--font-newsreader), serif;
+  --text-xxs: 10px;
+  --radius-xs: 0.125rem;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --font-jetbrains_mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-reckless: var(--font-newsreader), serif;
+  --glare: 255 140 60;
+  --background: oklch(14.5% 0 0);
+  --foreground: oklch(98.5% 0 0);
+  --muted: oklch(26.9% 0 0);
+  --muted-foreground: oklch(70.8% 0 0);
+  --border: oklch(100% 0 0 / 0.1);
+  --ring: oklch(55.6% 0 0);
+  --color-page-bg: #111010;
+  --color-card-bg: #1e1e1e;
+  --color-project-card-inner: #161616;
+  --color-button-bg: #1e1e1e;
+  --color-button-bg-hover: #252525;
+  --color-tag-bg: #1a1a1a;
+  --color-border-subtle: #2b2b2b;
+  --color-border-dark: #000;
+  --color-status-badge: #404040;
+  --color-shadow-inset: #fff3;
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root:not(.dark) {
+  --background: oklch(100% 0 0);
+  --foreground: oklch(14.5% 0 0);
+  --muted: oklch(97% 0 0);
+  --muted-foreground: oklch(55.6% 0 0);
+  --border: oklch(92.2% 0 0);
+  --ring: oklch(70.8% 0 0);
+  --color-page-bg: #fff;
+  --color-card-bg: #f5f5f5;
+  --color-project-card-inner: #fff;
+  --color-button-bg: #e0e0e0;
+  --color-button-bg-hover: #d0d0d0;
+  --color-tag-bg: #e8e8e8;
+  --color-border-subtle: #d4d4d4;
+  --color-border-dark: #a0a0a0;
+  --color-status-badge: #b8b8b8;
+  --color-shadow-inset: #0000001a;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-padding-top: 48px;
+  }
+
+  ::selection {
+    color: oklch(98.5% 0 0);
+    background: oklch(35% 0 0);
+  }
+}
+
+@utility bg-dashed {
+  background-image: linear-gradient(
+    45deg,
+    var(--border) 12.5%,
+    transparent 12.5%,
+    transparent 50%,
+    var(--border) 50%,
+    var(--border) 62.5%,
+    transparent 62.5%,
+    transparent 100%
+  );
+  background-size: 0.25rem 0.25rem;
+}
+
+@utility chroma-text {
+  background-image: linear-gradient(
+    90deg,
+    var(--foreground) 0,
+    var(--foreground) 33.33%,
+    #c679c4 40%,
+    #fa3d1d 45%,
+    #ffb005 50%,
+    #e1e1fe 55%,
+    #0358f7 60%,
+    var(--foreground) 66.67%,
+    var(--foreground)
+  );
+  -webkit-text-fill-color: transparent;
+  background-position: 100% 0;
+  background-size: 300% 100%;
+  background-clip: text;
+  animation: chroma-sweep 4.5s infinite;
+}
+
+@utility btn {
+  @apply flex cursor-pointer items-center gap-1 border border-(--color-border-subtle) bg-(--color-button-bg) text-xs font-medium outline-none transition-colors duration-200 hover:bg-(--color-button-bg-hover) focus-visible:bg-(--color-button-bg-hover);
+}
+
+@utility tag {
+  @apply inline-flex items-center gap-1 rounded-sm border bg-(--color-tag-bg) px-2 py-0.5 align-middle text-xs font-medium text-foreground transition-colors duration-150 hover:border-foreground/25;
+}
+
+@utility skill {
+  @apply inline-flex items-center border border-foreground/10 px-2 py-0.5 text-[11px] text-foreground/80 transition-colors duration-150 hover:border-foreground/20 hover:text-foreground;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 2px,
+    color-mix(in oklab, var(--foreground) 6%, transparent) 2px,
+    color-mix(in oklab, var(--foreground) 6%, transparent) 3px
+  );
+}
+
+.ps-sec {
+  position: relative;
+}
+
+main > .ps-sec ~ .ps-sec {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+.ps-head {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 16px 24px 12px;
+}
+
+.ps-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--color-border-subtle);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1000ms var(--ease-out-quint) 140ms;
+}
+
+.ps-sec[data-shown] .ps-head::after {
+  transform: none;
+}
+
+.ps-head h2 {
+  font: 300 19px/24px var(--font-reckless);
+  letter-spacing: -0.01em;
+}
+
+.ps-meta {
+  font: 400 11px/24px var(--font-jetbrains_mono);
+  color: var(--muted-foreground);
+}
+
+.ps-body {
+  padding: 24px;
+}
+
+.ps-lead {
+  max-width: 58ch;
+  margin-bottom: 20px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
+}
+
+.ps-lead a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--foreground) 25%, transparent);
+  text-underline-offset: 3px;
+  outline: none;
+  transition: text-decoration-color 150ms ease;
+}
+
+.ps-lead a:focus-visible {
+  text-decoration-color: var(--foreground);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ps-lead a:hover {
+    text-decoration-color: var(--foreground);
+  }
+}
+
+.ps-lead code {
+  padding: 1px 4px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 3px;
+  background: var(--color-tag-bg);
+  font: 400 11.5px var(--font-jetbrains_mono);
+  color: var(--foreground);
+}
+
+.ps-band {
+  position: relative;
+  height: 24px;
+  border-block: 1px solid var(--color-border-subtle);
+  view-timeline: --band block;
+}
+
+.ps-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  --band-travel: calc(9.8995px * 6);
+  background: repeating-linear-gradient(
+      135deg,
+      var(--color-border-subtle) 0 1px,
+      transparent 1px 7px
+    )
+    0 0 / 9.8995px 9.8995px;
+  animation-name: band-drift;
+  animation-duration: auto;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+  animation-timeline: --band;
+}
+
+.ps-band:nth-child(even of .ps-band)::before {
+  animation-direction: reverse;
+}
+
+@keyframes band-drift {
+  to {
+    background-position-x: var(--band-travel);
+  }
+}
+
+.ps-band::after {
+  --glint: color-mix(in oklab, var(--foreground) 55%, transparent);
+  content: "";
+  position: absolute;
+  inset: -1px 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, transparent, var(--glint), transparent) -30% 0 / 120px 1px no-repeat,
+    linear-gradient(to right, transparent, var(--glint), transparent) 130% 100% / 120px 1px
+      no-repeat;
+  animation: band-glint 9s cubic-bezier(0.45, 0, 0.55, 1) -2s infinite;
+}
+
+.ps-band:nth-child(3n + 2 of .ps-band)::after {
+  animation-duration: 13s;
+  animation-delay: -7s;
+}
+
+.ps-band:nth-child(3n of .ps-band)::after {
+  animation-duration: 11s;
+  animation-delay: -4s;
+}
+
+.ps-band:nth-child(even of .ps-band)::after {
+  animation-direction: reverse;
+}
+
+@keyframes band-glint {
+  0% {
+    background-position:
+      -30% 0,
+      130% 100%;
+  }
+  16% {
+    background-position:
+      130% 0,
+      130% 100%;
+  }
+  16.1%,
+  55% {
+    background-position:
+      -30% 0,
+      130% 100%;
+  }
+  73% {
+    background-position:
+      -30% 0,
+      -30% 100%;
+  }
+  73.1%,
+  100% {
+    background-position:
+      -30% 0,
+      130% 100%;
+  }
+}
+
+.ps-band span {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 8px;
+  padding: 0 4px;
+  transform: translateY(-50%);
+  background: var(--color-page-bg);
+  font: 400 9px/12px var(--font-jetbrains_mono);
+  color: #878787;
+}
+
+.ps-card {
+  position: relative;
+  padding: 3px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 6px;
+  background: var(--color-card-bg);
+  transition: border-color 200ms ease;
+}
+
+.ps-card:is(:hover, :focus-visible) {
+  border-color: color-mix(in oklab, var(--muted-foreground) 35%, transparent);
+}
+
+.ps-card-in {
+  position: relative;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 3px;
+  background: var(--color-project-card-inner);
+}
+
+.ps-marks {
+  position: absolute;
+  inset: -5px;
+  pointer-events: none;
+  color: rgb(255 255 255 / 0.24);
+  transition: color 200ms ease;
+  --g: linear-gradient(currentColor, currentColor);
+  background:
+    var(--g) left 0 top 4px / 9px 1px no-repeat,
+    var(--g) left 4px top 0 / 1px 9px no-repeat,
+    var(--g) right 0 top 4px / 9px 1px no-repeat,
+    var(--g) right 4px top 0 / 1px 9px no-repeat,
+    var(--g) left 0 bottom 4px / 9px 1px no-repeat,
+    var(--g) left 4px bottom 0 / 1px 9px no-repeat,
+    var(--g) right 0 bottom 4px / 9px 1px no-repeat,
+    var(--g) right 4px bottom 0 / 1px 9px no-repeat;
+}
+
+.ps-card:is(:hover, :focus-visible) > .ps-marks {
+  color: var(--foreground);
+}
+
+@keyframes chroma-sweep {
+  0% {
+    background-position: 100% 0;
+    animation-timing-function: ease-in-out;
+  }
+  33.33%,
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes glyph-wag {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-18deg);
+  }
+  65% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes glyph-turn {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.15);
+  }
+}
+
+@keyframes glyph-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes glyph-write {
+  from {
+    stroke-dashoffset: 0.4;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes glyph-pop {
+  from {
+    transform: scale(0.6);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chroma-text {
+    animation: none;
+    background-position: 0 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}
+
+.ps-crumb {
+  outline: none;
+  transition: color 150ms ease;
+}
+
+.ps-crumb:focus-visible {
+  color: var(--foreground);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ps-crumb:hover {
+    color: var(--foreground);
+  }
+}
+
+.ps-prose {
+  max-width: 64ch;
+  font-size: 14px;
+  line-height: 1.75;
+  color: color-mix(in oklab, var(--foreground) 82%, transparent);
+  text-wrap: pretty;
+}
+
+.ps-prose > * + * {
+  margin-top: 1.1em;
+}
+
+.ps-prose :is(h2, h3) {
+  margin-top: 2em;
+  font-family: var(--font-reckless);
+  font-weight: 400;
+  color: var(--foreground);
+  letter-spacing: -0.01em;
+}
+
+.ps-prose h2 {
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.ps-prose h3 {
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.ps-prose :is(ul, ol) {
+  padding-left: 1.25em;
+}
+
+.ps-prose ul {
+  list-style: disc;
+}
+
+.ps-prose ol {
+  list-style: decimal;
+}
+
+.ps-prose li + li {
+  margin-top: 0.4em;
+}
+
+.ps-prose a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--foreground) 25%, transparent);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease;
+}
+
+.ps-prose a:focus-visible {
+  text-decoration-color: var(--foreground);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ps-prose a:hover {
+    text-decoration-color: var(--foreground);
+  }
+}
+
+.ps-prose :not(pre) > code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--foreground) 8%, transparent);
+  font: 12.5px var(--font-jetbrains_mono);
+}
+
+.ps-prose pre {
+  overflow-x: auto;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 8px;
+  font: 12.5px/1.65 var(--font-jetbrains_mono);
+}
+
+.ps-prose blockquote {
+  padding-left: 14px;
+  border-left: 2px solid var(--color-border-subtle);
+  color: var(--muted-foreground);
+}
+
+.ps-prose img {
+  border-radius: 8px;
+}

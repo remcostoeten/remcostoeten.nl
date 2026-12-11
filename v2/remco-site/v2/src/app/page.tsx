@@ -1,0 +1,42 @@
+import type { Metadata } from "next";
+import { Activity } from "@/core/components/home/activity/activity";
+import { Experience } from "@/core/components/home/experience/experience";
+import { Intro } from "@/core/components/home/intro/intro";
+import { Projects } from "@/core/components/home/projects/projects";
+import { Resources } from "@/core/components/home/resources/resources";
+import { Stack } from "@/core/components/home/stack/stack";
+import { SectionBand } from "@/core/components/ui/section-band";
+import { personJsonLd } from "@/core/lib/structured-data";
+import { site } from "@/core/configs/site-config";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "profile",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    url: "/",
+  },
+};
+
+export default function Home() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: personJsonLd() }} />
+      <Intro />
+      <SectionBand />
+      <Stack />
+      <SectionBand />
+      <Experience />
+      <SectionBand />
+      <Projects />
+      <SectionBand />
+      <Resources />
+      <SectionBand />
+      <Activity />
+    </>
+  );
+}

@@ -1,0 +1,68 @@
+{
+  "name": "v2",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "EXPOSE_TESTING_API=1 next build && playwright test"
+  },
+  "dependencies": {
+    "@ffmpeg/ffmpeg": "0.12.15",
+    "@ffmpeg/util": "0.12.2",
+    "@mdx-js/loader": "^3.1.1",
+    "@mdx-js/mdx": "^3.1.1",
+    "@mdx-js/react": "^3.1.1",
+    "@next/mdx": "^16.5.1",
+    "@number-flow/react": "^0.6.2",
+    "@remcostoeten/auth-drawer": "^0.6.0",
+    "@remcostoeten/notifier": "^3.0.0",
+    "@shikijs/rehype": "^4.6.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12",
+    "heic2any": "^0.0.4",
+    "leaflet": "^1.9.4",
+    "lucide-react": "^1.89.0",
+    "motion": "^12",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-icons": "^5.5.0",
+    "remark-gfm": "^4.0.1",
+    "shiki": "4.6.1",
+    "tailwind-merge": "^3.7.3",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@next/playwright": "16.5.1",
+    "@playwright/test": "1.62.0",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/leaflet": "^1.9.23",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^7"
+  },
+  "packageManager": "bun@1.3.11",
+  "ignoreScripts": [
+    "sharp",
+    "unrs-resolver"
+  ],
+  "trustedDependencies": [
+    "sharp",
+    "unrs-resolver"
+  ],
+  "patchedDependencies": {
+    "@ffmpeg/ffmpeg@0.12.15": "patches/@ffmpeg%2Fffmpeg@0.12.15.patch"
+  }
+}

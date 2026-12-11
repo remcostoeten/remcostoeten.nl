@@ -1,0 +1,227 @@
+.ps-col {
+  position: relative;
+  max-width: 672px;
+  margin: 0 auto;
+  border-inline: 1px solid var(--color-border-subtle);
+  background: var(--color-page-bg);
+}
+
+@supports (animation-timeline: scroll()) {
+  .ps-col::before,
+  .ps-col::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 41;
+    width: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        color-mix(in oklab, var(--foreground) 55%, transparent),
+        transparent
+      )
+      0 0 / 100% 180px no-repeat fixed;
+    animation-name: ps-edge-run;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root);
+  }
+
+  .ps-col::before {
+    left: -1px;
+  }
+
+  .ps-col::after {
+    right: -1px;
+  }
+}
+
+@keyframes ps-edge-run {
+  from {
+    background-position-y: 0%;
+  }
+
+  to {
+    background-position-y: 100%;
+  }
+}
+
+.ps-rail {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  pointer-events: auto;
+}
+
+.ps-rail-l {
+  right: 100%;
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.2) 0 1px, transparent 1px) right 0 top 0 / 12px
+      128px repeat-y,
+    linear-gradient(to bottom, rgb(255 255 255 / 0.2) 0 1px, transparent 1px) right 0 top 0 / 8px
+      32px repeat-y,
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 0 1px, transparent 1px) right 0 top 0 / 4px
+      8px repeat-y;
+}
+
+.ps-rail-r {
+  left: 100%;
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / 0.2) 0 1px, transparent 1px) left 0 top 0 / 12px
+      128px repeat-y,
+    linear-gradient(to bottom, rgb(255 255 255 / 0.2) 0 1px, transparent 1px) left 0 top 0 / 8px
+      32px repeat-y,
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 0 1px, transparent 1px) left 0 top 0 / 4px
+      8px repeat-y;
+}
+
+.ps-rail span {
+  position: absolute;
+  font: 400 9px/1 var(--font-jetbrains_mono);
+  color: #878787;
+  opacity: 0.6;
+  transform: translateY(-50%);
+  transition:
+    color 400ms ease,
+    opacity 400ms ease;
+}
+
+.ps-rail-l span {
+  right: 16px;
+}
+
+.ps-rail-r span {
+  left: 16px;
+}
+
+.ps-rail span[data-hot] {
+  color: var(--foreground);
+  opacity: 1;
+}
+
+.ps-blip {
+  position: absolute;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(to var(--to), var(--foreground), transparent);
+}
+
+.ps-rail-l .ps-blip {
+  right: 0;
+  --to: left;
+  transform-origin: right;
+}
+
+.ps-rail-r .ps-blip {
+  left: 0;
+  --to: right;
+  transform-origin: left;
+}
+
+.ps-cursor {
+  position: absolute;
+  top: 0;
+  left: -48px;
+  right: -48px;
+  height: 1px;
+  z-index: 35;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.ps-cursor[data-on] {
+  opacity: 1;
+}
+
+.ps-cursor i {
+  position: absolute;
+  top: 0;
+  width: 48px;
+  height: 1px;
+  background: color-mix(in oklab, var(--foreground) 70%, transparent);
+}
+
+.ps-cursor i:first-child {
+  left: 0;
+}
+
+.ps-cursor i:last-child {
+  right: 0;
+}
+
+.ps-cursor b {
+  position: absolute;
+  bottom: 4px;
+  font: 500 9px/1 var(--font-jetbrains_mono);
+  color: var(--foreground);
+  white-space: nowrap;
+}
+
+.ps-cursor i:first-child b {
+  right: 14px;
+}
+
+.ps-cursor i:last-child b {
+  left: 14px;
+}
+
+.ps-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 8px 0 24px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: color-mix(in oklab, var(--color-page-bg) 86%, transparent);
+  backdrop-filter: blur(10px) saturate(1.2);
+  font: 400 10px/1 var(--font-jetbrains_mono);
+  color: #878787;
+}
+
+.ps-id {
+  color: var(--foreground);
+  letter-spacing: 0.06em;
+}
+
+.ps-id span {
+  color: #878787;
+}
+
+[data-reveal] {
+  transition:
+    opacity 400ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 500ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-shown]):not(main > section:first-of-type) {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  main > section:first-of-type[data-reveal] {
+    animation: ps-reveal 500ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+}
+
+@keyframes ps-reveal {
+  from {
+    transform: translateY(8px);
+  }
+}
+
+@media (max-width: 775px) {
+  .ps-rail,
+  .ps-cursor {
+    display: none;
+  }
+}

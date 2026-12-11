@@ -1,0 +1,62 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { useInView } from "@/core/hooks/use-in-view";
+
+type Props = {
+  label: string;
+};
+
+export function Award({ label }: Props) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const seen = useInView(ref, { threshold: 1, rootMargin: "0px 0px -35% 0px", once: true });
+  const [peek, setPeek] = useState(false);
+
+  useEffect(() => {
+    if (!seen) return;
+    const show = setTimeout(() => setPeek(true), 350);
+    const hide = setTimeout(() => setPeek(false), 350 + 2800);
+    return () => {
+      clearTimeout(show);
+      clearTimeout(hide);
+    };
+  }, [seen]);
+
+  return (
+    <span
+      ref={ref}
+      tabIndex={0}
+      role="img"
+      aria-label={label}
+      data-peek={peek ? "" : undefined}
+      className="aw group/award relative flex size-5 cursor-default items-center justify-center rounded-md text-muted-foreground outline-none transition-colors duration-150 hover:text-foreground focus-visible:text-foreground"
+    >
+      <i className="aw-spark" aria-hidden="true">
+        <b />
+        <b />
+        <b />
+        <b />
+        <b />
+      </i>
+      <svg
+        className="aw-cup size-3.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0Z" />
+        <path d="M17 6h2a2 2 0 0 1 0 4h-2M7 6H5a2 2 0 0 0 0 4h2" />
+      </svg>
+      <span
+        role="tooltip"
+        className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 translate-y-1 whitespace-nowrap rounded-md border border-(--color-border-subtle) bg-(--color-card-bg) px-2 py-1 font-jetbrains_mono text-[10px] text-foreground opacity-0 blur-[2px] shadow-lg transition-[opacity,translate,filter] duration-200 ease-out group-hover/award:blur-none group-focus-visible/award:blur-none group-hover/award:translate-y-0 group-hover/award:opacity-100 group-focus-visible/award:translate-y-0 group-focus-visible/award:opacity-100"
+      >
+        {label}
+      </span>
+    </span>
+  );
+}

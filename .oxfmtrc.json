@@ -33,6 +33,7 @@
 		"yarn.lock",
 		"pnpm-lock.yaml",
 		"public/gpui-empty-states/demo",
-		"gpui-cargo-emptystates"
+		"gpui-cargo-emptystates",
+		"timings_refactor"
 	]
 }

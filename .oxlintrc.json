@@ -27,6 +27,8 @@
 		"build/**",
 		".kuizer/**",
 		"public/gpui-empty-states/demo/**",
-		"gpui-cargo-emptystates/**"
+		"gpui-cargo-emptystates/**",
+		"tools/perf-baseline/node_modules/**",
+		"timings_refactor/**"
 	]
 }

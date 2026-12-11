@@ -1,0 +1,78 @@
+import createMDX from "@next/mdx";
+import type { NextConfig } from "next";
+
+const root = import.meta.dirname;
+const exposeTestingApi = process.env.EXPOSE_TESTING_API === "1";
+
+const nextConfig: NextConfig = {
+  pageExtensions: ["ts", "tsx", "js", "jsx", "mdx"],
+  turbopack: {
+    root,
+    rules: {
+      "*.css": { loaders: ["@tailwindcss/turbopack"] },
+    },
+  },
+  cacheComponents: true,
+  partialPrefetching: true,
+  experimental: {
+    exposeTestingApiInProductionBuild: exposeTestingApi,
+  },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      { protocol: "https", hostname: "lastfm-img.freetls.fastly.net", pathname: "/i/u/**" },
+    ],
+  },
+  headers() {
+    return [
+      {
+        source: "/:path*",
+        missing: [{ type: "host", value: "(?:www\\.)?remcostoeten\\.(?:nl|com)" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
+  redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "remcostoeten.nl" }],
+        destination: "https://www.remcostoeten.nl/:path*",
+        permanent: true,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "remcostoeten.com" }],
+        destination: "https://www.remcostoeten.com/:path*",
+        permanent: true,
+      },
+      { source: "/topics", destination: "/blog/topics", permanent: true },
+      { source: "/topics/:topic", destination: "/blog/topics/:topic", permanent: true },
+      { source: "/categories", destination: "/blog/topics", permanent: true },
+      { source: "/categories/:topic", destination: "/blog/topics/:topic", permanent: true },
+      { source: "/blog/categories", destination: "/blog/topics", permanent: true },
+      { source: "/blog/categories/:topic", destination: "/blog/topics/:topic", permanent: true },
+      { source: "/og", destination: "/opengraph-image", permanent: true },
+      { source: "/tools/:slug/og", destination: "/opengraph-image", permanent: true },
+      {
+        source: "/blog/:image(opengraph-image|twitter-image)",
+        destination: "/opengraph-image",
+        permanent: true,
+      },
+      {
+        source: "/blog/topics/:image(opengraph-image|twitter-image)",
+        destination: "/opengraph-image",
+        permanent: true,
+      },
+    ];
+  },
+};
+
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: ["remark-gfm"],
+    rehypePlugins: [["@shikijs/rehype", { theme: "github-dark" }]],
+  },
+});
+
+export default withMDX(nextConfig);

@@ -58,3 +58,10 @@ dev-menu.config.ts
 .cloudflare/
 
 .dev.vars
+
+prototype/
+.impeccable/
+
+# perf-baseline
+/timings_refactor/
+/tools/perf-baseline/node_modules/

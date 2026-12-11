@@ -1,0 +1,21 @@
+{
+	"name": "perf-baseline",
+	"version": "1.0.0",
+	"description": "Before and after performance baselines for Next.js apps",
+	"private": true,
+	"type": "module",
+	"bin": {
+		"perf-baseline": "./bin/perf-baseline.mjs"
+	},
+	"scripts": {
+		"test": "node --test --test-concurrency=2 \"tests/**/*.test.mjs\""
+	},
+	"engines": {
+		"node": ">=20.11"
+	},
+	"dependencies": {
+		"chrome-launcher": "^1.2.3",
+		"lighthouse": "13.7.0",
+		"playwright-core": "1.65.2"
+	}
+}

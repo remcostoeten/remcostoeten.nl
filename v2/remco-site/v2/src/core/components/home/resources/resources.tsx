@@ -1,0 +1,85 @@
+import type { ReactNode } from "react";
+import { IntentLink } from "@/core/components/ui/intent-link";
+import { CopyButton } from "./copy-button";
+import { EmptyStateStage } from "./empty-state-stage";
+import { IconStage } from "./icon-stage";
+import "./resources.css";
+
+type Props = {
+  stage: ReactNode;
+  title: string;
+  count: string;
+  description: string;
+  registry: string;
+};
+
+const registryBase = "https://www.remcostoeten.nl/r/";
+
+function ResourceCard({ stage, title, count, description, registry }: Props) {
+  const url = `${registryBase}${registry}.json`;
+  return (
+    <article className="group ps-card">
+      <i className="ps-marks" aria-hidden="true" />
+      <div className="ps-card-in rs-in">
+        {stage}
+        <div className="rs-body">
+          <div className="rs-title">
+            <span>{title}</span>
+            <span className="rs-count">{count}</span>
+          </div>
+          <p className="rs-desc">{description}</p>
+          <div className="rs-cmd">
+            <code>
+              <span className="d">npx</span> shadcn@latest add <span className="d">{url}</span>
+            </code>
+            <CopyButton
+              command={`npx shadcn@latest add ${url}`}
+              label={`Copy install command for ${title}`}
+            />
+          </div>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export function Resources() {
+  return (
+    <section className="ps-sec" id="resources" data-reveal>
+      <header className="ps-head">
+        <h2>UI resources</h2>
+        <span className="ps-meta">
+          <IntentLink
+            href="/packages"
+            className="transition-colors outline-none hover:text-foreground focus-visible:text-foreground"
+          >
+            View all
+          </IntentLink>
+        </span>
+      </header>
+      <div className="ps-body">
+        <p className="ps-lead">
+          Components I built for my own projects, published as a shadcn registry. One command copies
+          the source into your codebase, so you can edit it like any other file. Nothing lands in{" "}
+          <code>node_modules</code>.
+        </p>
+        <div className="rs-grid">
+          <ResourceCard
+            stage={<EmptyStateStage />}
+            title="Empty States"
+            count="14 states"
+            description="Empty states with copy, actions and motion."
+            registry="empty-state"
+          />
+          <ResourceCard
+            stage={<IconStage />}
+            title="Animated Icons"
+            count="45 icons"
+            description="Stroke icons whose parts move on hover."
+            registry="animated-icons"
+          />
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,11 @@
+.ts-lead {
+  margin: 0 0 14px;
+  font: 300 17px/1.5 var(--font-reckless);
+  color: var(--muted-foreground);
+}
+
+.ts-swap {
+  display: inline-block;
+  vertical-align: baseline;
+  color: var(--foreground);
+}

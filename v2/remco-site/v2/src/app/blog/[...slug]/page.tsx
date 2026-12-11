@@ -1,0 +1,132 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { IntentLink } from "@/core/components/ui/intent-link";
+import { notFound } from "next/navigation";
+import { PostBody } from "@/core/components/blog/post-body";
+import {
+  formatPostDate,
+  getAdjacentPosts,
+  getPost,
+  getPosts,
+  topicSlug,
+} from "@/core/components/blog/posts";
+import { blogPostingJsonLd } from "@/core/components/blog/structured-data";
+import { PageHeader } from "@/core/components/ui/page-header";
+import { SectionBand } from "@/core/components/ui/section-band";
+import { notFoundMetadata, pageSEO } from "@/core/lib/seo";
+import type { BlogPost } from "@/types/semantics";
+
+type Props = {
+  params: Promise<{ slug: string[] }>;
+};
+
+type NeighbourProps = {
+  post: BlogPost;
+  label: string;
+  align?: "end";
+};
+
+export function generateStaticParams() {
+  return getPosts().map((post) => ({ slug: post.slug.split("/") }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getPost(slug.join("/"));
+  if (!post) return notFoundMetadata("Post not found");
+
+  return pageSEO({
+    title: post.title,
+    description: post.summary,
+    path: `/blog/${post.slug}`,
+    article: {
+      publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt,
+      section: post.topic,
+      tags: post.tags,
+    },
+  });
+}
+
+function Neighbour({ post, label, align }: NeighbourProps) {
+  return (
+    <IntentLink
+      className={`ps-card block outline-none focus-visible:border-foreground/40 ${align === "end" ? "sm:text-right" : ""}`}
+      href={`/blog/${post.slug}`}
+    >
+      <span className="ps-card-in block h-full px-4 py-3">
+        <span className="block font-mono text-[11px] text-muted-foreground">{label}</span>
+        <span className="mt-1 block text-sm text-foreground">{post.title}</span>
+      </span>
+    </IntentLink>
+  );
+}
+
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params;
+  const post = getPost(slug.join("/"));
+  if (!post) notFound();
+
+  const { older, newer } = getAdjacentPosts(post.slug);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: blogPostingJsonLd(post) }}
+      />
+      <PageHeader
+        lead={post.summary || undefined}
+        meta={
+          <>
+            <time dateTime={post.publishedAt}>{formatPostDate(post.publishedAt)}</time>
+            {` · ${post.readMinutes} min read`}
+          </>
+        }
+        title={post.title}
+        trail={[
+          { href: "/blog", label: "Blog" },
+          { href: `/blog/topics/${topicSlug(post.topic)}`, label: post.topic },
+          { href: `/blog/${post.slug}`, label: post.title },
+        ]}
+      />
+      <SectionBand />
+      <article className="ps-sec" data-shown="">
+        <div className="ps-body">
+          <PostBody slug={post.slug} />
+          {post.tags.length > 0 || post.updatedAt ? (
+            <footer className="mt-10 flex flex-wrap items-center gap-2 border-t border-(--color-border-subtle) pt-5">
+              {post.tags.map((tag) => (
+                <span className="tag" key={tag}>
+                  {tag}
+                </span>
+              ))}
+              {post.updatedAt ? (
+                <span className="ml-auto font-mono text-[11px] text-muted-foreground">
+                  Updated <time dateTime={post.updatedAt}>{formatPostDate(post.updatedAt)}</time>
+                </span>
+              ) : null}
+            </footer>
+          ) : null}
+        </div>
+      </article>
+      {older || newer ? (
+        <>
+          <SectionBand />
+          <nav aria-label="More posts" className="ps-sec" data-shown="">
+            <header className="ps-head">
+              <h2>Keep reading</h2>
+              <Link className="ps-meta ps-crumb" href="/blog">
+                all posts
+              </Link>
+            </header>
+            <div className="ps-body grid gap-3 sm:grid-cols-2">
+              {older ? <Neighbour label="Older" post={older} /> : <span aria-hidden="true" />}
+              {newer ? <Neighbour align="end" label="Newer" post={newer} /> : null}
+            </div>
+          </nav>
+        </>
+      ) : null}
+    </>
+  );
+}
