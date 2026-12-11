@@ -2,8 +2,6 @@ export type Href = `https://${string}` | `/${string}` | `#${string}`;
 
 export type Hex = `#${string}`;
 
-export type Weeks = readonly number[];
-
 export type IsoDate = `${number}-${number}-${number}`;
 
 export type BlogTopic = "Engineering" | "Guides" | "Personal";

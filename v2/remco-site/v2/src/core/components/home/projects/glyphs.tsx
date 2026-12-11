@@ -19,31 +19,6 @@ export function GithubGlyph() {
   );
 }
 
-export function GlobeGlyph() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="size-3.5 shrink-0 overflow-visible"
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="1.25"
-      viewBox="0 0 16 16"
-    >
-      <circle cx="8" cy="8" r="6.25" />
-      <path d="M1.75 8h12.5" />
-      <ellipse
-        className="origin-center [transform-box:fill-box] group-hover/glyph:animate-[glyph-turn_0.8s_ease-in-out] group-focus-visible/glyph:animate-[glyph-turn_0.8s_ease-in-out]"
-        cx="8"
-        cy="8"
-        rx="2.75"
-        ry="6.25"
-      />
-    </svg>
-  );
-}
-
 type Props = {
   kind: "github" | "web";
 };

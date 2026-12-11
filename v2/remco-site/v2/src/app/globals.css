@@ -386,16 +386,6 @@ main > .ps-sec ~ .ps-sec {
   }
 }
 
-@keyframes glyph-turn {
-  0%,
-  100% {
-    transform: scaleX(1);
-  }
-  50% {
-    transform: scaleX(0.15);
-  }
-}
-
 @keyframes glyph-hop {
   0%,
   100% {
