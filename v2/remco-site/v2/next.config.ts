@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [60, 75],
     remotePatterns: [
       { protocol: "https", hostname: "lastfm-img.freetls.fastly.net", pathname: "/i/u/**" },
     ],

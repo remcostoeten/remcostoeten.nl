@@ -96,8 +96,8 @@ export function AnalyticsFrame({
         <svg aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 600 200">
           <defs>
             <linearGradient id="sp-fill" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#ededed" stopOpacity="0.07" />
-              <stop offset="1" stopColor="#ededed" stopOpacity="0" />
+              <stop offset="0" style={{ stopColor: "rgb(var(--glare))", stopOpacity: 0.14 }} />
+              <stop offset="1" style={{ stopColor: "rgb(var(--glare))", stopOpacity: 0 }} />
             </linearGradient>
           </defs>
           <g className="sp-grid">
