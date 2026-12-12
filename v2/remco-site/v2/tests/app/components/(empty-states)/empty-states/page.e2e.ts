@@ -7,7 +7,7 @@ async function expectEmptyStatesShell(page: Page) {
   await expect(
     page.getByRole("heading", { level: 1, name: "Empty states for React" }),
   ).toBeVisible();
-  await expect(page.getByText("They are made for React")).toBeVisible();
+  await expect(page.getByText("React empty state components I've built")).toBeVisible();
   await expect(page.getByRole("button", { name: "Releases" })).toBeVisible();
 }
 

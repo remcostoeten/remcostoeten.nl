@@ -633,10 +633,10 @@ upload.on('done', () => notify.update(id, { title: 'Uploaded', progress: 100 }))
     tagline: "Empty states with copy, actions and motion.",
     seoTitle: "React Empty State Component",
     seoDescription:
-      "41 animated empty states for React, for inboxes, searches, uploads, deployments and more. Change the text and motion, then copy the JSX. Uses Tailwind v4.",
+      "React empty state component with 41 animated illustrations for lists, searches, inboxes and uploads. Install it with shadcn or copy the JSX. Uses Tailwind v4.",
     description:
       "One React EmptyState component and a set of illustrations for empty lists, searches, inboxes, uploads and offline screens. Styled with Tailwind v4 and themed through CSS variables.",
-    keywords: ["React empty state", "empty state component", "Tailwind v4", "TypeScript"],
+    keywords: ["React empty state", "empty state component", "shadcn", "Tailwind v4", "TypeScript"],
     registryUrl: "https://www.remcostoeten.nl/r/empty-state.json",
     install: "npx shadcn@latest add https://www.remcostoeten.nl/r/empty-state.json",
     quickStartFile: "components/records-empty.tsx",

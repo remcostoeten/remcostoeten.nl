@@ -34,7 +34,14 @@ export function WallTile({ entry, open, onToggle, onWarm, onWarmCancel }: Props)
         )}
         ref={ref}
       >
-        <div className="shrink-0 scale-70">{entry.illustration(entry.defaults.variant)}</div>
+        <div
+          className={cn(
+            "shrink-0 scale-70 transition-[opacity,translate,visibility] duration-300 ease-(--ease-out-quint)",
+            open && "invisible translate-y-10 opacity-0",
+          )}
+        >
+          {entry.illustration(entry.defaults.variant)}
+        </div>
       </section>
       <button
         aria-expanded={open}

@@ -9,16 +9,17 @@ import { FrameworkSwitch } from "./framework-switch";
 import { InstallCommand } from "./install-command";
 import { useWarmTile } from "./use-warm-tile";
 import { playWall, snapshotWall, type WallSnapshot } from "./row-motion";
+import { MoreBelow } from "./more-below";
 import { WallDetail } from "./wall-detail";
-import { useWallOrder, WallOrderScript } from "./wall-order";
+import { featuredId, openParam, useWallOrder, WallOrderScript, wideQuery } from "./wall-order";
 import { WallRow, type RowState } from "./wall-row";
+import { WallSteps } from "./wall-steps";
 import { WallTile } from "./wall-tile";
 
 type Props = {
   installs: Record<Framework, string>;
 };
 
-const stateParam = "component";
 const columns = 3;
 
 function isTyping(target: EventTarget | null) {
@@ -33,7 +34,7 @@ function previewSide(index: number) {
 }
 
 function entryFromUrl() {
-  const id = new URLSearchParams(location.search).get(stateParam);
+  const id = new URLSearchParams(location.search).get(openParam);
   return wallEntries.find((entry) => entry.id === id)?.id ?? null;
 }
 
@@ -41,8 +42,9 @@ export function EmptyStatesWall({ installs }: Props) {
   const framework = useSelectedLayoutSegment() === "gpui-empty-states" ? "gpui" : "react";
   const gridRef = useRef<HTMLDivElement>(null);
   const snapshotRef = useRef<WallSnapshot | null>(null);
-  const [openId, setOpenId] = useState<string | null>(null);
-  const [mounted, setMounted] = useState<readonly string[]>([]);
+  const [openId, setOpenId] = useState<string | null>(featuredId);
+  const [mounted, setMounted] = useState<readonly string[]>([featuredId]);
+  const [touched, setTouched] = useState(false);
   const [editing, setEditing] = useState(false);
   const { warmId, warm, cancel, cool } = useWarmTile();
   const { entries, ready } = useWallOrder();
@@ -64,9 +66,10 @@ export function EmptyStatesWall({ installs }: Props) {
     const anchor = grid?.querySelector<HTMLElement>(`#${id ?? openId}`);
     if (grid && anchor) snapshotRef.current = snapshotWall(grid, anchor);
     const url = new URL(location.href);
-    if (id) url.searchParams.set(stateParam, id);
-    else url.searchParams.delete(stateParam);
+    if (id) url.searchParams.set(openParam, id);
+    else url.searchParams.delete(openParam);
     history.replaceState(null, "", url);
+    setTouched(true);
     show(id);
   }
 
@@ -90,12 +93,16 @@ export function EmptyStatesWall({ installs }: Props) {
     document.fonts.load(`600 16px ${family}`).catch(() => {});
   }, []);
 
+  useLayoutEffect(() => {
+    if (ready) return;
+    const id = entryFromUrl() ?? (matchMedia(wideQuery).matches ? featuredId : null);
+    setOpenId(id);
+    setMounted(id ? [id] : []);
+  }, [ready]);
+
   useEffect(() => {
-    if (!ready) return;
-    const id = entryFromUrl();
-    if (!id) return;
-    show(id);
-    document.getElementById(id)?.scrollIntoView();
+    const id = ready && entryFromUrl();
+    if (id) document.getElementById(id)?.scrollIntoView();
   }, [ready]);
 
   useEffect(() => {
@@ -119,11 +126,12 @@ export function EmptyStatesWall({ installs }: Props) {
       <EmptyStatesHeader framework={framework}>
         <FrameworkSwitch
           framework={framework}
-          search={openEntry ? `?${stateParam}=${openEntry.id}` : ""}
+          search={openEntry && openEntry.id !== featuredId ? `?${openParam}=${openEntry.id}` : ""}
         />
       </EmptyStatesHeader>
-      <InstallCommand command={installs[framework]} key={framework} />
+      <InstallCommand command={installs[framework]} framework={framework} key={framework} />
       <div className="overflow-x-clip [overflow-anchor:none]">
+        <WallSteps />
         <div
           className="relative -mr-px grid grid-flow-dense grid-cols-2 sm:grid-cols-3"
           ref={gridRef}
@@ -150,6 +158,7 @@ export function EmptyStatesWall({ installs }: Props) {
                       onClose={() => open(null)}
                       onEditingChange={setEditing}
                       side={previewSide(index)}
+                      still={!touched}
                     />
                   </WallRow>
                 ) : null}
@@ -157,6 +166,7 @@ export function EmptyStatesWall({ installs }: Props) {
             );
           })}
         </div>
+        <MoreBelow gridRef={gridRef} openId={openId} />
       </div>
     </div>
   );

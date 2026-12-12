@@ -17,6 +17,23 @@ function hangingIndent(line: string): React.CSSProperties {
   return { paddingLeft: width, textIndent: `-${width}` };
 }
 
+function ImportLine({ line }: { line: string }) {
+  const pathStart = line.indexOf('"');
+  if (pathStart < 0) return line;
+  return (
+    <>
+      {line.slice(0, pathStart)}
+      <span className="inline-block indent-0">{line.slice(pathStart)}</span>
+    </>
+  );
+}
+
+function CodeLine({ line }: { line: string }) {
+  const isBareProp = /^\s+\w+$/.test(line);
+  if (isBareProp) return <span className="text-[hsl(var(--sh-soft))]">{line}</span>;
+  return <HighlightedLine line={line} />;
+}
+
 function isTyping(target: EventTarget | null) {
   return target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
 }
@@ -24,6 +41,8 @@ function isTyping(target: EventTarget | null) {
 export function CodePane({ code, className }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const { status, count, copy } = useCopy(code);
+  const lines = code.split("\n");
+  const importEnd = lines.indexOf("");
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -42,21 +61,27 @@ export function CodePane({ code, className }: Props) {
   return (
     <div
       className={cn(
-        "group relative flex min-w-0 cursor-copy flex-col border-(--color-border-subtle) bg-[hsl(var(--sh-background))]",
+        "group relative flex min-w-0 cursor-copy flex-col border-(--color-border-subtle) bg-[hsl(var(--sh-background))] [--sh-function:var(--sh-soft)] [--sh-keyword:var(--sh-faint)] [--sh-string:var(--sh-accent)] [--sh-tag:var(--sh-text)]",
         className,
       )}
       onClick={copyUnlessSelecting}
       ref={ref}
     >
-      <pre className="min-h-0 flex-1 overflow-y-auto px-5 py-4 font-mono text-[11px] leading-5 text-[hsl(var(--sh-text))] [scrollbar-width:thin]">
+      <pre className="min-h-0 flex-1 overflow-y-auto py-4 pr-2.5 pl-9 font-mono text-[11px] leading-5 text-[hsl(var(--sh-faint))] [font-variant-ligatures:none] [scrollbar-width:thin]">
         <code>
-          {code.split("\n").map((line, index) => (
+          {lines.map((line, index) => (
             <span
-              className="block min-h-5 whitespace-pre-wrap [overflow-wrap:anywhere]"
+              className="relative block min-h-5 whitespace-pre-wrap [overflow-wrap:anywhere]"
               key={`${index}-${line}`}
               style={hangingIndent(line)}
             >
-              <HighlightedLine line={line} />
+              <span
+                aria-hidden="true"
+                className="absolute top-0 -left-7 w-4 text-right indent-0 text-[9px] text-[hsl(var(--sh-faint))] opacity-60 select-none"
+              >
+                {index + 1}
+              </span>
+              {index < importEnd ? <ImportLine line={line} /> : <CodeLine line={line} />}
             </span>
           ))}
         </code>

@@ -11,6 +11,9 @@
   --sh-function: 270 70% 78%;
   --sh-number: 40 80% 70%;
   --sh-tag: 120 60% 72%;
+  --sh-accent: 24 72% 76%;
+  --sh-soft: 0 0% 74%;
+  --sh-faint: 0 0% 50%;
 }
 
 :root:not(.dark) .pk {
@@ -24,6 +27,9 @@
   --sh-function: 250 50% 45%;
   --sh-number: 25 80% 38%;
   --sh-tag: 210 50% 38%;
+  --sh-accent: 24 66% 36%;
+  --sh-soft: 0 0% 30%;
+  --sh-faint: 0 0% 46%;
 }
 
 .pk-grid {
@@ -206,6 +212,101 @@
 
   to {
     transform: translateY(100%);
+  }
+}
+
+@keyframes pk-step-click {
+  0%,
+  34%,
+  to {
+    translate: 10px 12px;
+    scale: 1;
+  }
+
+  8% {
+    translate: 0 0;
+    scale: 1;
+  }
+
+  10% {
+    translate: 0 1.5px;
+    scale: 0.8;
+  }
+
+  16%,
+  26% {
+    translate: 0 -9px;
+    scale: 1;
+  }
+}
+
+@keyframes pk-step-lift {
+  0%,
+  8%,
+  34%,
+  to {
+    translate: 0 0;
+  }
+
+  10% {
+    translate: 0 1.5px;
+  }
+
+  16%,
+  26% {
+    translate: 0 -9px;
+  }
+}
+
+@keyframes pk-step-type {
+  0%,
+  36%,
+  to {
+    transform: scaleX(0.45);
+  }
+
+  48%,
+  92% {
+    transform: none;
+  }
+}
+
+@keyframes pk-step-slide {
+  0%,
+  46%,
+  to {
+    transform: none;
+  }
+
+  56%,
+  92% {
+    transform: translateX(14px);
+  }
+}
+
+@keyframes pk-step-copy {
+  0%,
+  68%,
+  to {
+    transform: none;
+  }
+
+  78%,
+  92% {
+    transform: translate(13px, 7px);
+  }
+}
+
+@keyframes pk-step-label {
+  0%,
+  30%,
+  to {
+    color: var(--foreground);
+  }
+
+  36%,
+  94% {
+    color: var(--muted-foreground);
   }
 }
 

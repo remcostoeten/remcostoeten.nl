@@ -62,6 +62,10 @@ export function supportedValues(
   return { ...values, size: entry.size ?? "md", speed: "1", scale: "1" };
 }
 
+function textProp(value: string) {
+  return /["&\\\n]/.test(value) ? `{${JSON.stringify(value)}}` : `"${value}"`;
+}
+
 /**
  * @name buildUsage
  * @description Builds the JSX snippet for an empty state entry from the
@@ -73,8 +77,8 @@ export function supportedValues(
 export function buildUsage(entry: DemoEntry, values: DemoValues) {
   const lines = [
     "<EmptyState",
-    `  title={${JSON.stringify(values.title)}}`,
-    `  description={${JSON.stringify(values.description)}}`,
+    `  title=${textProp(values.title)}`,
+    `  description=${textProp(values.description)}`,
     `  illustration={${entry.illustrationCode(values.variant)}}`,
   ];
   if (entry.size) lines.push(`  size="${entry.size}"`);

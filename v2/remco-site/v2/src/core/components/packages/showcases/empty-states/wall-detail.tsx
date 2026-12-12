@@ -22,6 +22,7 @@ type Props = {
   framework: Framework;
   entry: DemoEntry;
   side?: "left" | "right";
+  still: boolean;
   editing: boolean;
   onEditingChange: (editing: boolean) => void;
   onClose: () => void;
@@ -30,7 +31,7 @@ type Props = {
 const textButton =
   "cursor-pointer font-mono text-[11px] outline-none transition-colors duration-150 ease-out hover:text-foreground focus-visible:text-foreground after:absolute after:-inset-x-2 after:-inset-y-3.5";
 
-const slide = "transition-[translate] duration-400 ease-(--ease-out-quint) delay-100";
+const slideClass = "transition-[translate] duration-400 ease-(--ease-out-quint) delay-100";
 
 const colors = {
   background: "var(--color-page-bg)",
@@ -66,11 +67,13 @@ export function WallDetail({
   framework,
   entry,
   side = "left",
+  still,
   editing,
   onEditingChange,
   onClose,
 }: Props) {
   const codeLeft = side === "right";
+  const slide = !still && slideClass;
   const isGpui = framework === "gpui";
   const previewRef = useRef<HTMLDivElement>(null);
   const [pressed, setPressed] = useState("");
@@ -99,8 +102,13 @@ export function WallDetail({
 
   return (
     <div className="col-span-full min-w-0 border-r border-b border-(--color-border-subtle)">
-      <div className="grid overflow-hidden sm:grid-cols-2">
-        <div className={cn("flex min-w-0 flex-col sm:min-h-[420px]", codeLeft && "sm:order-2")}>
+      <div
+        className={cn(
+          "grid overflow-hidden",
+          codeLeft ? "sm:grid-cols-[8fr_5fr]" : "sm:grid-cols-[5fr_8fr]",
+        )}
+      >
+        <div className={cn("flex min-w-0 flex-col", codeLeft && "sm:order-2")}>
           <div
             className={cn(
               "relative flex min-h-[320px] flex-1 items-center py-12",

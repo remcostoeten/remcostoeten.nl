@@ -1,7 +1,9 @@
 import { easeOut } from "@/core/components/packages/empty-state/illustration-motion";
+import { holdLoops } from "./tile-motion";
 
 const openMs = 350;
 const closeMs = 250;
+const holdMs = 520;
 
 type Edges = { top: number; bottom: number };
 
@@ -85,6 +87,7 @@ export function playWall(
 ) {
   for (const animation of running) animation.cancel();
   running = [];
+  holdLoops(holdMs);
 
   const rows = rowsIn(grid).filter((row) => row.dataset.state !== "warm");
   for (const row of rows) {

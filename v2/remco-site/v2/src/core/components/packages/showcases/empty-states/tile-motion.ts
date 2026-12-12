@@ -4,13 +4,14 @@ const tiles = new Set<HTMLElement>();
 const visible = new Set<Element>();
 let observer: IntersectionObserver | null = null;
 let paused: Animation[] = [];
-let scrolling = false;
+let held = false;
+let heldUntil = 0;
 let settleTimer = 0;
 let syncFrame = 0;
 
 function syncNext() {
   syncFrame = 0;
-  if (scrolling) return;
+  if (held) return;
   for (const tile of tiles) {
     const shown = visible.has(tile);
     if (shown === "loop" in tile.dataset) continue;
@@ -22,26 +23,48 @@ function syncNext() {
 }
 
 function requestSync() {
-  if (!scrolling) syncFrame ||= requestAnimationFrame(syncNext);
+  if (!held) syncFrame ||= requestAnimationFrame(syncNext);
 }
 
-function onSettle() {
-  scrolling = false;
+function release() {
+  held = false;
   for (const animation of paused) if (animation.playState === "paused") animation.play();
   paused = [];
   requestSync();
 }
 
-function onScroll() {
+function hold(ms: number, find: () => Animation[]) {
+  heldUntil = Math.max(heldUntil, performance.now() + ms);
   clearTimeout(settleTimer);
-  settleTimer = window.setTimeout(onSettle, settleMs);
-  if (scrolling) return;
-  scrolling = true;
-  paused = [...tiles]
+  settleTimer = window.setTimeout(release, heldUntil - performance.now());
+  const found = find().filter((animation) => animation.playState === "running");
+  held = true;
+  for (const animation of found) animation.pause();
+  paused.push(...found);
+}
+
+function tileLoops() {
+  return [...tiles]
     .filter((tile) => "loop" in tile.dataset)
-    .flatMap((tile) => tile.getAnimations({ subtree: true }))
-    .filter((animation) => animation.playState === "running");
-  for (const animation of paused) animation.pause();
+    .flatMap((tile) => tile.getAnimations({ subtree: true }));
+}
+
+function onScroll() {
+  hold(settleMs, () => (held ? [] : tileLoops()));
+}
+
+/**
+ * @name holdLoops
+ * @description Freezes every endless animation on the page for a moment, so a row that opens or closes has the whole frame to itself.
+ * @example
+ * holdLoops(500);
+ */
+export function holdLoops(ms: number) {
+  hold(ms, () =>
+    document
+      .getAnimations()
+      .filter((animation) => animation.effect?.getTiming().iterations === Infinity),
+  );
 }
 
 function onIntersect(entries: IntersectionObserverEntry[]) {
@@ -75,7 +98,8 @@ export function playWhileVisible(tile: HTMLElement | null) {
     clearTimeout(settleTimer);
     cancelAnimationFrame(syncFrame);
     syncFrame = 0;
-    scrolling = false;
+    held = false;
+    heldUntil = 0;
     paused = [];
   };
 }
