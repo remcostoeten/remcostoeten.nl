@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { EmptyState as EmptyStateView } from "@/core/components/packages/empty-state/empty-state";
 import { useInView } from "@/core/hooks/use-in-view";
 import { useReducedMotion } from "@/core/hooks/use-reduced-motion";
 import { firstEmptyState } from "./first-empty-state";
@@ -23,15 +25,6 @@ function stateLabel(index: number, name: EmptyStateName) {
 
 function loop(node: Element, frames: Keyframe[], options: KeyframeAnimationOptions) {
   return node.animate(frames, { iterations: Infinity, easing: "ease-in-out", ...options });
-}
-
-function paint(node: HTMLElement, label: HTMLElement, index: number, state: EmptyState) {
-  const { name, markup } = state;
-  node.innerHTML = markup;
-  node
-    .querySelector<HTMLElement>(artSelector)
-    ?.style.setProperty("zoom", String(zoomByState[name] ?? 1));
-  label.textContent = stateLabel(index, name);
 }
 
 function liven(node: HTMLElement, name: EmptyStateName) {
@@ -141,6 +134,9 @@ function liven(node: HTMLElement, name: EmptyStateName) {
 }
 
 function decorate(node: HTMLElement, name: EmptyStateName) {
+  node
+    .querySelector<HTMLElement>(artSelector)
+    ?.style.setProperty("zoom", String(zoomByState[name] ?? 1));
   const section = node.querySelector("section");
   if (section && name !== "calendar") section.dataset.loop = "spread";
   node
@@ -209,16 +205,16 @@ function enter(node: HTMLElement) {
 export function EmptyStateStage() {
   const stageRef = useRef<HTMLDivElement>(null);
   const viewRef = useRef<HTMLDivElement>(null);
-  const labelRef = useRef<HTMLSpanElement>(null);
   const indexRef = useRef(0);
   const decoratedRef = useRef(false);
   const inView = useInView(stageRef, { threshold: 0.2 });
   const reduced = useReducedMotion();
+  const [index, setIndex] = useState(0);
+  const [state, setState] = useState<EmptyState>(firstEmptyState);
 
   useEffect(() => {
     const node = viewRef.current;
-    const label = labelRef.current;
-    if (!node || !label || reduced || !inView) return;
+    if (!node || reduced || !inView) return;
     void loadStates();
 
     if (decoratedRef.current)
@@ -229,7 +225,7 @@ export function EmptyStateStage() {
     }
 
     async function next() {
-      if (!node || !label) return;
+      if (!node) return;
       await node.animate(
         [
           { opacity: 1, transform: "none", filter: "blur(0)" },
@@ -239,9 +235,12 @@ export function EmptyStateStage() {
       ).finished;
       const states = await loadStates();
       indexRef.current = (indexRef.current + 1) % states.length;
-      const state = states[indexRef.current];
-      paint(node, label, indexRef.current, state);
-      decorate(node, state.name);
+      const upcoming = states[indexRef.current];
+      flushSync(() => {
+        setIndex(indexRef.current);
+        setState(upcoming);
+      });
+      decorate(node, upcoming.name);
       node.getAnimations().forEach((animation) => animation.cancel());
       enter(node);
     }
@@ -255,15 +254,28 @@ export function EmptyStateStage() {
 
   return (
     <div ref={stageRef} className="rs-stage" aria-hidden="true">
-      <span ref={labelRef} className="rs-tag">
-        {stateLabel(0, firstEmptyState.name)}
-      </span>
-      <div
-        ref={viewRef}
-        className="es"
-        inert
-        dangerouslySetInnerHTML={{ __html: firstEmptyState.markup }}
-      />
+      <span className="rs-tag">{stateLabel(index, state.name)}</span>
+      {"markup" in state ? (
+        <div
+          ref={viewRef}
+          className="es"
+          inert
+          dangerouslySetInnerHTML={{ __html: state.markup }}
+        />
+      ) : (
+        <div ref={viewRef} className="es" inert>
+          <EmptyStateView
+            key={state.name}
+            data-custom=""
+            title={state.title}
+            description={state.description}
+            illustration={<state.Illustration />}
+            headingLevel="h3"
+            theme="dark"
+            loop={inView && !reduced}
+          />
+        </div>
+      )}
     </div>
   );
 }

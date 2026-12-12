@@ -116,11 +116,11 @@ function togglesFor(entry: DemoEntry): Toggle[] {
   ];
 }
 
-function importsFor(mode: InstallMode, names: readonly string[]) {
+function importsFor(mode: InstallMode, entry: DemoEntry) {
   const base = mode === "copy" ? "." : "@/components/home/empty-state";
   return [
     `import { EmptyState } from "${base}/empty-state";`,
-    `import { ${names.join(", ")} } from "${base}/illustrations";`,
+    `import { ${entry.imports.join(", ")} } from "${base}/${entry.source ?? "illustrations"}";`,
   ].join("\n");
 }
 
@@ -275,7 +275,7 @@ export function Playground({ config, entry, notify }: PlaygroundProps) {
       </section>
       <SourcePanel
         config={config}
-        importsFor={(mode) => importsFor(mode, entry.imports)}
+        importsFor={(mode) => importsFor(mode, entry)}
         usage={buildUsage(entry, values)}
         defaultUsage={buildUsage(entry, entry.defaults)}
         notify={notify}

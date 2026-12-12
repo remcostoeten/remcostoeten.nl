@@ -15,7 +15,12 @@ const config: ResourceConfig = {
   version: "0.1.0",
   registryItem: "empty-state",
   installDir: "components/empty-state",
-  files: ["empty-state.tsx", "illustrations.tsx"],
+  files: [
+    "empty-state.tsx",
+    "illustrations.tsx",
+    "motion-illustrations.tsx",
+    "illustration-motion.ts",
+  ],
   defaultId: "organizations",
 };
 

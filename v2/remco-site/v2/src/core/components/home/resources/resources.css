@@ -144,8 +144,12 @@
   padding-block: 8px;
 }
 
-.es stop {
+.es > section:not([data-custom]) stop {
   stop-color: #1a1a1a !important;
+}
+
+.es > section[data-custom] {
+  --es-background: #1a1a1a !important;
 }
 
 .es section > div > div:nth-child(2) {

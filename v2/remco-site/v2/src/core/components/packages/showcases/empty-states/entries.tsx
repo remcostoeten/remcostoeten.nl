@@ -28,6 +28,20 @@ import {
   UploadIllustration,
   type KeyIllustrationVariant,
 } from "@/core/components/packages/empty-state/illustrations";
+import {
+  ChimesIllustration,
+  EnvelopeIllustration,
+  FlipBoardIllustration,
+  KeyCardIllustration,
+  LensIllustration,
+  LockIllustration,
+  PipelineIllustration,
+  QueryIllustration,
+  TerminalIllustration,
+  TilesIllustration,
+  TokenIllustration,
+  TrayIllustration,
+} from "@/core/components/packages/empty-state/motion-illustrations";
 
 export type DemoAction = {
   id: string;
@@ -63,6 +77,7 @@ export type DemoEntry = {
   name: string;
   summary: string;
   imports: readonly string[];
+  source?: "motion-illustrations";
   illustration: (variant: string) => ReactNode;
   illustrationCode: (variant: string) => string;
   variants?: readonly string[];
@@ -112,6 +127,10 @@ function simple(
   };
 }
 
+function animated(...args: Parameters<typeof simple>): DemoEntry {
+  return { ...simple(...args), source: "motion-illustrations" };
+}
+
 function parseKeyVariant(value: string): KeyIllustrationVariant {
   return keyIllustrationVariants.find((variant) => variant === value) ?? "keyhole";
 }
@@ -137,6 +156,19 @@ export const demoEntries: readonly DemoEntry[] = [
       loop: "float",
     },
   },
+  animated(
+    "access-tokens",
+    "Access tokens",
+    "Nothing issued yet",
+    "TokenIllustration",
+    <TokenIllustration />,
+    { id: "create", call: "createToken" },
+    {
+      title: "No access tokens yet",
+      description: "Create a token to call the API from your own code.",
+      primaryLabel: "Create token",
+    },
+  ),
   simple(
     "activity",
     "Activity log",
@@ -211,6 +243,32 @@ export const demoEntries: readonly DemoEntry[] = [
       primaryLabel: "Write a comment",
     },
   ),
+  animated(
+    "credentials",
+    "Credentials",
+    "Nothing saved yet",
+    "KeyCardIllustration",
+    <KeyCardIllustration />,
+    { id: "save", call: "saveKey" },
+    {
+      title: "No credentials saved",
+      description: "Save a key to use it from your own scripts and servers.",
+      primaryLabel: "Save key",
+    },
+  ),
+  animated(
+    "deployments",
+    "Deployments",
+    "No builds yet",
+    "TerminalIllustration",
+    <TerminalIllustration />,
+    { id: "docs", call: "openDeployGuide", variant: "secondary" },
+    {
+      title: "Nothing deployed yet",
+      description: "Push to main and the first build shows up here with its logs.",
+      primaryLabel: "Read deploy guide",
+    },
+  ),
   {
     id: "file-sources",
     name: "File sources",
@@ -229,6 +287,19 @@ export const demoEntries: readonly DemoEntry[] = [
       loop: "float",
     },
   },
+  animated(
+    "filters",
+    "Filtered list",
+    "Filters hide everything",
+    "LensIllustration",
+    <LensIllustration />,
+    { id: "clear", call: "clearFilters", variant: "secondary" },
+    {
+      title: "Nothing matched that",
+      description: "Try fewer words, or clear a filter to widen the search.",
+      primaryLabel: "Clear filters",
+    },
+  ),
   simple(
     "inbox",
     "Inbox",
@@ -239,6 +310,45 @@ export const demoEntries: readonly DemoEntry[] = [
     {
       title: "You're all caught up",
       description: "New notifications will land here.",
+      primaryLabel: "Notification settings",
+    },
+  ),
+  animated(
+    "mail",
+    "Mail",
+    "Everything read",
+    "EnvelopeIllustration",
+    <EnvelopeIllustration />,
+    { id: "compose", call: "composeMail" },
+    {
+      title: "No unread mail",
+      description: "New mail shows up here as it arrives.",
+      primaryLabel: "Write mail",
+    },
+  ),
+  animated(
+    "messages",
+    "Messages",
+    "No one wrote yet",
+    "TrayIllustration",
+    <TrayIllustration />,
+    { id: "invite", call: "inviteTeam", variant: "secondary" },
+    {
+      title: "No new messages",
+      description: "Mentions, replies and review requests will land here first.",
+      primaryLabel: "Invite your team",
+    },
+  ),
+  animated(
+    "notifications",
+    "Notifications",
+    "Nothing to report",
+    "ChimesIllustration",
+    <ChimesIllustration />,
+    { id: "settings", call: "openSettings", variant: "secondary" },
+    {
+      title: "All quiet for now",
+      description: "Mentions, replies and review requests will ring in here.",
       primaryLabel: "Notification settings",
     },
   ),
@@ -253,6 +363,19 @@ export const demoEntries: readonly DemoEntry[] = [
       title: "You're offline",
       description: "Check your connection. Changes sync when you're back online.",
       primaryLabel: "Try again",
+    },
+  ),
+  animated(
+    "pipeline",
+    "Pipeline",
+    "No runs yet",
+    "PipelineIllustration",
+    <PipelineIllustration />,
+    { id: "run", call: "runPipeline" },
+    {
+      title: "No pipeline runs yet",
+      description: "Push to main and the first run appears here.",
+      primaryLabel: "Run pipeline",
     },
   ),
   {
@@ -303,6 +426,19 @@ export const demoEntries: readonly DemoEntry[] = [
       loop: "float",
     },
   },
+  animated(
+    "query",
+    "Query",
+    "No rows returned",
+    "QueryIllustration",
+    <QueryIllustration />,
+    { id: "edit", call: "editQuery", variant: "secondary" },
+    {
+      title: "No matches found",
+      description: "Try fewer words, or check the spelling of your search.",
+      primaryLabel: "Edit search",
+    },
+  ),
   {
     id: "records",
     name: "Records",
@@ -351,6 +487,19 @@ export const demoEntries: readonly DemoEntry[] = [
       loop: "float",
     },
   },
+  animated(
+    "releases",
+    "Releases",
+    "Nothing shipped",
+    "FlipBoardIllustration",
+    <FlipBoardIllustration />,
+    { id: "draft", call: "draftRelease" },
+    {
+      title: "Nothing has shipped yet",
+      description: "Push to main and your first build shows up on this board.",
+      primaryLabel: "Draft release",
+    },
+  ),
   simple(
     "search",
     "Search results",
@@ -362,6 +511,19 @@ export const demoEntries: readonly DemoEntry[] = [
       title: "No results found",
       description: "Try a different search term or clear the filters.",
       primaryLabel: "Clear filters",
+    },
+  ),
+  animated(
+    "secrets",
+    "Secrets",
+    "Nothing stored yet",
+    "LockIllustration",
+    <LockIllustration />,
+    { id: "add", call: "addSecret" },
+    {
+      title: "No secrets stored yet",
+      description: "Add a secret to share it with your deployments.",
+      primaryLabel: "Add secret",
     },
   ),
   simple(
@@ -388,6 +550,19 @@ export const demoEntries: readonly DemoEntry[] = [
       title: "No files uploaded",
       description: "Drop files here or browse to upload.",
       primaryLabel: "Browse files",
+    },
+  ),
+  animated(
+    "workspace-search",
+    "Workspace search",
+    "A query without hits",
+    "TilesIllustration",
+    <TilesIllustration />,
+    { id: "all", call: "searchEverywhere", variant: "secondary" },
+    {
+      title: "No results for “q3 plan”",
+      description: "Check the spelling, or search across all workspaces.",
+      primaryLabel: "Search all workspaces",
     },
   ),
 ];

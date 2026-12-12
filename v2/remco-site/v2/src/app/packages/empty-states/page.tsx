@@ -31,7 +31,7 @@ export default function EmptyStatesPage() {
             themed through CSS variables. Preview a state, change its props, and copy the source.
           </>
         }
-        meta="14 states · TSX + Tailwind v4"
+        meta="26 states · TSX + Tailwind v4"
         title="Empty states"
         trail={[
           { href: "/packages", label: "Packages" },
@@ -40,7 +40,7 @@ export default function EmptyStatesPage() {
       />
       <SectionBand />
       <LazyDemo className={geist.variable} name="empty-states">
-        <ShowcaseFallback count="14 states" />
+        <ShowcaseFallback count="26 states" />
       </LazyDemo>
       <SectionBand />
       <RevealSection className="ps-sec" id="gpui">
@@ -49,7 +49,7 @@ export default function EmptyStatesPage() {
         </header>
         <div className="ps-body">
           <p className="ps-lead">
-            The same empty states exist as a{" "}
+            Fourteen of these empty states also exist as a{" "}
             <Link href="/packages/gpui-empty-states">GPUI empty state crate</Link> for native
             desktop apps written with GPUI.
           </p>

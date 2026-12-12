@@ -71,7 +71,7 @@ export function Resources() {
           <ResourceCard
             stage={<EmptyStateStage />}
             title="Empty States"
-            count="14 states"
+            count="26 states"
             description="Empty states with copy, actions and motion."
             registry="empty-state"
             href="/packages/empty-states"

@@ -1,3 +1,17 @@
+import {
+  ChimesIllustration,
+  EnvelopeIllustration,
+  FlipBoardIllustration,
+  KeyCardIllustration,
+  LensIllustration,
+  LockIllustration,
+  PipelineIllustration,
+  QueryIllustration,
+  TerminalIllustration,
+  TilesIllustration,
+  TokenIllustration,
+  TrayIllustration,
+} from "@/core/components/packages/empty-state/motion-illustrations";
 import { firstEmptyState } from "./first-empty-state";
 import type { EmptyState } from "./types";
 
@@ -14,5 +28,77 @@ export const emptyStates: readonly EmptyState[] = [
   {
     name: "calendar",
     markup: `<section aria-labelledby="es-title" aria-describedby="es-desc" class="group/es box-border flex w-full min-w-0 flex-col items-center justify-center text-center font-[Geist,ui-sans-serif,system-ui,sans-serif] text-(color:--es-foreground) **:box-border [--es-background:var(--background,#fafafa)] [--es-border:var(--border,#d9d9d9)] [--es-ease-out:cubic-bezier(0.23,1,0.32,1)] [--es-foreground:var(--foreground,#0a0a0a)] [--es-muted:var(--muted-foreground,#6b6b6b)] [--es-surface:var(--es-background)] dark:[--es-background:var(--background,#0a0a0a)] dark:[--es-border:var(--border,#262626)] dark:[--es-foreground:var(--foreground,#ededed)] dark:[--es-muted:var(--muted-foreground,#8a8a8a)] data-[theme=light]:[--es-background:#fafafa] data-[theme=light]:[--es-border:#d9d9d9] data-[theme=light]:[--es-foreground:#0a0a0a] data-[theme=light]:[--es-muted:#6b6b6b] data-[theme=dark]:[--es-background:#0a0a0a] data-[theme=dark]:[--es-border:#262626] data-[theme=dark]:[--es-foreground:#ededed] data-[theme=dark]:[--es-muted:#8a8a8a] data-[animated=fade]:[--es-enter-distance:0px] data-[animated=blur]:[--es-enter-blur:4px] [&_:is(button,a):focus-visible]:outline-3 [&_:is(button,a):focus-visible]:outline-offset-2 [&_:is(button,a):focus-visible]:outline-(color:--es-foreground)/25 min-h-[300px] gap-10 px-6 py-12 max-[480px]:px-4 max-[480px]:py-10 " data-loop="float" data-theme="dark"><div class="flex w-full flex-col items-center gap-5"><div class="flex justify-center group-data-animated/es:transition-[opacity,translate,filter] group-data-animated/es:duration-(--es-enter-duration,220ms) group-data-animated/es:ease-(--es-ease-out) starting:group-data-animated/es:opacity-0 starting:group-data-animated/es:translate-y-(--es-enter-distance,6px) starting:group-data-animated/es:blur-(--es-enter-blur,0px)"><div class="transition-transform duration-500 ease-(--es-ease-out) motion-safe:group-data-[pointer=tilt]/es:transform-[perspective(600px)_rotateX(calc(var(--es-py,0)*-10deg))_rotateY(calc(var(--es-px,0)*12deg))] motion-safe:group-data-[pointer=parallax]/es:transform-[translate3d(calc(var(--es-px,0)*10px),calc(var(--es-py,0)*8px),0)]"><div class="h-30 w-50 text-current [&>svg]:size-full [&>svg]:overflow-visible " aria-hidden="true"><svg viewBox="0 0 160 96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><style>@keyframes esi-scan{0%,15%{translate:0 0}25%,40%{translate:14px 7px}50%,65%{translate:0 14px}75%,90%{translate:-14px 7px}}@keyframes esi-bar{50%{scale:1 0.72}}@keyframes esi-march{to{stroke-dashoffset:-8}}@keyframes esi-lift{50%{translate:0 -3px}}@keyframes esi-stack-float{50%{translate:0 calc(var(--esi-k,1)*-2.5px)}}@keyframes esi-stack-spread{50%{translate:calc((var(--esi-n) - 1)*var(--esi-k,1)*3px) calc((var(--esi-n) - 1)*var(--esi-k,1)*1.33px)}}@keyframes esi-stack-pulse{50%{opacity:1}}@keyframes esi-record-spread{50%{translate:0 calc((var(--esi-n) - 1)*3px)}}@keyframes esi-record-pulse{50%{opacity:0.4}}@keyframes esi-cube-spread{50%{translate:calc((var(--esi-n) - 1)*4px) calc((var(--esi-n) - 1)*-2.3px)}}@keyframes esi-cube-pulse{50%{opacity:0.35}}@keyframes esi-dot{50%{opacity:0.32}}@keyframes esi-insert{50%{translate:6px -3px}}@keyframes esi-swing{25%{rotate:5deg}75%{rotate:-5deg}}@keyframes esi-fade{50%{opacity:0.3}}@keyframes esi-travel{0%{translate:0 -20px;opacity:0}10%,90%{opacity:1}100%{translate:0 60px;opacity:0}}@keyframes esi-ring{0%,60%,100%{rotate:0deg}68%{rotate:8deg}76%{rotate:-6deg}84%{rotate:4deg}92%{rotate:-2deg}}@keyframes esi-type{30%{translate:0 -2.5px}60%{translate:0 0}}@keyframes esi-signal{30%,55%{stroke-opacity:0.75;stroke-dasharray:2 0}}</style><polygon points="69,17.2 141.6,53.5 91,78.8 18.4,42.5" fill="currentColor" fill-opacity="0.03" stroke-opacity="0.4" stroke-width="0.75"></polygon><path d="M18.4 42.5v4L91 82.8L141.6 57.5v-4M91 78.8v4" stroke-opacity="0.4" stroke-width="0.75"></path><circle cx="69" cy="26" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="58" cy="31.5" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="47" cy="37" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="36" cy="42.5" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="80" cy="31.5" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="69" cy="37" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="58" cy="42.5" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="47" cy="48" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="91" cy="37" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="80" cy="42.5" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="69" cy="48" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="58" cy="53.5" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="102" cy="42.5" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="80" cy="53.5" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="69" cy="59" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="113" cy="48" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="102" cy="53.5" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="91" cy="59" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="80" cy="64.5" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="124" cy="53.5" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="113" cy="59" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="102" cy="64.5" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><circle cx="91" cy="70" r="1" fill="currentColor" fill-opacity="0.3" stroke="none"></circle><polygon class="motion-safe:in-data-loop:animate-[esi-march_1.6s_linear_infinite]" points="91,44.5 98,48 91,51.5 84,48" stroke-opacity="0.4" stroke-width="0.6" stroke-dasharray="2 2"></polygon><path d="M84 38V48M98 38V48M91 41.5V51.5" stroke-opacity="0.2" stroke-width="0.5" stroke-dasharray="0.5 2"></path><polygon class="motion-safe:in-data-loop:animate-[esi-lift_3s_cubic-bezier(0.77,0,0.175,1)_infinite]" points="91,34.5 98,38 91,41.5 84,38" fill="currentColor" fill-opacity="0.12" stroke-opacity="0.7" stroke-width="0.75"></polygon></svg></div></div></div><div class="flex flex-col items-center gap-2 group-data-animated/es:delay-(--es-enter-stagger,40ms) group-data-animated/es:transition-[opacity,translate,filter] group-data-animated/es:duration-(--es-enter-duration,220ms) group-data-animated/es:ease-(--es-ease-out) starting:group-data-animated/es:opacity-0 starting:group-data-animated/es:translate-y-(--es-enter-distance,6px) starting:group-data-animated/es:blur-(--es-enter-blur,0px)"><h3 id="es-title" class="m-0 font-semibold text-balance text-base/[1.4] tracking-[-0.02em]">Your week is wide open</h3><div id="es-desc" class="text-sm/relaxed text-(color:--es-muted) [&_a]:text-inherit [&_a]:underline [&_a]:underline-offset-4 max-w-96 text-balance">Events you create or accept will land here.</div></div></div></section>`,
+  },
+  {
+    name: "messages",
+    title: "No new messages",
+    description: "Mentions, replies and review requests will land here first.",
+    Illustration: TrayIllustration,
+  },
+  {
+    name: "filters",
+    title: "Nothing matched that",
+    description: "Try fewer words, or clear a filter to widen the search.",
+    Illustration: LensIllustration,
+  },
+  {
+    name: "access-tokens",
+    title: "No access tokens yet",
+    description: "Create a token to call the API from your own code.",
+    Illustration: TokenIllustration,
+  },
+  {
+    name: "deployments",
+    title: "Nothing deployed yet",
+    description: "Push to main and the first build shows up here with its logs.",
+    Illustration: TerminalIllustration,
+  },
+  {
+    name: "notifications",
+    title: "All quiet for now",
+    description: "Mentions, replies and review requests will ring in here.",
+    Illustration: ChimesIllustration,
+  },
+  {
+    name: "query",
+    title: "No matches found",
+    description: "Try fewer words, or check the spelling of your search.",
+    Illustration: QueryIllustration,
+  },
+  {
+    name: "credentials",
+    title: "No credentials saved",
+    description: "Save a key to use it from your own scripts and servers.",
+    Illustration: KeyCardIllustration,
+  },
+  {
+    name: "releases",
+    title: "Nothing has shipped yet",
+    description: "Push to main and your first build shows up on this board.",
+    Illustration: FlipBoardIllustration,
+  },
+  {
+    name: "mail",
+    title: "No unread mail",
+    description: "New mail shows up here as it arrives.",
+    Illustration: EnvelopeIllustration,
+  },
+  {
+    name: "workspace-search",
+    title: "No results for “q3 plan”",
+    description: "Check the spelling, or search across all workspaces.",
+    Illustration: TilesIllustration,
+  },
+  {
+    name: "secrets",
+    title: "No secrets stored yet",
+    description: "Add a secret to share it with your deployments.",
+    Illustration: LockIllustration,
+  },
+  {
+    name: "pipeline",
+    title: "No pipeline runs yet",
+    description: "Push to main and the first run appears here.",
+    Illustration: PipelineIllustration,
   },
 ];

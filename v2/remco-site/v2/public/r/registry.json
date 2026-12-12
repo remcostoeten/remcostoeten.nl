@@ -18,6 +18,16 @@
 					"path": "registry/empty-state/illustrations.tsx",
 					"type": "registry:component",
 					"target": "@components/empty-state/illustrations.tsx"
+				},
+				{
+					"path": "registry/empty-state/motion-illustrations.tsx",
+					"type": "registry:component",
+					"target": "@components/empty-state/motion-illustrations.tsx"
+				},
+				{
+					"path": "registry/empty-state/illustration-motion.ts",
+					"type": "registry:component",
+					"target": "@components/empty-state/illustration-motion.ts"
 				}
 			]
 		},
