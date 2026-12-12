@@ -11,6 +11,18 @@
   overflow: hidden;
 }
 
+.rs-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  outline: none;
+}
+
+.rs-link:focus-visible .rs-title > span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .rs-stage {
   position: relative;
   display: grid;
@@ -38,7 +50,7 @@
   flex: 1;
   flex-direction: column;
   gap: 4px;
-  padding: 14px;
+  padding: 14px 14px 16px;
 }
 
 .rs-title {
@@ -65,16 +77,12 @@
   align-items: center;
   gap: 6px;
   height: 32px;
-  margin-top: auto;
+  margin: 0 14px 14px;
   padding: 0 3px 0 10px;
   border: 1px solid var(--color-border-subtle);
   border-radius: 5px;
   background: var(--color-page-bg);
   font: 400 11px/1 var(--font-jetbrains_mono);
-}
-
-.rs-body .rs-cmd {
-  margin-top: 12px;
 }
 
 .rs-cmd code {

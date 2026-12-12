@@ -12,32 +12,35 @@ type Props = {
   count: string;
   description: string;
   registry: string;
+  href: "/packages/empty-states" | "/packages/animated-icons";
 };
 
 const registryBase = "https://www.remcostoeten.nl/r/";
 
-function ResourceCard({ stage, title, count, description, registry }: Props) {
+function ResourceCard({ stage, title, count, description, registry, href }: Props) {
   const url = `${registryBase}${registry}.json`;
   return (
     <article className="group ps-card">
       <i className="ps-marks" aria-hidden="true" />
       <div className="ps-card-in rs-in">
-        {stage}
-        <div className="rs-body">
-          <div className="rs-title">
-            <span>{title}</span>
-            <span className="rs-count">{count}</span>
+        <IntentLink href={href} className="rs-link">
+          {stage}
+          <div className="rs-body">
+            <div className="rs-title">
+              <span>{title}</span>
+              <span className="rs-count">{count}</span>
+            </div>
+            <p className="rs-desc">{description}</p>
           </div>
-          <p className="rs-desc">{description}</p>
-          <div className="rs-cmd">
-            <code>
-              <span className="d">npx</span> shadcn@latest add <span className="d">{url}</span>
-            </code>
-            <CopyButton
-              command={`npx shadcn@latest add ${url}`}
-              label={`Copy install command for ${title}`}
-            />
-          </div>
+        </IntentLink>
+        <div className="rs-cmd">
+          <code>
+            <span className="d">npx</span> shadcn@latest add <span className="d">{url}</span>
+          </code>
+          <CopyButton
+            command={`npx shadcn@latest add ${url}`}
+            label={`Copy install command for ${title}`}
+          />
         </div>
       </div>
     </article>
@@ -71,6 +74,7 @@ export function Resources() {
             count="14 states"
             description="Empty states with copy, actions and motion."
             registry="empty-state"
+            href="/packages/empty-states"
           />
           <ResourceCard
             stage={<IconStage />}
@@ -78,6 +82,7 @@ export function Resources() {
             count="45 icons"
             description="Stroke icons whose parts move on hover."
             registry="animated-icons"
+            href="/packages/animated-icons"
           />
         </div>
       </div>
