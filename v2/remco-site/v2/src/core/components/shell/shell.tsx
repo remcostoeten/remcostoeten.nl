@@ -60,7 +60,7 @@ export function Shell({ children }: Props) {
           </a>
         </div>
       </nav>
-      <main id="main-content" tabIndex={-1}>
+      <main id="main-content" tabIndex={-1} className="outline-none">
         {children}
       </main>
     </div>
