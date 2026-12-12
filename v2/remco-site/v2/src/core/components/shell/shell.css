@@ -50,6 +50,8 @@
 }
 
 .ps-rail {
+  --rail-major: rgb(255 255 255 / 0.2);
+  --rail-minor: rgb(255 255 255 / 0.07);
   position: absolute;
   top: 0;
   bottom: 0;
@@ -57,26 +59,31 @@
   pointer-events: auto;
 }
 
+:root:not(.dark) .ps-rail {
+  --rail-major: rgb(0 0 0 / 0.3);
+  --rail-minor: rgb(0 0 0 / 0.14);
+}
+
 .ps-rail-l {
   right: 100%;
   background:
-    linear-gradient(to bottom, rgb(255 255 255 / 0.2) 0 1px, transparent 1px) right 0 top 0 / 12px
-      128px repeat-y,
-    linear-gradient(to bottom, rgb(255 255 255 / 0.2) 0 1px, transparent 1px) right 0 top 0 / 8px
-      32px repeat-y,
-    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 0 1px, transparent 1px) right 0 top 0 / 4px
-      8px repeat-y;
+    linear-gradient(to bottom, var(--rail-major) 0 1px, transparent 1px) right 0 top 0 / 12px 128px
+      repeat-y,
+    linear-gradient(to bottom, var(--rail-major) 0 1px, transparent 1px) right 0 top 0 / 8px 32px
+      repeat-y,
+    linear-gradient(to bottom, var(--rail-minor) 0 1px, transparent 1px) right 0 top 0 / 4px 8px
+      repeat-y;
 }
 
 .ps-rail-r {
   left: 100%;
   background:
-    linear-gradient(to bottom, rgb(255 255 255 / 0.2) 0 1px, transparent 1px) left 0 top 0 / 12px
-      128px repeat-y,
-    linear-gradient(to bottom, rgb(255 255 255 / 0.2) 0 1px, transparent 1px) left 0 top 0 / 8px
-      32px repeat-y,
-    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 0 1px, transparent 1px) left 0 top 0 / 4px
-      8px repeat-y;
+    linear-gradient(to bottom, var(--rail-major) 0 1px, transparent 1px) left 0 top 0 / 12px 128px
+      repeat-y,
+    linear-gradient(to bottom, var(--rail-major) 0 1px, transparent 1px) left 0 top 0 / 8px 32px
+      repeat-y,
+    linear-gradient(to bottom, var(--rail-minor) 0 1px, transparent 1px) left 0 top 0 / 4px 8px
+      repeat-y;
 }
 
 .ps-rail span {
