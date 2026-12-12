@@ -19,6 +19,7 @@ import { packageJsonLd, packageMetadata } from "@/core/components/packages/packa
 import { PageHeader } from "@/core/components/ui/page-header";
 import { notFoundMetadata } from "@/core/lib/seo";
 import { SectionBand } from "@/core/components/ui/section-band";
+import { RevealSection } from "@/core/components/ui/reveal-section";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -54,7 +55,7 @@ function DemoSection({ pkg }: { pkg: DeveloperPackage }) {
   return (
     <>
       <SectionBand />
-      <section className="ps-sec pk" data-reveal id="demo">
+      <RevealSection className="ps-sec pk" id="demo">
         <header className="ps-head">
           <h2>Live demo</h2>
           <span className="ps-meta">runs on this page</span>
@@ -65,7 +66,7 @@ function DemoSection({ pkg }: { pkg: DeveloperPackage }) {
             <p className="font-mono text-[11px] text-muted-foreground">Loading demo…</p>
           </LazyDemo>
         </div>
-      </section>
+      </RevealSection>
     </>
   );
 }
@@ -96,7 +97,7 @@ export default async function PackagePage({ params }: Props) {
       </div>
       <DemoSection pkg={pkg} />
       <SectionBand />
-      <section className="ps-sec pk" data-reveal id="quick-start">
+      <RevealSection className="ps-sec pk" id="quick-start">
         <header className="ps-head">
           <h2>Quick start</h2>
           <span className="ps-meta">{pkg.tagline}</span>
@@ -105,9 +106,9 @@ export default async function PackagePage({ params }: Props) {
           <InstallLine command={pkg.install} label={`Copy install command for ${pkg.name}`} />
           <PackageCode className="mt-4" code={pkg.quickStart} fileName={pkg.quickStartFile} />
         </div>
-      </section>
+      </RevealSection>
       <SectionBand />
-      <section className="ps-sec pk" data-reveal id="api">
+      <RevealSection className="ps-sec pk" id="api">
         <header className="ps-head">
           <h2>API</h2>
           <span className="ps-meta">start with one call</span>
@@ -135,7 +136,7 @@ export default async function PackagePage({ params }: Props) {
             .
           </p>
         </div>
-      </section>
+      </RevealSection>
     </>
   );
 }

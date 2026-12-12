@@ -1,3 +1,4 @@
+import { RevealSection } from "@/core/components/ui/reveal-section";
 import { CommitFeed } from "./commit-feed";
 import { lastTrack } from "./commits";
 import { ContributionCard } from "./contribution-card";
@@ -15,7 +16,7 @@ const monthLabels = Array.from({ length: weeks - 2 }, (_, week) => contributionD
 
 export function Activity() {
   return (
-    <section className="ps-sec" id="activity" data-reveal>
+    <RevealSection className="ps-sec" id="activity">
       <header className="ps-head">
         <h2>Activity</h2>
         <span className="ps-meta">2026</span>
@@ -61,6 +62,6 @@ export function Activity() {
         <CommitFeed />
         <NowListening {...lastTrack} />
       </div>
-    </section>
+    </RevealSection>
   );
 }

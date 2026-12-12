@@ -1,3 +1,4 @@
+import { RevealSection } from "@/core/components/ui/reveal-section";
 import { MoreProjects } from "./more-projects";
 import { ProjectSlices } from "./project-slices";
 import { projects } from "./projects-data";
@@ -5,7 +6,7 @@ import "./projects.css";
 
 export function Projects() {
   return (
-    <section className="ps-sec" data-reveal id="projects">
+    <RevealSection className="ps-sec" id="projects">
       <header className="ps-head">
         <h2>Projects</h2>
       </header>
@@ -14,6 +15,6 @@ export function Projects() {
         <ProjectSlices />
         <MoreProjects offset={projects.length} />
       </div>
-    </section>
+    </RevealSection>
   );
 }

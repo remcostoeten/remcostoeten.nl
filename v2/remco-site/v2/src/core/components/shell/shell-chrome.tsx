@@ -38,43 +38,6 @@ function blip(rail: HTMLElement, top: number, width: number, delay: number) {
   setTimeout(() => mark.removeAttribute("data-hot"), delay + 900);
 }
 
-function observeReveals(root: HTMLElement) {
-  const reveal = new IntersectionObserver(
-    (entries) => {
-      let order = 0;
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const node = entry.target;
-        if (node instanceof HTMLElement)
-          node.style.setProperty("--reveal-delay", `${order++ * 60}ms`);
-        node.setAttribute("data-shown", "");
-        reveal.unobserve(node);
-      }
-    },
-    { threshold: 0.15 },
-  );
-
-  function scan(scope: Element) {
-    if (scope.matches("[data-reveal]:not([data-shown])")) reveal.observe(scope);
-    for (const node of scope.querySelectorAll("[data-reveal]:not([data-shown])")) {
-      reveal.observe(node);
-    }
-  }
-
-  scan(root);
-  const mutations = new MutationObserver((records) => {
-    for (const record of records) {
-      for (const node of record.addedNodes) if (node instanceof Element) scan(node);
-    }
-  });
-  mutations.observe(root, { childList: true, subtree: true });
-
-  return () => {
-    reveal.disconnect();
-    mutations.disconnect();
-  };
-}
-
 export function ShellChrome() {
   const railLeftRef = useRef<HTMLDivElement>(null);
   const railRightRef = useRef<HTMLDivElement>(null);
@@ -106,7 +69,6 @@ export function ShellChrome() {
 
     const resize = new ResizeObserver(layoutRails);
     resize.observe(column);
-    const stopReveals = observeReveals(column);
 
     let pointer: { x: number; y: number } | null = null;
     let pointerFrame = 0;
@@ -151,7 +113,6 @@ export function ShellChrome() {
 
     return () => {
       resize.disconnect();
-      stopReveals();
       cancelAnimationFrame(pointerFrame);
       removeEventListener("pointermove", onPointerMove);
       removeEventListener("scroll", onScroll);

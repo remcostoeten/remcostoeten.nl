@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { IntentLink } from "@/core/components/ui/intent-link";
+import { RevealSection } from "@/core/components/ui/reveal-section";
 import { CopyButton } from "./copy-button";
 import { EmptyStateStage } from "./empty-state-stage";
 import { IconStage } from "./icon-stage";
@@ -45,7 +46,7 @@ function ResourceCard({ stage, title, count, description, registry }: Props) {
 
 export function Resources() {
   return (
-    <section className="ps-sec" id="resources" data-reveal>
+    <RevealSection className="ps-sec" id="resources">
       <header className="ps-head">
         <h2>UI resources</h2>
         <span className="ps-meta">
@@ -80,6 +81,6 @@ export function Resources() {
           />
         </div>
       </div>
-    </section>
+    </RevealSection>
   );
 }

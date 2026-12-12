@@ -2,6 +2,7 @@ import { developerPackages } from "@/core/components/packages/data";
 import { PackagesList } from "@/core/components/packages/list/packages-list";
 import "@/core/components/packages/packages.css";
 import { PageHeader } from "@/core/components/ui/page-header";
+import { RevealSection } from "@/core/components/ui/reveal-section";
 import { SectionBand } from "@/core/components/ui/section-band";
 import { pageSEO } from "@/core/lib/seo";
 
@@ -24,7 +25,7 @@ export default function PackagesPage() {
         trail={[{ href: "/packages", label: "Packages" }]}
       />
       <SectionBand />
-      <section className="ps-sec pk" data-reveal id="all-packages">
+      <RevealSection className="ps-sec pk" id="all-packages">
         <header className="ps-head">
           <h2>All packages</h2>
           <span className="ps-meta">npm, shadcn and crates.io</span>
@@ -32,7 +33,7 @@ export default function PackagesPage() {
         <div className="ps-body">
           <PackagesList />
         </div>
-      </section>
+      </RevealSection>
     </>
   );
 }

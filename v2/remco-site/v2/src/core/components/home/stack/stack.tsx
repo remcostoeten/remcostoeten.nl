@@ -1,3 +1,4 @@
+import { RevealSection } from "@/core/components/ui/reveal-section";
 import { toolGroups, toolSwaps } from "./stack-data";
 import { ToolSwap } from "./tool-swap";
 import { ToolsDisclosure } from "./tools-disclosure";
@@ -34,7 +35,7 @@ function StackLead() {
 
 export function Stack() {
   return (
-    <section className="ps-sec" data-reveal id="stack">
+    <RevealSection className="ps-sec" id="stack">
       <header className="ps-head">
         <h2>Tech Stack</h2>
       </header>
@@ -64,6 +65,6 @@ export function Stack() {
           </div>
         </ToolsDisclosure>
       </div>
-    </section>
+    </RevealSection>
   );
 }

@@ -5,6 +5,7 @@ import { LazyDemo } from "@/core/components/packages/lazy-demo";
 import { ShowcaseFallback } from "@/core/components/packages/package-parts";
 import { packageJsonLd, packageMetadata } from "@/core/components/packages/package-seo";
 import { PageHeader } from "@/core/components/ui/page-header";
+import { RevealSection } from "@/core/components/ui/reveal-section";
 import { SectionBand } from "@/core/components/ui/section-band";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist", preload: false });
@@ -42,7 +43,7 @@ export default function EmptyStatesPage() {
         <ShowcaseFallback count="14 states" />
       </LazyDemo>
       <SectionBand />
-      <section className="ps-sec" data-reveal id="gpui">
+      <RevealSection className="ps-sec" id="gpui">
         <header className="ps-head">
           <h2>Building in Rust?</h2>
         </header>
@@ -53,7 +54,7 @@ export default function EmptyStatesPage() {
             desktop apps written with GPUI.
           </p>
         </div>
-      </section>
+      </RevealSection>
     </>
   );
 }

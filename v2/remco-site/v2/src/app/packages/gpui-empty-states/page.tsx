@@ -29,6 +29,7 @@ import {
   wasmEntry,
 } from "@/core/components/packages/showcases/gpui/states";
 import { PageHeader } from "@/core/components/ui/page-header";
+import { RevealSection } from "@/core/components/ui/reveal-section";
 import { SectionBand } from "@/core/components/ui/section-band";
 import { pageSEO } from "@/core/lib/seo";
 
@@ -66,13 +67,13 @@ function Section({ id, title, meta, children }: Props) {
   return (
     <>
       <SectionBand />
-      <section className="ps-sec pk" data-reveal id={id}>
+      <RevealSection className="ps-sec pk" id={id}>
         <header className="ps-head">
           <h2>{title}</h2>
           {meta ? <span className="ps-meta">{meta}</span> : null}
         </header>
         <div className="ps-body space-y-4">{children}</div>
-      </section>
+      </RevealSection>
     </>
   );
 }
