@@ -86,7 +86,7 @@ export function TimelineTrack({ initialOpen, children }: Props) {
         const progress = Math.min(1, Math.max(0, (line - box.top) / box.height));
         job.fill?.style.setProperty("--p", progress.toFixed(3));
         const focus = focusOf(box, line);
-        job.logo?.style.setProperty("--f", focus.toFixed(3));
+        job.logo?.style.setProperty("--f", focus.toFixed(1));
         job.logo?.toggleAttribute("data-lit", focus > 0.85);
         const now = progress > 0 && progress < 1;
         if (now && !job.node.hasAttribute("data-now") && !still)
