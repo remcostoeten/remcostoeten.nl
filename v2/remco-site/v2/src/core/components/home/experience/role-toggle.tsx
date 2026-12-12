@@ -45,7 +45,7 @@ export function RolePanel({ index, children }: Props) {
       id={panelId(index)}
       data-open={expanded ? "" : undefined}
       inert={!expanded}
-      className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out data-open:grid-rows-[1fr] data-open:opacity-100"
+      className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out data-open:grid-rows-[1fr] data-open:opacity-100 motion-reduce:transition-opacity"
     >
       <div className="overflow-hidden">{children}</div>
     </div>

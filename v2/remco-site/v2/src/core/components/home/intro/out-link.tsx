@@ -2,17 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Href } from "@/types/semantics";
-import { FlipLabel } from "./flip-label";
+import { RollLabel } from "./roll-label";
 
 type Props = {
   href: Href;
   label: string;
+  hint: string;
   children?: React.ReactNode;
 };
 
 const RESET_MS = 2600;
 
-export function OutLink({ href, label, children }: Props) {
+export function OutLink({ href, label, hint, children }: Props) {
   const [opened, setOpened] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -34,7 +35,7 @@ export function OutLink({ href, label, children }: Props) {
       target="_blank"
     >
       {children}
-      <FlipLabel text={opened ? "Opened in new tab" : label} />
+      <RollLabel hint={hint} text={opened ? "Opened in new tab" : label} />
     </a>
   );
 }

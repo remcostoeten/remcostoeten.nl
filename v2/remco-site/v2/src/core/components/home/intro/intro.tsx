@@ -1,7 +1,10 @@
+import { getImageProps } from "next/image";
 import { Fragment } from "react";
 import { site } from "@/core/configs/site-config";
+import { AppPeek } from "./app-peek";
+import { ChromaText } from "./chroma-text";
 import { CopyEmailButton } from "./copy-email-button";
-import { projectLinks } from "./intro-data";
+import { projectLinks, type ProjectPeek } from "./intro-data";
 import { GithubGlyph, LinkedinGlyph, ResumeGlyph } from "./intro-icons";
 import { MusicFan } from "./music-fan";
 import { OutLink } from "./out-link";
@@ -19,16 +22,23 @@ function separator(index: number, count: number) {
   return ", ";
 }
 
+function posterProps(peek: ProjectPeek) {
+  return getImageProps({
+    alt: "",
+    height: peek.height,
+    quality: 60,
+    sizes: "384px",
+    src: peek.poster,
+    width: peek.width,
+  }).props;
+}
+
 export function Intro() {
   const recent = tracks.slice(0, 3);
   const listening = recent.map((track) => `${track.name} by ${track.artist}`).join(", ");
 
   return (
-    <section className="ps-sec" data-reveal id="intro">
-      <header className="ps-head">
-        <h2>Profile</h2>
-        <span className="ps-meta">rev 2026.12</span>
-      </header>
+    <section className="ps-sec z-10" data-reveal id="intro">
       <div className="ps-body">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -63,14 +73,24 @@ export function Intro() {
           <p>
             After hours I work on&nbsp;
             <ProjectFan>
-              <span className="chroma-text">personal software</span>
+              <ChromaText>personal software</ChromaText>
             </ProjectFan>
             . I can't stand slow software, so I build my own:{" "}
             {projectLinks.map((link, index) => (
               <Fragment key={link.label}>
-                <a className={inlineLinkClass} href={link.href} rel="noopener" target="_blank">
-                  {link.label}
-                </a>{" "}
+                {link.peek ? (
+                  <AppPeek
+                    app={link.peek.app}
+                    className={inlineLinkClass}
+                    href={link.href}
+                    label={link.label}
+                    poster={posterProps(link.peek)}
+                  />
+                ) : (
+                  <a className={inlineLinkClass} href={link.href} rel="noopener" target="_blank">
+                    {link.label}
+                  </a>
+                )}{" "}
                 for {link.purpose}
                 {separator(index, projectLinks.length)}
               </Fragment>
@@ -94,10 +114,10 @@ export function Intro() {
           </p>
         </div>
         <div className="mt-6 flex flex-wrap gap-2">
-          <OutLink href={site.links.github} label="GitHub">
+          <OutLink hint="Repos" href={site.links.github} label="GitHub">
             <GithubGlyph />
           </OutLink>
-          <OutLink href={site.links.linkedin} label="LinkedIn">
+          <OutLink hint="Connect" href={site.links.linkedin} label="LinkedIn">
             <LinkedinGlyph />
           </OutLink>
           <ResumeButton>

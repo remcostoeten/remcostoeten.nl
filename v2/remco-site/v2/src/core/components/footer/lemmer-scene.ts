@@ -102,6 +102,12 @@ const HOUSE_TYPES: HouseType[] = [
   "tuit",
   "zadel",
 ];
+const FRAME_MS = 1000 / 30;
+const SMOOTH_COST_MS = 8;
+const SCROLL_SETTLE_MS = 400;
+const WEATHER_SETTLE_MS = 3000;
+const RIPPLE_MS = 2400;
+const LIVE_FROM = 0.35;
 const BACK_TYPES: HouseType[] = ["klok", "tuit", "zadel", "lijst", "zadel", "step"];
 
 function makeRand(seed: number) {
@@ -126,7 +132,7 @@ function smooth(from: number, to: number, value: number) {
 
 /**
  * @name createLemmerScene
- * @description Starts the hand-drawn Lemmer night scene in the footer canvas. It renders only while the footer is on screen and the tab is visible, draws a single still frame under reduced motion, keeps the footer clock in sync and draws the weather Lemmer has right now. Pressing the readout previews other weather.
+ * @description Starts the hand-drawn Lemmer night scene in the footer canvas. It renders only while the footer is on screen and the tab is visible, holds still until a third of it has been revealed, runs at 30 frames per second once scrolling stops, draws a single still frame under reduced motion, keeps the footer clock in sync and draws the weather Lemmer has right now. Pressing the readout previews other weather.
  * @example
  * const destroy = createLemmerScene({ space, foot, canvas, inner, clock, readout });
  * destroy();
@@ -187,6 +193,10 @@ export function createLemmerScene({ space, foot, canvas, inner, clock, readout }
   let splashed = false;
   let flipK = 0;
   let scrollQueued = false;
+  let scrolledAt = Number.NEGATIVE_INFINITY;
+  let awakeUntil = 0;
+  let paintedAt = 0;
+  let cost = 0;
   const sky = createLemmerSky();
   const request = new AbortController();
   const phase = moonPhase(new Date());
@@ -1574,8 +1584,23 @@ export function createLemmerScene({ space, foot, canvas, inner, clock, readout }
   }
 
   function loop(now: number) {
-    render(now);
-    raf = visible && !reduced && !document.hidden ? requestAnimationFrame(loop) : 0;
+    const scrolling = now - scrolledAt < SCROLL_SETTLE_MS;
+    const gap = scrolling && cost < SMOOTH_COST_MS ? 0 : FRAME_MS;
+    if (now - paintedAt >= gap - 2) {
+      paintedAt = now;
+      const began = performance.now();
+      render(now);
+      cost += (performance.now() - began - cost) * 0.1;
+    }
+    const live = revealP >= LIVE_FROM || now < awakeUntil;
+    raf = visible && live && !reduced && !document.hidden ? requestAnimationFrame(loop) : 0;
+  }
+
+  function wake(duration: number) {
+    awakeUntil = Math.max(awakeUntil, performance.now() + duration);
+    if (raf || !visible || reduced || document.hidden) return;
+    last = 0;
+    raf = requestAnimationFrame(loop);
   }
 
   function start() {
@@ -1590,7 +1615,7 @@ export function createLemmerScene({ space, foot, canvas, inner, clock, readout }
     bridge.a = OPEN * (1 - smooth(0.4, 0.95, revealP));
     splashed = flipK > 0.5;
     if (nextShoot === Number.POSITIVE_INFINITY) nextShoot = performance.now() / 1000 + 3;
-    raf = requestAnimationFrame(loop);
+    wake(SCROLL_SETTLE_MS);
   }
 
   function stop() {
@@ -1647,6 +1672,7 @@ export function createLemmerScene({ space, foot, canvas, inner, clock, readout }
       Math.hypot(x - lastRipple.x, y - lastRipple.y) > 14
     ) {
       addRipple(x, y, 5);
+      wake(RIPPLE_MS);
       lastRipple = { x, y, t: now };
     }
   }
@@ -1675,6 +1701,7 @@ export function createLemmerScene({ space, foot, canvas, inner, clock, readout }
     else if (live) readout.textContent = describeWeather(live);
     readout.hidden = !live;
     if (reduced && visible) render(performance.now());
+    else wake(WEATHER_SETTLE_MS);
   }
 
   function onReadoutClick() {
@@ -1696,6 +1723,8 @@ export function createLemmerScene({ space, foot, canvas, inner, clock, readout }
   }
 
   function onScroll() {
+    scrolledAt = performance.now();
+    wake(SCROLL_SETTLE_MS);
     if (scrollQueued) return;
     scrollQueued = true;
     requestAnimationFrame(() => {

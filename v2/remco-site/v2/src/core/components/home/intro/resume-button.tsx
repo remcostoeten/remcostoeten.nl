@@ -2,7 +2,7 @@
 
 import { setResumeView, useResumeView } from "@/core/state/resume-view";
 import { useReducedMotion } from "@/core/hooks/use-reduced-motion";
-import { FlipLabel } from "./flip-label";
+import { RollLabel } from "./roll-label";
 
 type Props = {
   children?: React.ReactNode;
@@ -31,7 +31,7 @@ export function ResumeButton({ children }: Props) {
       type="button"
     >
       {children}
-      <FlipLabel text={open ? "Resume open" : "Resume"} />
+      <RollLabel hint={open ? "Close" : "Open CV"} text={open ? "Resume open" : "Resume"} />
     </button>
   );
 }

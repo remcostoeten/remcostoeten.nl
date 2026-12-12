@@ -23,7 +23,7 @@ export function ProjectSlices() {
         return (
           <div
             aria-label={`${name}, ${project.tagline}`}
-            className="group/slice relative min-w-0 flex-[1] cursor-pointer overflow-hidden rounded-md border border-(--color-border-subtle) bg-black outline-none transition-[flex-grow,border-color] duration-[380ms] ease-(--ease-out-quint) focus-visible:border-foreground/60 data-[open]:flex-[6.4] data-[open]:cursor-default max-sm:aspect-16/10 max-sm:flex-none"
+            className="group/slice relative min-w-0 flex-[1] cursor-pointer overflow-hidden rounded-md border border-(--color-border-subtle) bg-black outline-none transition-[flex-grow,border-color] duration-[380ms] ease-(--ease-out-quint) focus-visible:border-foreground/60 data-[open]:flex-[6.4] data-[open]:cursor-default max-sm:aspect-16/10 max-sm:flex-none motion-reduce:transition-[border-color]"
             data-open={index === 0 ? "" : undefined}
             data-slice=""
             key={project.slug}

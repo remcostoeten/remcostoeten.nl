@@ -13,9 +13,11 @@ type ToastEntry = {
   tone: ToastTone;
   message: string;
   description?: string;
+  leaving?: boolean;
 };
 
 const LIFETIME_MS = 3600;
+const EXIT_MS = 200;
 const MAX_VISIBLE = 3;
 
 let entries: readonly ToastEntry[] = [];
@@ -33,9 +35,16 @@ function push(tone: ToastTone, message: string, options?: ToastOptions) {
   return entry.id;
 }
 
-function dismiss(id: number) {
+function remove(id: number) {
   entries = entries.filter((entry) => entry.id !== id);
   emit();
+}
+
+function dismiss(id: number) {
+  if (!entries.some((entry) => entry.id === id && !entry.leaving)) return;
+  entries = entries.map((entry) => (entry.id === id ? { ...entry, leaving: true } : entry));
+  emit();
+  window.setTimeout(() => remove(id), EXIT_MS);
 }
 
 function subscribe(listener: () => void) {
@@ -84,7 +93,10 @@ function ToastItem({ entry }: ItemProps) {
   }, [entry.id]);
 
   return (
-    <li className="pointer-events-auto flex items-start gap-2.5 rounded-sm border border-(--color-border-subtle) bg-(--color-card-bg) px-3 py-2.5 text-xs text-foreground shadow-lg">
+    <li
+      className="pointer-events-auto flex items-start gap-2.5 rounded-sm border border-(--color-border-subtle) bg-(--color-card-bg) px-3 py-2.5 text-xs text-foreground shadow-lg transition-[opacity,translate] duration-300 ease-(--ease-out-quint) starting:translate-y-3 starting:opacity-0 data-leaving:pointer-events-none data-leaving:translate-y-2 data-leaving:opacity-0 data-leaving:duration-200 motion-reduce:translate-none!"
+      data-leaving={entry.leaving ? "" : undefined}
+    >
       <span
         aria-hidden="true"
         className={`mt-1 size-1.5 shrink-0 rounded-full ${toneDot[entry.tone]}`}

@@ -25,7 +25,7 @@ export function FlipLabel({ text }: Props) {
         { transform: "none", opacity: 1 },
         { transform: "rotateX(-90deg)", opacity: 0 },
       ],
-      { duration: 160, easing: "ease-in", fill: "forwards" },
+      { duration: 140, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "forwards" },
     );
     exit.onfinish = () => {
       setFlipped(true);

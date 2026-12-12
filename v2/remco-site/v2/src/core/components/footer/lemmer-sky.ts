@@ -12,6 +12,7 @@ type Light = { x: number; y: number; k: number };
 type Ripple = (x: number, y: number, amp: number) => void;
 
 const TAU = Math.PI * 2;
+const CLOUD_SCALE = 0.25;
 const PUFF_W = 256;
 const PUFF_H = 112;
 
@@ -125,6 +126,8 @@ function drawSkater(
 export function createLemmerSky() {
   const puffs = [makePuff(), makePuff(), makePuff()];
   const dot = makeFlake();
+  const cloudLayer = document.createElement("canvas");
+  const layer = cloudLayer.getContext("2d");
   const rings: Ring[] = [];
   let frame: Frame = { w: 0, h: 0, edge: 0 };
   let clouds: Cloud[] = [];
@@ -142,6 +145,8 @@ export function createLemmerSky() {
     frame = next;
     if (!rebuilt) return;
     const { w, h, edge } = next;
+    cloudLayer.width = Math.ceil(w * CLOUD_SCALE);
+    cloudLayer.height = Math.ceil(edge * CLOUD_SCALE);
     const count = Math.round(w / 52) + 6;
     clouds = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * (w + 500) - 250,
@@ -240,7 +245,10 @@ export function createLemmerSky() {
       c.fillStyle = `rgba(30,30,33,${veil.toFixed(3)})`;
       c.fillRect(0, 0, w, edge);
     }
-    if (cover < 0.01) return;
+    if (cover < 0.01 || !layer) return;
+    layer.setTransform(1, 0, 0, 1, 0, 0);
+    layer.clearRect(0, 0, cloudLayer.width, cloudLayer.height);
+    layer.setTransform(CLOUD_SCALE, 0, 0, CLOUD_SCALE, 0, 0);
     for (const cloud of clouds) {
       const span = PUFF_W * cloud.s * 1.5;
       const tall = PUFF_H * cloud.s * 0.8;
@@ -250,15 +258,16 @@ export function createLemmerSky() {
       const a = ramp(cloud.rank * 0.9, cloud.rank * 0.9 + 0.12, cover);
       if (a < 0.01) continue;
       const puff = puffs[cloud.puff];
-      c.globalAlpha = a * (0.55 + 0.45 * cloud.depth);
-      c.drawImage(puff.dark, cloud.x, cloud.y, span, tall);
+      layer.globalAlpha = a * (0.55 + 0.45 * cloud.depth);
+      layer.drawImage(puff.dark, cloud.x, cloud.y, span, tall);
       const near =
         1 - Math.hypot(cloud.x + span / 2 - light.x, cloud.y + tall * 0.55 - light.y) / 240;
       if (near < 0.02 || light.k < 0.02) continue;
-      c.globalAlpha = a * near * near * 0.6 * light.k;
-      c.drawImage(puff.light, cloud.x, cloud.y, span, tall);
+      layer.globalAlpha = a * near * near * 0.6 * light.k;
+      layer.drawImage(puff.light, cloud.x, cloud.y, span, tall);
     }
-    c.globalAlpha = 1;
+    layer.globalAlpha = 1;
+    c.drawImage(cloudLayer, 0, 0, cloudLayer.width / CLOUD_SCALE, cloudLayer.height / CLOUD_SCALE);
   }
 
   function strike(t: number): Bolt {

@@ -46,7 +46,7 @@ export function ToolsDisclosure({ lead, children }: Props) {
         </p>
       </div>
       <div
-        className="grid grid-rows-[0fr] opacity-0 transition-opacity duration-300 ease-out data-open:grid-rows-[1fr] data-open:opacity-100 motion-reduce:transition-none"
+        className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out data-open:grid-rows-[1fr] data-open:opacity-100 motion-reduce:transition-none"
         data-open={open ? "" : undefined}
         id={panelId}
         inert={!open}

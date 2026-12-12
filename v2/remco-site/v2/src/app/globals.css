@@ -108,11 +108,36 @@
   background-position: 100% 0;
   background-size: 300% 100%;
   background-clip: text;
-  animation: chroma-sweep 4.5s infinite;
+  animation: chroma-sweep 4.5s infinite paused;
+
+  &[data-live] {
+    animation-play-state: running;
+  }
 }
 
 @utility btn {
-  @apply flex cursor-pointer items-center gap-1 border border-(--color-border-subtle) bg-(--color-button-bg) text-xs font-medium outline-none transition-colors duration-200 hover:bg-(--color-button-bg-hover) focus-visible:bg-(--color-button-bg-hover);
+  @apply flex cursor-pointer items-center gap-1 border border-(--color-border-subtle) bg-(--color-button-bg) text-xs font-medium outline-none hover:bg-(--color-button-bg-hover) focus-visible:bg-(--color-button-bg-hover);
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    scale 160ms var(--ease-out-quint);
+
+  &:active {
+    scale: 0.97;
+  }
+}
+
+:root[data-theme-switch]::view-transition-old(root),
+:root[data-theme-switch]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+:root[data-theme-switch] *,
+:root[data-theme-switch] *::before,
+:root[data-theme-switch] *::after {
+  transition: none !important;
 }
 
 @utility tag {
@@ -248,63 +273,6 @@ main > .ps-sec ~ .ps-sec {
 @keyframes band-drift {
   to {
     background-position-x: var(--band-travel);
-  }
-}
-
-.ps-band::after {
-  --glint: color-mix(in oklab, var(--foreground) 55%, transparent);
-  content: "";
-  position: absolute;
-  inset: -1px 0;
-  pointer-events: none;
-  background:
-    linear-gradient(to right, transparent, var(--glint), transparent) -30% 0 / 120px 1px no-repeat,
-    linear-gradient(to right, transparent, var(--glint), transparent) 130% 100% / 120px 1px
-      no-repeat;
-  animation: band-glint 9s cubic-bezier(0.45, 0, 0.55, 1) -2s infinite;
-}
-
-.ps-band:nth-child(3n + 2 of .ps-band)::after {
-  animation-duration: 13s;
-  animation-delay: -7s;
-}
-
-.ps-band:nth-child(3n of .ps-band)::after {
-  animation-duration: 11s;
-  animation-delay: -4s;
-}
-
-.ps-band:nth-child(even of .ps-band)::after {
-  animation-direction: reverse;
-}
-
-@keyframes band-glint {
-  0% {
-    background-position:
-      -30% 0,
-      130% 100%;
-  }
-  16% {
-    background-position:
-      130% 0,
-      130% 100%;
-  }
-  16.1%,
-  55% {
-    background-position:
-      -30% 0,
-      130% 100%;
-  }
-  73% {
-    background-position:
-      -30% 0,
-      -30% 100%;
-  }
-  73.1%,
-  100% {
-    background-position:
-      -30% 0,
-      130% 100%;
   }
 }
 

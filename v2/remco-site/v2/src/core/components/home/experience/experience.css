@@ -11,12 +11,31 @@ span.job-mark {
 
 .job-logo {
   --k2: currentColor;
+  --f: 0;
+  opacity: calc(0.5 + var(--f) * 0.5);
+  border-color: color-mix(
+    in oklab,
+    var(--foreground) calc(var(--f) * 35%),
+    var(--color-border-subtle)
+  );
+  color: color-mix(in oklab, var(--foreground) calc(var(--f) * 100%), var(--muted-foreground));
+}
+
+#job-nextgen .job-logo {
+  scale: calc(1 + var(--f) * 0.1);
+  box-shadow: 0 0 18px -4px rgb(255 140 60 / calc(var(--f) * 0.35));
 }
 
 .job:is(:hover, :focus-within) .job-logo {
+  opacity: 1;
   border-color: color-mix(in oklab, var(--foreground) 35%, transparent);
   color: var(--foreground);
-  box-shadow: 0 0 18px -4px rgb(255 140 60 / 0.35);
+}
+
+.job[data-linked] .job-logo {
+  opacity: 1;
+  border-color: color-mix(in oklab, var(--foreground) 40%, transparent);
+  color: var(--foreground);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -27,22 +46,12 @@ span.job-mark {
 
 .job-logo {
   transition:
-    scale 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    border-color 300ms ease,
-    color 300ms ease,
-    background-color 300ms ease,
-    box-shadow 400ms ease;
-}
-
-.job[data-now] .job-logo {
-  scale: 1.12;
-  border-color: color-mix(in oklab, var(--foreground) 35%, transparent);
-  color: var(--foreground);
-  box-shadow: 0 0 18px -4px rgb(255 140 60 / 0.35);
-}
-
-.job[data-done] .job-logo {
-  color: color-mix(in oklab, var(--foreground) 75%, transparent);
+    opacity 180ms var(--ease-out-quint),
+    scale 180ms var(--ease-out-quint),
+    border-color 180ms ease,
+    color 180ms ease,
+    background-color 200ms ease,
+    box-shadow 180ms ease;
 }
 
 .job-fill {
@@ -60,18 +69,29 @@ span.job-mark {
   }
 }
 .rail {
+  overflow: hidden;
+}
+
+.rail::before {
+  content: "";
+  position: absolute;
+  inset: -8px 0 0;
   background-image: linear-gradient(to bottom, currentColor 50%, transparent 50%);
   background-size: 1px 8px;
+}
+
+#story[data-live] .rail::before {
   animation: rail-flow 2s linear infinite;
 }
+
 @keyframes rail-flow {
   to {
-    background-position-y: 8px;
+    transform: translateY(8px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rail {
+  #story[data-live] .rail::before {
     animation: none;
   }
 }
@@ -110,7 +130,7 @@ span.job-mark {
 }
 
 .aw:is(:hover, :focus-visible, [data-peek]) .aw-spark b {
-  animation: aw-burst 620ms cubic-bezier(0.23, 1, 0.32, 1) 120ms;
+  animation: aw-burst 620ms var(--ease-out-quint) 120ms;
 }
 
 .aw-spark b:nth-child(1) {
@@ -522,5 +542,44 @@ span.job-mark {
 
   .cv-actions {
     display: none;
+  }
+}
+
+.ng-dot {
+  --l: clamp(0, (var(--f, 0) - var(--x) * 0.05) * 3, 1);
+  fill: color-mix(in oklab, rgb(255 140 60) calc(var(--l) * 100%), currentColor);
+  scale: calc(0.88 + var(--l) * 0.12);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    fill 200ms var(--ease-out-quint),
+    scale 200ms var(--ease-out-quint);
+}
+
+.job:hover .ng-dot {
+  --l: 1;
+  transition-delay: calc(var(--x) * 40ms);
+}
+
+.job-logo[data-lit] .ng-dot {
+  animation: ng-chase 1800ms var(--ease-out-quint) calc(var(--x) * 70ms) infinite;
+}
+
+@keyframes ng-chase {
+  0%,
+  28%,
+  100% {
+    fill: rgb(255 140 60);
+    scale: 1;
+  }
+  10% {
+    fill: rgb(255 226 190);
+    scale: 1.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .job-logo[data-lit] .ng-dot {
+    animation: none;
   }
 }

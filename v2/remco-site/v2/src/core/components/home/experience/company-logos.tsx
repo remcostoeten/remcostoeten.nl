@@ -6,27 +6,40 @@ type Logo = {
   body: ReactNode;
 };
 
+const nextgenDots = [
+  [12, 6],
+  [10.25, 9],
+  [13.75, 9],
+  [8.5, 12],
+  [12, 12],
+  [15.5, 12],
+  [3, 15],
+  [6, 15],
+  [9, 15],
+  [12, 15],
+  [15, 15],
+  [18, 15],
+  [21, 15],
+  [6, 18],
+  [18, 18],
+] as const;
+
 export const companyLogos: Record<JobKey, Logo> = {
   nextgen: {
     viewBox: "0 0 24 24",
     body: (
       <>
         <g fill="currentColor">
-          <circle cx="12" cy="6" r="1.15" />
-          <circle cx="10.25" cy="9" r="1.15" />
-          <circle cx="13.75" cy="9" r="1.15" />
-          <circle cx="8.5" cy="12" r="1.15" />
-          <circle cx="12" cy="12" r="1.15" />
-          <circle cx="15.5" cy="12" r="1.15" />
-          <circle cx="3" cy="15" r="1.15" />
-          <circle cx="6" cy="15" r="1.15" />
-          <circle cx="9" cy="15" r="1.15" />
-          <circle cx="12" cy="15" r="1.15" />
-          <circle cx="15" cy="15" r="1.15" />
-          <circle cx="18" cy="15" r="1.15" />
-          <circle cx="21" cy="15" r="1.15" />
-          <circle cx="6" cy="18" r="1.15" />
-          <circle cx="18" cy="18" r="1.15" />
+          {nextgenDots.map(([cx, cy]) => (
+            <circle
+              className="ng-dot"
+              cx={cx}
+              cy={cy}
+              key={`${cx}-${cy}`}
+              r="1.15"
+              style={{ "--x": (cx - 3) / 3 } as React.CSSProperties}
+            />
+          ))}
         </g>
       </>
     ),

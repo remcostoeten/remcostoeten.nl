@@ -17,6 +17,7 @@ export function ExperienceViews({ story, cv }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const height = useRef(0);
   const previous = useRef(view);
+  const resize = useRef<Animation>(null);
 
   useEffect(() => {
     const root = ref.current;
@@ -34,7 +35,9 @@ export function ExperienceViews({ story, cv }: Props) {
     previous.current = view;
     if (still) return;
     const next = root.querySelector<HTMLElement>(`[data-view="${view}"]`);
-    root.animate([{ height: `${height.current}px` }, { height: `${root.offsetHeight}px` }], {
+    const from = height.current;
+    resize.current?.cancel();
+    resize.current = root.animate([{ height: `${from}px` }, { height: `${root.offsetHeight}px` }], {
       duration: 480,
       easing: ease,
     });

@@ -17,13 +17,14 @@ type Painted = {
   node: HTMLElement;
   fill: HTMLElement | null;
   mark: HTMLElement | SVGElement | null;
+  logo: HTMLElement | null;
 };
 
 const RolesContext = createContext<Roles>({ open: -1, toggle: () => {} });
 
 const markPop: Keyframe[] = [
-  { scale: 0.6, rotate: "-12deg", opacity: 0.4 },
-  { scale: 1, rotate: "0deg", opacity: 1 },
+  { scale: 0.82, rotate: "-8deg", opacity: 0.5, filter: "blur(1px)" },
+  { scale: 1, rotate: "0deg", opacity: 1, filter: "blur(0)" },
 ];
 
 /**
@@ -33,6 +34,13 @@ const markPop: Keyframe[] = [
  */
 export function useRoles() {
   return useContext(RolesContext);
+}
+
+function focusOf(box: DOMRect, line: number) {
+  const reach = innerHeight * 0.45;
+  const distance = Math.max(0, box.top - line, line - box.bottom);
+  const t = Math.min(1, distance / reach);
+  return 1 - t * t * (3 - 2 * t);
 }
 
 function railMask(offset: number) {
@@ -57,6 +65,7 @@ export function TimelineTrack({ initialOpen, children }: Props) {
         node,
         fill: node.querySelector<HTMLElement>(".job-fill"),
         mark: node.querySelector<SVGElement>(".job-mark"),
+        logo: node.querySelector<HTMLElement>(".job-logo"),
       }),
     );
     const glows = Array.from(list.querySelectorAll<HTMLElement>("[data-rail-glow]"));
@@ -76,11 +85,14 @@ export function TimelineTrack({ initialOpen, children }: Props) {
         if (box.height === 0) return;
         const progress = Math.min(1, Math.max(0, (line - box.top) / box.height));
         job.fill?.style.setProperty("--p", progress.toFixed(3));
+        const focus = focusOf(box, line);
+        job.logo?.style.setProperty("--f", focus.toFixed(3));
+        job.logo?.toggleAttribute("data-lit", focus > 0.85);
         const now = progress > 0 && progress < 1;
         if (now && !job.node.hasAttribute("data-now") && !still)
           job.mark?.animate(markPop, {
-            duration: 560,
-            easing: "cubic-bezier(0.34, 1.56, 0.64, 1)",
+            duration: 520,
+            easing: "cubic-bezier(0.34, 1.3, 0.64, 1)",
           });
         job.node.toggleAttribute("data-now", now);
         job.node.toggleAttribute("data-done", progress >= 1);
@@ -108,9 +120,14 @@ export function TimelineTrack({ initialOpen, children }: Props) {
       rootMargin: "50% 0px",
     });
     observer.observe(list);
+    const live = new IntersectionObserver(([entry]) =>
+      list.toggleAttribute("data-live", entry.isIntersecting),
+    );
+    live.observe(list);
 
     return () => {
       observer.disconnect();
+      live.disconnect();
       listen(false);
       cancelAnimationFrame(frame);
     };

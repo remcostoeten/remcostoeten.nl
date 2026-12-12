@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { FlipLabel } from "./flip-label";
+import { RollLabel } from "./roll-label";
 import { MailGlyph } from "./intro-icons";
 
 type Props = {
@@ -38,7 +38,7 @@ export function CopyEmailButton({ user, domain }: Props) {
       type="button"
     >
       <MailGlyph />
-      <FlipLabel text={labels[state]} />
+      <RollLabel hint="Say hello" text={labels[state]} />
     </button>
   );
 }
