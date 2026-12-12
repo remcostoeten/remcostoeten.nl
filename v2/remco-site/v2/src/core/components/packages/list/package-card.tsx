@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { EmptyStateStage } from "@/core/components/home/resources/empty-state-stage";
 import { IconStage } from "@/core/components/home/resources/icon-stage";
 import { HighlightedLine } from "../code/highlight";
-import type { DeveloperPackage } from "../data";
+import { packagePath, type DeveloperPackage } from "../data";
 import { LazyDemo } from "../lazy-demo";
 import { InstallLine, PackageLinks } from "../package-parts";
 
@@ -52,9 +52,9 @@ function CardStage({ pkg }: { pkg: DeveloperPackage }): ReactNode {
     return (
       <div className="pk-stage">
         <Image
-          alt="The 14 isometric GPUI empty state illustrations"
+          alt="The 41 GPUI empty state illustrations"
           className="size-full object-cover"
-          height={707}
+          height={706}
           sizes="(max-width: 760px) 100vw, 344px"
           src="/gpui-empty-states/gpui-empty-states-illustrations.webp"
           width={1100}
@@ -74,7 +74,7 @@ export function PackageCard({ pkg, version, downloads }: Props) {
           <h3 className="pk-title">
             <Link
               className="outline-none transition-colors hover:text-foreground focus-visible:underline"
-              href={`/packages/${pkg.slug}`}
+              href={packagePath(pkg)}
               prefetch
             >
               {pkg.name}
@@ -89,7 +89,7 @@ export function PackageCard({ pkg, version, downloads }: Props) {
             <div className="flex flex-wrap gap-2 text-xs">
               <Link
                 className="btn gap-1.5 rounded-sm px-2 py-1 text-foreground active:scale-[0.97]"
-                href={`/packages/${pkg.slug}`}
+                href={packagePath(pkg)}
                 prefetch
               >
                 Details

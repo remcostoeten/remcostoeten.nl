@@ -30,7 +30,7 @@ export function WasmDemo() {
         width={1575}
         height={1075}
         sizes="(max-width: 672px) 100vw, 624px"
-        alt="The gpui-empty-states editor: a contact sheet of 14 illustrations, a GPUI empty state with its Rust code, and an inspector with layout, entrance, loop, speed, parts and palette"
+        alt="The gpui-empty-states editor: a contact sheet of the illustrations, a GPUI empty state with its Rust code, and an inspector with layout, entrance, loop, speed, parts and palette"
         className="h-auto w-full opacity-50 transition-opacity duration-200 ease-out group-hover:opacity-70 group-focus-visible:opacity-70"
       />
       <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 p-4 text-center">
@@ -38,7 +38,7 @@ export function WasmDemo() {
           Open the GPUI editor in your browser
         </span>
         <span className="font-mono text-[11px] text-foreground">
-          2.7 MB of WebAssembly, drawn with WebGPU or WebGL2
+          2.9 MB of WebAssembly, drawn with WebGPU or WebGL2
         </span>
       </span>
     </button>

@@ -18,18 +18,10 @@ const demos = {
       default: module.AuthDrawerPreview,
     })),
   ),
-  "empty-states": lazy(() =>
-    import("./showcases/empty-states/showcase").then((module) => ({
-      default: module.EmptyStatesShowcase,
-    })),
-  ),
   "animated-icons": lazy(() =>
     import("./showcases/animated-icons/showcase").then((module) => ({
       default: module.AnimatedIconsShowcase,
     })),
-  ),
-  gpui: lazy(() =>
-    import("./showcases/gpui/showcase").then((module) => ({ default: module.GpuiShowcase })),
   ),
 };
 

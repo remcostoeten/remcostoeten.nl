@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PackageCode } from "@/core/components/packages/code/highlight";
 import {
-  developerPackages,
   getDeveloperPackage,
   getNpmPackage,
+  npmPackages,
   type DeveloperPackage,
 } from "@/core/components/packages/data";
 import { LazyDemo, type DemoName } from "@/core/components/packages/lazy-demo";
@@ -25,8 +25,6 @@ type Props = {
   params: Promise<{ slug: string }>;
 };
 
-const ownRoutes = new Set(["empty-states", "animated-icons", "gpui-empty-states"]);
-
 const demos: Partial<Record<string, { name: DemoName; lead: string }>> = {
   "auth-drawer": {
     name: "auth-drawer",
@@ -39,14 +37,12 @@ const demos: Partial<Record<string, { name: DemoName; lead: string }>> = {
 };
 
 export function generateStaticParams() {
-  return developerPackages
-    .filter((pkg) => !ownRoutes.has(pkg.slug))
-    .map((pkg) => ({ slug: pkg.slug }));
+  return npmPackages.map((pkg) => ({ slug: pkg.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pkg = getDeveloperPackage((await params).slug);
-  return pkg ? packageMetadata(pkg) : notFoundMetadata("Package not found");
+  return pkg?.npmUrl ? packageMetadata(pkg) : notFoundMetadata("Package not found");
 }
 
 function DemoSection({ pkg }: { pkg: DeveloperPackage }) {
@@ -73,9 +69,9 @@ function DemoSection({ pkg }: { pkg: DeveloperPackage }) {
 
 export default async function PackagePage({ params }: Props) {
   const pkg = getDeveloperPackage((await params).slug);
-  if (!pkg || ownRoutes.has(pkg.slug)) notFound();
+  if (!pkg?.npmUrl) notFound();
 
-  const npm = pkg.npmUrl ? await getNpmPackage(pkg.packageName) : null;
+  const npm = await getNpmPackage(pkg.packageName);
 
   return (
     <>

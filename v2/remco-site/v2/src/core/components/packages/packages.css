@@ -170,6 +170,52 @@
   color: var(--foreground);
 }
 
+.pk-scroll {
+  --thumb: color-mix(in oklab, var(--foreground) 16%, transparent);
+  --thumb-hover: color-mix(in oklab, var(--foreground) 34%, transparent);
+}
+
+.pk-scroll::-webkit-scrollbar {
+  height: 14px;
+}
+
+.pk-scroll::-webkit-scrollbar-button {
+  display: none;
+}
+
+.pk-scroll::-webkit-scrollbar-track {
+  margin-inline: 19px;
+  background: transparent;
+}
+
+.pk-scroll::-webkit-scrollbar-thumb {
+  border: 5px solid transparent;
+  border-radius: 7px;
+  background: var(--thumb) padding-box;
+}
+
+.pk-scroll::-webkit-scrollbar-thumb:hover,
+.pk-scroll::-webkit-scrollbar-thumb:active {
+  background-color: var(--thumb-hover);
+}
+
+@keyframes pk-sweep {
+  from {
+    transform: translateY(-100%);
+  }
+
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .pk-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: var(--thumb) transparent;
+  }
+}
+
 .pk-shiki pre {
   width: max-content;
   min-width: 100%;

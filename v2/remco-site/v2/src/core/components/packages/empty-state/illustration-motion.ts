@@ -8,8 +8,7 @@ export const easeInOut = "cubic-bezier(0.77, 0, 0.175, 1)";
 /**
  * @name useIllustrationMotion
  * @description Runs a looping motion on an illustration while it, or the EmptyState around it,
- * has a loop. Stops and returns the drawing to rest when the loop is turned off or the visitor
- * prefers reduced motion.
+ * has a loop. Stops and returns the drawing to rest when the loop is turned off.
  *
  * @example
  * const ref = useIllustrationMotion(animateEnvelope);
@@ -20,7 +19,6 @@ export function useIllustrationMotion(motion: IllustrationMotion) {
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let stop: (() => void) | null = null;
 
     function start(target: HTMLElement) {
@@ -32,7 +30,7 @@ export function useIllustrationMotion(motion: IllustrationMotion) {
     }
 
     function sync() {
-      const active = !reduced.matches && node?.closest("[data-loop]");
+      const active = node?.closest("[data-loop]");
       if (active && node) stop ??= start(node);
       else {
         stop?.();
@@ -43,12 +41,10 @@ export function useIllustrationMotion(motion: IllustrationMotion) {
     const observer = new MutationObserver(sync);
     for (const host of [node, node.closest("section")])
       if (host) observer.observe(host, { attributeFilter: ["data-loop"] });
-    reduced.addEventListener("change", sync);
     sync();
 
     return () => {
       observer.disconnect();
-      reduced.removeEventListener("change", sync);
       stop?.();
     };
   }, [motion]);

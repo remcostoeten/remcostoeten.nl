@@ -12,7 +12,7 @@ type Props = {
   count: string;
   description: string;
   registry: string;
-  href: "/packages/empty-states" | "/packages/animated-icons";
+  href: "/components/empty-states" | "/components/animated-icons";
 };
 
 const registryBase = "https://www.remcostoeten.nl/r/";
@@ -54,7 +54,7 @@ export function Resources() {
         <h2>UI resources</h2>
         <span className="ps-meta">
           <IntentLink
-            href="/packages"
+            href="/components"
             className="transition-colors outline-none hover:text-foreground focus-visible:text-foreground"
           >
             View all
@@ -74,7 +74,7 @@ export function Resources() {
             count="26 states"
             description="Empty states with copy, actions and motion."
             registry="empty-state"
-            href="/packages/empty-states"
+            href="/components/empty-states"
           />
           <ResourceCard
             stage={<IconStage />}
@@ -82,7 +82,7 @@ export function Resources() {
             count="45 icons"
             description="Stroke icons whose parts move on hover."
             registry="animated-icons"
-            href="/packages/animated-icons"
+            href="/components/animated-icons"
           />
         </div>
       </div>

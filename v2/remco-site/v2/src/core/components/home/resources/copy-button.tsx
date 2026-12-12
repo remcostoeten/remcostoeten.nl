@@ -50,14 +50,11 @@ export function CopyButton({ command, label }: Props) {
           strokeLinejoin="round"
           aria-hidden="true"
         >
-          {status === "done" ? (
-            <path d="m5 12.5 4.5 4.5L19 7.5" />
-          ) : (
-            <>
-              <rect x="8" y="8" width="13" height="13" rx="2" />
-              <path d="M4 16V5a2 2 0 0 1 2-2h11" />
-            </>
-          )}
+          <g className="rs-copy-idle">
+            <rect x="8" y="8" width="13" height="13" rx="2" />
+            <path d="M4 16V5a2 2 0 0 1 2-2h11" />
+          </g>
+          <path className="rs-copy-check" d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" />
         </svg>
       </button>
       <span className="sr-only" aria-live="polite">

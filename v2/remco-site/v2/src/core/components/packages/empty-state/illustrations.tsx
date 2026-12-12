@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type ComponentPropsWithoutRef, type ReactNode } from "react";
+import { type ComponentPropsWithoutRef, type ReactNode } from "react";
 
 export type IllustrationLoop = "float" | "spread" | "pulse";
 
@@ -10,17 +10,17 @@ export type IllustrationProps = ComponentPropsWithoutRef<"div"> & {
 
 const frame = "h-30 w-50 text-current [&>svg]:size-full [&>svg]:overflow-visible";
 const wave =
-  "origin-bottom [transform-box:fill-box] motion-safe:in-data-loop:animate-[esi-bar_3.2s_cubic-bezier(0.77,0,0.175,1)_calc(var(--esi-n)*250ms)_infinite]";
-const lift = "motion-safe:in-data-loop:animate-[esi-lift_3s_cubic-bezier(0.77,0,0.175,1)_infinite]";
-const march = "motion-safe:in-data-loop:animate-[esi-march_1.6s_linear_infinite]";
+  "origin-bottom [transform-box:fill-box] in-data-loop:animate-[esi-bar_3.2s_cubic-bezier(0.77,0,0.175,1)_calc(var(--esi-n)*250ms)_infinite]";
+const lift = "in-data-loop:animate-[esi-lift_3s_cubic-bezier(0.77,0,0.175,1)_infinite]";
+const march = "in-data-loop:animate-[esi-march_1.6s_linear_infinite]";
 const keyframes =
-  "@keyframes esi-scan{0%,15%{translate:0 0}25%,40%{translate:14px 7px}50%,65%{translate:0 14px}75%,90%{translate:-14px 7px}}@keyframes esi-bar{50%{scale:1 0.72}}@keyframes esi-march{to{stroke-dashoffset:-8}}@keyframes esi-lift{50%{translate:0 -3px}}@keyframes esi-stack-float{50%{translate:0 calc(var(--esi-k,1)*-2.5px)}}@keyframes esi-stack-spread{50%{translate:calc((var(--esi-n) - 1)*var(--esi-k,1)*3px) calc((var(--esi-n) - 1)*var(--esi-k,1)*1.33px)}}@keyframes esi-stack-pulse{50%{opacity:1}}@keyframes esi-record-spread{50%{translate:0 calc((var(--esi-n) - 1)*3px)}}@keyframes esi-record-pulse{50%{opacity:0.4}}@keyframes esi-cube-spread{50%{translate:calc((var(--esi-n) - 1)*4px) calc((var(--esi-n) - 1)*-2.3px)}}@keyframes esi-cube-pulse{50%{opacity:0.35}}@keyframes esi-dot{50%{opacity:0.32}}@keyframes esi-insert{50%{translate:6px -3px}}@keyframes esi-swing{25%{rotate:5deg}75%{rotate:-5deg}}@keyframes esi-fade{50%{opacity:0.3}}@keyframes esi-travel{0%{translate:0 -20px;opacity:0}10%,90%{opacity:1}100%{translate:0 60px;opacity:0}}@keyframes esi-ring{0%,60%,100%{rotate:0deg}68%{rotate:8deg}76%{rotate:-6deg}84%{rotate:4deg}92%{rotate:-2deg}}@keyframes esi-type{30%{translate:0 -2.5px}60%{translate:0 0}}@keyframes esi-signal{30%,55%{stroke-opacity:0.75;stroke-dasharray:2 0}}";
+  "@keyframes esi-scan{0%,15%{translate:0 0}25%,40%{translate:14px 7px}50%,65%{translate:0 14px}75%,90%{translate:-14px 7px}}@keyframes esi-bar{50%{scale:1 0.72}}@keyframes esi-march{to{stroke-dashoffset:-8}}@keyframes esi-lift{50%{translate:0 -3px}}@keyframes esi-stack-float{50%{translate:0 calc(var(--esi-k,1)*-2.5px)}}@keyframes esi-stack-spread{50%{translate:calc((var(--esi-n) - 1)*var(--esi-k,1)*3px) calc((var(--esi-n) - 1)*var(--esi-k,1)*1.33px)}}@keyframes esi-stack-pulse{50%{opacity:1}}@keyframes esi-record-spread{50%{translate:0 calc((var(--esi-n) - 1)*3px)}}@keyframes esi-record-pulse{50%{opacity:0.4}}@keyframes esi-cube-spread{50%{translate:calc((var(--esi-n) - 1)*4px) calc((var(--esi-n) - 1)*-2.3px)}}@keyframes esi-cube-pulse{50%{opacity:0.35}}@keyframes esi-dot{50%{opacity:0.32}}@keyframes esi-insert{50%{translate:6px -3px}}@keyframes esi-swing{25%{rotate:5deg}75%{rotate:-5deg}}@keyframes esi-fade{50%{opacity:0.3}}@keyframes esi-write{0%{stroke-dashoffset:1;opacity:0;animation-timing-function:step-end}4%{stroke-dashoffset:1;opacity:1;animation-timing-function:steps(9,start)}26%,86%{stroke-dashoffset:0;opacity:1}92%,to{stroke-dashoffset:0;opacity:0}}@keyframes esi-write-next{0%{stroke-dashoffset:1;opacity:0;animation-timing-function:step-end}30%{stroke-dashoffset:1;opacity:1;animation-timing-function:steps(5,start)}42%,86%{stroke-dashoffset:0;opacity:1}92%,to{stroke-dashoffset:0;opacity:0}}@keyframes esi-send{48%{translate:0 0}51%{translate:0 -2.5px}57%{translate:0 0}}@keyframes esi-feed{0%{translate:0 0;opacity:0}15%,85%{opacity:1}100%{translate:-38px 19px;opacity:0}}@keyframes esi-ping{0%{translate:0 0;opacity:0}20%,80%{opacity:1}100%{translate:10px 5px;opacity:0}}@keyframes esi-reply{0%,55%{opacity:0;translate:0 0}59%{opacity:1;translate:0 0}63%{translate:0 -2.5px}67%{translate:0 0}75%{translate:0 -2.5px}79%{translate:0 0}86%{opacity:1}92%,to{opacity:0}}@keyframes esi-answer{55%,92%{stroke-opacity:0.4;stroke-dasharray:2 2}60%,86%{stroke-opacity:0.65;stroke-dasharray:2 0}}";
 const variantLoop =
-  "motion-safe:[animation:var(--esi-loop,none)_3.6s_cubic-bezier(0.77,0,0.175,1)_calc(var(--esi-step,0ms)*var(--esi-n))_infinite]";
+  "[animation:var(--esi-loop,none)_3.6s_cubic-bezier(0.77,0,0.175,1)_calc(var(--esi-step,0ms)*var(--esi-n))_infinite]";
 const stackLoop = `in-data-[loop=float]:[--esi-loop:esi-stack-float] in-data-[loop=float]:[--esi-step:180ms] in-data-[loop=spread]:[--esi-loop:esi-stack-spread] in-data-[loop=pulse]:[--esi-loop:esi-stack-pulse] in-data-[loop=pulse]:[--esi-step:450ms] ${variantLoop}`;
 const recordLoop = `in-data-[loop=float]:[--esi-loop:esi-lift] in-data-[loop=float]:[--esi-step:200ms] in-data-[loop=spread]:[--esi-loop:esi-record-spread] ${variantLoop}`;
 const recordLine =
-  "fill-[color-mix(in_srgb,var(--es-border)_65%,var(--es-surface))] motion-safe:in-data-[loop=pulse]:animate-[esi-record-pulse_2.4s_cubic-bezier(0.77,0,0.175,1)_calc(var(--esi-n)*300ms)_infinite]";
+  "fill-current [fill-opacity:0.2] in-data-[loop=pulse]:animate-[esi-record-pulse_2.4s_cubic-bezier(0.77,0,0.175,1)_calc(var(--esi-n)*300ms)_infinite]";
 const cubeVariants =
   "in-data-[loop=float]:[--esi-loop:esi-lift] in-data-[loop=float]:[--esi-step:200ms] in-data-[loop=spread]:[--esi-loop:esi-cube-spread] in-data-[loop=pulse]:[--esi-loop:esi-cube-pulse] in-data-[loop=pulse]:[--esi-step:450ms]";
 const orders = ["[--esi-n:0]", "[--esi-n:1]", "[--esi-n:2]"];
@@ -30,52 +30,67 @@ const layerFace =
   "M42.2545 2.0456C43.2707 2.5643 43.9155 3.7979 43.9155 5.543V43.6337C43.9155 46.7665 41.827 50.3616 39.2549 51.6722L7.9554 67.6235C6.813 68.2052 5.7687 68.2331 4.9628 67.8196C3.9465 67.301 3.3018 66.0673 3.3018 64.3222V26.2318C3.3018 23.0991 5.3903 19.5036 7.9624 18.193L39.2619 2.2421C40.4043 1.6604 41.4486 1.6321 42.2545 2.0456Z";
 const layers = [
   { x: 0, y: 0, opacity: 0.4, strokeOpacity: 0.2, order: "[--esi-n:0]" },
-  {
-    x: 13.65,
-    y: 6.04,
-    opacity: 0.6,
-    strokeOpacity: 0.2,
-    order: "[--esi-n:1]",
-  },
-  {
-    x: 27.32,
-    y: 12.08,
-    opacity: 0.8,
-    strokeOpacity: 0.3,
-    order: "[--esi-n:2]",
-  },
+  { x: 13.65, y: 6.04, opacity: 0.6, strokeOpacity: 0.2, order: "[--esi-n:1]" },
+  { x: 27.32, y: 12.08, opacity: 0.8, strokeOpacity: 0.3, order: "[--esi-n:2]" },
 ];
 
-const gridLines = [
-  { x1: 40, y1: 0, x2: 40, y2: 140 },
-  { x1: 110, y1: 0, x2: 110, y2: 140 },
-  { x1: 180, y1: 0, x2: 180, y2: 140 },
-  { x1: 0, y1: 25, x2: 220, y2: 25 },
-  { x1: 0, y1: 70, x2: 220, y2: 70 },
-  { x1: 0, y1: 115, x2: 220, y2: 115 },
-];
-const cubes = [
-  { x: 89, y: 82, outline: 0.28, edges: 0.18 },
-  { x: 110, y: 70, outline: 0.38, edges: 0.25 },
-  { x: 131, y: 58, outline: 0.5, edges: 0.35 },
-];
-const dots = [
-  { cx: 40, cy: 70, opacity: 0.1 },
-  { cx: 180, cy: 70, opacity: 0.1 },
-  { cx: 110, cy: 25, opacity: 0.07 },
-];
+const shadeTop = "fill-[color-mix(in_srgb,currentColor_9%,var(--es-surface,transparent))]";
+const shadeLeft = "fill-[color-mix(in_srgb,currentColor_5%,var(--es-surface,transparent))]";
+const shadeRight = "fill-[color-mix(in_srgb,currentColor_2%,var(--es-surface,transparent))]";
 
-function hexagon(x: number, y: number) {
-  return [
-    [x, y - 24],
-    [x + 21, y - 12],
-    [x + 21, y + 12],
-    [x, y + 24],
-    [x - 21, y + 12],
-    [x - 21, y - 12],
-  ]
-    .map((point) => point.join(","))
-    .join(" ");
+function iso(x: number, y: number, z: number) {
+  return `${80 + x - y},${48 + (x + y) / 2 - z}`;
+}
+
+function isoRect(x: number, y: number, z: number, w: number, d: number) {
+  return `${iso(x, y, z)} ${iso(x + w, y, z)} ${iso(x + w, y + d, z)} ${iso(x, y + d, z)}`;
+}
+
+function isoLine(x1: number, y1: number, x2: number, y2: number, z: number) {
+  return `M${iso(x1, y1, z)}L${iso(x2, y2, z)}`;
+}
+
+type IsoBoxProps = {
+  x: number;
+  y: number;
+  z?: number;
+  w: number;
+  d: number;
+  h: number;
+  ghost?: boolean;
+  className?: string;
+  children?: ReactNode;
+};
+
+function IsoBox({ x, y, z = 0, w, d, h, ghost = false, className = "", children }: IsoBoxProps) {
+  const top = isoRect(x, y, z + h, w, d);
+
+  if (ghost) {
+    return (
+      <g className={className} strokeOpacity="0.4" strokeWidth="0.6" strokeDasharray="2 2">
+        <polygon points={top} />
+        <path
+          d={`M${iso(x, y + d, z + h)}L${iso(x, y + d, z)}L${iso(x + w, y + d, z)}L${iso(x + w, y, z)}L${iso(x + w, y, z + h)}M${iso(x + w, y + d, z + h)}L${iso(x + w, y + d, z)}`}
+        />
+        {children}
+      </g>
+    );
+  }
+
+  return (
+    <g className={className} strokeOpacity="0.5" strokeWidth="0.75">
+      <polygon
+        className={shadeLeft}
+        points={`${iso(x, y + d, z + h)} ${iso(x + w, y + d, z + h)} ${iso(x + w, y + d, z)} ${iso(x, y + d, z)}`}
+      />
+      <polygon
+        className={shadeRight}
+        points={`${iso(x + w, y, z + h)} ${iso(x + w, y + d, z + h)} ${iso(x + w, y + d, z)} ${iso(x + w, y, z)}`}
+      />
+      <polygon className={shadeTop} points={top} />
+      {children}
+    </g>
+  );
 }
 
 const tileLines = [0, 1, 2, 3].flatMap((n) => [
@@ -83,24 +98,15 @@ const tileLines = [0, 1, 2, 3].flatMap((n) => [
   { x1: 80 - 14 * n, y1: 27 + 7 * n, x2: 122 - 14 * n, y2: 48 + 7 * n },
 ]);
 const columns = [
-  { x: 52, y: 45, height: 16, order: "[--esi-n:0]" },
-  { x: 78, y: 58, height: 34, order: "[--esi-n:1]" },
-  { x: 104, y: 71, height: 24, order: "[--esi-n:2]" },
+  { x: -30, height: 12, ghost: false },
+  { x: -8, height: 28, ghost: true },
+  { x: 14, height: 18, ghost: false },
 ];
 const dropGuides = [
   { x: 52, y1: 32, y2: 64 },
   { x: 108, y1: 36, y2: 68 },
   { x: 84, y1: 48, y2: 80 },
 ];
-
-function columnOutline(x: number, y: number, height: number) {
-  const top = y - height;
-  return `M${x - 10} ${y}V${top}L${x} ${top - 5}L${x + 10} ${top}V${y}M${x - 10} ${top}L${x} ${top + 5}L${x + 10} ${top}M${x} ${top + 5}V${y + 5}`;
-}
-
-function columnBase(x: number, y: number) {
-  return `${x},${y - 5} ${x + 10},${y} ${x},${y + 5} ${x - 10},${y}`;
-}
 
 export function FolderIcon(props: ComponentPropsWithoutRef<"svg">) {
   return (
@@ -159,83 +165,63 @@ export function BuildingIcon(props: ComponentPropsWithoutRef<"svg">) {
   );
 }
 
-export function RecordIllustration({ loop = false, className = "", ...props }: IllustrationProps) {
-  const fadeId = useId();
+const sheets = [
+  { z: -14, order: "[--esi-n:0]" },
+  { z: -7, order: "[--esi-n:1]" },
+  { z: 0, order: "[--esi-n:2]" },
+];
 
+export function RecordIllustration({ loop = false, className = "", ...props }: IllustrationProps) {
   return (
     <div
       {...props}
-      className={`h-24 w-52 ${className}`}
+      className={`h-24 w-52 text-current ${className}`}
       data-loop={loop === true ? "float" : loop || undefined}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 208 96" fill="none" className="block size-full overflow-visible">
+      <svg
+        viewBox="0 0 208 96"
+        fill="none"
+        stroke="currentColor"
+        strokeLinejoin="round"
+        className="block size-full overflow-visible"
+      >
         <style>{keyframes}</style>
-        <defs>
-          <linearGradient id={fadeId} x1="0" y1="0" x2="0" y2="1">
-            <stop className="[stop-color:var(--es-background)]" offset="0" stopOpacity="0" />
-            <stop className="[stop-color:var(--es-background)]" offset="1" />
-          </linearGradient>
-        </defs>
-        <g className={`[--esi-n:0] ${recordLoop}`}>
-          <rect
-            className="fill-[color-mix(in_srgb,var(--es-border)_20%,var(--es-surface))] stroke-(color:--es-border)"
-            x="24.5"
-            y="0.5"
-            width="159"
-            height="31"
-            rx="6.5"
-          />
+        <g transform="translate(24 0)">
+          {sheets.map((sheet) => (
+            <g key={sheet.z} className={`${sheet.order} ${recordLoop}`}>
+              <IsoBox x={-38} y={-20} z={sheet.z} w={76} d={40} h={3} />
+            </g>
+          ))}
+          <g className={`[--esi-n:2] ${recordLoop}`} stroke="none">
+            <polygon
+              className={`[--esi-n:0] ${recordLine}`}
+              points={isoRect(-32, -12, 3, 12, 12)}
+            />
+            <polygon className={`[--esi-n:1] ${recordLine}`} points={isoRect(-14, -9, 3, 44, 4)} />
+            <polygon
+              className={`opacity-65 [--esi-n:2] ${recordLine}`}
+              points={isoRect(-14, -1, 3, 28, 4)}
+            />
+            <path
+              d={isoLine(-32, 6, 32, 6, 3)}
+              stroke="currentColor"
+              strokeOpacity="0.12"
+              strokeWidth="0.5"
+              strokeDasharray="2 2"
+            />
+          </g>
         </g>
-        <g className={`[--esi-n:1] ${recordLoop}`}>
-          <rect
-            className="fill-[color-mix(in_srgb,var(--es-border)_12%,var(--es-surface))] stroke-(color:--es-border)"
-            x="12.5"
-            y="12.5"
-            width="183"
-            height="31"
-            rx="6.5"
-          />
-        </g>
-        <g className={`[--esi-n:2] ${recordLoop}`}>
-          <rect
-            className="fill-(--es-surface) stroke-(color:--es-border) [filter:drop-shadow(0_2px_3px_rgb(0_0_0/0.025))]"
-            x="0.5"
-            y="24.5"
-            width="207"
-            height="63"
-            rx="6.5"
-          />
-          <rect
-            className={`[--esi-n:0] ${recordLine}`}
-            x="17"
-            y="40"
-            width="32"
-            height="32"
-            rx="4"
-          />
-          <rect
-            className={`[--esi-n:1] ${recordLine}`}
-            x="61"
-            y="45"
-            width="97.5"
-            height="9"
-            rx="3"
-          />
-          <rect
-            className={`opacity-65 [--esi-n:2] ${recordLine}`}
-            x="61"
-            y="60"
-            width="65"
-            height="7"
-            rx="3"
-          />
-        </g>
-        <rect y="72" width="208" height="24" fill={`url(#${fadeId})`} />
       </svg>
     </div>
   );
 }
+
+const projectCubes = [
+  { x: -27, y: -27, order: "[--esi-n:0]" },
+  { x: 0, y: -27, order: "[--esi-n:1]" },
+  { x: -27, y: 0, order: "[--esi-n:2]" },
+];
 
 export function ProjectIllustration({ loop = false, className = "", ...props }: IllustrationProps) {
   return (
@@ -245,45 +231,42 @@ export function ProjectIllustration({ loop = false, className = "", ...props }: 
       data-loop={loop === true ? "float" : loop || undefined}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 220 140" fill="none" stroke="currentColor" className="block size-full">
+      <svg
+        viewBox="0 0 220 140"
+        fill="none"
+        stroke="currentColor"
+        strokeLinejoin="round"
+        className="block size-full overflow-visible"
+      >
         <style>{keyframes}</style>
-        {gridLines.map((line) => (
-          <line key={`${line.x1}-${line.y1}`} {...line} strokeOpacity="0.05" strokeWidth="0.5" />
-        ))}
-        {cubes.map((cube, index) => (
-          <g key={cube.x} className={`${orders[index]} ${cubeVariants} ${variantLoop}`}>
-            <polygon
-              points={hexagon(cube.x, cube.y)}
-              strokeOpacity={cube.outline}
-              strokeWidth="0.75"
-              strokeLinejoin="round"
-            />
-            <path
-              d={`M${cube.x} ${cube.y}l-21 -12M${cube.x} ${cube.y}l21 -12M${cube.x} ${cube.y}v24`}
-              strokeOpacity={cube.edges}
-              strokeWidth="0.5"
-            />
-          </g>
-        ))}
-        <path
-          className={`[--esi-n:3] in-data-loop:[--esi-march:esi-march] ${cubeVariants} motion-safe:[animation:var(--esi-loop,none)_3.6s_cubic-bezier(0.77,0,0.175,1)_calc(var(--esi-step,0ms)*var(--esi-n))_infinite,var(--esi-march,none)_3.2s_linear_infinite]`}
-          d="M148 22 L155 26 L148 30 L141 26 Z"
-          strokeOpacity="0.18"
-          strokeWidth="0.5"
-          strokeDasharray="2 2"
-        />
-        {dots.map((dot, index) => (
-          <circle
-            className={`${orders[index]} motion-safe:in-data-loop:animate-[esi-dot_2.7s_cubic-bezier(0.77,0,0.175,1)_calc(var(--esi-n)*900ms)_infinite]`}
-            key={`${dot.cx}-${dot.cy}`}
-            cx={dot.cx}
-            cy={dot.cy}
-            r="1.5"
-            fill="currentColor"
-            stroke="none"
-            opacity={dot.opacity}
+        <g transform="translate(30 30)">
+          <IsoBox x={-32} y={-32} z={-3} w={59} d={59} h={3} />
+          <path
+            d={`${isoLine(-32, -2.5, 27, -2.5, 0)}${isoLine(-2.5, -32, -2.5, 27, 0)}`}
+            strokeOpacity="0.14"
+            strokeWidth="0.5"
           />
-        ))}
+          {projectCubes.map((cube) => (
+            <IsoBox
+              key={`${cube.x}-${cube.y}`}
+              className={`${cube.order} ${cubeVariants} ${variantLoop}`}
+              x={cube.x}
+              y={cube.y}
+              w={22}
+              d={22}
+              h={22}
+            />
+          ))}
+          <IsoBox
+            className={`[--esi-n:3] in-data-loop:[--esi-march:esi-march] ${cubeVariants} [animation:var(--esi-loop,none)_3.6s_cubic-bezier(0.77,0,0.175,1)_calc(var(--esi-step,0ms)*var(--esi-n))_infinite,var(--esi-march,none)_1.6s_linear_infinite]`}
+            x={0}
+            y={0}
+            w={22}
+            d={22}
+            h={22}
+            ghost
+          />
+        </g>
       </svg>
     </div>
   );
@@ -357,7 +340,7 @@ export function SearchIllustration({ loop = false, className = "", ...props }: I
             strokeLinecap="round"
           />
         ))}
-        <g className="motion-safe:in-data-loop:animate-[esi-scan_8s_cubic-bezier(0.65,0,0.35,1)_infinite]">
+        <g className="in-data-loop:animate-[esi-scan_8s_cubic-bezier(0.65,0,0.35,1)_infinite]">
           <polygon
             className={march}
             points="80,41 94,48 80,55 66,48"
@@ -400,23 +383,24 @@ export function ChartIllustration({ loop = false, className = "", ...props }: Il
     >
       <svg viewBox="0 0 160 96" fill="none" stroke="currentColor" strokeLinejoin="round">
         <style>{keyframes}</style>
-        <polygon points="20,43 48,29 136,73 108,87" strokeOpacity="0.16" strokeWidth="0.5" />
-        <path d="M34 36 122 80" strokeOpacity="0.08" strokeWidth="0.5" />
-        {columns.map((column) => (
-          <g key={column.x}>
-            <polygon
-              points={columnBase(column.x, column.y)}
-              fill="currentColor"
-              fillOpacity="0.07"
-              strokeOpacity="0.45"
-              strokeWidth="0.75"
-            />
-            <path
-              className={`${column.order} ${wave}`}
-              d={columnOutline(column.x, column.y, column.height)}
-              strokeOpacity="0.4"
-              strokeWidth="0.6"
-              strokeDasharray="2 2"
+        <IsoBox x={-36} y={-20} z={-16} w={72} d={36} h={3} />
+        <path
+          d={`${isoLine(-36, -11, 36, -11, -13)}${isoLine(-36, 7, 36, 7, -13)}`}
+          strokeOpacity="0.12"
+          strokeWidth="0.5"
+          strokeDasharray="2 2"
+        />
+        {columns.map((column, index) => (
+          <g key={column.x} className={`${orders[index]} ${wave}`}>
+            <IsoBox
+              className={column.ghost ? march : ""}
+              x={column.x}
+              y={-8}
+              z={-13}
+              w={14}
+              d={14}
+              h={column.height}
+              ghost={column.ghost}
             />
           </g>
         ))}
@@ -480,20 +464,21 @@ export function UploadIllustration({ loop = false, className = "", ...props }: I
   );
 }
 
-const timeline = [
-  { y: 18, width: 58 },
-  { y: 38, width: 42 },
-  { y: 58, width: 50 },
-  { y: 78, width: 34 },
+const feed = [
+  { y: -26, width: 30, ghost: true },
+  { y: -7, width: 30, ghost: false },
+  { y: 12, width: 20, ghost: false },
 ];
-const signalArcs = [
-  { d: "M61.6 57.6A26 26 0 0 1 98.4 57.6", opacity: 0.4, delay: "350ms" },
-  { d: "M53.1 49.1A38 38 0 0 1 106.9 49.1", opacity: 0.3, delay: "700ms" },
-  { d: "M44.6 40.6A50 50 0 0 1 115.4 40.6", opacity: 0.2, delay: "1050ms" },
-];
+
 const days = [0, 1, 2, 3, 4, 5]
   .flatMap((column) => [0, 1, 2, 3].map((row) => ({ column, row })))
   .filter((day) => day.column !== 3 || day.row !== 1);
+const calendarKeyframes =
+  "@keyframes esi-calendar-pick{0%,18%,82%,100%{translate:0 8px;opacity:.55}30%{translate:0 -1px;opacity:1}34%,68%{translate:0 0;opacity:1}76%{translate:0 8px;opacity:.55}}@keyframes esi-calendar-slot{0%,18%,82%,100%{opacity:.3}30%,68%{opacity:.8}76%{opacity:.3}}";
+const calendarPickup =
+  "in-data-loop:animate-[esi-calendar-pick_4.8s_cubic-bezier(0.77,0,0.175,1)_infinite]";
+const calendarSlot =
+  "in-data-loop:animate-[esi-calendar-slot_4.8s_cubic-bezier(0.77,0,0.175,1)_infinite]";
 
 export function ActivityIllustration({
   loop = false,
@@ -515,30 +500,44 @@ export function ActivityIllustration({
         strokeLinejoin="round"
       >
         <style>{keyframes}</style>
-        <path
-          d="M52 8V14.5M52 21.5V34.5M52 41.5V54.5M52 61.5V74.5M52 81.5V88"
-          strokeOpacity="0.25"
-          strokeWidth="0.6"
-        />
-        {timeline.map((event) => (
-          <g key={event.y}>
-            <circle cx="52" cy={event.y} r="3.5" strokeOpacity="0.5" strokeWidth="0.75" />
-            <rect
-              x="64"
-              y={event.y - 4}
-              width={event.width}
-              height="8"
-              rx="4"
-              strokeOpacity="0.35"
-              strokeWidth="0.6"
-              strokeDasharray="2 2"
-            />
-          </g>
+        {feed.map((card) => (
+          <IsoBox
+            key={card.y}
+            className={card.ghost ? march : ""}
+            x={-26}
+            y={card.y}
+            w={52}
+            d={14}
+            h={3}
+            ghost={card.ghost}
+          >
+            {!card.ghost && (
+              <>
+                <polygon
+                  points={isoRect(-21, card.y + 5, 3, 4, 4)}
+                  fill="currentColor"
+                  fillOpacity="0.5"
+                  stroke="none"
+                />
+                <path
+                  d={isoLine(-11, card.y + 7, -11 + card.width, card.y + 7, 3)}
+                  strokeOpacity="0.25"
+                  strokeWidth="2"
+                />
+              </>
+            )}
+          </IsoBox>
         ))}
+        <path
+          d={isoLine(-19, -19, -19, 19, 3)}
+          strokeOpacity="0.3"
+          strokeWidth="0.6"
+          strokeDasharray="0.5 2.5"
+        />
         <circle
-          className="motion-safe:in-data-loop:animate-[esi-travel_4s_linear_infinite]"
-          cx="52"
-          cy="28"
+          className="in-data-loop:animate-[esi-feed_4s_cubic-bezier(0.65,0,0.35,1)_infinite]"
+          cx={80 - 19 + 19}
+          cy={48 + (-19 - 19) / 2 - 3}
           r="1.6"
           fill="currentColor"
           fillOpacity="0.8"
@@ -565,29 +564,39 @@ export function InboxIllustration({ loop = false, className = "", ...props }: Il
         strokeLinejoin="round"
       >
         <style>{keyframes}</style>
-        <path
-          d="M41 51A50 50 0 0 0 57 64M103 64A50 50 0 0 0 119 51"
-          strokeOpacity="0.3"
-          strokeWidth="0.6"
-          strokeDasharray="2 2"
-        />
-        <path
-          d="M32 40A56 56 0 0 0 38 50M122 50A56 56 0 0 0 128 40"
-          strokeOpacity="0.18"
-          strokeWidth="0.6"
-          strokeDasharray="2 2"
-        />
-        <circle cx="80" cy="18" r="1.5" fill="currentColor" fillOpacity="0.6" stroke="none" />
-        <g className="origin-[80px_18px] motion-safe:in-data-loop:animate-[esi-ring_3.6s_ease-in-out_infinite]">
-          <path d="M80 18V33" strokeOpacity="0.5" strokeWidth="0.75" />
-          <path
-            d="M63 62c4-3 6-8 6-18a11 11 0 0 1 22 0c0 10 2 15 6 18Z"
-            fill="currentColor"
-            fillOpacity="0.05"
-            strokeOpacity="0.55"
-            strokeWidth="0.75"
+        <IsoBox x={-30} y={-22} z={-18} w={60} d={44} h={10} />
+        <g strokeOpacity="0.4" strokeWidth="0.6">
+          <polygon
+            className={shadeLeft}
+            points={`${iso(-25, -17, -8)} ${iso(25, -17, -8)} ${iso(25, -17, -15)} ${iso(-25, -17, -15)}`}
           />
-          <path d="M76 66a4 4 0 0 0 8 0" strokeOpacity="0.55" strokeWidth="0.75" />
+          <polygon
+            className={shadeRight}
+            points={`${iso(-25, -17, -8)} ${iso(-25, 17, -8)} ${iso(-25, 17, -15)} ${iso(-25, -17, -15)}`}
+          />
+          <polygon className={shadeRight} points={isoRect(-25, -17, -15, 50, 34)} />
+        </g>
+        <polygon
+          className={march}
+          points={isoRect(-14, -10, -15, 28, 20)}
+          strokeOpacity="0.4"
+          strokeWidth="0.6"
+          strokeDasharray="2 2"
+        />
+        <path
+          d={`M${iso(-14, 10, 4)}L${iso(-14, 10, -15)}M${iso(14, 10, 4)}L${iso(14, 10, -15)}M${iso(14, -10, 4)}L${iso(14, -10, -15)}`}
+          strokeOpacity="0.2"
+          strokeWidth="0.5"
+          strokeDasharray="0.5 2.5"
+        />
+        <g className={lift}>
+          <IsoBox x={-14} y={-10} z={4} w={28} d={20} h={2}>
+            <path
+              d={`M${iso(-6, 1, 6)}L${iso(-1, 5, 6)}L${iso(6, -5, 6)}`}
+              strokeOpacity="0.7"
+              strokeWidth="1.2"
+            />
+          </IsoBox>
         </g>
       </svg>
     </div>
@@ -614,33 +623,63 @@ export function CommentsIllustration({
         strokeLinejoin="round"
       >
         <style>{keyframes}</style>
-        <path
-          d="M39 14h44a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9H50l-9 8v-8h-2a9 9 0 0 1-9-9V23a9 9 0 0 1 9-9Z"
-          fill="currentColor"
-          fillOpacity="0.05"
-          strokeOpacity="0.55"
-          strokeWidth="0.75"
-        />
+        <IsoBox
+          className="in-data-loop:animate-[esi-answer_6.4s_ease-in-out_infinite]"
+          x={2}
+          y={-34}
+          z={10}
+          w={36}
+          d={20}
+          h={4}
+          ghost
+        >
+          <path d={`M${iso(30, -14, 14)}L${iso(36, -6, 14)}L${iso(35, -14, 14)}`} />
+        </IsoBox>
         {[0, 1, 2].map((dot) => (
-          <circle
+          <polygon
             key={dot}
-            className="motion-safe:in-data-loop:animate-[esi-type_1.4s_ease-in-out_infinite]"
-            style={{ animationDelay: `${dot * 160}ms` }}
-            cx={51 + dot * 10}
-            cy="29"
-            r="2"
+            className="in-data-loop:animate-[esi-reply_6.4s_ease-in-out_infinite_backwards]"
+            style={{ animationDelay: `${dot * 140}ms` }}
+            points={isoRect(10 + dot * 8, -25.5, 14, 3, 3)}
             fill="currentColor"
             fillOpacity="0.6"
             stroke="none"
           />
         ))}
-        <path
-          className={march}
-          d="M79 50h42a9 9 0 0 1 9 9v10a9 9 0 0 1-9 9h-2v8l-9-8H79a9 9 0 0 1-9-9V59a9 9 0 0 1 9-9Z"
-          strokeOpacity="0.4"
-          strokeWidth="0.6"
-          strokeDasharray="2 2"
-        />
+        <g className="in-data-loop:animate-[esi-send_6.4s_ease-in-out_infinite]">
+          <g strokeOpacity="0.5" strokeWidth="0.75">
+            <polygon
+              className={shadeLeft}
+              points={`${iso(-32, 22, 4)} ${iso(-24, 30, 4)} ${iso(-24, 30, 0)} ${iso(-32, 22, 0)}`}
+            />
+            <polygon
+              className={shadeRight}
+              points={`${iso(-25, 22, 4)} ${iso(-24, 30, 4)} ${iso(-24, 30, 0)} ${iso(-25, 22, 0)}`}
+            />
+            <polygon
+              className={shadeTop}
+              points={`${iso(-32, 22, 4)} ${iso(-25, 22, 4)} ${iso(-24, 30, 4)}`}
+            />
+          </g>
+          <IsoBox x={-36} y={-4} w={46} d={26} h={4}>
+            <path
+              className="in-data-loop:animate-[esi-write_6.4s_linear_infinite]"
+              d={isoLine(-29, 5, 1, 5, 4)}
+              pathLength="1"
+              strokeOpacity="0.3"
+              strokeWidth="2.5"
+              strokeDasharray="1 2"
+            />
+            <path
+              className="in-data-loop:animate-[esi-write-next_6.4s_linear_infinite]"
+              d={isoLine(-29, 13, -11, 13, 4)}
+              pathLength="1"
+              strokeOpacity="0.3"
+              strokeWidth="2.5"
+              strokeDasharray="1 2"
+            />
+          </IsoBox>
+        </g>
       </svg>
     </div>
   );
@@ -662,19 +701,50 @@ export function OfflineIllustration({ loop = false, className = "", ...props }: 
         strokeLinejoin="round"
       >
         <style>{keyframes}</style>
-        <circle cx="80" cy="76" r="2.5" fill="currentColor" fillOpacity="0.7" stroke="none" />
-        <path d="M70.1 66.1A14 14 0 0 1 89.9 66.1" strokeOpacity="0.6" />
-        {signalArcs.map((arc) => (
+        <IsoBox x={-44} y={-8} z={-7} w={20} d={16} h={14}>
           <path
-            key={arc.d}
-            className="motion-safe:in-data-loop:animate-[esi-signal_3.6s_ease-in-out_infinite]"
-            style={{ animationDelay: arc.delay }}
-            d={arc.d}
-            strokeOpacity={arc.opacity}
-            strokeWidth="0.8"
-            strokeDasharray="2 2.5"
+            d={`${isoLine(-24, -4, -24, 4, 2)}${isoLine(-24, -4, -24, 4, -1)}`}
+            strokeOpacity="0.3"
           />
-        ))}
+          <polygon
+            points={isoRect(-37, -2, 7, 4, 4)}
+            fill="currentColor"
+            fillOpacity="0.7"
+            stroke="none"
+          />
+        </IsoBox>
+        <path
+          className={march}
+          d={isoLine(-24, 0, -13, 0, 0)}
+          strokeOpacity="0.5"
+          strokeDasharray="2 2"
+        />
+        <IsoBox x={-13} y={-2} z={-2} w={4} d={4} h={4} />
+        <path
+          className="in-data-loop:animate-[esi-fade_2.4s_cubic-bezier(0.77,0,0.175,1)_infinite]"
+          d={isoLine(-7, 0, 7, 0, 0)}
+          strokeOpacity="0.25"
+          strokeWidth="0.6"
+          strokeDasharray="0.5 3"
+        />
+        <circle
+          className="in-data-loop:animate-[esi-ping_2.4s_cubic-bezier(0.65,0,0.35,1)_infinite]"
+          cx={80 - 24}
+          cy={48 - 12}
+          r="1.4"
+          fill="currentColor"
+          fillOpacity="0.8"
+          stroke="none"
+        />
+        <IsoBox x={9} y={-2} z={-2} w={4} d={4} h={4} />
+        <path d={isoLine(13, 0, 24, 0, 0)} strokeOpacity="0.3" />
+        <IsoBox x={24} y={-8} z={-7} w={20} d={16} h={14}>
+          <path
+            d={`${isoLine(44, -4, 44, 4, 2)}${isoLine(44, -4, 44, 4, -1)}`}
+            strokeOpacity="0.3"
+          />
+          <polygon points={isoRect(31, -2, 7, 4, 4)} strokeOpacity="0.5" />
+        </IsoBox>
       </svg>
     </div>
   );
@@ -746,7 +816,12 @@ export function CalendarIllustration({
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <style>{keyframes}</style>
+        <style>{`${keyframes}${calendarKeyframes}`}</style>
+        <path
+          d="M82.5 24.1 81.8 19a1.4 1.4 0 0 1 2.8-.4l.8 5.4M117.5 41.6l-.7-5.1a1.4 1.4 0 0 1 2.8-.4l.8 5.4"
+          strokeOpacity="0.35"
+          strokeWidth="0.75"
+        />
         <polygon
           points="69,17.2 141.6,53.5 91,78.8 18.4,42.5"
           fill="currentColor"
@@ -771,26 +846,36 @@ export function CalendarIllustration({
           />
         ))}
         <polygon
-          className={march}
+          className={calendarSlot}
           points="91,44.5 98,48 91,51.5 84,48"
           strokeOpacity="0.4"
           strokeWidth="0.6"
           strokeDasharray="2 2"
         />
-        <path
-          d="M84 38V48M98 38V48M91 41.5V51.5"
-          strokeOpacity="0.2"
-          strokeWidth="0.5"
-          strokeDasharray="0.5 2"
-        />
-        <polygon
-          className={lift}
-          points="91,34.5 98,38 91,41.5 84,38"
-          fill="currentColor"
-          fillOpacity="0.12"
-          strokeOpacity="0.7"
-          strokeWidth="0.75"
-        />
+        <g className={calendarPickup}>
+          <polygon
+            points="91,34.5 98,38 91,41.5 84,38"
+            fill="currentColor"
+            fillOpacity="0.12"
+            strokeOpacity="0.7"
+            strokeWidth="0.75"
+          />
+          <path d="M84 38V48M98 38V48M91 41.5V51.5" strokeOpacity="0.2" strokeWidth="0.5" />
+          <text
+            x="91"
+            y="38"
+            transform="rotate(26.565 91 38)"
+            fill="currentColor"
+            fillOpacity="0.7"
+            fontSize="4"
+            fontWeight="500"
+            textAnchor="middle"
+            dominantBaseline="central"
+            stroke="none"
+          >
+            12
+          </text>
+        </g>
       </svg>
     </div>
   );
@@ -845,7 +930,7 @@ function KeyholeKey() {
         />
       </g>
       <g
-        className="motion-safe:in-data-loop:animate-[esi-insert_3.2s_cubic-bezier(0.77,0,0.175,1)_infinite]"
+        className="in-data-loop:animate-[esi-insert_3.2s_cubic-bezier(0.77,0,0.175,1)_infinite]"
         transform="matrix(-1 .5 0 1 86 46)"
       >
         <path
@@ -874,7 +959,7 @@ function RingKey() {
   return (
     <>
       <circle cx="80" cy="20" r="11" strokeOpacity="0.5" strokeWidth="0.75" />
-      <g className="origin-[80px_20px] motion-safe:in-data-loop:animate-[esi-swing_4s_ease-in-out_infinite]">
+      <g className="origin-[80px_20px] in-data-loop:animate-[esi-swing_4s_ease-in-out_infinite]">
         <circle
           className={march}
           cx="80"
@@ -905,7 +990,7 @@ function MatrixKey() {
           key={`${dot.x}-${dot.y}`}
           className={
             dot.lit
-              ? "motion-safe:in-data-loop:animate-[esi-fade_2.4s_cubic-bezier(0.77,0,0.175,1)_infinite]"
+              ? "in-data-loop:animate-[esi-fade_2.4s_cubic-bezier(0.77,0,0.175,1)_infinite]"
               : undefined
           }
           style={{ animationDelay: `${dot.x * 90}ms` }}

@@ -48,7 +48,7 @@ export function ResourcesSection() {
       className="!mb-0"
       headerAction={
         <Link
-          href={"/packages" as Route}
+          href={"/components" as Route}
           className="group flex items-center gap-1 text-xs text-muted-foreground transition-colors hover:text-foreground rounded-sm focus-visible:outline-none focus-visible:bg-muted focus-visible:text-foreground"
         >
           View all
@@ -65,7 +65,7 @@ export function ResourcesSection() {
         . The empty states also exist as a Rust crate for GPUI desktop apps.
       </p>
       {resources.map((resource) => {
-        const href = `/packages/${resource.slug}`;
+        const href = `/components/${resource.slug}`;
         const preview = previews[resource.slug];
 
         return (

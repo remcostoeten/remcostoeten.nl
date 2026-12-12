@@ -23,8 +23,8 @@ export default function AnimatedIconsPage() {
         meta="45 icons · TSX + CSS"
         title="Animated icons"
         trail={[
-          { href: "/packages", label: "Packages" },
-          { href: "/packages/animated-icons", label: "Animated icons" },
+          { href: "/components", label: "Components" },
+          { href: "/components/animated-icons", label: "Animated icons" },
         ]}
       />
       <SectionBand />

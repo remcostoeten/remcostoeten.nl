@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/core/configs/site-config";
 import { pageSEO } from "@/core/lib/seo";
-import type { DeveloperPackage, NpmPackage } from "./data";
+import { packagePath, packageSection, type DeveloperPackage, type NpmPackage } from "./data";
 
 type SourceCodeExtras = {
   license?: string;
@@ -20,7 +20,7 @@ export function packageMetadata(pkg: DeveloperPackage, image?: `/${string}`): Me
   return pageSEO({
     title: pkg.seoTitle ?? `${pkg.name}: ${pkg.tagline.replace(/\.$/, "")}`,
     description: pkg.seoDescription ?? pkg.description,
-    path: `/packages/${pkg.slug}`,
+    path: packagePath(pkg),
     image,
   });
 }
@@ -35,7 +35,8 @@ export function packageJsonLd(
   npm: NpmPackage | null,
   extras: SourceCodeExtras = {},
 ) {
-  const pageUrl = `${site.url}/packages/${pkg.slug}`;
+  const pageUrl = `${site.url}${packagePath(pkg)}`;
+  const section = packageSection(pkg);
   const isRust = pkg.install.startsWith("cargo");
   const data = {
     "@context": "https://schema.org",
@@ -62,7 +63,12 @@ export function packageJsonLd(
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-          { "@type": "ListItem", position: 2, name: "Packages", item: `${site.url}/packages` },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: section.name,
+            item: `${site.url}${section.path}`,
+          },
           { "@type": "ListItem", position: 3, name: pkg.name, item: pageUrl },
         ],
       },

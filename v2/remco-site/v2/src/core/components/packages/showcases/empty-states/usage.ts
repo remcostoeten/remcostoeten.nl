@@ -4,10 +4,15 @@ import type {
   EmptyStatePointer,
 } from "@/core/components/packages/empty-state/empty-state";
 import type { DemoEntry, DemoValues } from "./entries";
+import type { Framework } from "./framework";
 
 export const entranceOptions = ["off", "rise", "fade", "blur"] as const;
+export const rustEntranceOptions = ["off", "rise", "fade"] as const;
 export const pointerOptions = ["off", "tilt", "parallax"] as const;
 export const loopOptions = ["off", "float", "spread", "pulse"] as const;
+export const sizeOptions = ["md", "lg"] as const;
+export const speedOptions = ["0.5", "1", "2", "4"] as const;
+export const scaleOptions = ["0.75", "1", "1.5", "2"] as const;
 
 export function parseEntrance(value: string): EmptyStateEntrance | false {
   return (
@@ -35,6 +40,26 @@ export function parseLoop(entry: DemoEntry, value: string): EmptyStateLoop | boo
 
 export function actionLabel(values: DemoValues, index: number) {
   return index === 0 ? values.primaryLabel : values.secondaryLabel;
+}
+
+/**
+ * @name supportedValues
+ * @description Replaces the options a framework does not have with their nearest supported value, so the preview matches the code.
+ * @example
+ * const values = supportedValues("gpui", entry, entry.defaults)
+ */
+export function supportedValues(
+  framework: Framework,
+  entry: DemoEntry,
+  values: DemoValues,
+): DemoValues {
+  if (framework === "gpui")
+    return {
+      ...values,
+      animated: values.animated === "blur" ? "rise" : values.animated,
+      pointer: "off",
+    };
+  return { ...values, size: entry.size ?? "md", speed: "1", scale: "1" };
 }
 
 /**

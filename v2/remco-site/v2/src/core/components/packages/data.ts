@@ -633,7 +633,7 @@ upload.on('done', () => notify.update(id, { title: 'Uploaded', progress: 100 }))
     tagline: "Empty states with copy, actions and motion.",
     seoTitle: "React Empty State Component",
     seoDescription:
-      "A copyable React empty state component with animated illustrations for empty lists, searches, inboxes and uploads. Tailwind v4, installed with shadcn.",
+      "41 animated empty states for React, for inboxes, searches, uploads, deployments and more. Change the text and motion, then copy the JSX. Uses Tailwind v4.",
     description:
       "One React EmptyState component and a set of illustrations for empty lists, searches, inboxes, uploads and offline screens. Styled with Tailwind v4 and themed through CSS variables.",
     keywords: ["React empty state", "empty state component", "Tailwind v4", "TypeScript"],
@@ -689,7 +689,7 @@ export function RecordsEmpty() {
     packageName: "gpui-empty-states",
     tagline: "Empty states for GPUI apps in Rust.",
     description:
-      "A Rust crate with one EmptyState element for GPUI and 14 isometric illustrations that are recolored from your theme and can loop.",
+      "A Rust crate with one EmptyState element for GPUI and 41 illustrations that are recolored from your theme and can loop.",
     keywords: ["GPUI", "Rust", "GPUI components", "empty state"],
     docsUrl: "https://docs.rs/gpui-empty-states",
     sourceUrl: "https://github.com/remcostoeten/gpui-empty-states",
@@ -747,6 +747,36 @@ export function SearchButton() {
     apiExamples: [],
   },
 ];
+
+type PackageSection = {
+  name: string;
+  path: "/packages" | "/components";
+};
+
+export const npmPackages = developerPackages.filter((pkg) => pkg.npmUrl);
+
+export const uiComponents = developerPackages.filter((pkg) => !pkg.npmUrl);
+
+/**
+ * @name packageSection
+ * @description Returns the site section a package belongs to: npm packages under /packages, UI code you copy or add to your own app under /components.
+ * @example const { path } = packageSection(pkg)
+ */
+export function packageSection(pkg: DeveloperPackage): PackageSection {
+  return pkg.npmUrl
+    ? { name: "Packages", path: "/packages" }
+    : { name: "Components", path: "/components" };
+}
+
+/**
+ * @name packagePath
+ * @description Builds the path of the detail page of a package or component.
+ * @example <Link href={packagePath(pkg)}>{pkg.name}</Link>
+ */
+export function packagePath(pkg: DeveloperPackage): `/${string}` {
+  const { path } = packageSection(pkg);
+  return `${path}/${pkg.slug}`;
+}
 
 export type NpmPackage = {
   version: string;

@@ -1062,20 +1062,21 @@ export function TokenIllustration(props: IllustrationProps) {
 
 const pulseStart = 0.06;
 const pulseEnd = 0.66;
-const pathSamples = 240;
 
 type CommitProps = {
   x: number;
   y: number;
+  along: number;
   opacity: number;
   radius?: number;
 };
 
-function Commit({ x, y, opacity, radius = 3.4 }: CommitProps) {
+function Commit({ x, y, along, opacity, radius = 3.4 }: CommitProps) {
   return (
     <circle
       className="fill-(color:--es-background)"
       data-a="commit"
+      data-along={along}
       cx={x}
       cy={y}
       r={radius}
@@ -1084,21 +1085,6 @@ function Commit({ x, y, opacity, radius = 3.4 }: CommitProps) {
       strokeWidth="1.1"
     />
   );
-}
-
-function fractionAlong(path: SVGGeometryElement, x: number, y: number) {
-  const length = path.getTotalLength();
-  let best = 0;
-  let nearest = Infinity;
-  for (let step = 0; step <= pathSamples; step++) {
-    const point = path.getPointAtLength((length * step) / pathSamples);
-    const distance = (point.x - x) ** 2 + (point.y - y) ** 2;
-    if (distance < nearest) {
-      nearest = distance;
-      best = step / pathSamples;
-    }
-  }
-  return best;
 }
 
 function animatePipeline(root: HTMLElement) {
@@ -1118,10 +1104,7 @@ function animatePipeline(root: HTMLElement) {
   all(root, "commit").forEach((circle) => {
     pivot(circle, "fill-box", "center");
     const base = Number(circle.getAttribute("stroke-opacity"));
-    const hit =
-      pulseStart +
-      fractionAlong(pulse, Number(circle.getAttribute("cx")), Number(circle.getAttribute("cy"))) *
-        (pulseEnd - pulseStart);
+    const hit = pulseStart + Number(circle.dataset.along) * (pulseEnd - pulseStart);
     loop(
       circle,
       [
@@ -1187,11 +1170,11 @@ export function PipelineIllustration(props: IllustrationProps) {
         strokeDasharray="0.07 2"
         strokeDashoffset="0.09"
       />
-      <Commit x={34} y={88} opacity={0.4} />
-      <Commit x={56} y={88} opacity={0.5} />
-      <Commit x={104} y={48} opacity={0.55} />
-      <Commit x={124} y={48} opacity={0.55} />
-      <Commit x={170} y={88} radius={4} opacity={0.6} />
+      <Commit x={34} y={88} along={0.067} opacity={0.4} />
+      <Commit x={56} y={88} along={0.171} opacity={0.5} />
+      <Commit x={104} y={48} along={0.496} opacity={0.55} />
+      <Commit x={124} y={48} along={0.592} opacity={0.55} />
+      <Commit x={170} y={88} along={0.908} radius={4} opacity={0.6} />
       <g data-a="slot">
         <rect
           x="174"

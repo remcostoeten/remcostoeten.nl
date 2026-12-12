@@ -47,6 +47,11 @@ const nextConfig: NextConfig = {
         destination: "https://www.remcostoeten.com/:path*",
         permanent: true,
       },
+      ...["empty-states", "animated-icons", "gpui-empty-states"].map((slug) => ({
+        source: `/packages/${slug}`,
+        destination: `/components/${slug}`,
+        permanent: true,
+      })),
       { source: "/topics", destination: "/blog/topics", permanent: true },
       { source: "/topics/:topic", destination: "/blog/topics/:topic", permanent: true },
       { source: "/categories", destination: "/blog/topics", permanent: true },

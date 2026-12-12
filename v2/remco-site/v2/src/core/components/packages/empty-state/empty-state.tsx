@@ -63,7 +63,7 @@ const root =
 const entrance =
   "group-data-animated/es:transition-[opacity,translate,filter] group-data-animated/es:duration-(--es-enter-duration,220ms) group-data-animated/es:ease-(--es-ease-out) starting:group-data-animated/es:opacity-0 starting:group-data-animated/es:translate-y-(--es-enter-distance,6px) starting:group-data-animated/es:blur-(--es-enter-blur,0px)";
 const follow =
-  "transition-transform duration-500 ease-(--es-ease-out) motion-safe:group-data-[pointer=tilt]/es:transform-[perspective(600px)_rotateX(calc(var(--es-py,0)*-10deg))_rotateY(calc(var(--es-px,0)*12deg))] motion-safe:group-data-[pointer=parallax]/es:transform-[translate3d(calc(var(--es-px,0)*10px),calc(var(--es-py,0)*8px),0)]";
+  "transition-transform duration-500 ease-(--es-ease-out) group-data-[pointer=tilt]/es:transform-[perspective(600px)_rotateX(calc(var(--es-py,0)*-10deg))_rotateY(calc(var(--es-px,0)*12deg))] group-data-[pointer=parallax]/es:transform-[translate3d(calc(var(--es-px,0)*10px),calc(var(--es-py,0)*8px),0)]";
 const sizes = {
   md: {
     root: "min-h-[300px] gap-10 px-6 py-12 max-[480px]:px-4 max-[480px]:py-10",

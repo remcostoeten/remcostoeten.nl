@@ -7,6 +7,7 @@ const pages = [
   { href: "/about", label: "About" },
   { href: "/blog", label: "Blog" },
   { href: "/packages", label: "Packages" },
+  { href: "/components", label: "Components" },
   { href: "/tools", label: "Tools" },
   { href: "https://github.com/remcostoeten", label: "GitHub" },
 ];

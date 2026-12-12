@@ -1,12 +1,10 @@
 import Image from "next/image";
-import { Geist } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { StaticCode } from "@/core/components/packages/code/static-code";
 import { requirePackage } from "@/core/components/packages/data";
-import { LazyDemo } from "@/core/components/packages/lazy-demo";
-import "@/core/components/packages/packages.css";
 import { packageJsonLd } from "@/core/components/packages/package-seo";
+import { PageTop } from "@/core/components/packages/showcases/empty-states/page-top";
 import {
   gpuiApi,
   gpuiEcosystem,
@@ -28,7 +26,6 @@ import {
   wasmCargo,
   wasmEntry,
 } from "@/core/components/packages/showcases/gpui/states";
-import { PageHeader } from "@/core/components/ui/page-header";
 import { RevealSection } from "@/core/components/ui/reveal-section";
 import { SectionBand } from "@/core/components/ui/section-band";
 import { pageSEO } from "@/core/lib/seo";
@@ -39,8 +36,6 @@ type Props = {
   meta?: string;
   children: ReactNode;
 };
-
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", preload: false });
 
 const pkg = requirePackage("gpui-empty-states");
 
@@ -81,6 +76,7 @@ function Section({ id, title, meta, children }: Props) {
 export default function GpuiEmptyStatesPage() {
   return (
     <>
+      <PageTop />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -94,24 +90,7 @@ export default function GpuiEmptyStatesPage() {
         }}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
-      <PageHeader
-        lead={
-          <>
-            An empty state component for <a href="https://www.gpui.rs">GPUI</a>, the Rust UI
-            framework behind the Zed editor. One <code>EmptyState</code> element takes a title, a
-            description, an illustration, action buttons, a help link and quick guides. It ships 14
-            isometric illustrations that are recolored from your theme and can loop, so a GPUI app
-            has something to show for an empty list, a search without results or a lost connection.
-          </>
-        }
-        meta="Rust crate · gpui-empty-states"
-        title="Empty states for GPUI"
-        trail={[
-          { href: "/packages", label: "Packages" },
-          { href: "/packages/gpui-empty-states", label: "GPUI empty states" },
-        ]}
-      />
-      <div className="flex flex-wrap gap-2 px-6 pb-6 text-xs">
+      <div className="flex flex-wrap gap-2 px-6 py-6 text-xs">
         {gpuiLinks.map((link) => (
           <a
             className="btn gap-1.5 rounded-sm px-2 py-1 text-muted-foreground hover:text-foreground focus-visible:text-foreground active:scale-[0.97]"
@@ -125,40 +104,6 @@ export default function GpuiEmptyStatesPage() {
           </a>
         ))}
       </div>
-
-      <Section id="loop" title="All 14 illustrations" meta="native GPUI window">
-        <figure>
-          <video
-            aria-label="The 14 GPUI empty state illustrations looping in a native GPUI window: records, projects, search, chart, upload, activity, inbox, comments, offline, trash, calendar and three key variants"
-            autoPlay
-            className="w-full rounded-[3px] border border-(--color-border-subtle)"
-            height={706}
-            loop
-            muted
-            playsInline
-            poster="/gpui-empty-states/gpui-empty-states-illustrations.webp"
-            preload="metadata"
-            width={1100}
-          >
-            <source src="/gpui-empty-states/gpui-empty-states-loop.webm" type="video/webm" />
-            <source src="/gpui-empty-states/gpui-empty-states-loop.mp4" type="video/mp4" />
-          </video>
-          <figcaption className="mt-3 text-xs text-muted-foreground">
-            All 14 illustrations with the Float loop, recorded from a native GPUI window on Linux.
-          </figcaption>
-        </figure>
-      </Section>
-
-      <Section id="preview" title="Pick a GPUI empty state and copy the Rust">
-        <p className="ps-lead">
-          Choose an illustration, then set the size, the entrance, the loop and its speed, the scale
-          and the text. The preview shows the empty state, and the code under it is the Rust that
-          renders the same thing in a GPUI window.
-        </p>
-        <LazyDemo className={`${geist.variable} min-h-[720px]`} name="gpui">
-          <p className="font-mono text-[11px] text-muted-foreground">Loading the picker…</p>
-        </LazyDemo>
-      </Section>
 
       <Section id="browser" title="GPUI in the browser with WebAssembly" meta="wasm32">
         <p className="ps-lead">
@@ -235,7 +180,7 @@ export default function GpuiEmptyStatesPage() {
         <StaticCode contents={fullExample} lang="rust" name="src/projects.rs" />
       </Section>
 
-      <Section id="illustrations" title="14 illustrations for common empty screens">
+      <Section id="illustrations" title="41 illustrations for common empty screens">
         <p className="ps-lead">
           Each one is a variant of the <code>Illustration</code> enum. They are SVG templates
           compiled into the crate, so there are no image files to ship and no{" "}
@@ -267,14 +212,13 @@ export default function GpuiEmptyStatesPage() {
           and lift in 40ms apart. <code>.entrance(EmptyStateEntrance::Fade)</code> fades them in
           where they stand. <code>.looping(..)</code> keeps the illustration moving after that, and{" "}
           <code>.loop_speed(..)</code> sets how fast. Sheets float, chart bars grow from their base
-          and a key swings on its ring. Records and Projects move differently for <code>Float</code>
-          , <code>Spread</code> and <code>Pulse</code>.
+          and a key swings on its ring. Records, Projects, Organizations and FileSources move
+          differently for <code>Float</code>, <code>Spread</code> and <code>Pulse</code>.
         </p>
         <p className="ps-lead">
           GPUI snaps images to device pixels, so a looping illustration is drawn as a stack of
           single-color SVG layers that move with sub-pixel transforms. The window redraws every
-          frame while one is visible. When the system asks for reduced motion the illustration stays
-          one static image.
+          frame while one is visible. Without looping the illustration is one static image.
         </p>
       </Section>
 
@@ -331,7 +275,7 @@ export default function GpuiEmptyStatesPage() {
           Chrome, replaces each color with a mix level between foreground and surface, and reads the
           keyframes, durations and delays of every animated element. The output is Rust: SVG
           templates and animation tracks that GPUI plays back. The web version is the{" "}
-          <Link href="/packages/empty-states">React empty state component</Link>, installed with
+          <Link href="/components/empty-states">React empty state component</Link>, installed with
           shadcn.
         </p>
       </Section>

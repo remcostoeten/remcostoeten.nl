@@ -2,12 +2,15 @@ import type { ComponentType } from "react";
 import type { IllustrationProps } from "@/core/components/packages/empty-state/illustrations";
 
 type MarkupState = {
-  name: "organizations" | "projects" | "records" | "calendar";
+  name: "organizations";
   markup: string;
 };
 
 type IllustratedState = {
   name:
+    | "projects"
+    | "records"
+    | "calendar"
     | "messages"
     | "filters"
     | "access-tokens"
