@@ -2,7 +2,7 @@
   --lm-h: clamp(440px, calc(100vw * 440 / 1150), 572px);
   position: relative;
   height: var(--lm-h);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  clip-path: inset(0);
 }
 
 .lm-space::before {
@@ -26,6 +26,7 @@
   inset: auto 0 0 0;
   height: var(--lm-h);
   overflow: hidden;
+  contain: layout style paint;
   background: #111010;
   color: oklch(98.5% 0 0);
   color-scheme: dark;
@@ -125,10 +126,45 @@
   text-underline-offset: 3px;
 }
 
-.lm-bot b {
+.lm-loc {
+  display: inline-flex;
+  align-items: center;
+}
+
+.lm-clock {
+  display: inline-flex;
+  align-items: center;
   font-weight: 400;
   color: #8a8a8a;
   font-variant-numeric: tabular-nums;
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+.lm-sep {
+  display: inline-block;
+  line-height: 16px;
+  color: #6b6b6b;
+}
+
+.lm-digit {
+  position: relative;
+  display: inline-block;
+  height: 16px;
+  overflow: clip;
+  contain: layout style paint;
+}
+
+.lm-reel {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0);
+  transition: transform 420ms var(--ease-out-quint, cubic-bezier(0.23, 1, 0.32, 1));
+}
+
+.lm-reel > span {
+  display: block;
+  height: 16px;
+  line-height: 16px;
 }
 
 @media (hover: hover) and (pointer: fine) {

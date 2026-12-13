@@ -5,23 +5,37 @@ type Puff = { dark: HTMLCanvasElement; light: HTMLCanvasElement };
 type Cloud = { x: number; y: number; s: number; puff: number; rank: number; depth: number };
 type Drop = { x: number; y: number; v: number; len: number; near: boolean };
 type Flake = { x: number; y: number; v: number; r: number; p: number };
-type Ring = { x: number; y: number; t: number };
+type Ring = { x: number; y: number; t: number; scale?: number };
 type Bolt = { paths: number[][]; t: number };
 type Skater = { x: number; y: number; v: number; p: number };
+type Scratch = {
+  x0: number;
+  y0: number;
+  cx: number;
+  cy: number;
+  x1: number;
+  y1: number;
+  a: number;
+};
 type Light = { x: number; y: number; k: number };
 type Ripple = (x: number, y: number, amp: number) => void;
 
 const TAU = Math.PI * 2;
 const CLOUD_SCALE = 0.25;
+const CLOUD_STEP_S = 1 / 15;
 const PUFF_W = 256;
 const PUFF_H = 112;
+const PUFF_TEX_W = 128;
+const PUFF_TEX_H = 56;
+const MOON_HALF = 84;
 
 function tintPuff(blobs: number[][], tone: string, warm: boolean) {
   const puff = document.createElement("canvas");
-  puff.width = PUFF_W;
-  puff.height = PUFF_H;
+  puff.width = PUFF_TEX_W;
+  puff.height = PUFF_TEX_H;
   const c = puff.getContext("2d");
   if (!c) return puff;
+  c.scale(PUFF_TEX_W / PUFF_W, PUFF_TEX_H / PUFF_H);
   for (const [x, y, r] of blobs) {
     const blob = c.createRadialGradient(x, y, 0, x, y, r);
     blob.addColorStop(0, "rgba(255,255,255,0.5)");
@@ -70,6 +84,53 @@ function makeFlake() {
   c.fillStyle = dot;
   c.fillRect(0, 0, 16, 16);
   return flake;
+}
+
+function makeMoon(phase: number) {
+  const sprite = document.createElement("canvas");
+  sprite.width = MOON_HALF * 2;
+  sprite.height = MOON_HALF * 2;
+  const c = sprite.getContext("2d");
+  if (!c) return sprite;
+  const x = MOON_HALF;
+  const y = MOON_HALF;
+  const lit = (1 - Math.cos(phase * TAU)) / 2;
+  const glow = c.createRadialGradient(x, y, 0, x, y, 80);
+  glow.addColorStop(0, `rgba(240,240,230,${(0.02 + 0.09 * lit).toFixed(3)})`);
+  glow.addColorStop(1, "rgba(240,240,230,0)");
+  c.fillStyle = glow;
+  c.fillRect(x - 80, y - 80, 160, 160);
+  c.fillStyle = "rgba(236,236,228,0.07)";
+  c.beginPath();
+  c.arc(x, y, 8, 0, TAU);
+  c.fill();
+  if (lit < 0.01) return sprite;
+  const waxing = phase < 0.5;
+  const bulge = Math.cos(phase * TAU);
+  c.save();
+  c.beginPath();
+  c.arc(x, y, 8, -Math.PI / 2, Math.PI / 2, !waxing);
+  c.ellipse(
+    x,
+    y,
+    8 * Math.abs(bulge),
+    8,
+    0,
+    Math.PI / 2,
+    -Math.PI / 2,
+    waxing ? bulge > 0 : bulge < 0,
+  );
+  c.closePath();
+  c.fillStyle = "rgba(236,236,228,0.92)";
+  c.fill();
+  c.clip();
+  c.fillStyle = "rgba(0,0,0,0.09)";
+  c.beginPath();
+  c.arc(x - 2.5, y - 1.5, 2, 0, TAU);
+  c.arc(x + 2.5, y + 2.5, 1.4, 0, TAU);
+  c.fill();
+  c.restore();
+  return sprite;
 }
 
 function drawSkater(
@@ -135,10 +196,18 @@ export function createLemmerSky() {
   let drops: Drop[] = [];
   let flakes: Flake[] = [];
   let skaters: Skater[] = [];
+  let scratches: Scratch[] = [];
   let bolt: Bolt | null = null;
   let nextBolt = 0;
   let ringDebt = 0;
   let rippleDebt = 0;
+  let moonSprite: HTMLCanvasElement | null = null;
+  let moonPhaseCached = -1;
+  let cloudAcc = 0;
+  let cloudDirty = true;
+  let lastCover = -1;
+  let lastLightK = -1;
+  let lastLightY = -1;
 
   function resize(next: Frame) {
     const rebuilt = next.w !== frame.w;
@@ -146,7 +215,9 @@ export function createLemmerSky() {
     if (!rebuilt) return;
     const { w, h, edge } = next;
     cloudLayer.width = Math.ceil(w * CLOUD_SCALE);
-    cloudLayer.height = Math.ceil(edge * CLOUD_SCALE);
+    cloudLayer.height = Math.ceil(Math.min(edge, 250) * CLOUD_SCALE);
+    cloudDirty = true;
+    cloudAcc = 0;
     const count = Math.round(w / 52) + 6;
     clouds = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * (w + 500) - 250,
@@ -189,46 +260,34 @@ export function createLemmerSky() {
       { x: w * 0.66, y: edge + 58, v: -40, p: 2.1 },
       { x: w * 0.9, y: edge + 92, v: 45, p: 4.2 },
     ].slice(0, w < 560 ? 2 : 3);
+    const waterH = Math.max(40, h - edge);
+    scratches = Array.from({ length: Math.round(w / 55) + 8 }, () => {
+      const x0 = Math.random() * w;
+      const y0 = edge + 8 + Math.random() * (waterH - 18);
+      const span = 50 + Math.random() * 140;
+      const bend = (Math.random() - 0.5) * 14;
+      return {
+        x0,
+        y0,
+        cx: x0 + span * 0.5,
+        cy: y0 + bend,
+        x1: x0 + span,
+        y1: y0 + (Math.random() - 0.5) * 10,
+        a: 0.03 + Math.random() * 0.05,
+      };
+    });
     rings.length = 0;
   }
 
   function moon(c: CanvasRenderingContext2D, x: number, y: number, phase: number, shine: number) {
-    const lit = (1 - Math.cos(phase * TAU)) / 2;
-    const glow = c.createRadialGradient(x, y, 0, x, y, 80);
-    glow.addColorStop(0, `rgba(240,240,230,${((0.02 + 0.09 * lit) * shine).toFixed(3)})`);
-    glow.addColorStop(1, "rgba(240,240,230,0)");
-    c.fillStyle = glow;
-    c.fillRect(x - 80, y - 80, 160, 160);
-    c.fillStyle = `rgba(236,236,228,${(0.07 * shine).toFixed(3)})`;
-    c.beginPath();
-    c.arc(x, y, 8, 0, TAU);
-    c.fill();
-    if (lit < 0.01) return;
-    const waxing = phase < 0.5;
-    const bulge = Math.cos(phase * TAU);
-    c.save();
-    c.beginPath();
-    c.arc(x, y, 8, -Math.PI / 2, Math.PI / 2, !waxing);
-    c.ellipse(
-      x,
-      y,
-      8 * Math.abs(bulge),
-      8,
-      0,
-      Math.PI / 2,
-      -Math.PI / 2,
-      waxing ? bulge > 0 : bulge < 0,
-    );
-    c.closePath();
-    c.fillStyle = `rgba(236,236,228,${(0.92 * (0.3 + 0.7 * shine)).toFixed(3)})`;
-    c.fill();
-    c.clip();
-    c.fillStyle = "rgba(0,0,0,0.09)";
-    c.beginPath();
-    c.arc(x - 2.5, y - 1.5, 2, 0, TAU);
-    c.arc(x + 2.5, y + 2.5, 1.4, 0, TAU);
-    c.fill();
-    c.restore();
+    if (!moonSprite || moonPhaseCached !== phase) {
+      moonSprite = makeMoon(phase);
+      moonPhaseCached = phase;
+    }
+    const prev = c.globalAlpha;
+    c.globalAlpha = prev * (0.3 + 0.7 * shine);
+    c.drawImage(moonSprite, x - MOON_HALF, y - MOON_HALF);
+    c.globalAlpha = prev;
   }
 
   function drawClouds(
@@ -238,36 +297,55 @@ export function createLemmerSky() {
     drift: number,
     light: Light,
   ) {
-    const { w, edge } = frame;
+    const { w } = frame;
     const cover = conditions.cloud;
     const veil = ramp(0.5, 1, cover) * 0.8;
-    if (veil > 0.01) {
-      c.fillStyle = `rgba(30,30,33,${veil.toFixed(3)})`;
-      c.fillRect(0, 0, w, edge);
+    if (cover < 0.01 && veil < 0.01) return;
+    if (!layer) return;
+    cloudAcc += dt;
+    const needsPaint =
+      cloudDirty ||
+      cloudAcc >= CLOUD_STEP_S ||
+      Math.abs(cover - lastCover) > 0.005 ||
+      Math.abs(light.k - lastLightK) > 0.01 ||
+      Math.abs(light.y - lastLightY) > 2;
+    if (needsPaint) {
+      const step = cloudAcc;
+      cloudAcc = 0;
+      cloudDirty = false;
+      lastCover = cover;
+      lastLightK = light.k;
+      lastLightY = light.y;
+      layer.setTransform(1, 0, 0, 1, 0, 0);
+      layer.clearRect(0, 0, cloudLayer.width, cloudLayer.height);
+      if (veil > 0.01) {
+        layer.fillStyle = `rgba(30,30,33,${veil.toFixed(3)})`;
+        layer.fillRect(0, 0, cloudLayer.width, cloudLayer.height);
+      }
+      layer.setTransform(CLOUD_SCALE, 0, 0, CLOUD_SCALE, 0, 0);
+      for (const cloud of clouds) {
+        const span = PUFF_W * cloud.s * 1.5;
+        const tall = PUFF_H * cloud.s * 0.8;
+        cloud.x += drift * cloud.depth * step;
+        if (cloud.x > w + 60) cloud.x = -span - 60;
+        if (cloud.x + span < -60) cloud.x = w + 60;
+        const a = ramp(cloud.rank * 0.9, cloud.rank * 0.9 + 0.12, cover);
+        if (a < 0.01) continue;
+        const puff = puffs[cloud.puff];
+        layer.globalAlpha = a * (0.55 + 0.45 * cloud.depth);
+        layer.drawImage(puff.dark, cloud.x, cloud.y, span, tall);
+        const near =
+          1 - Math.hypot(cloud.x + span / 2 - light.x, cloud.y + tall * 0.55 - light.y) / 240;
+        if (near < 0.02 || light.k < 0.02) continue;
+        layer.globalAlpha = a * near * near * 0.6 * light.k;
+        layer.drawImage(puff.light, cloud.x, cloud.y, span, tall);
+      }
+      layer.globalAlpha = 1;
     }
-    if (cover < 0.01 || !layer) return;
-    layer.setTransform(1, 0, 0, 1, 0, 0);
-    layer.clearRect(0, 0, cloudLayer.width, cloudLayer.height);
-    layer.setTransform(CLOUD_SCALE, 0, 0, CLOUD_SCALE, 0, 0);
-    for (const cloud of clouds) {
-      const span = PUFF_W * cloud.s * 1.5;
-      const tall = PUFF_H * cloud.s * 0.8;
-      cloud.x += drift * cloud.depth * dt;
-      if (cloud.x > w + 60) cloud.x = -span - 60;
-      if (cloud.x + span < -60) cloud.x = w + 60;
-      const a = ramp(cloud.rank * 0.9, cloud.rank * 0.9 + 0.12, cover);
-      if (a < 0.01) continue;
-      const puff = puffs[cloud.puff];
-      layer.globalAlpha = a * (0.55 + 0.45 * cloud.depth);
-      layer.drawImage(puff.dark, cloud.x, cloud.y, span, tall);
-      const near =
-        1 - Math.hypot(cloud.x + span / 2 - light.x, cloud.y + tall * 0.55 - light.y) / 240;
-      if (near < 0.02 || light.k < 0.02) continue;
-      layer.globalAlpha = a * near * near * 0.6 * light.k;
-      layer.drawImage(puff.light, cloud.x, cloud.y, span, tall);
-    }
-    layer.globalAlpha = 1;
+    const prevQuality = c.imageSmoothingQuality;
+    c.imageSmoothingQuality = "low";
     c.drawImage(cloudLayer, 0, 0, cloudLayer.width / CLOUD_SCALE, cloudLayer.height / CLOUD_SCALE);
+    c.imageSmoothingQuality = prevQuality;
   }
 
   function strike(t: number): Bolt {
@@ -298,18 +376,18 @@ export function createLemmerSky() {
     if (power < 0.5 || still) {
       bolt = null;
       nextBolt = 0;
-      return;
+      return 0;
     }
     if (!bolt) {
       if (!nextBolt) nextBolt = t + 1 + Math.random() * 2;
-      if (t < nextBolt) return;
+      if (t < nextBolt) return 0;
       bolt = strike(t);
     }
     const age = (t - bolt.t) / 0.42;
     if (age >= 1) {
       bolt = null;
       nextBolt = t + 3.5 + Math.random() * 7;
-      return;
+      return 0;
     }
     const flick = age < 0.12 ? 1 : age < 0.2 ? 0.25 : age < 0.34 ? 0.85 : (1 - age) * 0.9;
     c.fillStyle = `rgba(176,188,232,${(0.26 * flick).toFixed(3)})`;
@@ -328,6 +406,13 @@ export function createLemmerSky() {
       }
       c.stroke();
     }
+    return flick;
+  }
+
+  function splashRing(x: number, y: number, t: number, scale = 2.6) {
+    rings.push({ x, y, t, scale });
+    rings.push({ x, y, t: t + 0.1, scale: scale * 0.65 });
+    if (rings.length > 90) rings.splice(0, rings.length - 90);
   }
 
   function rain(
@@ -387,13 +472,17 @@ export function createLemmerSky() {
     c.lineWidth = 0.8;
     for (let i = rings.length - 1; i >= 0; i--) {
       const ring = rings[i];
-      const age = (t - ring.t) / 0.55;
-      if (age >= 1 || age < 0) {
+      const scale = ring.scale ?? 1;
+      const duration = scale > 1 ? 0.95 : 0.55;
+      const age = (t - ring.t) / duration;
+      if (age >= 1) {
         rings.splice(i, 1);
         continue;
       }
-      const r = 1 + age * (3 + ((ring.y - edge) / (h - edge)) * 9);
-      c.strokeStyle = `rgba(214,222,236,${((1 - age) * 0.26 * alpha).toFixed(3)})`;
+      if (age < 0) continue;
+      const r = 1 + age * (3 + ((ring.y - edge) / (h - edge)) * 9) * scale;
+      const opacity = (1 - age) * (scale > 1 ? 0.34 : 0.26) * alpha;
+      c.strokeStyle = `rgba(214,222,236,${opacity.toFixed(3)})`;
       c.beginPath();
       c.ellipse(ring.x, ring.y, r, r * 0.32, 0, 0, TAU);
       c.stroke();
@@ -459,17 +548,33 @@ export function createLemmerSky() {
     c.globalAlpha = 1;
   }
 
-  function skate(c: CanvasRenderingContext2D, t: number, dt: number, alpha: number) {
+  function skate(
+    c: CanvasRenderingContext2D,
+    t: number,
+    dt: number,
+    alpha: number,
+    moonX: number,
+    moonShine: number,
+  ) {
     if (alpha < 0.02) return;
     const { w, h, edge } = frame;
-    c.strokeStyle = `rgba(226,234,242,${(0.07 * alpha).toFixed(3)})`;
-    c.lineWidth = 0.8;
-    c.beginPath();
-    for (const skater of skaters) {
-      c.moveTo(0, skater.y + 0.5);
-      c.bezierCurveTo(w * 0.3, skater.y - 3, w * 0.7, skater.y + 4, w, skater.y + 0.5);
+    if (moonShine > 0.05) {
+      c.save();
+      c.globalAlpha = 0.065 * alpha * moonShine;
+      c.drawImage(puffs[0].light, moonX - w * 0.22, edge + 6, w * 0.44, (h - edge) * 0.78);
+      c.restore();
     }
-    c.stroke();
+    c.lineWidth = 0.7;
+    for (const strong of [false, true]) {
+      c.strokeStyle = `rgba(226,234,242,${((strong ? 0.065 : 0.032) * alpha).toFixed(3)})`;
+      c.beginPath();
+      for (const s of scratches) {
+        if (s.a > 0.055 !== strong) continue;
+        c.moveTo(s.x0, s.y0);
+        c.quadraticCurveTo(s.cx, s.cy, s.x1, s.y1);
+      }
+      c.stroke();
+    }
     for (const skater of skaters) {
       const stroke = Math.sin(t * 2.6 + skater.p);
       skater.x += skater.v * dt * (0.82 + 0.22 * Math.abs(stroke));
@@ -477,6 +582,18 @@ export function createLemmerSky() {
       if (skater.x < -30) skater.x = w + 30;
       const facing = Math.sign(skater.v);
       const scale = 0.85 + ((skater.y - edge) / (h - edge)) * 0.9;
+      const trailLen = 36 * scale;
+      c.strokeStyle = `rgba(226,236,246,${(0.11 * alpha).toFixed(3)})`;
+      c.lineWidth = 0.75;
+      c.beginPath();
+      c.moveTo(skater.x, skater.y + 0.5);
+      c.quadraticCurveTo(
+        skater.x - facing * trailLen * 0.5,
+        skater.y + 0.5 - stroke * 2.2,
+        skater.x - facing * trailLen,
+        skater.y + 0.5,
+      );
+      c.stroke();
       c.save();
       c.globalAlpha = alpha * 0.16;
       c.translate(0, skater.y * 2 + 1);
@@ -489,5 +606,5 @@ export function createLemmerSky() {
     c.globalAlpha = 1;
   }
 
-  return { resize, moon, clouds: drawClouds, storm, rain, snow, mist, skate };
+  return { resize, moon, clouds: drawClouds, storm, rain, snow, mist, skate, splashRing };
 }

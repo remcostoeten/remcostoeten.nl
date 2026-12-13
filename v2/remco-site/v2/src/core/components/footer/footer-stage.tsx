@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
 import type { LemmerWeather } from "@/types/semantics";
 
 type Props = {
@@ -9,12 +9,21 @@ type Props = {
   weather: LemmerWeather | null;
 };
 
+const CLOCK_SLOTS = [
+  { key: "h1", digits: [0, 1, 2, 0] },
+  { key: "h2", digits: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0] },
+  { key: "m1", digits: [0, 1, 2, 3, 4, 5, 0] },
+  { key: "m2", digits: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0] },
+  { key: "s1", digits: [0, 1, 2, 3, 4, 5, 0] },
+  { key: "s2", digits: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0] },
+] as const;
+
 export function FooterStage({ children, summary, weather }: Props) {
   const spaceRef = useRef<HTMLElement>(null);
   const footRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const innerRef = useRef<HTMLDivElement>(null);
-  const clockRef = useRef<HTMLElement>(null);
+  const clockRef = useRef<HTMLTimeElement>(null);
   const readoutRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -64,15 +73,34 @@ export function FooterStage({ children, summary, weather }: Props) {
             <span className="lm-now">
               <button
                 className="lm-wx"
-                hidden={!weather}
                 ref={readoutRef}
-                title="Live weather in Lemmer. Press to preview other weather."
+                title="Live weather in Lemmer. Click to preview weather, double-click to return to live."
                 type="button"
               >
-                {summary}
+                {summary ?? "Calm"}
               </button>
-              <span>
-                Lemmer · <b ref={clockRef}>00:00</b>
+              <span className="lm-loc">
+                <span>Lemmer ·{"\u00A0"}</span>
+                <time aria-label="00:00:00" className="lm-clock" dateTime="00:00:00" ref={clockRef}>
+                  {CLOCK_SLOTS.map((slot, index) => (
+                    <Fragment key={slot.key}>
+                      {index === 2 || index === 4 ? (
+                        <span aria-hidden="true" className="lm-sep">
+                          :
+                        </span>
+                      ) : null}
+                      <span aria-hidden="true" className="lm-digit">
+                        <span className="lm-reel" data-max={slot.digits.length - 2}>
+                          {slot.digits.map((digit, row) => (
+                            <span key={row === slot.digits.length - 1 ? "wrap" : String(digit)}>
+                              {digit}
+                            </span>
+                          ))}
+                        </span>
+                      </span>
+                    </Fragment>
+                  ))}
+                </time>
               </span>
             </span>
           </div>

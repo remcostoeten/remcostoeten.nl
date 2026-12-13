@@ -16,12 +16,22 @@ type SceneOptions = {
   foot: HTMLElement;
   canvas: HTMLCanvasElement;
   inner: HTMLElement;
-  clock: HTMLElement;
+  clock: HTMLTimeElement;
   readout: HTMLButtonElement;
   weather: LemmerWeather | null;
 };
 
+type DigitSlot = {
+  el: HTMLElement;
+  max: number;
+  value: number;
+  wrapped: boolean;
+  noTransition: boolean;
+  onEnd: (event: TransitionEvent) => void;
+};
+
 type HouseType = "klok" | "tuit" | "lijst" | "zadel" | "step";
+type WindowTone = "warm" | "soft" | "cool" | "tv";
 
 type Pane = {
   x: number;
@@ -35,6 +45,8 @@ type Pane = {
   c: number;
   rank: number;
   mine: boolean;
+  tone: WindowTone;
+  phase: number;
 };
 
 type Shape = {
@@ -72,8 +84,8 @@ type Racer = { x: number; v: number; h: number };
 type Dash = { x: number; y: number; w: number; p: number };
 type Boat = { x: number; len: number; mast: number };
 type Ripple = { x: number; y: number; t: number; amp: number };
-type Puff = { x: number; y: number; t: number };
-type Shooting = { x: number; y: number; t: number };
+type Puff = { x: number; y: number; t: number; scale: number; rise: number; bright: number };
+type Shooting = { x: number; y: number; t: number; vx: number; vy: number };
 type Sailer = {
   sprite: HTMLCanvasElement;
   len: number;
@@ -104,12 +116,30 @@ const HOUSE_TYPES: HouseType[] = [
   "zadel",
 ];
 const FRAME_MS = 1000 / 30;
-const SMOOTH_COST_MS = 8;
+const SCROLL_FRAME_MS = 1000 / 60;
+const SMOOTH_COST_MS = 4;
 const SCROLL_SETTLE_MS = 400;
 const WEATHER_SETTLE_MS = 3000;
 const RIPPLE_MS = 2400;
 const LIVE_FROM = 0.35;
+const MAX_PIXELS = 750_000;
+const DIGIT_H = 16;
 const BACK_TYPES: HouseType[] = ["klok", "tuit", "zadel", "lijst", "zadel", "step"];
+
+function makeGlow(radius: number, rgb: string) {
+  const size = radius * 2;
+  const sprite = document.createElement("canvas");
+  sprite.width = size;
+  sprite.height = size;
+  const c = sprite.getContext("2d");
+  if (!c) return sprite;
+  const grad = c.createRadialGradient(radius, radius, 0, radius, radius, radius);
+  grad.addColorStop(0, `rgba(${rgb},1)`);
+  grad.addColorStop(1, `rgba(${rgb},0)`);
+  c.fillStyle = grad;
+  c.fillRect(0, 0, size, size);
+  return sprite;
+}
 
 function makeRand(seed: number) {
   let state = seed;
@@ -131,6 +161,21 @@ function smooth(from: number, to: number, value: number) {
   return k * k * (3 - 2 * k);
 }
 
+type Rgb = readonly [number, number, number];
+
+function blendRgb(a: Rgb, b: Rgb, k: number): Rgb {
+  const t = clamp(k);
+  return [
+    Math.round(a[0] + (b[0] - a[0]) * t),
+    Math.round(a[1] + (b[1] - a[1]) * t),
+    Math.round(a[2] + (b[2] - a[2]) * t),
+  ];
+}
+
+function rgbCss(color: Rgb) {
+  return `rgb(${color[0]},${color[1]},${color[2]})`;
+}
+
 /**
  * @name createLemmerScene
  * @description Starts the hand-drawn Lemmer night scene in the footer canvas. It renders only while the footer is on screen and the tab is visible, holds still until a third of it has been revealed, runs at 30 frames per second once scrolling stops, draws a single still frame under reduced motion, keeps the footer clock in sync and draws the weather Lemmer has right now. Pressing the readout previews other weather.
@@ -147,10 +192,31 @@ export function createLemmerScene({
   readout,
   weather,
 }: SceneOptions) {
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext("2d", { alpha: false });
   const off = document.createElement("canvas");
-  const oc = off.getContext("2d");
+  const oc = off.getContext("2d", { alpha: false });
   if (!ctx || !oc) return () => undefined;
+
+  const glowMine = makeGlow(40, "255,214,150");
+  const glowGemaal = makeGlow(95, "255,214,170");
+  const glowLamp = makeGlow(30, "250,250,250");
+  const glowLight = makeGlow(22, "255,236,190");
+  const glowFlag = makeGlow(36, "255,255,255");
+  const glowTop = makeGlow(16, "250,250,250");
+  const glowRed = makeGlow(7, "239,68,68");
+  const glowGreen = makeGlow(7, "74,222,128");
+  const glowChurch = makeGlow(46, "255,196,120");
+  const glowSteam = makeGlow(28, "216,222,230");
+  const glowWarm = makeGlow(26, "255,216,158");
+  const hazeGrad = oc.createLinearGradient(0, BASE - 160, 0, BASE);
+  hazeGrad.addColorStop(0, "rgba(24,23,23,0)");
+  hazeGrad.addColorStop(1, "rgba(24,23,23,0.6)");
+  let cachedSkyKey = -1;
+  let backdropGrad: CanvasGradient = oc.createLinearGradient(0, 0, 0, EDGE);
+  backdropGrad.addColorStop(0, "#111010");
+  backdropGrad.addColorStop(1, "#191818");
+  let cachedMurkKey = -1;
+  let cachedAtmoGrad: CanvasGradient = hazeGrad;
 
   const reduceQuery = matchMedia("(prefers-reduced-motion: reduce)");
   let reduced = reduceQuery.matches;
@@ -159,12 +225,34 @@ export function createLemmerScene({
     timeZone: "Europe/Amsterdam",
     hour: "2-digit",
     minute: "2-digit",
+    second: "2-digit",
     hourCycle: "h23",
   });
-  const clockNow = { h: 0, m: 0, hm: "00:00" };
+  const clockNow = { h: 0, m: 0, s: 0, hms: "00:00:00", digits: [0, 0, 0, 0, 0, 0] };
+  let lastClockHms = "";
+  const clockSlots: DigitSlot[] = Array.from(clock.querySelectorAll<HTMLElement>(".lm-reel")).map(
+    (el) => {
+      const slot: DigitSlot = {
+        el,
+        max: Number(el.dataset.max ?? "9"),
+        value: -1,
+        wrapped: false,
+        noTransition: false,
+        onEnd: (event: TransitionEvent) => {
+          if (event.propertyName !== "transform" || !slot.wrapped) return;
+          slot.wrapped = false;
+          slot.noTransition = true;
+          slot.el.style.transition = "none";
+          slot.el.style.transform = "translateY(0)";
+        },
+      };
+      el.addEventListener("transitionend", slot.onEnd);
+      return slot;
+    },
+  );
   const bridge = { a: OPEN };
-  const bike = { x: 0, pedal: 0 };
-  const sailer = { x: 0, wake: 0 };
+  const bike = { x: 0, pedal: 0, rest: 0 };
+  const sailer = { x: 0, wake: 0, speed: 10 };
   const ripples: Ripple[] = [];
   const smoke: Puff[] = [];
   let W = 0;
@@ -174,9 +262,11 @@ export function createLemmerScene({
   let rand = makeRand(seed);
   let houses: House[] = [];
   let backHouses: BackHouse[] = [];
+  let lampXs: number[] = [];
   let stars: Star[] = [];
   let turbines: Turbine[] = [];
   let moored: Boat[] = [];
+  let myHouse: House | null = null;
   let myWin: Pane | null = null;
   let gap: { x: number; w: number } | null = null;
   let gemaal = { x: 0, w: 132 };
@@ -192,6 +282,11 @@ export function createLemmerScene({
   let last = 0;
   let revealP = 0;
   let homeLit = false;
+  let bridgeOverride: "open" | "closed" | null = null;
+  let steamSurge = 0;
+  let stormFlash = 0;
+  let lighthouseFacing = 0;
+  let skyOpen = 1;
   let flickerTimer = 0;
   let clockTimer = 0;
   let smokeAt = 0;
@@ -206,6 +301,12 @@ export function createLemmerScene({
   let awakeUntil = 0;
   let paintedAt = 0;
   let cost = 0;
+  let spaceTop = 0;
+  let lastScrollY = scrollY;
+  let viewH = innerHeight;
+  let lastInnerTransform = "";
+  let lastCursor = "";
+  let wavePoints = new Float32Array(0);
   const sky = createLemmerSky();
   const phase = moonPhase(new Date());
   const moonlight = (1 - Math.cos(phase * Math.PI * 2)) / 2;
@@ -215,13 +316,61 @@ export function createLemmerScene({
   let target = live;
   let preview = -1;
 
+  function skyBackdrop(c: CanvasRenderingContext2D) {
+    const bucket = clockNow.h * 4 + Math.floor(clockNow.m / 15);
+    if (bucket === cachedSkyKey) return backdropGrad;
+    cachedSkyKey = bucket;
+    const hour = clockNow.h + clockNow.m / 60;
+    const night: Rgb = [25, 24, 24];
+    const twilight: Rgb = [24, 29, 40];
+    const day: Rgb = [24, 28, 36];
+    const duskWarm: Rgb = [40, 31, 28];
+    const dawnWarm: Rgb = [37, 30, 34];
+    let mid: Rgb;
+    let low: Rgb;
+    if (hour >= 5 && hour < 7.5) {
+      const k = Math.sin(((hour - 5) / 2.5) * Math.PI);
+      mid = blendRgb(night, twilight, smooth(5, 7, hour));
+      low = blendRgb(blendRgb(night, day, (hour - 5) / 2.5), dawnWarm, k * 0.72);
+    } else if (hour >= 7.5 && hour < 17) {
+      mid = blendRgb(night, twilight, 0.35);
+      low = blendRgb(night, day, 0.75);
+    } else if (hour >= 17 && hour < 21.5) {
+      const k = Math.sin(((hour - 17) / 4.5) * Math.PI);
+      mid = blendRgb(twilight, night, smooth(19.5, 21.5, hour));
+      low = blendRgb(blendRgb(day, night, (hour - 17) / 4.5), duskWarm, k * 0.85);
+    } else {
+      mid = [21, 20, 21];
+      low = night;
+    }
+    const grad = c.createLinearGradient(0, 0, 0, EDGE);
+    grad.addColorStop(0, "#111010");
+    grad.addColorStop(0.55, rgbCss(mid));
+    grad.addColorStop(1, rgbCss(low));
+    backdropGrad = grad;
+    return backdropGrad;
+  }
+
   function readClock() {
     const parts = timeFmt.formatToParts(new Date());
-    const hour = parts.find((part) => part.type === "hour")?.value ?? "00";
-    const minute = parts.find((part) => part.type === "minute")?.value ?? "00";
+    let hour = "00";
+    let minute = "00";
+    let second = "00";
+    for (const part of parts) {
+      if (part.type === "hour") hour = part.value;
+      else if (part.type === "minute") minute = part.value;
+      else if (part.type === "second") second = part.value;
+    }
     clockNow.h = Number(hour);
     clockNow.m = Number(minute);
-    clockNow.hm = `${hour}:${minute}`;
+    clockNow.s = Number(second);
+    clockNow.hms = `${hour}:${minute}:${second}`;
+    clockNow.digits[0] = Math.floor(clockNow.h / 10);
+    clockNow.digits[1] = clockNow.h % 10;
+    clockNow.digits[2] = Math.floor(clockNow.m / 10);
+    clockNow.digits[3] = clockNow.m % 10;
+    clockNow.digits[4] = Math.floor(clockNow.s / 10);
+    clockNow.digits[5] = clockNow.s % 10;
   }
 
   function litChance() {
@@ -243,8 +392,15 @@ export function createLemmerScene({
     const cols = type === "zadel" ? (w >= 70 ? 4 : 3) : w >= 58 ? 3 : 2;
     const chance = litChance();
     const wins: Pane[] = [];
+    function pickTone(): WindowTone {
+      const r = rand();
+      if (r < 0.46) return "warm";
+      if (r < 0.8) return "soft";
+      if (r < 0.92) return "cool";
+      return "tv";
+    }
     function win(fields: Pick<Pane, "x" | "y" | "w" | "h" | "on" | "a" | "f" | "c">): Pane {
-      return { ...fields, lv: 0, rank: 0, mine: false };
+      return { ...fields, lv: 0, rank: 0, mine: false, tone: pickTone(), phase: rand() * 6.28 };
     }
     for (let f = 1; f < floors; f++) {
       const spacing = (w - cols * 7) / (cols + 1);
@@ -326,6 +482,7 @@ export function createLemmerScene({
     houses = [];
     const mw = 60;
     const mine = makeHouse(Math.round(W / 2 - mw / 2), mw, "klok", true);
+    myHouse = mine;
     myWin = mine.wins.find((win) => win.f === 2 && win.c === 1) ?? null;
     if (myWin) {
       myWin.mine = true;
@@ -444,6 +601,12 @@ export function createLemmerScene({
     bike.x = gap ? gap.x - 150 : -40;
     sailer.x = W * 0.12;
     sail = makeSailer();
+    const quayStart = lake ? lake.end - 40 : 0;
+    lampXs = [];
+    for (let x = (W / 2 + 90) % 210; x < W; x += 210) {
+      if (x < quayStart + 40 || (gap && x > gap.x - 12 && x < gap.x + gap.w + 10)) continue;
+      lampXs.push(x);
+    }
   }
 
   function facade(c: CanvasRenderingContext2D, house: Shape) {
@@ -505,7 +668,11 @@ export function createLemmerScene({
     c.restore();
   }
 
-  function drawFront(c: CanvasRenderingContext2D, k: number) {
+  function drawFront(c: CanvasRenderingContext2D, k: number, t: number) {
+    const edgeStroke =
+      stormFlash > 0.04
+        ? `rgba(212,226,255,${(0.04 + 0.16 * stormFlash).toFixed(3)})`
+        : "rgba(255,255,255,0.04)";
     for (const house of houses) {
       const top = BASE - house.h;
       snowCap(c, house, 2.4, "196,202,214");
@@ -513,7 +680,7 @@ export function createLemmerScene({
       facade(c, house);
       c.fillStyle = house.shade;
       c.fill();
-      c.strokeStyle = "rgba(255,255,255,0.04)";
+      c.strokeStyle = edgeStroke;
       c.lineWidth = 1;
       c.stroke();
       if (house.type === "zadel") {
@@ -543,26 +710,29 @@ export function createLemmerScene({
         c.fillRect(win.x, win.y, win.w, win.h);
         if (win.lv < 0.01) continue;
         if (win.mine) {
-          const glow = c.createRadialGradient(
-            win.x + win.w / 2,
-            win.y + win.h / 2,
-            0,
-            win.x + win.w / 2,
-            win.y + win.h / 2,
-            40,
-          );
-          glow.addColorStop(0, `rgba(255,214,150,${(0.3 * win.lv).toFixed(3)})`);
-          glow.addColorStop(1, "rgba(255,214,150,0)");
-          c.fillStyle = glow;
-          c.fillRect(win.x - 40, win.y - 40, 80 + win.w, 80 + win.h);
+          c.globalAlpha = 0.3 * win.lv;
+          c.drawImage(glowMine, win.x + win.w / 2 - 40, win.y + win.h / 2 - 40, 80, 80);
+          c.globalAlpha = 1;
           c.fillStyle = `rgba(255,236,200,${(0.95 * win.lv).toFixed(3)})`;
           c.fillRect(win.x, win.y, win.w, win.h);
           continue;
         }
-        const alpha = win.a;
-        c.fillStyle = `rgba(250,250,250,${(alpha * 0.22 * win.lv).toFixed(3)})`;
+        const tvPulse =
+          win.tone === "tv" && !reduced
+            ? 0.78 + 0.22 * Math.sin(t * 5.2 + win.phase) * Math.sin(t * 2.1 + win.phase * 1.7)
+            : 1;
+        const rgb =
+          win.tone === "warm"
+            ? "255,232,196"
+            : win.tone === "cool"
+              ? "224,234,246"
+              : win.tone === "tv"
+                ? "196,220,248"
+                : "248,246,240";
+        const alpha = win.a * tvPulse;
+        c.fillStyle = `rgba(${rgb},${(alpha * 0.22 * win.lv).toFixed(3)})`;
         c.fillRect(win.x - 1.5, win.y - 1.5, win.w + 3, win.h + 3);
-        c.fillStyle = `rgba(250,250,250,${(alpha * win.lv).toFixed(3)})`;
+        c.fillStyle = `rgba(${rgb},${(alpha * win.lv).toFixed(3)})`;
         c.fillRect(win.x, win.y, win.w, win.h);
         c.fillStyle = "rgba(0,0,0,0.5)";
         c.fillRect(win.x + win.w / 2 - 0.5, win.y, 1, win.h);
@@ -575,11 +745,9 @@ export function createLemmerScene({
     const shaft = BASE - 130;
     const belfry = shaft - 30;
     const lantern = belfry - 18;
-    const glow = c.createRadialGradient(ch, belfry + 14, 0, ch, belfry + 14, 46);
-    glow.addColorStop(0, "rgba(255,196,120,0.14)");
-    glow.addColorStop(1, "rgba(255,196,120,0)");
-    c.fillStyle = glow;
-    c.fillRect(ch - 46, belfry - 32, 92, 92);
+    c.globalAlpha = 0.14;
+    c.drawImage(glowChurch, ch - 46, belfry + 14 - 46, 92, 92);
+    c.globalAlpha = 1;
     c.fillStyle = "#1a1919";
     c.fillRect(ch - 11, shaft, 22, BASE - shaft);
     c.fillStyle = "#232222";
@@ -599,6 +767,33 @@ export function createLemmerScene({
     c.fillRect(ch - 7, lantern - 1, 14, 2);
     c.fillStyle = "rgba(255,210,150,0.5)";
     c.fillRect(ch - 1.5, lantern + 4, 3, 9);
+    if (drawn.lying > 0.02) {
+      const cap = 1.8 * drawn.lying;
+      c.fillStyle = `rgba(182,188,200,${(0.82 * drawn.lying).toFixed(3)})`;
+      c.fillRect(ch - 13, shaft - 2 - cap, 26, cap);
+      c.fillRect(ch - 10, belfry - 1 - cap * 0.85, 20, cap * 0.85);
+      c.fillRect(ch - 7, lantern - 1 - cap * 0.75, 14, cap * 0.75);
+      c.beginPath();
+      c.moveTo(ch - 5.5, lantern - 1 - cap * 0.9);
+      c.bezierCurveTo(
+        ch - 6,
+        lantern - 9 - cap,
+        ch - 1.5,
+        lantern - 9 - cap,
+        ch,
+        lantern - 15 - cap,
+      );
+      c.bezierCurveTo(
+        ch + 1.5,
+        lantern - 9 - cap,
+        ch + 6,
+        lantern - 9 - cap,
+        ch + 5.5,
+        lantern - 1 - cap * 0.9,
+      );
+      c.closePath();
+      c.fill();
+    }
     c.fillStyle = "#1d1c1c";
     c.beginPath();
     c.moveTo(ch - 5.5, lantern - 1);
@@ -621,7 +816,7 @@ export function createLemmerScene({
     c.fill();
     c.strokeStyle = "rgba(235,235,235,0.6)";
     c.lineWidth = 1;
-    const minute = (clockNow.m / 60) * Math.PI * 2 - Math.PI / 2;
+    const minute = ((clockNow.m + clockNow.s / 60) / 60) * Math.PI * 2 - Math.PI / 2;
     const hour = (((clockNow.h % 12) + clockNow.m / 60) / 12) * Math.PI * 2 - Math.PI / 2;
     c.beginPath();
     c.moveTo(ch, cy);
@@ -632,7 +827,10 @@ export function createLemmerScene({
   }
 
   function drawLighthouse(c: CanvasRenderingContext2D, t: number) {
-    if (!lake) return;
+    if (!lake) {
+      lighthouseFacing = 0;
+      return;
+    }
     const x = lake.end - 96;
     const base = EDGE - 4;
     const top = base - 74;
@@ -641,6 +839,10 @@ export function createLemmerScene({
     c.fillRect(x - 12, base, quayStart - x + 12, EDGE - base);
     c.fillStyle = "#242424";
     c.fillRect(x - 12, base, quayStart - x + 12, 1);
+    if (drawn.lying > 0.02) {
+      c.fillStyle = `rgba(196,202,214,${(0.72 * drawn.lying).toFixed(3)})`;
+      c.fillRect(x - 12, base - 1.2 * drawn.lying, quayStart - x + 12, 1.4 * drawn.lying);
+    }
     c.strokeStyle = "#3a3a3a";
     c.lineWidth = 1;
     c.beginPath();
@@ -666,9 +868,21 @@ export function createLemmerScene({
     c.fillRect(x - 6, top - 2, 12, 2);
     const angle = reduced ? 0.6 : t * 0.9;
     const facing = Math.cos(angle);
-    const lit = 0.55 + 0.45 * Math.max(0, facing);
+    lighthouseFacing = Math.max(0, facing);
+    const lit = 0.55 + 0.45 * lighthouseFacing;
+    const peak = smooth(0.72, 1, facing);
     c.fillStyle = `rgba(255,236,190,${(0.6 + 0.4 * lit).toFixed(3)})`;
     c.fillRect(x - 3, top - 9, 6, 7);
+    if (drawn.lying > 0.02) {
+      const cap = 1.6 * drawn.lying;
+      c.fillStyle = `rgba(196,202,214,${(0.86 * drawn.lying).toFixed(3)})`;
+      c.beginPath();
+      c.moveTo(x - 4.5, top - 9 - cap);
+      c.lineTo(x, top - 14 - cap);
+      c.lineTo(x + 4.5, top - 9 - cap);
+      c.closePath();
+      c.fill();
+    }
     c.fillStyle = "#222";
     c.beginPath();
     c.moveTo(x - 4.5, top - 9);
@@ -677,11 +891,16 @@ export function createLemmerScene({
     c.closePath();
     c.fill();
     c.fillRect(x - 0.5, top - 18, 1, 4);
-    const halo = c.createRadialGradient(x, top - 6, 0, x, top - 6, 22);
-    halo.addColorStop(0, `rgba(255,236,190,${(0.28 * lit).toFixed(3)})`);
-    halo.addColorStop(1, "rgba(255,236,190,0)");
-    c.fillStyle = halo;
-    c.fillRect(x - 22, top - 28, 44, 44);
+    c.globalAlpha = (0.28 + 0.24 * peak) * lit;
+    c.drawImage(glowLight, x - 22, top - 28, 44, 44);
+    if (peak > 0.02) {
+      c.globalAlpha = 0.45 * peak;
+      c.fillStyle = "#fff4d6";
+      const glintW = 9 + peak * 14;
+      c.fillRect(x - glintW / 2, top - 6, glintW, 1);
+      c.fillRect(x - 0.5, top - 5.5 - glintW * 0.35, 1, glintW * 0.7);
+    }
+    c.globalAlpha = 1;
     const reach = 230 * Math.abs(Math.sin(angle));
     const side = Math.sin(angle) >= 0 ? 1 : -1;
     if (reach > 8) {
@@ -689,7 +908,7 @@ export function createLemmerScene({
       const haze = Math.max(drawn.fog, drawn.rain * 0.5, drawn.snow * 0.5);
       beam.addColorStop(
         0,
-        `rgba(255,236,190,${((0.16 + 0.34 * haze) * (0.4 + 0.6 * Math.max(0, facing))).toFixed(3)})`,
+        `rgba(255,236,190,${((0.16 + 0.34 * haze) * (0.4 + 0.6 * lighthouseFacing)).toFixed(3)})`,
       );
       beam.addColorStop(1, "rgba(255,236,190,0)");
       c.fillStyle = beam;
@@ -702,35 +921,47 @@ export function createLemmerScene({
     }
   }
 
+  function pumpStrength() {
+    return clamp(ramp(0.12, 0.85, drawn.rain + drawn.thunder * 0.35) + steamSurge);
+  }
+
   function drawSmoke(c: CanvasRenderingContext2D, t: number, cx: number, top: number) {
-    if (!reduced && visible && t - smokeAt > 0.4) {
-      smoke.push({ x: cx, y: top, t });
+    const pump = pumpStrength();
+    const cadence = 0.42 - pump * 0.2;
+    if (!reduced && visible && t - smokeAt > cadence) {
+      smoke.push({
+        x: cx,
+        y: top,
+        t,
+        scale: 1 + pump * 0.55 + Math.random() * 0.25,
+        rise: 1 + pump * 0.38,
+        bright: 0.09 + pump * 0.09,
+      });
       smokeAt = t;
-      if (smoke.length > 30) smoke.shift();
+      if (smoke.length > 36) smoke.shift();
     }
     const reach = air.side * Math.max(0.3, Math.abs(drawn.across)) * (12 + air.blow * 4.2);
-    const rise = 76 / (1 + air.blow / 40);
+    const baseRise = 76 / (1 + air.blow / 40);
     for (const puff of smoke) {
       const age = (t - puff.t) / 11;
       if (age > 1 || age < 0) continue;
-      c.fillStyle = `rgba(150,150,150,${(0.08 * (1 - age) * Math.min(1, age * 8)).toFixed(3)})`;
-      c.beginPath();
-      c.arc(
-        puff.x + age * reach + Math.sin(age * 7 + puff.t) * 3,
-        puff.y - age * rise,
-        3 + age * 18,
-        0,
-        Math.PI * 2,
-      );
-      c.fill();
+      const alpha = puff.bright * (1 - age) * Math.min(1, age * 7);
+      if (alpha < 0.004) continue;
+      const px = puff.x + age * reach + Math.sin(age * 6.5 + puff.t) * (2.5 + age * 3);
+      const py = puff.y - age * baseRise * puff.rise;
+      const r = (6 + age * 26) * puff.scale;
+      c.globalAlpha = alpha;
+      c.drawImage(glowSteam, px - r, py - r, r * 2, r * 2);
     }
+    c.globalAlpha = 1;
   }
 
   function drawGemaal(c: CanvasRenderingContext2D, t: number) {
     const gx = gemaal.x;
     const w = gemaal.w;
     const cx = gx + w - 20;
-    const warm = 0.85 + (reduced ? 0 : Math.sin(t * 0.9) * 0.08);
+    const pump = pumpStrength();
+    const warm = 0.85 + pump * 0.22 + (reduced ? 0 : Math.sin(t * 0.9) * 0.08);
     c.fillStyle = "#211915";
     c.beginPath();
     c.moveTo(cx - 8, BASE - 80);
@@ -743,6 +974,10 @@ export function createLemmerScene({
     c.fillRect(cx - 7.5, BASE - 214, 15, 6);
     c.fillRect(cx - 6.5, BASE - 170, 13, 2);
     drawSmoke(c, t, cx, BASE - 216);
+    if (drawn.lying > 0.02) {
+      c.fillStyle = `rgba(196,202,214,${(0.88 * drawn.lying).toFixed(3)})`;
+      c.fillRect(gx - 2, BASE - 58 - 2 * drawn.lying, 38, 2.2 * drawn.lying);
+    }
     c.fillStyle = "#1f1714";
     c.fillRect(gx, BASE - 54, 34, 54);
     c.fillStyle = "#171110";
@@ -752,9 +987,6 @@ export function createLemmerScene({
     c.fillRect(gx + 20, BASE - 42, 6, 11);
     const hx = gx + 32;
     const hw = w - 32;
-    const halo = c.createRadialGradient(hx + hw / 2, BASE - 50, 0, hx + hw / 2, BASE - 50, 95);
-    halo.addColorStop(0, `rgba(255,214,170,${(0.1 * warm).toFixed(3)})`);
-    halo.addColorStop(1, "rgba(255,214,170,0)");
     c.fillStyle = "#261c18";
     c.fillRect(hx, BASE - 92, hw, 92);
     for (const cap of [drawn.lying > 0.02 ? 2.6 * drawn.lying : 0, 0]) {
@@ -767,7 +999,10 @@ export function createLemmerScene({
       c.closePath();
       c.fill();
     }
-    c.fillStyle = "rgba(255,230,200,0.08)";
+    c.fillStyle =
+      stormFlash > 0.04
+        ? `rgba(218,230,255,${(0.08 + 0.14 * stormFlash).toFixed(3)})`
+        : "rgba(255,230,200,0.08)";
     c.fillRect(hx - 3, BASE - 94, hw + 6, 2);
     const span = (hw - 8) / 4;
     c.fillStyle = "#2e231e";
@@ -789,16 +1024,24 @@ export function createLemmerScene({
       c.fillRect(wx + ww / 2 - 0.5, top + 2, 1, bottom - top - 2);
       for (let y = top + ww / 2 + 6; y < bottom; y += 9) c.fillRect(wx, y, ww, 1);
     }
-    c.fillStyle = halo;
-    c.fillRect(hx - 60, BASE - 150, hw + 120, 150);
     c.fillStyle = "#1a1310";
     c.fillRect(hx, BASE - 13, hw, 13);
-    c.fillStyle = "#0c0908";
     for (let i = 0; i < 3; i++) {
+      const ax = hx + hw * (0.25 + i * 0.25);
+      c.fillStyle = "#0c0908";
       c.beginPath();
-      c.arc(hx + hw * (0.25 + i * 0.25), BASE, 7, Math.PI, 0);
+      c.arc(ax, BASE, 7, Math.PI, 0);
       c.fill();
+      if (pump > 0.04) {
+        c.fillStyle = `rgba(255,196,132,${(0.24 * pump).toFixed(3)})`;
+        c.beginPath();
+        c.arc(ax, BASE, 5, Math.PI, 0);
+        c.fill();
+      }
     }
+    c.globalAlpha = (0.1 + 0.04 * pump) * warm;
+    c.drawImage(glowGemaal, hx + hw / 2 - 95, BASE - 50 - 95, 190, 190);
+    c.globalAlpha = 1;
   }
 
   function drawTurbine(
@@ -833,11 +1076,9 @@ export function createLemmerScene({
       c.fill();
     }
     if (!blink) return;
-    const glow = c.createRadialGradient(x, hub - 2 * s, 0, x, hub - 2 * s, 7);
-    glow.addColorStop(0, "rgba(239,68,68,0.35)");
-    glow.addColorStop(1, "rgba(239,68,68,0)");
-    c.fillStyle = glow;
-    c.fillRect(x - 7, hub - 9, 14, 14);
+    c.globalAlpha = 0.35;
+    c.drawImage(glowRed, x - 7, hub - 2 * s - 7, 14, 14);
+    c.globalAlpha = 1;
     c.fillStyle = "rgba(248,113,113,0.95)";
     c.fillRect(x - 1, hub - 2 * s - 1, 2, 2);
   }
@@ -921,14 +1162,19 @@ export function createLemmerScene({
     const c = tex.getContext("2d");
     if (!c) return tex;
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const step = 0.5;
-    for (let y = 0; y < fh; y += step) {
-      for (let x = 0; x < fw; x += step) {
-        const u = (x + step / 2) / fw - (y + step / 2) / fh;
-        const band = Math.min(6, Math.floor(((u + 1) / 2) * 7));
-        c.fillStyle = band % 2 ? "#e4e4e4" : "#2d5db0";
-        c.fillRect(x, y, step, step);
-      }
+    c.fillStyle = "#2d5db0";
+    c.fillRect(0, 0, fw, fh);
+    c.fillStyle = "#e4e4e4";
+    for (const band of [1, 3, 5]) {
+      const u0 = -1 + (2 * band) / 7;
+      const u1 = -1 + (2 * (band + 1)) / 7;
+      c.beginPath();
+      c.moveTo(u0 * fw, 0);
+      c.lineTo(u1 * fw, 0);
+      c.lineTo((u1 + 1) * fw, fh);
+      c.lineTo((u0 + 1) * fw, fh);
+      c.closePath();
+      c.fill();
     }
     c.fillStyle = "#d22f2f";
     for (const [band, count] of [
@@ -961,18 +1207,15 @@ export function createLemmerScene({
     const top = ROAD - 70;
     const { side } = air;
     const fly = ramp(2, 16, air.blow);
-    const stretch = 0.45 + 0.55 * fly;
-    const sag = (1 - fly) * 16;
+    const stretch = 0.52 + 0.48 * fly;
+    const sag = (1 - fly) * 9;
     c.fillStyle = "#8a8a8a";
     c.fillRect(px - 0.75, top - 3, 1.5, ROAD - top + 3);
     c.beginPath();
     c.arc(px, top - 4, 1.6, 0, Math.PI * 2);
     c.fill();
-    const glow = c.createRadialGradient(px + side * 15, top + 12, 0, px + side * 15, top + 12, 36);
-    glow.addColorStop(0, "rgba(255,255,255,0.07)");
-    glow.addColorStop(1, "rgba(255,255,255,0)");
-    c.fillStyle = glow;
-    c.fillRect(px + side * 15 - 37, top - 24, 74, 72);
+    c.globalAlpha = 0.07;
+    c.drawImage(glowFlag, px + side * 15 - 36, top + 12 - 36, 72, 72);
     c.globalAlpha = 0.85;
     for (let i = 0; i < 30; i += 1.5) {
       const k = i / 30;
@@ -1012,11 +1255,6 @@ export function createLemmerScene({
       }
     }
     c.restore();
-    const haze = c.createLinearGradient(0, BASE - 160, 0, BASE);
-    haze.addColorStop(0, "rgba(24,23,23,0)");
-    haze.addColorStop(1, "rgba(24,23,23,0.6)");
-    c.fillStyle = haze;
-    c.fillRect(0, BASE - 160, W, 160);
   }
 
   function drawBridge(c: CanvasRenderingContext2D, span: { x: number; w: number }) {
@@ -1046,6 +1284,10 @@ export function createLemmerScene({
     c.fillRect(hx - 2, ROAD - PORTAL - 2, 2.5, PORTAL + 2);
     c.fillRect(hx + 3, ROAD - PORTAL - 2, 2, PORTAL + 2);
     c.fillRect(hx - 3, ROAD - PORTAL - 4, 9, 2.5);
+    if (drawn.lying > 0.02) {
+      c.fillStyle = `rgba(196,202,214,${(0.8 * drawn.lying).toFixed(3)})`;
+      c.fillRect(hx - 3, ROAD - PORTAL - 4 - 1.5 * drawn.lying, 9, 1.5 * drawn.lying);
+    }
     c.save();
     c.translate(hx, ROAD - PORTAL);
     c.rotate(-a);
@@ -1068,33 +1310,44 @@ export function createLemmerScene({
     c.rotate(-a);
     c.fillStyle = white;
     c.fillRect(0, 0, length, 3);
+    if (drawn.lying > 0.02) {
+      const snowK = drawn.lying * Math.max(0.15, Math.cos(a));
+      c.fillStyle = `rgba(196,202,214,${(0.72 * snowK).toFixed(3)})`;
+      c.fillRect(0, -1.4 * snowK, length, 1.5 * snowK);
+    }
     c.fillStyle = "#8c8c8c";
     c.fillRect(0, -8, length, 1);
     for (let i = 0; i <= length; i += 18) c.fillRect(i, -8, 1, 8);
     c.restore();
     if (a > 0.05) {
-      c.fillStyle = "rgba(239,68,68,0.9)";
+      c.globalAlpha = 0.5;
+      c.drawImage(glowRed, hx - 7 - 7, ROAD - 25 - 7, 14, 14);
+      c.globalAlpha = 1;
+      c.fillStyle = "rgba(239,68,68,0.95)";
       c.fillRect(hx - 8, ROAD - 26, 2, 2);
     }
   }
 
   function drawQuay(c: CanvasRenderingContext2D, t: number) {
     const quayStart = lake ? lake.end - 40 : 0;
+    function fillQuayStrip(y: number, h: number) {
+      if (gap) {
+        c.fillRect(quayStart, y, gap.x - quayStart, h);
+        c.fillRect(gap.x + gap.w, y, W - gap.x - gap.w, h);
+      } else c.fillRect(quayStart, y, W - quayStart, h);
+    }
     c.fillStyle = "#161616";
-    if (gap) {
-      c.fillRect(quayStart, BASE, gap.x - quayStart, EDGE - BASE);
-      c.fillRect(gap.x + gap.w, BASE, W - gap.x - gap.w, EDGE - BASE);
-    } else c.fillRect(quayStart, BASE, W - quayStart, EDGE - BASE);
+    fillQuayStrip(BASE, EDGE - BASE);
     c.fillStyle = "#262626";
-    c.fillRect(quayStart, BASE, W - quayStart, 1);
+    fillQuayStrip(BASE, 1);
     c.fillRect(quayStart, BASE, 1, EDGE - BASE);
     c.fillStyle = "#202020";
-    c.fillRect(quayStart, EDGE - 1, W - quayStart, 1);
+    fillQuayStrip(EDGE - 1, 1);
     if (drawn.lying > 0.02) {
       c.fillStyle = `rgba(176,182,194,${(0.2 * drawn.lying).toFixed(3)})`;
-      c.fillRect(quayStart, BASE, W - quayStart, EDGE - BASE);
+      fillQuayStrip(BASE, EDGE - BASE);
       c.fillStyle = `rgba(196,202,214,${(0.7 * drawn.lying).toFixed(3)})`;
-      c.fillRect(quayStart, BASE - 1, W - quayStart, 1.6);
+      fillQuayStrip(BASE - 1, 1.6);
     }
     if (gap) drawBridge(c, gap);
     c.fillStyle = "#2e2e2e";
@@ -1103,15 +1356,26 @@ export function createLemmerScene({
       c.fillRect(x, EDGE - 7, 3, 6);
       c.fillRect(x - 0.5, EDGE - 8, 4, 1.5);
     }
-    for (let x = (W / 2 + 90) % 210; x < W; x += 210) {
-      if (x < quayStart + 40 || (gap && x > gap.x - 12 && x < gap.x + gap.w + 10)) continue;
+    const lampAlpha = 0.13 + 0.2 * drawn.fog;
+    const coneAlpha = 0.02 + 0.036 * drawn.fog + 0.015 * drawn.rain;
+    const poolAlpha = 0.14 + 0.1 * drawn.rain + 0.08 * drawn.fog;
+    for (const x of lampXs) {
+      c.fillStyle = `rgba(255,244,224,${coneAlpha.toFixed(3)})`;
+      c.beginPath();
+      c.moveTo(x - 1, ROAD - 35);
+      c.lineTo(x + 2.5, ROAD - 35);
+      c.lineTo(x + 20, ROAD + 1);
+      c.lineTo(x - 18, ROAD + 1);
+      c.closePath();
+      c.fill();
+      c.globalAlpha = poolAlpha;
+      c.drawImage(glowLamp, x + 0.75 - 24, ROAD - 3, 48, 7);
+      c.globalAlpha = 1;
       c.fillStyle = "#2a2a2a";
       c.fillRect(x, ROAD - 34, 1.5, 34);
-      const glow = c.createRadialGradient(x + 0.75, ROAD - 37, 0, x + 0.75, ROAD - 37, 30);
-      glow.addColorStop(0, `rgba(250,250,250,${(0.13 + 0.2 * drawn.fog).toFixed(3)})`);
-      glow.addColorStop(1, "rgba(250,250,250,0)");
-      c.fillStyle = glow;
-      c.fillRect(x - 30, ROAD - 67, 61, 60);
+      c.globalAlpha = lampAlpha;
+      c.drawImage(glowLamp, x + 0.75 - 30, ROAD - 37 - 30, 60, 60);
+      c.globalAlpha = 1;
       c.fillStyle = "rgba(250,250,250,0.75)";
       c.fillRect(x - 1.5, ROAD - 40, 4.5, 5);
       c.fillStyle = "#2a2a2a";
@@ -1120,16 +1384,26 @@ export function createLemmerScene({
     drawLighthouse(c, t);
     drawFlag(c);
     c.globalAlpha = clamp((bike.x - bikeSpawn()) / 24);
-    drawBike(c, bike.x, bike.pedal);
+    drawBike(c, bike.x, bike.pedal, bike.rest);
     c.globalAlpha = 1;
-    for (const boat of moored) {
-      drawSkutsje(c, boat.x, EDGE + 1, boat.len, boat.mast, false);
-      drawTop(c, boat.x + boat.len * 0.64, EDGE + 1 - boat.mast);
+    const chop = Math.min(2, 0.35 + air.blow / 24) * (1 - drawn.ice);
+    for (let i = 0; i < moored.length; i++) {
+      const boat = moored[i];
+      const bob = reduced ? 0 : Math.sin(t * 1.15 + i * 2.3) * 0.45 * chop;
+      drawSkutsje(c, boat.x, EDGE + 1 + bob, boat.len, boat.mast, false);
+      drawTop(c, boat.x + boat.len * 0.64, EDGE + 1 + bob - boat.mast);
     }
   }
 
-  function drawBike(c: CanvasRenderingContext2D, bx: number, pedal: number) {
+  function drawBike(c: CanvasRenderingContext2D, bx: number, pedal: number, rest: number) {
     const wy = ROAD - 4.5;
+    c.fillStyle = "rgba(255,246,220,0.09)";
+    c.beginPath();
+    c.moveTo(bx + 15.5, wy - 7);
+    c.lineTo(bx + 44, ROAD + 1);
+    c.lineTo(bx + 18, ROAD + 1);
+    c.closePath();
+    c.fill();
     c.strokeStyle = "#5c5c5c";
     c.lineWidth = 1;
     c.beginPath();
@@ -1153,11 +1427,16 @@ export function createLemmerScene({
     c.strokeStyle = "#6e6e6e";
     c.lineWidth = 1.4;
     c.beginPath();
-    for (const offset of [0, Math.PI]) {
-      const px = bx + 7 + Math.cos(pedal + offset) * 3;
-      const py = wy + Math.sin(pedal + offset) * 3;
+    for (let leg = 0; leg < 2; leg++) {
+      const offset = leg === 0 ? 0 : Math.PI;
+      const pedX = bx + 7 + Math.cos(pedal + offset) * 3;
+      const pedY = wy + Math.sin(pedal + offset) * 3;
+      const restX = leg === 0 ? bx + 5.5 : bx + 7.5;
+      const restY = leg === 0 ? ROAD : wy + 1.5;
+      const px = pedX + (restX - pedX) * rest;
+      const py = pedY + (restY - pedY) * rest;
       c.moveTo(hipX, hipY);
-      c.lineTo((hipX + px) / 2 + 2.5, (hipY + py) / 2 - 1.5);
+      c.lineTo((hipX + px) / 2 + 2.5 * (1 - rest * 0.5), (hipY + py) / 2 - 1.5);
       c.lineTo(px, py);
     }
     c.moveTo(hipX, hipY);
@@ -1168,8 +1447,14 @@ export function createLemmerScene({
     c.beginPath();
     c.arc(bx + 8.8, wy - 22, 2.2, 0, Math.PI * 2);
     c.fill();
-    c.fillStyle = "rgba(250,250,250,0.9)";
+    c.fillStyle = "rgba(255,248,228,0.94)";
     c.fillRect(bx + 14, wy - 7.5, 1.5, 1.5);
+    const prev = c.globalAlpha;
+    c.globalAlpha = prev * 0.4;
+    c.drawImage(glowRed, bx + 0.5 - 5, wy - 5.5 - 5, 10, 10);
+    c.globalAlpha = prev;
+    c.fillStyle = "rgba(239,68,68,0.92)";
+    c.fillRect(bx - 0.5, wy - 6, 1.5, 1.5);
   }
 
   function drawSkutsje(
@@ -1228,6 +1513,15 @@ export function createLemmerScene({
       c.lineTo(mx - len * 0.55, wl - 14.5);
       c.closePath();
       c.fill();
+      if (drawn.lying > 0.02) {
+        c.strokeStyle = `rgba(196,202,214,${(0.75 * drawn.lying).toFixed(3)})`;
+        c.lineWidth = 1.4;
+        c.beginPath();
+        c.moveTo(mx - 2, wl - 15.2);
+        c.quadraticCurveTo(mx - len * 0.28, wl - 23.6, mx - len * 0.55, wl - 17.6);
+        c.stroke();
+        c.lineWidth = 1;
+      }
     }
     c.fillStyle = "#3a3a3a";
     c.fillRect(mx - 0.75, wl - mast, 1.5, mast - 7);
@@ -1248,8 +1542,13 @@ export function createLemmerScene({
     c.stroke();
     c.fillStyle = "#171717";
     c.fillRect(x + 9, wl - 12, 20, 5);
-    c.fillStyle = "rgba(250,250,250,0.5)";
+    if (!sailing && drawn.lying > 0.02) {
+      c.fillStyle = `rgba(196,202,214,${(0.75 * drawn.lying).toFixed(3)})`;
+      c.fillRect(x + 9, wl - 12 - 1.2 * drawn.lying, 20, 1.3 * drawn.lying);
+    }
+    c.fillStyle = "rgba(255,220,164,0.68)";
     c.fillRect(x + 13, wl - 11, 3, 2);
+    c.fillRect(x + 20, wl - 11, 2.5, 2);
     c.fillStyle = "#151515";
     c.strokeStyle = "#2b2b2b";
     c.beginPath();
@@ -1259,11 +1558,10 @@ export function createLemmerScene({
   }
 
   function drawTop(c: CanvasRenderingContext2D, mx: number, top: number) {
-    const glow = c.createRadialGradient(mx, top, 0, mx, top, 16);
-    glow.addColorStop(0, "rgba(250,250,250,0.16)");
-    glow.addColorStop(1, "rgba(250,250,250,0)");
-    c.fillStyle = glow;
-    c.fillRect(mx - 16, top - 16, 32, 32);
+    const prev = c.globalAlpha;
+    c.globalAlpha = prev * 0.16;
+    c.drawImage(glowTop, mx - 16, top - 16, 32, 32);
+    c.globalAlpha = prev;
     c.fillStyle = "rgba(250,250,250,0.92)";
     c.fillRect(mx - 1, top - 1, 2, 2);
     const flap = reduced ? 0 : Math.sin(air.flap * 0.95 + mx) * 1.6;
@@ -1296,32 +1594,36 @@ export function createLemmerScene({
   function drawSailer(c: CanvasRenderingContext2D, t: number, dt: number, settle: number) {
     if (!sail || drawn.ice > 0.98) return;
     const afloat = 1 - drawn.ice;
+    sailer.speed = Math.min(26, 2 + air.blow * 0.62) * afloat;
     if (!reduced) {
-      sailer.x += Math.min(26, 2 + air.blow * 0.62) * afloat * dt;
+      sailer.x += sailer.speed * dt;
       if (sailer.x > W + 30) sailer.x = -sail.width - 30;
     }
     const swell = Math.min(2.6, 0.5 + air.blow / 24) * afloat;
     const wl = LANE + (reduced ? 0 : Math.sin(t * 1.3) * 0.8 * swell);
     const x0 = sailer.x;
-    for (let d = 0; d < sail.wl; d += 3) {
-      const dy = wl + 3 + d;
-      if (dy > H) break;
-      const kd = d / sail.wl;
-      const dx = reduced ? 0 : Math.sin(d * 0.3 - t * 1.8) * (0.6 + kd * 3.2);
-      c.globalAlpha = 0.2 * (1 - kd * 0.6) * settle * afloat;
-      c.drawImage(
-        sail.sprite,
-        0,
-        Math.max(0, sail.wl - d - 3) * dpr,
-        sail.width * dpr,
-        3 * dpr,
-        x0 + dx,
-        dy,
-        sail.width,
-        3,
-      );
+    if (settle > 0.01) {
+      for (let d = 0; d < sail.wl; d += 4) {
+        const dy = wl + 3 + d;
+        if (dy > H) break;
+        const kd = d / sail.wl;
+        const dx = reduced ? 0 : Math.sin(d * 0.3 - t * 1.8) * (0.6 + kd * 3.2);
+        c.globalAlpha = 0.2 * (1 - kd * 0.6) * settle * afloat;
+        c.drawImage(
+          sail.sprite,
+          0,
+          Math.max(0, sail.wl - d - 4) * dpr,
+          sail.width * dpr,
+          4 * dpr,
+          x0 + dx,
+          dy,
+          sail.width,
+          4,
+        );
+      }
     }
-    c.globalAlpha = smooth(0.3, 0.9, settle) * afloat;
+    const show = smooth(0.3, 0.9, settle) * afloat;
+    c.globalAlpha = show;
     c.save();
     c.translate(x0 + sail.width / 2, wl + 3);
     c.rotate(air.side * Math.min(0.1, air.blow / 420));
@@ -1338,7 +1640,28 @@ export function createLemmerScene({
       sail.wl + 3,
     );
     drawTop(c, x0 + sail.ox + sail.len * 0.64, wl - sail.mast);
+    const bowX = x0 + sail.ox + sail.len - 6;
+    const bowY = wl - 7.5;
+    c.globalAlpha = show * 0.55;
+    c.drawImage(glowGreen, bowX - 6, bowY - 6, 12, 12);
+    c.globalAlpha = show;
+    c.fillStyle = "rgba(110,238,155,0.92)";
+    c.fillRect(bowX - 0.75, bowY - 0.75, 1.5, 1.5);
+    c.fillStyle = "rgba(255,244,220,0.8)";
+    c.fillRect(x0 + sail.ox + 4, wl - 10, 1.5, 1.5);
     c.restore();
+    if (show > 0.05 && sailer.speed > 2) {
+      const foam = Math.min(1, sailer.speed / 16) * show;
+      const bowTip = x0 + sail.ox + sail.len;
+      c.globalAlpha = 0.24 * foam;
+      c.fillStyle = "#e6eef6";
+      c.fillRect(bowTip - 18, wl + 2, 19, 1);
+      c.globalAlpha = 0.14 * foam;
+      const trail = 24 + foam * 26;
+      const jitter = reduced ? 0 : Math.sin(t * 4.5) * 1.5;
+      c.fillRect(x0 + sail.ox - trail + jitter, wl + 2.5, trail + 12, 1);
+      c.fillRect(x0 + sail.ox - trail * 0.6 - jitter, wl + 4.2, trail * 0.55, 0.8);
+    }
     c.globalAlpha = 1;
     if (!reduced && afloat > 0.5 && t - sailer.wake > 0.45) {
       addRipple(x0 + sail.ox + 4, wl + 3, 3);
@@ -1348,31 +1671,45 @@ export function createLemmerScene({
 
   function moveBike(dt: number) {
     if (reduced) return;
-    const speed = 30;
-    const waiting = gap && bridge.a > 0.06 && bike.x + 20 > gap.x - 30 && bike.x < gap.x - 10;
+    const speed = Math.max(18, Math.min(42, 30 + drawn.across * air.blow * 0.18));
+    const waiting = Boolean(
+      gap && bridge.a > 0.06 && bike.x + 20 > gap.x - 30 && bike.x < gap.x - 10,
+    );
+    const restGoal = waiting ? 1 : 0;
+    bike.rest += (restGoal - bike.rest) * Math.min(1, dt * 8);
     if (waiting) return;
     bike.x += speed * dt;
     bike.pedal += speed * dt * 0.16;
     if (bike.x > W + 30) bike.x = bikeSpawn();
   }
 
+  let homeAutoLit = false;
+
   function drawScene(c: CanvasRenderingContext2D, t: number, dt: number) {
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const backdrop = c.createLinearGradient(0, 0, 0, EDGE);
-    backdrop.addColorStop(0, "#111010");
-    backdrop.addColorStop(1, "#191818");
-    c.fillStyle = backdrop;
+    c.fillStyle = skyBackdrop(c);
     c.fillRect(0, 0, W, EDGE);
     const rise = reduced ? 0 : 1 - smooth(0, 1, revealP);
     lift = { far: rise * 46, back: rise * 26, front: rise * 8 };
     const open = (1 - ramp(0.1, 0.85, drawn.cloud) * 0.95) * (1 - drawn.fog);
-    for (const star of stars) {
-      const a = open * (reduced ? star.a : star.a * (0.7 + 0.3 * Math.sin(t * 1.1 + star.p)));
-      c.fillStyle = `rgba(250,250,250,${a.toFixed(3)})`;
-      c.fillRect(star.x, star.y + lift.far * 0.3, 1, 1);
+    skyOpen = open;
+    if (open > 0.01) {
+      c.fillStyle = "#fafafa";
+      for (const star of stars) {
+        c.globalAlpha =
+          open * (reduced ? star.a : star.a * (0.7 + 0.3 * Math.sin(t * 1.1 + star.p)));
+        c.fillRect(star.x, star.y + lift.far * 0.3, 1, 1);
+      }
+      c.globalAlpha = 1;
     }
     if (!reduced && visible && !shooting && t > nextShoot && open > 0.6) {
-      shooting = { x: W * 0.25 + Math.random() * W * 0.6, y: 30 + Math.random() * 40, t };
+      shooting = {
+        x: W * 0.25 + Math.random() * W * 0.6,
+        y: 30 + Math.random() * 40,
+        t,
+        vx: -150,
+        vy: 62,
+      };
       nextShoot = t + 8 + Math.random() * 12;
     }
     if (shooting) {
@@ -1380,16 +1717,18 @@ export function createLemmerScene({
       if (age >= 1) shooting = null;
       else {
         const ease = 1 - Math.pow(1 - age, 3);
-        const hx = shooting.x - ease * 150;
-        const hy = shooting.y + ease * 62;
-        const trail = c.createLinearGradient(hx, hy, hx + 46, hy - 19);
+        const hx = shooting.x + ease * shooting.vx;
+        const hy = shooting.y + ease * shooting.vy;
+        const tx = hx - shooting.vx * 0.31;
+        const ty = hy - shooting.vy * 0.31;
+        const trail = c.createLinearGradient(hx, hy, tx, ty);
         trail.addColorStop(0, `rgba(250,250,250,${(0.75 * (1 - age)).toFixed(3)})`);
         trail.addColorStop(1, "rgba(250,250,250,0)");
         c.strokeStyle = trail;
         c.lineWidth = 1;
         c.beginPath();
         c.moveTo(hx, hy);
-        c.lineTo(hx + 46, hy - 19);
+        c.lineTo(tx, ty);
         c.stroke();
       }
     }
@@ -1400,7 +1739,7 @@ export function createLemmerScene({
       y: moonY,
       k: (0.15 + 0.85 * moonlight) * (1 - drawn.fog),
     });
-    sky.storm(c, t, drawn.thunder, reduced);
+    stormFlash = sky.storm(c, t, drawn.thunder, reduced);
     drawLake(c, t, dt);
     c.save();
     c.translate(0, lift.far);
@@ -1409,17 +1748,46 @@ export function createLemmerScene({
     drawBack(c);
     const murk = Math.min(0.8, drawn.fog * 0.62 + drawn.rain * 0.2 + drawn.snow * 0.18);
     if (murk > 0.01) {
-      c.fillStyle = `rgba(58,58,61,${murk.toFixed(3)})`;
+      const key = Math.round(murk * 50);
+      if (key !== cachedMurkKey) {
+        cachedMurkKey = key;
+        const m = key / 50;
+        const bottomA = m + 0.6 * (1 - m);
+        const r = Math.round((58 * m + 24 * 0.6 * (1 - m)) / bottomA);
+        const g = Math.round((58 * m + 23 * 0.6 * (1 - m)) / bottomA);
+        const b = Math.round((61 * m + 23 * 0.6 * (1 - m)) / bottomA);
+        const grad = c.createLinearGradient(0, 0, 0, EDGE);
+        const topStop = (BASE - 160) / EDGE;
+        const baseStop = BASE / EDGE;
+        const murkRgba = `rgba(58,58,61,${m.toFixed(3)})`;
+        grad.addColorStop(0, murkRgba);
+        grad.addColorStop(topStop, murkRgba);
+        grad.addColorStop(baseStop, `rgba(${r},${g},${b},${bottomA.toFixed(3)})`);
+        grad.addColorStop(Math.min(1, baseStop + 0.001), murkRgba);
+        grad.addColorStop(1, murkRgba);
+        cachedAtmoGrad = grad;
+      }
+      c.fillStyle = cachedAtmoGrad;
       c.fillRect(0, 0, W, EDGE);
+    } else {
+      c.fillStyle = hazeGrad;
+      c.fillRect(0, BASE - 160, W, 160);
     }
     const k = reduced ? 1 : Math.min(1, dt * 6);
     c.save();
     c.translate(0, lift.front);
     drawGemaal(c, t);
-    drawFront(c, k);
+    drawFront(c, k, t);
     c.restore();
-    const target = OPEN * (1 - smooth(0.4, 0.95, revealP));
-    bridge.a = reduced ? target : bridge.a + (target - bridge.a) * Math.min(1, dt * 2.6);
+    const targetBridge =
+      bridgeOverride === "open"
+        ? OPEN
+        : bridgeOverride === "closed"
+          ? 0
+          : OPEN * (1 - smooth(0.4, 0.95, revealP));
+    bridge.a = reduced
+      ? targetBridge
+      : bridge.a + (targetBridge - bridge.a) * Math.min(1, dt * 2.6);
     moveBike(dt);
     drawQuay(c, t);
     if (drawn.fog > 0.01) {
@@ -1435,112 +1803,277 @@ export function createLemmerScene({
     }
   }
 
-  function drawMirror(c: CanvasRenderingContext2D, t: number, strength: number) {
-    if (strength < 0.01) return;
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const depth = H - EDGE;
-    for (let y = EDGE; y < H; y += 2) {
-      const d = y - EDGE;
-      const sy = EDGE - d - 2;
-      if (sy < 0) break;
-      const kd = d / depth;
-      c.globalAlpha = 0.72 * (1 - kd * 0.55) * strength;
-      const dx = reduced ? 0 : Math.sin(d * 0.3 - t * 1.4) * (0.4 + kd * 2.2);
-      c.drawImage(off, 0, sy * dpr, off.width, 2 * dpr, dx, y, W, 2);
-    }
-    c.globalAlpha = 1;
-  }
-
   function drawRising(c: CanvasRenderingContext2D, t: number, k: number) {
     const band = 34;
-    const cw = 24;
+    const stepX = 24;
+    const cols = Math.ceil(W / stepX) + 1;
     const base = EDGE - k * (EDGE + band + 12);
     const glow = 0.3 * Math.sin(Math.PI * k);
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
-    for (let x = 0; x < W; x += cw) {
+    if (wavePoints.length < cols) wavePoints = new Float32Array(cols);
+    let minFront = EDGE;
+    let maxFront = 0;
+    for (let i = 0; i < cols; i++) {
+      const x = Math.min(W, i * stepX);
       const wave = reduced
         ? 0
         : Math.sin(x * 0.018 + t * 1.2) * 7 + Math.sin(x * 0.051 - t * 0.8) * 3;
-      const front = base + wave;
-      const solid = Math.max(0, Math.min(EDGE, front + band));
-      if (solid < EDGE) {
-        c.drawImage(
-          off,
-          x * dpr,
-          solid * dpr,
-          cw * dpr,
-          (EDGE - solid) * dpr,
-          x,
-          solid,
-          cw,
-          EDGE - solid,
-        );
+      const fy = base + wave;
+      wavePoints[i] = fy;
+      if (fy < minFront) minFront = fy;
+      if (fy > maxFront) maxFront = fy;
+    }
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const minSolid = Math.max(0, minFront + band);
+    if (minSolid < EDGE) {
+      c.save();
+      c.beginPath();
+      c.moveTo(0, EDGE);
+      for (let i = 0; i < cols; i++) {
+        const x = Math.min(W, i * stepX);
+        c.lineTo(x, Math.max(0, Math.min(EDGE, wavePoints[i] + band)));
       }
-      for (let y = Math.max(0, Math.floor(front)); y < solid; y += 2) {
-        const f = (y - front) / band;
-        c.globalAlpha = f * f;
-        const dx = reduced ? 0 : Math.sin(y * 0.35 + t * 5 + x * 0.01) * (1 - f) * 5;
-        c.drawImage(off, x * dpr, y * dpr, cw * dpr, 2 * dpr, x + dx, y, cw, 2);
+      c.lineTo(W, EDGE);
+      c.closePath();
+      c.clip();
+      c.drawImage(off, 0, 0, off.width, off.height, 0, 0, W, EDGE);
+      c.restore();
+    }
+    const stripH = 4;
+    for (let offset = 0; offset < band; offset += stripH) {
+      const yMin = Math.max(0, Math.floor(minFront + offset));
+      const yMax = Math.min(EDGE, Math.ceil(maxFront + offset + stripH));
+      if (yMax <= yMin) continue;
+      const f = (offset + stripH * 0.5) / band;
+      const dx = reduced ? 0 : Math.sin((minFront + offset) * 0.35 + t * 5) * (1 - f) * 5;
+      c.save();
+      c.beginPath();
+      for (let i = 0; i < cols; i++) {
+        const x = Math.min(W, i * stepX);
+        const y = Math.max(0, Math.min(EDGE, wavePoints[i] + offset));
+        if (i === 0) c.moveTo(x, y);
+        else c.lineTo(x, y);
       }
-      c.globalAlpha = 1;
-      if (glow > 0.01 && front > 0 && front < EDGE) {
-        c.fillStyle = `rgba(250,250,250,${glow.toFixed(3)})`;
-        c.fillRect(x, front, cw, 1);
+      for (let i = cols - 1; i >= 0; i--) {
+        const x = Math.min(W, i * stepX);
+        c.lineTo(x, Math.max(0, Math.min(EDGE, wavePoints[i] + offset + stripH + 0.5)));
       }
+      c.closePath();
+      c.clip();
+      c.globalAlpha = f * f;
+      const span = yMax - yMin;
+      c.drawImage(off, 0, yMin * dpr, off.width, span * dpr, dx, yMin, W, span);
+      c.restore();
+    }
+    c.globalAlpha = 1;
+    if (glow > 0.01 && maxFront > 0 && minFront < EDGE) {
+      c.strokeStyle = `rgba(250,250,250,${glow.toFixed(3)})`;
+      c.lineWidth = 1;
+      c.beginPath();
+      for (let i = 0; i < cols; i++) {
+        const x = Math.min(W, i * stepX);
+        const y = wavePoints[i];
+        if (i === 0) c.moveTo(x, y);
+        else c.lineTo(x, y);
+      }
+      c.stroke();
     }
   }
 
-  function drawWater(c: CanvasRenderingContext2D, t: number, settle: number) {
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  function drawWater(
+    c: CanvasRenderingContext2D,
+    t: number,
+    settle: number,
+    mirrorStrength: number,
+    scrolling: boolean,
+  ) {
+    const edgePx = off.height;
+    const canvasW = canvas.width;
+    const canvasH = canvas.height;
+    c.setTransform(1, 0, 0, 1, 0, 0);
     c.globalAlpha = 1;
     c.fillStyle = "#0d0c0c";
-    c.fillRect(0, EDGE, W, H - EDGE);
-    const rowH = 3;
-    const cw = 56;
+    c.fillRect(0, edgePx, canvasW, canvasH - edgePx);
+    const rowH = 4;
+    const rowPx = Math.max(2, Math.round(rowH * dpr));
+    const cw = 64;
     const depth = H - EDGE;
     const chop = Math.min(2.4, 0.35 + air.blow / 22) * (1 - drawn.ice);
     for (let i = ripples.length - 1; i >= 0; i--) if (t - ripples[i].t > 2.4) ripples.splice(i, 1);
-    for (let y = EDGE; y < H; y += rowH) {
-      const d = y - EDGE;
-      const sy = EDGE - d - rowH;
-      if (sy < 0) break;
+    const active =
+      !reduced && !scrolling && mirrorStrength <= 0.01 && settle > 0.01 && ripples.length > 0
+        ? ripples.map((ripple) => {
+            const age = t - ripple.t;
+            return {
+              x: ripple.x,
+              y: ripple.y,
+              r: age * 120,
+              amp: ripple.amp * Math.max(0, 1 - age / 2.4),
+            };
+          })
+        : null;
+    for (let yPx = edgePx; yPx < canvasH; yPx += rowPx) {
+      const dPx = yPx - edgePx;
+      const syPx = edgePx - dPx - rowPx;
+      if (syPx < 0) break;
+      const d = dPx / dpr;
+      const y = EDGE + d;
       const kd = d / depth;
-      const a = 0.55 * Math.pow(1 - kd, 1.4) * settle;
+      const waterA = 0.55 * Math.pow(1 - kd, 1.4) * settle;
+      const mirrorA = mirrorStrength > 0.01 ? 0.72 * (1 - kd * 0.55) * mirrorStrength : 0;
+      const a = Math.min(1, waterA + mirrorA);
       if (a < 0.01) continue;
       c.globalAlpha = a;
-      const base = reduced
+      const waterDx = reduced
         ? 0
         : (Math.sin(d * 0.35 - t * 1.6) * (0.5 + kd * 3.2) +
             Math.sin(d * 0.08 + t * 0.7) * kd * 2) *
           chop;
-      for (let x = 0; x < W; x += cw) {
-        let dx = base;
-        if (!reduced) {
-          dx += Math.sin(x * 0.013 + d * 0.21 + t * 0.9) * kd * 1.6 * chop;
-          const cx = x + cw / 2;
-          for (const ripple of ripples) {
-            const age = t - ripple.t;
-            const dd = Math.hypot(cx - ripple.x, (y - ripple.y) * 2.4) - age * 120;
-            if (Math.abs(dd) < 28) {
-              dx +=
-                Math.sin(dd * 0.26) *
-                ripple.amp *
-                Math.max(0, 1 - age / 2.4) *
-                (1 - Math.abs(dd) / 28);
-            }
+      const mirrorDx = reduced ? 0 : Math.sin(d * 0.3 - t * 1.4) * (0.4 + kd * 2.2);
+      const base = mirrorA > 0 ? (waterDx * waterA + mirrorDx * mirrorA) / a : waterDx;
+      const basePx = Math.round(base * dpr);
+
+      let rowHasRipple = false;
+      if (active) {
+        for (const ripple of active) {
+          if (Math.abs((y - ripple.y) * 2.4) < ripple.r + 28) {
+            rowHasRipple = true;
+            break;
           }
         }
-        c.drawImage(off, x * dpr, sy * dpr, (cw + 2) * dpr, rowH * dpr, x + dx, y, cw + 2, rowH);
+      }
+      if (!rowHasRipple || !active) {
+        c.drawImage(off, 0, syPx, canvasW, rowPx, basePx, yPx, canvasW, rowPx);
+        continue;
+      }
+      let spanStart = -1;
+      for (let x = 0; x < W; x += cw) {
+        const cx = x + cw / 2;
+        let rdx = 0;
+        for (const ripple of active) {
+          const dy = (y - ripple.y) * 2.4;
+          if (Math.abs(dy) >= ripple.r + 28) continue;
+          const dd = Math.hypot(cx - ripple.x, dy) - ripple.r;
+          if (Math.abs(dd) < 28) {
+            rdx += Math.sin(dd * 0.26) * ripple.amp * (1 - Math.abs(dd) / 28);
+          }
+        }
+        if (Math.abs(rdx) < 0.6) {
+          if (spanStart < 0) spanStart = x;
+        } else {
+          if (spanStart >= 0) {
+            const sxPx = Math.round(spanStart * dpr);
+            const swPx = Math.min(Math.round((x - spanStart + 2) * dpr), canvasW - sxPx);
+            if (swPx > 0) {
+              c.drawImage(off, sxPx, syPx, swPx, rowPx, sxPx + basePx, yPx, swPx, rowPx);
+            }
+            spanStart = -1;
+          }
+          const sxPx = Math.round(x * dpr);
+          const swPx = Math.min(Math.round((cw + 2) * dpr), canvasW - sxPx);
+          if (swPx > 0) {
+            c.drawImage(
+              off,
+              sxPx,
+              syPx,
+              swPx,
+              rowPx,
+              sxPx + basePx + Math.round(rdx * dpr),
+              yPx,
+              swPx,
+              rowPx,
+            );
+          }
+        }
+      }
+      if (spanStart >= 0) {
+        const sxPx = Math.round(spanStart * dpr);
+        const swPx = canvasW - sxPx;
+        if (swPx > 0) {
+          c.drawImage(off, sxPx, syPx, swPx, rowPx, sxPx + basePx, yPx, swPx, rowPx);
+        }
       }
     }
     c.globalAlpha = 1;
+    if (stormFlash > 0.04) {
+      c.fillStyle = `rgba(182,198,242,${(0.14 * stormFlash * settle).toFixed(3)})`;
+      c.fillRect(0, edgePx, canvasW, canvasH - edgePx);
+    }
     if (drawn.ice > 0.01) {
       c.fillStyle = `rgba(186,202,216,${(0.1 * drawn.ice * settle).toFixed(3)})`;
-      c.fillRect(0, EDGE, W, depth);
+      c.fillRect(0, edgePx, canvasW, canvasH - edgePx);
     }
   }
 
-  function render(now: number) {
+  function drawWaterGlints(c: CanvasRenderingContext2D, t: number, settle: number) {
+    const fade = settle * (1 - drawn.ice * 0.72) * (1 - drawn.fog * 0.55);
+    if (fade < 0.03) return;
+    const chop = Math.min(2, 0.4 + air.blow / 26);
+
+    function glintColumn(
+      cx: number,
+      maxDepth: number,
+      width: number,
+      rgb: string,
+      strength: number,
+      speed: number,
+    ) {
+      const steps = Math.max(4, Math.round(maxDepth / 10));
+      for (let i = 0; i < steps; i++) {
+        const k = i / steps;
+        const y = EDGE + 4 + k * maxDepth;
+        if (y >= H - 2) break;
+        const pulse = reduced ? 0.75 : 0.45 + 0.55 * Math.sin(t * speed + i * 1.9 + cx * 0.07);
+        const sway = reduced
+          ? 0
+          : Math.sin(t * (speed * 0.8) + i * 1.3 + cx * 0.05) * (1.2 + k * 3) * chop;
+        const span = width * (0.45 + k * 0.85) * (0.65 + 0.35 * pulse);
+        const a = strength * fade * (1 - k * 0.82) * pulse;
+        if (a < 0.008) continue;
+        c.fillStyle = `rgba(${rgb},${a.toFixed(3)})`;
+        c.fillRect(cx - span / 2 + sway, y, span, 1.2);
+      }
+    }
+
+    for (const x of lampXs) {
+      glintColumn(x + 0.75, 58, 6, "250,244,228", 0.2, 2.2);
+    }
+    const pump = pumpStrength();
+    const gemaalCenter = gemaal.x + 32 + (gemaal.w - 32) * 0.5;
+    glintColumn(gemaalCenter, 92, 26, "255,212,162", 0.16 + 0.08 * pump, 1.7);
+    if (pump > 0.05 && drawn.ice < 0.5) {
+      const hx = gemaal.x + 32;
+      const hw = gemaal.w - 32;
+      for (let i = 0; i < 3; i++) {
+        const ax = hx + hw * (0.25 + i * 0.25);
+        for (let r = 0; r < 2; r++) {
+          const wave = reduced ? 0.5 : (t * 0.9 + i * 0.33 + r * 0.5) % 1;
+          const foamW = 6 + wave * 12;
+          c.fillStyle = `rgba(222,230,238,${(0.18 * pump * (1 - wave) * settle).toFixed(3)})`;
+          c.fillRect(ax - foamW / 2, EDGE + 2 + wave * 11, foamW, 1);
+        }
+      }
+    }
+    if (myWin && myWin.lv > 0.05) {
+      const mx = myWin.x + myWin.w / 2;
+      c.globalAlpha = 0.08 * myWin.lv * fade;
+      c.drawImage(glowWarm, mx - 26, EDGE - 6, 52, 42);
+      c.globalAlpha = 1;
+      glintColumn(mx, 86, 10, "255,222,166", 0.3 * myWin.lv, 2.0);
+    }
+    glintColumn(church.x, 54, 7, "255,204,136", 0.12, 1.5);
+    if (lake) {
+      glintColumn(
+        lake.end - 96,
+        74,
+        6 + lighthouseFacing * 7,
+        "255,236,190",
+        0.13 + lighthouseFacing * 0.22,
+        2.5,
+      );
+    }
+  }
+
+  function render(now: number, scrolling = false) {
     if (!ctx || !oc) return;
     const t = now / 1000;
     const dt = last ? Math.min(0.1, t - last) : 0.016;
@@ -1558,11 +2091,12 @@ export function createLemmerScene({
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (k < 1) {
       ctx.fillStyle = "#111010";
-      ctx.fillRect(0, 0, canvas.width, EDGE * dpr);
+      ctx.fillRect(0, 0, canvas.width, off.height);
     }
-    drawWater(ctx, t, settle);
+    drawWater(ctx, t, settle, k < 1 ? 1 - settle : 0, scrolling);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawWaterGlints(ctx, t, settle);
     if (k < 1) {
-      drawMirror(ctx, t, 1 - settle);
       drawRising(ctx, t, k);
     } else {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1572,7 +2106,8 @@ export function createLemmerScene({
     drawSailer(ctx, t, dt, settle);
     const step = reduced ? 0 : dt;
     const slant = drawn.across * (0.14 + air.blow / 85);
-    sky.skate(ctx, t, step, drawn.ice * settle);
+    const moonIceShine = (0.2 + 0.8 * moonlight) * (1 - drawn.cloud * 0.75) * (1 - drawn.fog);
+    sky.skate(ctx, t, step, drawn.ice * settle, moon.x, moonIceShine);
     sky.rain(ctx, t, step, drawn.rain, slant, settle, addRipple);
     sky.snow(ctx, t, step, drawn.snow, air.drift, settle);
     sky.mist(ctx, step, drawn.fog, air.drift, settle);
@@ -1580,6 +2115,8 @@ export function createLemmerScene({
 
   function breathe(t: number, dt: number) {
     easeConditions(drawn, target, reduced ? 1 : 1 - Math.exp(-dt * 1.4));
+    if (steamSurge > 0.001) steamSurge *= Math.exp(-dt * 0.35);
+    else steamSurge = 0;
     const gusting = reduced
       ? 0
       : Math.max(0, Math.sin(t * 0.37) + Math.sin(t * 0.83 + 1.7) - 0.6) / 1.4;
@@ -1592,13 +2129,15 @@ export function createLemmerScene({
   }
 
   function loop(now: number) {
+    reveal(true);
     const scrolling = now - scrolledAt < SCROLL_SETTLE_MS;
-    const gap = scrolling && cost < SMOOTH_COST_MS ? 0 : FRAME_MS;
+    const gap = scrolling && cost < SMOOTH_COST_MS ? SCROLL_FRAME_MS : cost > 16 ? 48 : FRAME_MS;
     if (now - paintedAt >= gap - 2) {
       paintedAt = now;
       const began = performance.now();
-      render(now);
-      cost += (performance.now() - began - cost) * 0.1;
+      render(now, scrolling);
+      const elapsed = performance.now() - began;
+      cost += (elapsed - cost) * (elapsed > cost ? 0.5 : 0.1);
     }
     const live = revealP >= LIVE_FROM || now < awakeUntil;
     raf = visible && live && !reduced && !document.hidden ? requestAnimationFrame(loop) : 0;
@@ -1612,6 +2151,8 @@ export function createLemmerScene({
   }
 
   function start() {
+    lastScrollY = scrollY;
+    viewH = innerHeight;
     if (reduced) {
       render(performance.now());
       return;
@@ -1631,15 +2172,23 @@ export function createLemmerScene({
     raf = 0;
   }
 
+  function measureSpace() {
+    lastScrollY = scrollY;
+    viewH = innerHeight;
+    spaceTop = space.getBoundingClientRect().top + lastScrollY;
+  }
+
   function size() {
     const width = foot.clientWidth;
     const height = foot.clientHeight;
     if (!width || !height) return;
     S = height / H;
-    dpr = Math.min(1.5, devicePixelRatio || 1) * S;
     const rebuilt = width !== cssW;
     cssW = width;
     W = width / S;
+    const rawDpr = Math.min(1.5, devicePixelRatio || 1) * S;
+    const rawPixels = W * H * rawDpr * rawDpr;
+    dpr = rawPixels > MAX_PIXELS ? rawDpr * Math.sqrt(MAX_PIXELS / rawPixels) : rawDpr;
     canvas.width = Math.round(W * dpr);
     canvas.height = Math.round(H * dpr);
     off.width = Math.round(W * dpr);
@@ -1650,6 +2199,7 @@ export function createLemmerScene({
       sail = makeSailer();
       if (flag) flag.tex = makeFlag();
     }
+    measureSpace();
     reveal();
     if (visible || reduced) render(performance.now());
   }
@@ -1669,10 +2219,43 @@ export function createLemmerScene({
     if (ripples.length > 28) ripples.shift();
   }
 
+  function hitZone(x: number, y: number) {
+    if (
+      gap &&
+      x >= gap.x - 10 &&
+      x <= gap.x + gap.w + 10 &&
+      y >= ROAD - PORTAL - 20 &&
+      y <= EDGE + 4
+    ) {
+      return "bridge" as const;
+    }
+    if (
+      myHouse &&
+      x >= myHouse.x &&
+      x <= myHouse.x + myHouse.w &&
+      y >= BASE - myHouse.h - myHouse.gh - 8 &&
+      y <= BASE
+    ) {
+      return "home" as const;
+    }
+    if (x >= gemaal.x - 4 && x <= gemaal.x + gemaal.w + 4 && y >= BASE - 216 && y <= BASE + 4) {
+      return "gemaal" as const;
+    }
+    if (y > EDGE && drawn.ice < 0.6) return "water" as const;
+    if (y < BASE - 75 && skyOpen > 0.35) return "sky" as const;
+    return null;
+  }
+
   function onPointerMove(event: PointerEvent) {
     const rect = canvas.getBoundingClientRect();
     const x = (event.clientX - rect.left) / S;
     const y = (event.clientY - rect.top) / S;
+    const zone = hitZone(x, y);
+    const nextCursor = zone === "bridge" || zone === "home" || zone === "gemaal" ? "pointer" : "";
+    if (nextCursor !== lastCursor) {
+      lastCursor = nextCursor;
+      canvas.style.cursor = nextCursor;
+    }
     const now = performance.now();
     if (
       y > EDGE &&
@@ -1685,27 +2268,142 @@ export function createLemmerScene({
     }
   }
 
+  function onCanvasClick(event: MouseEvent) {
+    const rect = canvas.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / S;
+    const y = (event.clientY - rect.top) / S;
+    const now = performance.now();
+    const t = now / 1000;
+    const zone = hitZone(x, y);
+    if (zone === "bridge") {
+      bridgeOverride = bridge.a > 0.25 ? "closed" : "open";
+      if (reduced) render(now);
+      else wake(3200);
+      return;
+    }
+    if (zone === "home" && myWin) {
+      homeAutoLit = true;
+      homeLit = !homeLit;
+      myWin.on = homeLit;
+      if (reduced) render(now);
+      else wake(1200);
+      return;
+    }
+    if (zone === "gemaal") {
+      steamSurge = 1;
+      const cx = gemaal.x + gemaal.w - 20;
+      for (let i = 0; i < 3; i++) {
+        smoke.push({
+          x: cx + (Math.random() - 0.5) * 4,
+          y: BASE - 216 - i * 4,
+          t: t - i * 0.14,
+          scale: 1.45 + Math.random() * 0.35,
+          rise: 1.35,
+          bright: 0.19,
+        });
+      }
+      if (smoke.length > 36) smoke.splice(0, smoke.length - 36);
+      if (reduced) render(now);
+      else wake(4500);
+      return;
+    }
+    if (zone === "water" && !reduced) {
+      addRipple(x, y, 9);
+      sky.splashRing(x, y, t, 2.5);
+      wake(RIPPLE_MS);
+      return;
+    }
+    if (zone === "sky" && !reduced) {
+      const dir = x > W * 0.5 ? -1 : 1;
+      shooting = { x, y, t, vx: dir * 150, vy: 58 };
+      wake(1200);
+    }
+  }
+
   function reveal(inFrame = false) {
-    const top = space.getBoundingClientRect().top;
-    revealP = clamp((innerHeight - top) / (H * S));
-    inner.style.transform = reduced ? "" : `translateY(${((1 - revealP) * -36).toFixed(1)}px)`;
-    if (revealP > 0.97 && !homeLit && myWin) {
+    const top = spaceTop - lastScrollY;
+    revealP = clamp((viewH - top) / (H * S));
+    const nextTransform = reduced ? "" : `translate3d(0,${((1 - revealP) * -36).toFixed(1)}px,0)`;
+    if (nextTransform !== lastInnerTransform) {
+      lastInnerTransform = nextTransform;
+      inner.style.transform = nextTransform;
+    }
+    if (revealP > 0.97 && !homeAutoLit && myWin) {
+      homeAutoLit = true;
       homeLit = true;
       myWin.on = true;
     }
     if (reduced && visible && !inFrame) render(performance.now());
   }
 
-  function tick() {
+  function setSlot(slot: DigitSlot, next: number, instant: boolean) {
+    if (instant || slot.value < 0) {
+      slot.value = next;
+      slot.wrapped = false;
+      slot.noTransition = true;
+      slot.el.style.transition = "none";
+      slot.el.style.transform = `translateY(${-next * DIGIT_H}px)`;
+      return;
+    }
+    if (next === slot.value) {
+      if (slot.wrapped) {
+        slot.wrapped = false;
+        slot.noTransition = true;
+        slot.el.style.transition = "none";
+        slot.el.style.transform = `translateY(${-next * DIGIT_H}px)`;
+      }
+      return;
+    }
+    if (slot.wrapped) {
+      slot.value = next;
+      slot.wrapped = false;
+      slot.noTransition = true;
+      slot.el.style.transition = "none";
+      slot.el.style.transform = `translateY(${-next * DIGIT_H}px)`;
+      return;
+    }
+    const wrapping = slot.value === slot.max && next === 0;
+    const row = wrapping ? slot.max + 1 : next;
+    if (slot.noTransition) {
+      slot.noTransition = false;
+      slot.el.style.transition = "";
+    }
+    slot.value = next;
+    slot.wrapped = wrapping;
+    slot.el.style.transform = `translateY(${-row * DIGIT_H}px)`;
+  }
+
+  function tick(instant = false) {
     readClock();
-    clock.textContent = clockNow.hm;
+    if (!instant && clockNow.hms === lastClockHms) return;
+    lastClockHms = clockNow.hms;
+    clock.dateTime = clockNow.hms;
+    clock.setAttribute("aria-label", clockNow.hms);
+    for (let i = 0; i < clockSlots.length; i++) {
+      setSlot(clockSlots[i], clockNow.digits[i], instant);
+    }
+  }
+
+  function stopClock() {
+    clearTimeout(clockTimer);
+    clockTimer = 0;
+  }
+
+  function scheduleClock() {
+    stopClock();
+    if (!visible || document.hidden) return;
+    const delay = 1000 - (Date.now() % 1000) + 20;
+    clockTimer = window.setTimeout(() => {
+      tick(false);
+      scheduleClock();
+    }, delay);
   }
 
   function showWeather() {
     const shown = preview < 0 ? null : previews[preview];
     target = shown ? shown.conditions : live;
-    if (shown) readout.textContent = `Preview · ${shown.label}`;
-    else if (weather) readout.textContent = describeWeather(weather);
+    if (shown) readout.textContent = `${shown.label} · ${preview + 1}/${previews.length}`;
+    else readout.textContent = weather ? describeWeather(weather) : "Calm";
     if (reduced && visible) render(performance.now());
     else wake(WEATHER_SETTLE_MS);
   }
@@ -1715,10 +2413,23 @@ export function createLemmerScene({
     showWeather();
   }
 
+  function onReadoutDblClick() {
+    if (preview < 0) return;
+    preview = -1;
+    showWeather();
+  }
+
+  function onReadoutKeyDown(event: KeyboardEvent) {
+    if (event.key !== "Escape" || preview < 0) return;
+    preview = -1;
+    showWeather();
+  }
+
   function onScroll() {
+    lastScrollY = scrollY;
     scrolledAt = performance.now();
     wake(SCROLL_SETTLE_MS);
-    if (scrollQueued) return;
+    if (raf || scrollQueued) return;
     scrollQueued = true;
     requestAnimationFrame(() => {
       scrollQueued = false;
@@ -1726,9 +2437,19 @@ export function createLemmerScene({
     });
   }
 
+  function onWindowResize() {
+    measureSpace();
+  }
+
   function onVisibility() {
-    if (document.hidden) stop();
-    else if (visible) start();
+    if (document.hidden) {
+      stop();
+      stopClock();
+    } else if (visible) {
+      tick(true);
+      scheduleClock();
+      start();
+    }
   }
 
   function onReduceChange(event: MediaQueryListEvent) {
@@ -1739,45 +2460,64 @@ export function createLemmerScene({
   }
 
   const onScreen = new IntersectionObserver(([entry]) => {
+    lastScrollY = scrollY;
+    viewH = innerHeight;
+    spaceTop = entry.boundingClientRect.top + lastScrollY;
     visible = entry.isIntersecting;
     clearInterval(flickerTimer);
-    clearInterval(clockTimer);
+    stopClock();
     removeEventListener("scroll", onScroll);
     if (visible) {
-      tick();
+      tick(true);
       flickerTimer = window.setInterval(flicker, 2400);
-      clockTimer = window.setInterval(tick, 1000);
+      scheduleClock();
       addEventListener("scroll", onScroll, { passive: true });
       start();
     } else {
       stop();
+      bridgeOverride = null;
       if (preview < 0) return;
       preview = -1;
       showWeather();
     }
   });
   const resize = new ResizeObserver(size);
+  const docResize = new ResizeObserver(measureSpace);
 
-  tick();
+  tick(true);
+  measureSpace();
   onScreen.observe(space);
   resize.observe(foot);
+  docResize.observe(document.documentElement);
   canvas.addEventListener("pointermove", onPointerMove);
+  canvas.addEventListener("click", onCanvasClick);
   readout.addEventListener("click", onReadoutClick);
+  readout.addEventListener("dblclick", onReadoutDblClick);
+  readout.addEventListener("keydown", onReadoutKeyDown);
   document.addEventListener("visibilitychange", onVisibility);
   reduceQuery.addEventListener("change", onReduceChange);
+  addEventListener("resize", onWindowResize, { passive: true });
   reveal();
   showWeather();
 
   return () => {
     stop();
     clearInterval(flickerTimer);
-    clearInterval(clockTimer);
+    stopClock();
+    for (const slot of clockSlots) {
+      slot.el.removeEventListener("transitionend", slot.onEnd);
+    }
     onScreen.disconnect();
     resize.disconnect();
+    docResize.disconnect();
     canvas.removeEventListener("pointermove", onPointerMove);
+    canvas.removeEventListener("click", onCanvasClick);
     readout.removeEventListener("click", onReadoutClick);
+    readout.removeEventListener("dblclick", onReadoutDblClick);
+    readout.removeEventListener("keydown", onReadoutKeyDown);
     document.removeEventListener("visibilitychange", onVisibility);
     reduceQuery.removeEventListener("change", onReduceChange);
+    removeEventListener("resize", onWindowResize);
     removeEventListener("scroll", onScroll);
   };
 }
