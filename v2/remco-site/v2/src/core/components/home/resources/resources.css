@@ -167,6 +167,7 @@
 }
 
 .es {
+  --font-geist: var(--font-figtree);
   width: 100%;
   zoom: 0.7;
 }
@@ -176,18 +177,10 @@
 }
 
 .es > section {
-  --es-background: #282828 !important;
-  --es-border: #3e3e3e !important;
+  --es-background: var(--color-project-card-inner);
+  --es-border: color-mix(in oklab, var(--foreground) 20%, var(--color-project-card-inner));
   min-height: 0;
   padding-block: 8px;
-}
-
-.es > section:not([data-custom]) stop {
-  stop-color: #1a1a1a !important;
-}
-
-.es > section[data-custom] {
-  --es-background: #1a1a1a !important;
 }
 
 .es section > div > div:nth-child(2) {
@@ -196,15 +189,15 @@
 
 .ai {
   display: grid;
-  grid-template-columns: repeat(4, 40px);
-  gap: 10px;
+  grid-template-columns: repeat(12, 14px);
+  gap: 8px;
 }
 
 .ai span {
   display: grid;
+  grid-column: span 2;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  height: 36px;
   border: 1px solid var(--color-border-subtle);
   border-radius: 8px;
   background: var(--color-card-bg);
@@ -219,10 +212,15 @@
   border-color: color-mix(in oklab, var(--foreground) 22%, transparent);
 }
 
+.ai span:nth-child(7) {
+  grid-column: 2 / span 2;
+}
+
 .ai svg {
   width: 18px;
   height: 18px;
   overflow: visible;
+  pointer-events: none;
 }
 
 .ai svg * {

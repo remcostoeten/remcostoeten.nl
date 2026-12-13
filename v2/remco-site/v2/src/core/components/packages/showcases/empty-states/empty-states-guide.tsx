@@ -72,7 +72,7 @@ const themes = [
   { name: "custom", surface: "#1d1a3a", ink: "#b9b0ff" },
 ];
 
-const files = ["empty-state.tsx", "illustrations.tsx", "motion-illustrations.tsx"];
+const files = ["empty-state", "illustrations", "motion-illustrations"];
 
 const ownButtonExample = `<EmptyState title="No records yet">
   <Button>Connect source</Button>
@@ -98,6 +98,21 @@ function Text({ children }: { children: React.ReactNode }) {
 
 function Strong({ children }: { children: React.ReactNode }) {
   return <b className="font-normal text-[hsl(var(--sh-soft))]">{children}</b>;
+}
+
+function Branch({ children }: { children: React.ReactNode }) {
+  return <span className="text-[hsl(var(--sh-faint)/0.7)]">{children}</span>;
+}
+
+function Folder({ name }: { name: string }) {
+  return (
+    <>
+      <span className="text-[color-mix(in_oklab,hsl(var(--sh-function))_75%,hsl(var(--sh-faint)))]">
+        {name}
+      </span>
+      <Branch>/</Branch>
+    </>
+  );
 }
 
 function Part({ name, text, side, className, children }: PartProps) {
@@ -206,7 +221,7 @@ export function EmptyStatesGuide() {
             side="right"
             text="The only part you must fill in."
           >
-            <p className="text-center text-base leading-6 font-semibold tracking-[-0.02em]">
+            <p className="text-center text-base leading-6 font-medium tracking-[-0.01em]">
               No projects to show
             </p>
           </Part>
@@ -246,16 +261,20 @@ export function EmptyStatesGuide() {
           text="One command copies all the empty state blocks into your project as source code, so you can change anything. You need React 18 or newer and Tailwind v4."
           title="Install with shadcn"
         >
-          <pre className={codeClass}>
-            {"components/\n└─ empty-state/\n"}
+          <pre className={cn("pk-ink", codeClass)}>
+            <Folder name="components" />
+            <Branch>{"\n└─ "}</Branch>
+            <Folder name="empty-state" />
             {files.map((file) => (
               <span key={file}>
-                {"   ├─ "}
+                <Branch>{"\n   ├─ "}</Branch>
                 <Strong>{file}</Strong>
-                {"\n"}
+                <span className="text-[color-mix(in_oklab,hsl(var(--sh-tag))_65%,hsl(var(--sh-faint)))]">
+                  .tsx
+                </span>
               </span>
             ))}
-            {"   └─ 4 more"}
+            <Branch>{"\n   └─ "}</Branch>4 more
           </pre>
         </Step>
         <Step

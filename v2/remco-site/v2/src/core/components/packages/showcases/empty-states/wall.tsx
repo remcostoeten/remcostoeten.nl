@@ -94,12 +94,6 @@ export function EmptyStatesWall({ installs }: Props) {
   }, [openId]);
 
   useEffect(() => {
-    if (!gridRef.current) return;
-    const [family] = getComputedStyle(gridRef.current).getPropertyValue("--font-geist").split(",");
-    document.fonts.load(`600 16px ${family}`).catch(() => {});
-  }, []);
-
-  useEffect(() => {
     if (ready && opened && new URLSearchParams(location.search).has(openParam))
       document.getElementById(opened.below)?.scrollIntoView();
   }, [ready]);
@@ -179,15 +173,17 @@ export function EmptyStatesWall({ installs }: Props) {
         <button
           aria-expanded={expanded}
           className={cn(
-            "relative flex h-11 w-full cursor-pointer items-center justify-between px-4 font-mono text-[11px] text-foreground outline-none transition-colors duration-150 ease-out hover:text-muted-foreground focus-visible:text-muted-foreground",
-            !expanded && "-mt-11 after:absolute after:inset-x-0 after:-top-33 after:bottom-0",
+            "group/more relative flex h-16 w-full cursor-pointer items-center justify-center font-mono text-xs text-foreground outline-none",
+            !expanded && "-mt-16 after:absolute after:inset-x-0 after:-top-28 after:bottom-0",
           )}
           onClick={showAll}
           ref={moreRef}
           type="button"
         >
-          {expanded ? "Show less" : `View ${tiles.length - tileLimit} more`}
-          <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+          <span className="flex h-9 items-center gap-2.5 rounded-sm bg-[color-mix(in_srgb,var(--foreground)_14%,var(--color-page-bg))] px-4 transition-[background-color,scale] duration-200 ease-out group-hover/more:bg-[color-mix(in_srgb,var(--foreground)_22%,var(--color-page-bg))] group-focus-visible/more:bg-[color-mix(in_srgb,var(--foreground)_22%,var(--color-page-bg))] group-active/more:scale-[0.97]">
+            {expanded ? "Show less" : `View ${tiles.length - tileLimit} more`}
+            <span aria-hidden="true">{expanded ? "↑" : "↓"}</span>
+          </span>
         </button>
         <MoreBelow gridRef={gridRef} openId={openId} />
       </div>

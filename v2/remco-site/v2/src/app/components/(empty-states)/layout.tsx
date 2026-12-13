@@ -1,4 +1,3 @@
-import { Geist } from "next/font/google";
 import { requirePackage } from "@/core/components/packages/data";
 import "@/core/components/packages/packages.css";
 import { FrameworkProvider } from "@/core/components/packages/showcases/empty-states/framework-context";
@@ -8,8 +7,6 @@ type Props = {
   children: React.ReactNode;
 };
 
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist", preload: false });
-
 const installs = {
   react: requirePackage("empty-states").install,
   gpui: requirePackage("gpui-empty-states").install,
@@ -18,7 +15,7 @@ const installs = {
 export default function EmptyStatesLayout({ children }: Props) {
   return (
     <>
-      <div className={geist.variable}>
+      <div className="[--font-geist:var(--font-figtree)]">
         <FrameworkProvider>
           <EmptyStatesWall installs={installs} />
         </FrameworkProvider>

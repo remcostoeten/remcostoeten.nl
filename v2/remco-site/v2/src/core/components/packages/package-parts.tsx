@@ -1,13 +1,15 @@
 import { CopyButton } from "@/core/components/home/resources/copy-button";
 import { GithubGlyph } from "@/core/components/home/projects/glyphs";
 import "@/core/components/home/resources/resources.css";
+import { ExternalLink } from "@/core/components/ui/external-link";
+import type { Href } from "@/types/semantics";
 import { HighlightedCommand, HighlightedLine } from "./code/highlight";
 import type { DeveloperPackage } from "./data";
 import "./packages.css";
 
 type LinkItem = {
   label: string;
-  href: string;
+  href: Href;
 };
 
 type LinksProps = {
@@ -24,9 +26,6 @@ type PackageProps = {
   pkg: DeveloperPackage;
 };
 
-const external =
-  "btn group/glyph gap-1.5 rounded-sm px-2 py-1 text-muted-foreground hover:text-foreground focus-visible:text-foreground active:scale-[0.97]";
-
 function packageLinks(pkg: DeveloperPackage, short: boolean): LinkItem[] {
   const links: Array<LinkItem | null> = [
     pkg.docsUrl ? { label: short ? "Docs" : "Documentation", href: pkg.docsUrl } : null,
@@ -42,11 +41,10 @@ export function PackageLinks({ pkg, short = false }: LinksProps) {
   return (
     <div className="flex flex-wrap gap-2 text-xs">
       {packageLinks(pkg, short).map((link) => (
-        <a className={external} href={link.href} key={link.label} rel="noopener" target="_blank">
+        <ExternalLink href={link.href} key={link.label}>
           {link.label === "GitHub" ? <GithubGlyph /> : null}
           {link.label}
-          <span aria-hidden="true">↗</span>
-        </a>
+        </ExternalLink>
       ))}
     </div>
   );

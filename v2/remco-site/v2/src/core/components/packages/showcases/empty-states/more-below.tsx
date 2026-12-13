@@ -11,7 +11,7 @@ type Props = {
 };
 
 const revealedPx = 160;
-const toggleHeight = 44;
+const toggleHeight = 64;
 
 const firstSections: Record<Framework, string> = {
   react: "when-to-use",

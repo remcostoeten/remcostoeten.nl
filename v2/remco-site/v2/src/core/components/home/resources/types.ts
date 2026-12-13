@@ -1,33 +1,33 @@
 import type { ComponentType } from "react";
 import type { IllustrationProps } from "@/core/components/packages/empty-state/illustrations";
 
-type MarkupState = {
-  name: "organizations";
-  markup: string;
-};
+type GpuiVariant =
+  | "Inbox"
+  | "Cart"
+  | "Places"
+  | "Members"
+  | "Photos"
+  | "Domains"
+  | "Recordings"
+  | "Invoices"
+  | "Integrations"
+  | "Bookmarks"
+  | "Backups";
 
-type IllustratedState = {
+export type EmptyState = {
   name:
-    | "projects"
-    | "records"
-    | "calendar"
-    | "messages"
-    | "filters"
-    | "access-tokens"
-    | "deployments"
-    | "notifications"
-    | "query"
-    | "credentials"
+    | "cart"
     | "releases"
-    | "mail"
-    | "workspace-search"
+    | "photos"
+    | "notifications"
+    | "recordings"
     | "secrets"
-    | "pipeline";
+    | "places"
+    | "backups"
+    | GpuiVariant;
   title: string;
   description: string;
   Illustration: ComponentType<IllustrationProps>;
 };
-
-export type EmptyState = MarkupState | IllustratedState;
 
 export type EmptyStateName = EmptyState["name"];

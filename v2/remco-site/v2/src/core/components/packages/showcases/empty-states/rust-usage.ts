@@ -1,7 +1,7 @@
 import type { DemoAction, DemoEntry, DemoValues } from "./entries";
 import { actionLabel, parseEntrance } from "./usage";
 
-const lineWidth = 54;
+const lineWidth = 51;
 const docsHost = "https://example.com";
 
 const illustrationNames: Record<string, string> = {
@@ -72,6 +72,12 @@ function importLine(names: readonly string[]) {
   return `use gpui_empty_states::{\n${rows.map((row) => `    ${row}`).join("\n")}\n};`;
 }
 
+function newCall(id: string, title: string) {
+  const text = JSON.stringify(title);
+  const one = `EmptyState::new("${id}", ${text})`;
+  return one.length <= lineWidth ? one : `EmptyState::new(\n    "${id}",\n    ${text},\n)`;
+}
+
 function textCall(name: string, value: string) {
   const text = JSON.stringify(value);
   const one = `    .${name}(${text})`;
@@ -101,7 +107,7 @@ function openUrl(href: string) {
  */
 export function buildRustUsage(entry: DemoEntry, values: DemoValues) {
   const imports = ["EmptyState", "Illustration"];
-  const lines = [`EmptyState::new("${entry.id}", ${JSON.stringify(values.title)})`];
+  const lines = [newCall(entry.id, values.title)];
   if (values.description.trim()) lines.push(textCall("description", values.description));
   lines.push(`    .illustration(Illustration::${illustrationNames[entry.id]})`);
   if (values.size === "lg") {

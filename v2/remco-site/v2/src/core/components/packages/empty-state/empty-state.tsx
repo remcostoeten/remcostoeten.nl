@@ -68,14 +68,14 @@ const sizes = {
   md: {
     root: "min-h-[300px] gap-10 px-6 py-12 max-[480px]:px-4 max-[480px]:py-10",
     main: "gap-5",
-    title: "text-base/[1.4] tracking-[-0.02em]",
+    title: "text-base/[1.4] tracking-[-0.01em]",
     description: "max-w-96 text-balance",
     guides: "text-xs/normal",
   },
   lg: {
     root: "gap-24 px-5 py-12 max-[480px]:gap-16 max-[480px]:px-4 max-[480px]:py-8",
     main: "gap-6",
-    title: "text-2xl/tight tracking-[-0.045em] max-[480px]:text-[22px]",
+    title: "text-2xl/tight tracking-[-0.03em] max-[480px]:text-[22px]",
     description: "max-w-100 text-pretty",
     guides: "text-sm/normal",
   },
@@ -241,7 +241,7 @@ export function EmptyState({
         <div
           className={`flex flex-col items-center gap-2 group-data-animated/es:delay-(--es-enter-stagger,40ms) ${entrance}`}
         >
-          <Heading id={titleId} className={`m-0 font-semibold text-balance ${scale.title}`}>
+          <Heading id={titleId} className={`m-0 font-medium text-balance ${scale.title}`}>
             {title}
           </Heading>
           {description && (

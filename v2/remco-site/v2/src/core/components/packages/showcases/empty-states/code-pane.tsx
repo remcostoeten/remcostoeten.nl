@@ -128,7 +128,7 @@ export function CodePane({ code, framework, className }: Props) {
           <CodeHover
             key={framework}
             className={cn(
-              "flex-1 outline-none px-5 pt-4 pb-5 font-mono text-xs leading-5.5 text-[hsl(var(--sh-faint))] [font-variant-ligatures:none] transition-opacity duration-200 ease-out",
+              "flex-1 outline-none pt-4 pr-4 pb-5 pl-5 font-mono text-[11.5px] leading-5.5 text-[hsl(var(--sh-faint))] [font-variant-ligatures:none] transition-opacity duration-200 ease-out",
               switched && "starting:opacity-0",
             )}
             docs={docs}

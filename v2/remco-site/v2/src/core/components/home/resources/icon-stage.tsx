@@ -1,10 +1,29 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ComponentType, type ReactNode } from "react";
+import {
+  playIcon,
+  type AnimatedIconProps,
+} from "@/core/components/packages/animated-icons/icon-frame";
+import { AnimatedCoffeeIcon } from "@/core/components/packages/animated-icons/icons/coffee";
+import { AnimatedCompassIcon } from "@/core/components/packages/animated-icons/icons/compass";
+import { AnimatedCradleIcon } from "@/core/components/packages/animated-icons/icons/cradle";
+import { AnimatedFingerprintIcon } from "@/core/components/packages/animated-icons/icons/fingerprint";
+import { AnimatedFlaskIcon } from "@/core/components/packages/animated-icons/icons/flask";
+import { AnimatedPlanetIcon } from "@/core/components/packages/animated-icons/icons/planet";
+import { AnimatedRouteIcon } from "@/core/components/packages/animated-icons/icons/route";
+import { AnimatedVoiceIcon } from "@/core/components/packages/animated-icons/icons/voice";
+import { AnimatedWavesIcon } from "@/core/components/packages/animated-icons/icons/waves";
 import { useInView } from "@/core/hooks/use-in-view";
 import { useReducedMotion } from "@/core/hooks/use-reduced-motion";
 
-const icons: readonly { name: string; body: ReactNode }[] = [
+type StageIcon =
+  | { name: string; body: ReactNode }
+  | { name: string; Icon: ComponentType<AnimatedIconProps> };
+
+const drawnRun = 900;
+
+const icons: readonly StageIcon[] = [
   {
     name: "bell",
     body: (
@@ -14,6 +33,7 @@ const icons: readonly { name: string; body: ReactNode }[] = [
       </g>
     ),
   },
+  { name: "planet", Icon: AnimatedPlanetIcon },
   {
     name: "trash",
     body: (
@@ -26,6 +46,7 @@ const icons: readonly { name: string; body: ReactNode }[] = [
       </>
     ),
   },
+  { name: "waves", Icon: AnimatedWavesIcon },
   {
     name: "copy",
     body: (
@@ -35,6 +56,7 @@ const icons: readonly { name: string; body: ReactNode }[] = [
       </>
     ),
   },
+  { name: "cradle", Icon: AnimatedCradleIcon },
   {
     name: "search",
     body: (
@@ -44,6 +66,7 @@ const icons: readonly { name: string; body: ReactNode }[] = [
       </g>
     ),
   },
+  { name: "flask", Icon: AnimatedFlaskIcon },
   {
     name: "heart",
     body: (
@@ -53,6 +76,7 @@ const icons: readonly { name: string; body: ReactNode }[] = [
       />
     ),
   },
+  { name: "route", Icon: AnimatedRouteIcon },
   {
     name: "send",
     body: (
@@ -62,6 +86,7 @@ const icons: readonly { name: string; body: ReactNode }[] = [
       </g>
     ),
   },
+  { name: "fingerprint", Icon: AnimatedFingerprintIcon },
   {
     name: "refresh",
     body: (
@@ -71,6 +96,7 @@ const icons: readonly { name: string; body: ReactNode }[] = [
       </g>
     ),
   },
+  { name: "compass", Icon: AnimatedCompassIcon },
   {
     name: "check",
     body: (
@@ -80,6 +106,8 @@ const icons: readonly { name: string; body: ReactNode }[] = [
       </>
     ),
   },
+  { name: "coffee", Icon: AnimatedCoffeeIcon },
+  { name: "voice", Icon: AnimatedVoiceIcon },
 ];
 
 export function IconStage() {
@@ -92,13 +120,23 @@ export function IconStage() {
 
   function play(index: number) {
     const cell = cellsRef.current[index];
-    if (!cell) return;
+    if (!cell) return drawnRun;
     cell.removeAttribute("data-play");
     void cell.offsetWidth;
     cell.setAttribute("data-play", "");
     if (labelRef.current) labelRef.current.textContent = icons[index].name;
+    const icon = cell.querySelector<SVGSVGElement>(".animated-icon");
+    let run = drawnRun;
+    if (icon) {
+      playIcon(icon);
+      const ends = icon
+        .getAnimations({ subtree: true })
+        .map((animation) => Number(animation.effect?.getComputedTiming().endTime ?? 0));
+      run = Math.max(drawnRun, ...ends);
+    }
     clearTimeout(stopTimersRef.current[index]);
-    stopTimersRef.current[index] = window.setTimeout(() => cell.removeAttribute("data-play"), 900);
+    stopTimersRef.current[index] = window.setTimeout(() => cell.removeAttribute("data-play"), run);
+    return run;
   }
 
   function onPointerEnter(index: number) {
@@ -109,11 +147,13 @@ export function IconStage() {
   useEffect(() => {
     if (reduced || !inView) return;
     let index = 0;
-    const timer = setInterval(() => {
-      play(index);
+    let timer = window.setTimeout(step, drawnRun);
+    function step() {
+      const run = play(index);
       index = (index + 1) % icons.length;
-    }, 900);
-    return () => clearInterval(timer);
+      timer = window.setTimeout(step, run);
+    }
+    return () => clearTimeout(timer);
   }, [inView, reduced]);
 
   useEffect(() => {
@@ -135,17 +175,21 @@ export function IconStage() {
             }}
             onPointerEnter={() => onPointerEnter(index)}
           >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              {icon.body}
-            </svg>
+            {"Icon" in icon ? (
+              <icon.Icon size={18} strokeWidth={1.75} />
+            ) : (
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                {icon.body}
+              </svg>
+            )}
           </span>
         ))}
       </div>

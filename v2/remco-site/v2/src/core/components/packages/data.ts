@@ -1,4 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
+import type { Href } from "@/types/semantics";
 
 export type DeveloperPackage = {
   slug: string;
@@ -8,7 +9,7 @@ export type DeveloperPackage = {
   description: string;
   seoTitle?: string;
   seoDescription?: string;
-  demoUrl?: string;
+  demoUrl?: Href;
   apiIntro?: string;
   apiDetails?: {
     name: string;
@@ -16,10 +17,10 @@ export type DeveloperPackage = {
     arguments: { name: string; description: string }[];
   }[];
   keywords: string[];
-  npmUrl?: string;
-  registryUrl?: string;
-  docsUrl?: string;
-  sourceUrl?: string;
+  npmUrl?: Href;
+  registryUrl?: Href;
+  docsUrl?: Href;
+  sourceUrl?: Href;
   install: string;
   quickStart: string;
   quickStartFile: string;
@@ -716,9 +717,9 @@ export function RecordsEmpty() {
     tagline: "Stroke icons whose parts move on hover.",
     seoTitle: "Animated SVG Icons for React",
     seoDescription:
-      "45 animated React SVG icons whose parts move on hover, focus or state change. Plain CSS keyframes, no animation library, installed with shadcn.",
+      "71 animated React SVG icons whose parts move on hover, focus or state change. Plain CSS keyframes, no animation library, installed with shadcn.",
     description:
-      "45 React stroke icons where each part has its own CSS keyframes. They play on hover or focus of a trigger, on a loop, or from code when state changes. No animation library.",
+      "71 React stroke icons where each part has its own CSS keyframes. They play on hover or focus of a trigger, on a loop, or from code when state changes. No animation library.",
     keywords: ["React animated icons", "animated SVG icons", "CSS keyframes", "TypeScript"],
     registryUrl: "https://www.remcostoeten.nl/r/animated-icons.json",
     install: "npx shadcn@latest add https://www.remcostoeten.nl/r/animated-icons.json",

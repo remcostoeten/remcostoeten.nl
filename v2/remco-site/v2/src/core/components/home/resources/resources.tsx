@@ -71,7 +71,7 @@ export function Resources() {
           <ResourceCard
             stage={<EmptyStateStage />}
             title="Empty States"
-            count="26 states"
+            count="41 states"
             description="Empty states with copy, actions and motion."
             registry="empty-state"
             href="/components/empty-states"
@@ -79,7 +79,7 @@ export function Resources() {
           <ResourceCard
             stage={<IconStage />}
             title="Animated Icons"
-            count="45 icons"
+            count="71 icons"
             description="Stroke icons whose parts move on hover."
             registry="animated-icons"
             href="/components/animated-icons"
