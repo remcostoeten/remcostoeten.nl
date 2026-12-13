@@ -1,7 +1,8 @@
 "use client";
 
-import { useSelectedLayoutSegment } from "next/navigation";
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { cn } from "@/core/components/packages/cn";
 import { EmptyStatesHeader } from "./empty-states-header";
 import { wallEntries } from "./entries";
 import type { Framework } from "./framework";
@@ -11,7 +12,14 @@ import { useWarmTile } from "./use-warm-tile";
 import { playWall, snapshotWall, type WallSnapshot } from "./row-motion";
 import { MoreBelow } from "./more-below";
 import { WallDetail } from "./wall-detail";
-import { featuredId, openParam, useWallOrder, WallOrderScript, wideQuery } from "./wall-order";
+import {
+  featuredId,
+  openParam,
+  previewSide,
+  tileLimit,
+  useWallOrder,
+  WallOrderScript,
+} from "./wall-order";
 import { WallRow, type RowState } from "./wall-row";
 import { WallSteps } from "./wall-steps";
 import { WallTile } from "./wall-tile";
@@ -20,80 +28,69 @@ type Props = {
   installs: Record<Framework, string>;
 };
 
-const columns = 3;
-const lastOfFirstRow = columns - 1;
-
 function isTyping(target: EventTarget | null) {
   return target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
 }
 
-function previewSide(index: number) {
-  const column = index % columns;
-  if (column === 0) return "left";
-  if (column === columns - 1) return "right";
-  return Math.floor(index / columns) % 2 === 0 ? "left" : "right";
-}
-
-function entryFromUrl() {
-  const id = new URLSearchParams(location.search).get(openParam);
-  return wallEntries.find((entry) => entry.id === id)?.id ?? null;
+function writeParam(id: string | null) {
+  const url = new URL(location.href);
+  if (id) url.searchParams.set(openParam, id);
+  else url.searchParams.delete(openParam);
+  history.replaceState(null, "", url);
 }
 
 export function EmptyStatesWall({ installs }: Props) {
-  const framework = useSelectedLayoutSegment() === "gpui-empty-states" ? "gpui" : "react";
   const gridRef = useRef<HTMLDivElement>(null);
   const snapshotRef = useRef<WallSnapshot | null>(null);
-  const [openId, setOpenId] = useState<string | null>(featuredId);
-  const [mounted, setMounted] = useState<readonly string[]>([featuredId]);
+  const refocusRef = useRef<string | null>(null);
   const [touched, setTouched] = useState(false);
   const [editing, setEditing] = useState(false);
   const { warmId, warm, cancel, cool } = useWarmTile();
-  const [leaving, setLeaving] = useState(false);
-  const { entries, ready, pinned, displaced, release } = useWallOrder();
-  const leadId = entries[lastOfFirstRow].id;
+  const { entries, tiles, opened, closing, ready, expanded, columns, move, toggleAll, forget } =
+    useWallOrder();
+  const moreRef = useRef<HTMLButtonElement>(null);
+  const openId = opened?.id ?? null;
   const openEntry = wallEntries.find((entry) => entry.id === openId);
 
   function rowState(id: string): RowState | null {
     if (openId === id) return "open";
-    if (mounted.includes(id)) return "closed";
+    if (closing.some((panel) => panel.id === id)) return "closed";
     return warmId === id ? "warm" : null;
   }
 
-  function show(id: string | null) {
-    setOpenId(id);
-    if (id) setMounted((ids) => (ids.includes(id) ? ids : [...ids, id]));
-  }
-
   function open(id: string | null) {
+    const next = move(id);
+    const below = (next.opened ?? next.closing.at(-1))?.below;
     const grid = gridRef.current;
-    const anchor = grid?.querySelector<HTMLElement>(`#${id ?? (pinned ? leadId : openId)}`);
-    const swap = pinned ? { from: displaced(id), to: featuredId } : null;
-    if (grid && anchor) snapshotRef.current = snapshotWall(grid, anchor, swap);
-    if (pinned) {
-      release(id);
-      setLeaving(true);
-    } else if (id === featuredId) setLeaving(false);
-    const url = new URL(location.href);
-    if (id) url.searchParams.set(openParam, id);
-    else url.searchParams.delete(openParam);
-    history.replaceState(null, "", url);
+    const anchor = below ? document.getElementById(below) : null;
+    if (grid && anchor) snapshotRef.current = snapshotWall(grid, anchor);
+    if (grid?.contains(document.activeElement))
+      refocusRef.current = id ? `[data-wall-row="${id}"] [data-close]` : `#${openId} > button`;
+    writeParam(id);
     setTouched(true);
-    show(id);
   }
 
-  function toggle(id: string) {
-    open(openId === id ? null : id);
+  function showAll() {
+    if (flushSync(toggleAll)) writeParam(null);
+    if (expanded) moreRef.current?.scrollIntoView({ behavior: "instant", block: "center" });
+    else
+      document
+        .querySelector<HTMLElement>(`#${tiles[tileLimit]} > button`)
+        ?.focus({ preventScroll: true });
   }
 
   useLayoutEffect(() => {
     const snapshot = snapshotRef.current;
+    const refocus = refocusRef.current;
     snapshotRef.current = null;
+    refocusRef.current = null;
     if (!snapshot || !gridRef.current) return;
     playWall(gridRef.current, snapshot, (id) => {
-      setMounted((ids) => ids.filter((mountedId) => mountedId !== id));
-      if (id === featuredId) setLeaving(false);
+      forget(id);
       cool(id);
     });
+    if (refocus)
+      gridRef.current.querySelector<HTMLElement>(refocus)?.focus({ preventScroll: true });
   }, [openId]);
 
   useEffect(() => {
@@ -102,16 +99,9 @@ export function EmptyStatesWall({ installs }: Props) {
     document.fonts.load(`600 16px ${family}`).catch(() => {});
   }, []);
 
-  useLayoutEffect(() => {
-    if (ready) return;
-    const id = entryFromUrl() ?? (matchMedia(wideQuery).matches ? featuredId : null);
-    setOpenId(id);
-    setMounted(id ? [id] : []);
-  }, [ready]);
-
   useEffect(() => {
-    const id = ready && entryFromUrl();
-    if (id) document.getElementById(id)?.scrollIntoView();
+    if (ready && opened && new URLSearchParams(location.search).has(openParam))
+      document.getElementById(opened.below)?.scrollIntoView();
   }, [ready]);
 
   useEffect(() => {
@@ -127,48 +117,57 @@ export function EmptyStatesWall({ installs }: Props) {
     }
     addEventListener("keydown", onKeyDown);
     return () => removeEventListener("keydown", onKeyDown);
-  }, [openId]);
+  }, [opened]);
 
   return (
     <div className="pk">
       <WallOrderScript />
-      <EmptyStatesHeader framework={framework}>
+      <EmptyStatesHeader>
         <FrameworkSwitch
-          framework={framework}
           search={openEntry && openEntry.id !== featuredId ? `?${openParam}=${openEntry.id}` : ""}
         />
       </EmptyStatesHeader>
-      <InstallCommand command={installs[framework]} framework={framework} key={framework} />
+      <InstallCommand commands={installs} />
       <div className="overflow-x-clip [overflow-anchor:none]">
         <WallSteps />
         <div
           className="relative -mr-px grid grid-flow-dense grid-cols-2 sm:grid-cols-3"
           ref={gridRef}
         >
-          {entries.map((entry, index) => {
+          {entries.map((entry) => {
             const state = rowState(entry.id);
-            const highlighted = entry.id === featuredId && (pinned || leaving);
+            const isOpen = state === "open";
+            const place = tiles.indexOf(entry.id);
+            const more = ready && !isOpen && place >= tileLimit;
+            const peek = more && !expanded && place < tileLimit + columns;
+            const panel = isOpen ? opened : closing.find(({ id }) => id === entry.id);
             return (
               <Fragment key={entry.id}>
                 <WallTile
                   entry={entry}
-                  hidden={highlighted && pinned}
-                  onToggle={() => toggle(entry.id)}
+                  hidden={isOpen || (more && !expanded && !peek)}
+                  more={more}
+                  peek={peek}
+                  onOpen={() => open(entry.id)}
                   onWarm={(pressed) => {
                     if (!state) warm(entry, pressed);
                   }}
                   onWarmCancel={cancel}
-                  open={state === "open" && !highlighted}
+                  order={ready && !isOpen ? tiles.indexOf(entry.id) * 2 : undefined}
                 />
                 {state ? (
-                  <WallRow below={highlighted ? leadId : entry.id} id={entry.id} state={state}>
+                  <WallRow
+                    below={panel?.below}
+                    id={entry.id}
+                    order={ready && isOpen ? opened?.order : undefined}
+                    state={state}
+                  >
                     <WallDetail
                       editing={editing}
                       entry={entry}
-                      framework={framework}
                       onClose={() => open(null)}
                       onEditingChange={setEditing}
-                      side={highlighted ? "right" : previewSide(index)}
+                      side={panel?.side ?? previewSide(tiles.indexOf(entry.id))}
                       still={!touched}
                     />
                   </WallRow>
@@ -177,6 +176,19 @@ export function EmptyStatesWall({ installs }: Props) {
             );
           })}
         </div>
+        <button
+          aria-expanded={expanded}
+          className={cn(
+            "relative flex h-11 w-full cursor-pointer items-center justify-between px-4 font-mono text-[11px] text-foreground outline-none transition-colors duration-150 ease-out hover:text-muted-foreground focus-visible:text-muted-foreground",
+            !expanded && "-mt-11 after:absolute after:inset-x-0 after:-top-33 after:bottom-0",
+          )}
+          onClick={showAll}
+          ref={moreRef}
+          type="button"
+        >
+          {expanded ? "Show less" : `View ${tiles.length - tileLimit} more`}
+          <span aria-hidden="true">{expanded ? "−" : "+"}</span>
+        </button>
         <MoreBelow gridRef={gridRef} openId={openId} />
       </div>
     </div>

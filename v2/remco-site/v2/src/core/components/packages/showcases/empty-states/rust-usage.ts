@@ -1,7 +1,7 @@
 import type { DemoAction, DemoEntry, DemoValues } from "./entries";
 import { actionLabel, parseEntrance } from "./usage";
 
-const importWidth = 54;
+const lineWidth = 54;
 const docsHost = "https://example.com";
 
 const illustrationNames: Record<string, string> = {
@@ -61,15 +61,21 @@ function rustNumber(value: string) {
 
 function importLine(names: readonly string[]) {
   const one = `use gpui_empty_states::{${names.join(", ")}};`;
-  if (one.length <= importWidth) return one;
+  if (one.length <= lineWidth) return one;
   const rows = [""];
   for (const name of names) {
     const last = rows.length - 1;
-    if (rows[last] && rows[last].length + name.length + 2 > importWidth - 4) rows.push("");
+    if (rows[last] && rows[last].length + name.length + 2 > lineWidth - 4) rows.push("");
     const row = rows.length - 1;
     rows[row] += `${rows[row] ? " " : ""}${name},`;
   }
   return `use gpui_empty_states::{\n${rows.map((row) => `    ${row}`).join("\n")}\n};`;
+}
+
+function textCall(name: string, value: string) {
+  const text = JSON.stringify(value);
+  const one = `    .${name}(${text})`;
+  return one.length <= lineWidth ? one : `    .${name}(\n        ${text},\n    )`;
 }
 
 export function rustCall(action: DemoAction) {
@@ -96,8 +102,7 @@ function openUrl(href: string) {
 export function buildRustUsage(entry: DemoEntry, values: DemoValues) {
   const imports = ["EmptyState", "Illustration"];
   const lines = [`EmptyState::new("${entry.id}", ${JSON.stringify(values.title)})`];
-  if (values.description.trim())
-    lines.push(`    .description(${JSON.stringify(values.description)})`);
+  if (values.description.trim()) lines.push(textCall("description", values.description));
   lines.push(`    .illustration(Illustration::${illustrationNames[entry.id]})`);
   if (values.size === "lg") {
     imports.push("EmptyStateSize");

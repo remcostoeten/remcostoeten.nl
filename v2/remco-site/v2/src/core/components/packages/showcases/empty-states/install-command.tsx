@@ -5,10 +5,10 @@ import { cn } from "@/core/components/packages/cn";
 import { useCopy } from "@/core/components/packages/use-copy";
 import { CopyMark } from "./copy-mark";
 import type { Framework } from "./framework";
+import { useFramework } from "./framework-context";
 
 type Props = {
-  command: string;
-  framework: Framework;
+  commands: Record<Framework, string>;
 };
 
 const explanations: Record<Framework, string> = {
@@ -16,7 +16,9 @@ const explanations: Record<Framework, string> = {
   gpui: "Adds the gpui-empty-states crate to your Cargo.toml",
 };
 
-export function InstallCommand({ command, framework }: Props) {
+export function InstallCommand({ commands }: Props) {
+  const { framework } = useFramework();
+  const command = commands[framework];
   const tooltipId = useId();
   const [program, ...rest] = command.split(" ");
   const target = rest.pop();

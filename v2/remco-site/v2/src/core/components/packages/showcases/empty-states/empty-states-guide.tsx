@@ -8,6 +8,7 @@ import {
 } from "@/core/components/packages/empty-state/illustrations";
 import { RevealSection } from "@/core/components/ui/reveal-section";
 import { SectionBand } from "@/core/components/ui/section-band";
+import { CopyButton } from "./copy-button";
 import { wallEntries } from "./entries";
 import { EntrancePicker } from "./entrance-picker";
 import { LoopWhileVisible } from "./loop-while-visible";
@@ -73,11 +74,15 @@ const themes = [
 
 const files = ["empty-state.tsx", "illustrations.tsx", "motion-illustrations.tsx"];
 
+const ownButtonExample = `<EmptyState title="No records yet">
+  <Button>Connect source</Button>
+</EmptyState>`;
+
 function Section({ id, title, children }: SectionProps) {
   return (
     <>
       <SectionBand />
-      <RevealSection className="ps-sec pk" id={id}>
+      <RevealSection className="ps-sec pk [content-visibility:visible]!" id={id}>
         <header className="ps-head">
           <h2>{title}</h2>
         </header>
@@ -278,19 +283,24 @@ export function EmptyStatesGuide() {
           text="Put your own Button components inside as children. They get the same spacing and entrance as the built-in ones."
           title="Use your own buttons"
         >
-          <pre className={codeClass}>
-            {"<"}
-            <Strong>EmptyState</Strong>
-            {" title="}
-            <Text>No records yet</Text>
-            {">\n  <"}
-            <Strong>Button</Strong>
-            {">Connect source</"}
-            <Strong>Button</Strong>
-            {">\n</"}
-            <Strong>EmptyState</Strong>
-            {">"}
-          </pre>
+          <div className="relative">
+            <pre className={codeClass}>
+              {"<"}
+              <Strong>EmptyState</Strong>
+              {" title="}
+              <Text>No records yet</Text>
+              {">\n  <"}
+              <Strong>Button</Strong>
+              {">Connect source</"}
+              <Strong>Button</Strong>
+              {">\n</"}
+              <Strong>EmptyState</Strong>
+              {">"}
+            </pre>
+            <div className="absolute right-0 bottom-0.5">
+              <CopyButton label="Copy the example with your own button" text={ownButtonExample} />
+            </div>
+          </div>
         </Step>
         <Step
           text={

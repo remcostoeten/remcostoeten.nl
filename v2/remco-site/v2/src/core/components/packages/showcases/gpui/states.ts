@@ -9,9 +9,6 @@ cargo add gpui-pre@=0.3.10 --rename gpui --no-default-features
 cargo add gpui-pre-platform@=0.3.10 --rename gpui_platform \\
     --features font-kit,x11,wayland,runtime_shaders`;
 
-export const editorInstall = `cargo install gpui-empty-states --features editor
-gpui-empty-states-editor`;
-
 export const fullExample = `use gpui::{Context, IntoElement, ParentElement, Render, Styled, Window, div};
 use gpui_empty_states::{
     EmptyState, EmptyStateAction, EmptyStateGuide, EmptyStateLink, EmptyStateSize, Illustration,
@@ -61,25 +58,6 @@ fn themed() -> EmptyState {
         .colors(colors)
 }`;
 
-export const plainExample = `use gpui::{IntoElement, ParentElement, Styled, div, px, rgb};
-
-fn projects_empty() -> impl IntoElement {
-    div()
-        .size_full()
-        .flex()
-        .flex_col()
-        .items_center()
-        .justify_center()
-        .gap(px(8.))
-        .child(div().text_size(px(16.)).child("No projects to show"))
-        .child(
-            div()
-                .text_size(px(14.))
-                .text_color(rgb(0x8a8a8a))
-                .child("Create a project or start from a template."),
-        )
-}`;
-
 export const animationExample = `use std::time::Duration;
 
 use gpui::{
@@ -98,20 +76,4 @@ fn floating_sheet() -> impl IntoElement {
                 sheet.with_transformation(Transformation::translate(point(px(0.), px(lift))))
             },
         )
-}`;
-
-export const wasmCargo = `[lib]
-crate-type = ["cdylib", "rlib"]
-
-[target.'cfg(target_family = "wasm")'.dependencies]
-gpui_platform = { package = "gpui-pre-platform", version = "=0.3.10", default-features = false }
-wasm-bindgen = "0.2"`;
-
-export const wasmEntry = `use gpui::App;
-
-#[cfg(target_family = "wasm")]
-#[wasm_bindgen::prelude::wasm_bindgen(start)]
-pub fn start() {
-    gpui_platform::web_init();
-    gpui_platform::single_threaded_web().run(|cx: &mut App| open(cx));
 }`;

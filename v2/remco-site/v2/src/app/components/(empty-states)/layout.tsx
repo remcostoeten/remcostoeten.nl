@@ -1,6 +1,7 @@
 import { Geist } from "next/font/google";
 import { requirePackage } from "@/core/components/packages/data";
 import "@/core/components/packages/packages.css";
+import { FrameworkProvider } from "@/core/components/packages/showcases/empty-states/framework-context";
 import { EmptyStatesWall } from "@/core/components/packages/showcases/empty-states/wall";
 
 type Props = {
@@ -18,7 +19,9 @@ export default function EmptyStatesLayout({ children }: Props) {
   return (
     <>
       <div className={geist.variable}>
-        <EmptyStatesWall installs={installs} />
+        <FrameworkProvider>
+          <EmptyStatesWall installs={installs} />
+        </FrameworkProvider>
       </div>
       {children}
     </>

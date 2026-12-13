@@ -1,15 +1,28 @@
 "use client";
 
-import { useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { wallEntries, type DemoEntry } from "./entries";
 
-type Order = {
-  entries: readonly DemoEntry[];
-  pinned: boolean;
+export type Panel = {
+  id: string;
+  row: number;
+  home: number;
+  side: "left" | "right";
+  below: string;
+  order: number;
+};
+
+type Wall = {
+  tiles: readonly string[];
+  opened: Panel | null;
+  closing: readonly Panel[];
 };
 
 const styleId = "wall-order";
 const featuredIndex = 3;
+const wideColumns = 3;
+
+export const tileLimit = 12;
 
 export const featuredId = "photos";
 export const openParam = "component";
@@ -23,26 +36,116 @@ function pinFeatured(entries: readonly DemoEntry[]) {
 
 const fixedOrder = pinFeatured(wallEntries);
 
-function startsPinned() {
-  const id = new URLSearchParams(location.search).get(openParam) ?? featuredId;
-  return id === featuredId && matchMedia(wideQuery).matches;
+function columnCount() {
+  return matchMedia(wideQuery).matches ? wideColumns : 2;
 }
 
-function displacedIndex(entries: readonly DemoEntry[], openingId: string | null) {
-  const next = featuredIndex + 1;
-  return entries[next].id === openingId ? next + 1 : next;
+function rowEnd(row: number, columns: number) {
+  return (row + 1) * columns - 1;
 }
 
-function releaseFeatured(entries: readonly DemoEntry[], openingId: string | null) {
-  const index = displacedIndex(entries, openingId);
-  return [
-    ...entries.slice(0, featuredIndex),
-    ...entries.slice(featuredIndex + 1, index),
-    entries[featuredIndex],
-    ...entries.slice(index + 1),
-    entries[index],
-  ];
+/**
+ * @name previewSide
+ * @description Picks the side of the panel that shows the preview, so it opens under the tile that was clicked.
+ * @example
+ * const side = previewSide(tiles.indexOf(entry.id));
+ */
+export function previewSide(index: number) {
+  const column = index % wideColumns;
+  if (column === 0) return "left";
+  if (column === wideColumns - 1) return "right";
+  return Math.floor(index / wideColumns) % 2 === 0 ? "left" : "right";
 }
+
+function liftTile(tiles: readonly string[], id: string, columns: number) {
+  const end = rowEnd(Math.floor(tiles.indexOf(id) / columns), columns);
+  const rest = tiles.filter((tile) => tile !== id);
+  if (end >= rest.length) return rest;
+  return rest.slice(0, -1).toSpliced(end, 0, rest[rest.length - 1]);
+}
+
+function returnTile(tiles: readonly string[], { id, home }: Panel, columns: number) {
+  const end = rowEnd(Math.floor(home / columns), columns);
+  if (end >= tiles.length) return tiles.toSpliced(home, 0, id);
+  return [...tiles.toSpliced(end, 1).toSpliced(home, 0, id), tiles[end]];
+}
+
+function stayingTile(
+  before: readonly string[],
+  after: readonly string[],
+  row: number,
+  columns: number,
+) {
+  const start = row * columns;
+  const was = before.slice(start, start + columns);
+  const now = after.slice(start, start + columns);
+  return now.find((id) => was.includes(id)) ?? now[0] ?? after[start - 1];
+}
+
+function rearrange({ tiles, opened, closing }: Wall, id: string | null): Wall {
+  const columns = columnCount();
+  const settled = opened ? returnTile(tiles, opened, columns) : tiles;
+  const position = id ? tiles.indexOf(id) : -1;
+  const row = Math.floor(position / columns);
+  const isStandIn = Math.floor(settled.indexOf(id ?? "") / columns) !== row;
+  let next = settled;
+  if (id) {
+    next = isStandIn ? settled.filter((tile) => tile !== id) : liftTile(settled, id, columns);
+  }
+
+  function place(panel: Panel) {
+    return { ...panel, below: stayingTile(tiles, next, panel.row, columns) };
+  }
+
+  return {
+    tiles: next,
+    opened: id
+      ? place({
+          id,
+          row,
+          home: isStandIn ? position : settled.indexOf(id),
+          side: previewSide(position),
+          below: "",
+          order: Math.min(rowEnd(row, columns), next.length - 1) * 2 + 1,
+        })
+      : null,
+    closing: [...closing, ...(opened ? [opened] : [])]
+      .filter((panel) => panel.id !== id)
+      .map(place),
+  };
+}
+
+function startingWall(entries: readonly DemoEntry[]): Wall {
+  const tiles = entries.map((entry) => entry.id).filter((id) => id !== featuredId);
+  return {
+    tiles,
+    opened: {
+      id: featuredId,
+      row: 0,
+      home: featuredIndex,
+      side: "right",
+      below: tiles[0],
+      order: 5,
+    },
+    closing: [],
+  };
+}
+
+function firstWall(entries: readonly DemoEntry[]): Wall {
+  const asked = new URLSearchParams(location.search).get(openParam);
+  const id = entries.find((entry) => entry.id === asked)?.id ?? null;
+  if ((id ?? featuredId) === featuredId && matchMedia(wideQuery).matches)
+    return startingWall(entries);
+  const closed = { tiles: entries.map((entry) => entry.id), opened: null, closing: [] };
+  return id ? rearrange(closed, id) : closed;
+}
+
+function isPastLimit(panel: Panel | null) {
+  return panel !== null && panel.row * columnCount() >= tileLimit;
+}
+
+const peekStyle =
+  "height:11rem;overflow:hidden;border-bottom-width:0;mask-image:linear-gradient(to bottom,#000 10%,transparent 75%)";
 
 const orderScript = `(() => {
   const ids = ${JSON.stringify(wallEntries.filter((entry) => entry.id !== featuredId).map((entry) => entry.id))}
@@ -57,7 +160,10 @@ const orderScript = `(() => {
   style.dataset.ids = ids.join(" ");
   style.textContent =
     ids.map((id, index) => "#" + id + ",[data-wall-row=" + id + "]{order:" + index + "}").join("") +
-    (keep ? "" : "[data-wall-row]{display:none}#${featuredId}{display:block}");
+    (keep ? "" : "[data-wall-row]{display:none}#${featuredId}{display:block}") +
+    (ids.indexOf(id) < ${tileLimit}
+      ? ids.filter((tile) => !keep || tile !== id).slice(${tileLimit}).map((tile, index) => "#" + tile + (index < (matchMedia("${wideQuery}").matches ? ${wideColumns} : 2) ? "{${peekStyle}}" : "{display:none}")).join("")
+      : "");
   document.head.append(style);
 })()`;
 
@@ -94,27 +200,59 @@ export function WallOrderScript() {
 
 /**
  * @name useWallOrder
- * @description Returns the entries in a random order per visit, with the featured one fourth, and takes over the order of WallOrderScript, so tab order matches what is on screen. While pinned, the featured row is open without a tile. Releasing it puts its tile in the next row and moves only the tile that was there, to the end.
+ * @description Keeps the place of every tile on the wall. The entries are in a random order per visit and never move in the DOM, the tiles list says where each one is shown. An open entry has no tile: its neighbours close the gap and the last tile of the wall fills the end of the row, so the other rows stay as they are. Closing puts both back. Until it is expanded the wall shows the first twelve tiles, unless a link opens a later one.
  * @example
- * const { entries, ready, pinned, displaced, release } = useWallOrder();
+ * const { entries, tiles, opened, closing, ready, expanded, move, toggleAll, forget } = useWallOrder();
  */
 export function useWallOrder() {
-  const [order, setOrder] = useState<Order | null>(null);
+  const [entries, setEntries] = useState<readonly DemoEntry[]>(fixedOrder);
+  const [wall, setWall] = useState<Wall>(() => startingWall(fixedOrder));
+  const [ready, setReady] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [columns, setColumns] = useState(wideColumns);
 
   useLayoutEffect(() => {
-    if (order) document.getElementById(styleId)?.remove();
-    else setOrder({ entries: orderFromScript() ?? shuffled(), pinned: startsPinned() });
-  }, [order]);
+    if (ready) {
+      document.getElementById(styleId)?.remove();
+      return;
+    }
+    const order = orderFromScript() ?? shuffled();
+    setEntries(order);
+    const first = firstWall(order);
+    setWall(first);
+    setExpanded(isPastLimit(first.opened));
+    setColumns(columnCount());
+    setReady(true);
+  }, [ready]);
 
-  const { entries, pinned } = order ?? { entries: fixedOrder, pinned: true };
-
-  function displaced(openingId: string | null) {
-    return entries[displacedIndex(entries, openingId)].id;
+  function move(id: string | null) {
+    const next = rearrange(wall, id);
+    setWall(next);
+    return next;
   }
 
-  function release(openingId: string | null) {
-    setOrder({ entries: releaseFeatured(entries, openingId), pinned: false });
+  useEffect(() => {
+    const wide = matchMedia(wideQuery);
+    function update() {
+      setColumns(columnCount());
+    }
+    wide.addEventListener("change", update);
+    return () => wide.removeEventListener("change", update);
+  }, []);
+
+  function toggleAll() {
+    const closes = expanded && isPastLimit(wall.opened);
+    if (closes) setWall({ ...rearrange(wall, null), closing: [] });
+    setExpanded(!expanded);
+    return closes;
   }
 
-  return { entries, ready: order !== null, pinned, displaced, release };
+  function forget(id: string) {
+    setWall((current) => ({
+      ...current,
+      closing: current.closing.filter((panel) => panel.id !== id),
+    }));
+  }
+
+  return { ...wall, entries, ready, expanded, columns, move, toggleAll, forget };
 }

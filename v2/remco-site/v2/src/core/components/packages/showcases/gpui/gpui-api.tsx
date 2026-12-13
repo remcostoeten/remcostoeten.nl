@@ -1,0 +1,27 @@
+"use client";
+
+import { HighlightedLine } from "@/core/components/packages/code/highlight";
+import { CodeHover } from "@/core/components/packages/showcases/empty-states/code-hover";
+import { symbolDocs } from "@/core/components/packages/showcases/empty-states/symbol-docs";
+import { gpuiApi } from "./content";
+
+const docs = symbolDocs.gpui;
+
+export function GpuiApi() {
+  return (
+    <CodeHover as="div" className="pk-ink outline-none" docs={docs} label="Builder API">
+      <dl className="pk-list">
+        {gpuiApi.map(({ name, description }) => (
+          <div key={name}>
+            <dt>
+              <span className="text-[hsl(var(--sh-faint))]">
+                <HighlightedLine line={name} symbols={docs} />
+              </span>
+            </dt>
+            <dd>{description}</dd>
+          </div>
+        ))}
+      </dl>
+    </CodeHover>
+  );
+}

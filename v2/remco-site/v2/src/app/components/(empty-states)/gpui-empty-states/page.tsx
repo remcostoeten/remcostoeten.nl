@@ -1,30 +1,24 @@
-import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { StaticCode } from "@/core/components/packages/code/static-code";
 import { requirePackage } from "@/core/components/packages/data";
 import { packageJsonLd } from "@/core/components/packages/package-seo";
+import { Peek } from "@/core/components/packages/showcases/empty-states/peek";
 import { PageTop } from "@/core/components/packages/showcases/empty-states/page-top";
 import {
   gpuiApi,
-  gpuiEcosystem,
   gpuiFaq,
-  gpuiHighlights,
-  gpuiIllustrations,
   gpuiLinks,
   gpuiPage,
   gpuiSteps,
 } from "@/core/components/packages/showcases/gpui/content";
-import { WasmDemo } from "@/core/components/packages/showcases/gpui/wasm-demo";
+import { GpuiApi } from "@/core/components/packages/showcases/gpui/gpui-api";
+import { ExternalLink } from "@/core/components/ui/external-link";
+import { GpuiFaq } from "@/core/components/packages/showcases/gpui/gpui-faq";
 import {
   cargoToml,
-  editorInstall,
   fullExample,
   installRoute,
-  plainExample,
   themeExample,
-  wasmCargo,
-  wasmEntry,
 } from "@/core/components/packages/showcases/gpui/states";
 import { RevealSection } from "@/core/components/ui/reveal-section";
 import { SectionBand } from "@/core/components/ui/section-band";
@@ -62,7 +56,7 @@ function Section({ id, title, meta, children }: Props) {
   return (
     <>
       <SectionBand />
-      <RevealSection className="ps-sec pk" id={id}>
+      <RevealSection className="ps-sec pk [content-visibility:visible]!" id={id}>
         <header className="ps-head">
           <h2>{title}</h2>
           {meta ? <span className="ps-meta">{meta}</span> : null}
@@ -84,72 +78,43 @@ export default function GpuiEmptyStatesPage() {
             license: "https://opensource.org/licenses/MIT",
             image: gpuiPage.image,
             dateModified: gpuiPage.updatedAt,
-            sameAs: gpuiLinks.map((link) => link.href),
+            sameAs: gpuiLinks.map((link) => link.href).filter((href) => href.startsWith("https")),
             runtimePlatform: "GPUI",
           }),
         }}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       <div className="flex flex-wrap gap-2 px-6 py-6 text-xs">
-        {gpuiLinks.map((link) => (
+        {gpuiLinks.map((link) =>
+          link.href.startsWith("/") ? (
+            <a
+              className="btn gap-1.5 rounded-sm px-2 py-1 text-muted-foreground hover:text-foreground focus-visible:text-foreground active:scale-[0.97]"
+              href={link.href}
+              key={link.href}
+              rel="noopener"
+            >
+              {link.label}
+              <span aria-hidden="true">→</span>
+            </a>
+          ) : (
+            <ExternalLink href={link.href} key={link.href}>
+              {link.label}
+            </ExternalLink>
+          ),
+        )}
+        <p className="basis-full pt-2 text-[13px] leading-[1.65] text-muted-foreground">
+          Rust also runs in the browser.{" "}
           <a
-            className="btn gap-1.5 rounded-sm px-2 py-1 text-muted-foreground hover:text-foreground focus-visible:text-foreground active:scale-[0.97]"
-            href={link.href}
-            key={link.href}
+            className="text-foreground underline decoration-foreground/25 underline-offset-3 outline-none transition-colors duration-150 hover:decoration-foreground focus-visible:decoration-foreground"
+            href="https://skriuw.com/app"
             rel="noopener"
             target="_blank"
           >
-            {link.label}
-            <span aria-hidden="true">↗</span>
+            Skriuw
           </a>
-        ))}
+          , my notes app, does it with WebAssembly.
+        </p>
       </div>
-
-      <Section id="browser" title="GPUI in the browser with WebAssembly" meta="wasm32">
-        <p className="ps-lead">
-          GPUI has a web platform. The Rust that draws a native window also compiles to WebAssembly
-          and renders on a canvas with WebGPU, or WebGL2 where WebGPU is missing. This is the editor
-          of the crate built that way. Pick a drawing from the contact sheet, set every option in
-          the inspector and copy the Rust it writes. The panel under the preview has three tabs:
-          Install with the cargo commands from an empty folder to a running window, main.rs with the
-          whole program, and Snippet with the builder call.
-        </p>
-        <WasmDemo />
-        <p className="ps-lead">
-          The editor is part of the crate, behind the <code>editor</code> feature. Install it with
-          cargo and the same window opens on your machine.
-        </p>
-        <StaticCode contents={editorInstall} lang="shellscript" name="Terminal" />
-        <p className="ps-lead">
-          To build your own GPUI app for the browser, make the crate a <code>cdylib</code>, depend
-          on <code>gpui-pre-platform</code> without its default features on wasm, and start the app
-          from a <code>wasm_bindgen</code> entry point. Build for{" "}
-          <code>wasm32-unknown-unknown</code> and run <code>wasm-bindgen</code> on the result.
-        </p>
-        <StaticCode contents={wasmCargo} lang="toml" name="Cargo.toml" />
-        <StaticCode contents={wasmEntry} lang="rust" name="src/lib.rs" />
-        <p className="ps-lead">
-          A browser build has no system fonts. Load yours with{" "}
-          <code>cx.text_system().add_fonts(..)</code> before the first window opens, or text fails
-          to resolve a font.
-        </p>
-      </Section>
-
-      <Section id="features" title="What the GPUI crate gives you">
-        <ul className="ps-prose list-disc pl-5">
-          {gpuiHighlights.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-        <Image
-          alt="The gpui-empty-states editor in a native GPUI window: a contact sheet of the illustrations, a full-page empty state with its Rust code, and the inspector with layout, entrance, loop, speed, parts and palette"
-          className="h-auto w-full rounded-[3px] border border-(--color-border-subtle)"
-          height={1075}
-          sizes="(max-width: 672px) 100vw, 624px"
-          src="/gpui-empty-states/gpui-empty-state-window.webp"
-          width={1575}
-        />
-      </Section>
 
       <Section id="install" title="Install the crate" meta="cargo add">
         <p className="ps-lead">
@@ -160,8 +125,7 @@ export default function GpuiEmptyStatesPage() {
         <StaticCode contents={cargoToml} lang="toml" name="Cargo.toml" />
         <p className="ps-lead">
           Starting from an empty folder, these commands create a project with the crate, GPUI and
-          its platform crate. The main.rs tab of the editor above holds a complete program for the
-          state you picked, so <code>cargo run</code> opens a window.
+          its platform crate.
         </p>
         <StaticCode contents={installRoute} lang="shellscript" name="Terminal" />
       </Section>
@@ -177,23 +141,11 @@ export default function GpuiEmptyStatesPage() {
           <code>render</code> or pass it to <code>.child()</code> like a <code>div</code>. This view
           centers a full-page empty state with two actions, a link and two quick guides.
         </p>
-        <StaticCode contents={fullExample} lang="rust" name="src/projects.rs" />
-      </Section>
-
-      <Section id="illustrations" title="41 illustrations for common empty screens">
-        <p className="ps-lead">
-          Each one is a variant of the <code>Illustration</code> enum. They are SVG templates
-          compiled into the crate, so there are no image files to ship and no{" "}
-          <code>AssetSource</code> to register.
-        </p>
-        <dl className="pk-list">
-          {gpuiIllustrations.map(([name, use]) => (
-            <div key={name}>
-              <dt>Illustration::{name}</dt>
-              <dd>{use}</dd>
-            </div>
-          ))}
-        </dl>
+        <Peek className="-mx-6 -mb-6" more="View the whole file">
+          <div className="px-6 pb-6">
+            <StaticCode contents={fullExample} lang="rust" name="src/projects.rs" />
+          </div>
+        </Peek>
       </Section>
 
       <Section id="theming" title="Match your GPUI theme">
@@ -222,76 +174,15 @@ export default function GpuiEmptyStatesPage() {
         </p>
       </Section>
 
-      <Section id="plain-gpui" title="An empty state in plain GPUI">
-        <p className="ps-lead">
-          GPUI has no built-in empty state. Without a crate you center two lines of text with flex
-          helpers on a <code>div</code>, and that is a fine start. The illustration, the button
-          states, the entrance and the loop are the parts that take the time, and those are what{" "}
-          <code>gpui-empty-states</code> adds.
-        </p>
-        <StaticCode contents={plainExample} lang="rust" name="src/plain.rs" />
-      </Section>
-
       <Section id="api" title="The builder API">
-        <dl className="pk-list">
-          {gpuiApi.map((item) => (
-            <div key={item.name}>
-              <dt>{item.name}</dt>
-              <dd>{item.description}</dd>
-            </div>
-          ))}
-        </dl>
+        <Peek className="-mx-6 -mb-6" more={`View all ${gpuiApi.length} methods`}>
+          <div className="px-6 pb-6">
+            <GpuiApi />
+          </div>
+        </Peek>
       </Section>
 
-      <Section id="ecosystem" title="Where it fits among GPUI components">
-        <p className="ps-lead">
-          The crate depends on <code>gpui-pre</code> 0.3.10, the same GPUI release as{" "}
-          <code>gpui-component</code> 0.8 and <code>gpui-kit</code> 0.8, so it drops into an app
-          built on either. It runs wherever that GPUI release runs: Linux on Wayland and X11, macOS
-          and Windows.
-        </p>
-        <dl className="pk-list">
-          {gpuiEcosystem.map((item) => (
-            <div key={item.name}>
-              <dt>
-                <a
-                  className="underline decoration-foreground/25 underline-offset-3 transition-colors hover:decoration-foreground"
-                  href={item.href}
-                  rel="noopener"
-                  target="_blank"
-                >
-                  {item.name}
-                </a>
-              </dt>
-              <dd>{item.description}</dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
-
-      <Section id="source" title="Generated from the React component">
-        <p className="ps-lead">
-          The illustrations are drawn once, in React. A build script renders them in headless
-          Chrome, replaces each color with a mix level between foreground and surface, and reads the
-          keyframes, durations and delays of every animated element. The output is Rust: SVG
-          templates and animation tracks that GPUI plays back. The web version is the{" "}
-          <Link href="/components/empty-states">React empty state component</Link>, installed with
-          shadcn.
-        </p>
-      </Section>
-
-      <Section id="faq" title="Questions about GPUI empty states">
-        <dl className="space-y-5">
-          {gpuiFaq.map((item) => (
-            <div key={item.question}>
-              <dt className="text-sm font-medium">{item.question}</dt>
-              <dd className="mt-1.5 max-w-[58ch] text-[13px] leading-relaxed text-muted-foreground">
-                {item.answer}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
+      <GpuiFaq />
     </>
   );
 }

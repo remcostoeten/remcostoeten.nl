@@ -1,54 +1,77 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 import { cn } from "@/core/components/packages/cn";
 import { HighlightedLine } from "@/core/components/packages/code/highlight";
+import { hangingIndent } from "@/core/components/packages/code/hanging-indent";
 import { useCopy } from "@/core/components/packages/use-copy";
+import { CodeHover } from "./code-hover";
 import { CopyLabel } from "./copy-label";
 import { CopyMark } from "./copy-mark";
+import type { Framework } from "./framework";
+import { useFramework } from "./framework-context";
 import { KeyCap } from "./key-cap";
+import { symbolDocs, type SymbolDoc } from "./symbol-docs";
+import { useClippedHeight } from "./use-clipped-height";
 
 type Props = {
   code: string;
+  framework: Framework;
   className?: string;
 };
 
-function hangingIndent(line: string): React.CSSProperties {
-  const width = `${line.length - line.trimStart().length + 2}ch`;
-  return { paddingLeft: width, textIndent: `-${width}` };
-}
+const headerHeight = 40;
 
-function ImportLine({ line }: { line: string }) {
+function CodeLine({ line, docs }: { line: string; docs: ReadonlyMap<string, SymbolDoc> }) {
+  const bareProp = line.match(/^\s+(\w+)$/)?.[1];
+  if (!bareProp) return <HighlightedLine line={line} symbols={docs} />;
   return (
-    <span className="-mr-5 block overflow-hidden whitespace-pre mask-r-from-[calc(100%-2.5rem)]">
-      {line.split(/(\b[A-Z]\w*)/).map((part, index) =>
-        index % 2 ? (
-          <span className="text-[hsl(var(--sh-soft))]" key={index}>
-            {part}
-          </span>
-        ) : (
-          part
-        ),
-      )}
-    </span>
+    <>
+      {line.slice(0, -bareProp.length)}
+      <span
+        className="rounded-[2px] text-[hsl(var(--sh-function))] transition-colors duration-100 ease-out data-active:bg-foreground/12"
+        data-symbol={docs.has(bareProp) ? bareProp : undefined}
+      >
+        {bareProp}
+      </span>
+    </>
   );
 }
 
-function CodeLine({ line }: { line: string }) {
-  const isBareProp = /^\s+\w+$/.test(line);
-  if (isBareProp) return <span className="text-[hsl(var(--sh-muted))]">{line}</span>;
-  return <HighlightedLine line={line} />;
-}
+const CodeLines = memo(function CodeLines({
+  code,
+  docs,
+}: {
+  code: string;
+  docs: ReadonlyMap<string, SymbolDoc>;
+}) {
+  return (
+    <code>
+      {code.split("\n").map((line, index) => (
+        <span
+          className="block min-h-5.5 whitespace-pre-wrap text-balance [overflow-wrap:anywhere]"
+          key={`${index}-${line}`}
+          style={hangingIndent(line)}
+        >
+          <CodeLine docs={docs} line={line} />
+        </span>
+      ))}
+    </code>
+  );
+});
 
 function isTyping(target: EventTarget | null) {
   return target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
 }
 
-export function CodePane({ code, className }: Props) {
+export function CodePane({ code, framework, className }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const { status, copy } = useCopy(code);
-  const lines = code.split("\n");
-  const importEnd = lines.indexOf("");
+  const lineCount = code.split("\n").length;
+  const { switched } = useFramework();
+  const docs = symbolDocs[framework];
+  const { frameRef, contentRef, clipped, cut, height, expanded, toggle } = useClippedHeight();
+  const canToggle = cut || (clipped && expanded);
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -60,6 +83,23 @@ export function CodePane({ code, className }: Props) {
     return () => removeEventListener("keydown", onKeyDown);
   }, [copy]);
 
+  useEffect(() => {
+    if (!canToggle) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+      if (isTyping(event.target) || ref.current?.closest("[inert]")) return;
+      if (event.key.toLowerCase() === "v") toggleCode();
+    }
+    addEventListener("keydown", onKeyDown);
+    return () => removeEventListener("keydown", onKeyDown);
+  }, [canToggle, expanded]);
+
+  function toggleCode() {
+    const pane = ref.current;
+    if (expanded && pane && pane.getBoundingClientRect().top < headerHeight) pane.scrollIntoView();
+    toggle();
+  }
+
   function copyUnlessSelecting() {
     if (getSelection()?.isCollapsed ?? true) void copy();
   }
@@ -67,30 +107,59 @@ export function CodePane({ code, className }: Props) {
   return (
     <div
       className={cn(
-        "group relative flex min-w-0 cursor-copy flex-col border-(--color-border-subtle) [--sh-function:var(--sh-muted)] [--sh-keyword:var(--sh-faint)] [--sh-string:var(--sh-strong)] [--sh-tag:var(--sh-soft)]",
+        "pk-ink pk-copy group relative flex scroll-mt-10 min-w-0 flex-col border-(--color-border-subtle) bg-(--color-project-card-inner)",
         className,
       )}
+      data-copied={status === "Copied" ? "" : undefined}
       onClick={copyUnlessSelecting}
       ref={ref}
     >
-      <pre className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-4.5 font-mono text-xs leading-5.5 text-[hsl(var(--sh-faint))] [font-variant-ligatures:none] [scrollbar-width:thin]">
-        <code className="my-auto">
-          {lines.map((line, index) => (
-            <span
-              className="block min-h-5.5 whitespace-pre-wrap [overflow-wrap:anywhere]"
-              key={`${index}-${line}`}
-              style={index < importEnd ? undefined : hangingIndent(line)}
-            >
-              {index < importEnd ? <ImportLine line={line} /> : <CodeLine line={line} />}
-            </span>
-          ))}
-        </code>
-      </pre>
+      <div
+        className={cn(
+          "shrink-0 grow",
+          clipped && "overflow-clip",
+          cut && "mask-b-from-[calc(100%-9rem)] mask-b-to-[calc(100%-2.5rem)]",
+        )}
+        data-cut={cut ? "" : undefined}
+        ref={frameRef}
+        style={{ height }}
+      >
+        <div ref={contentRef}>
+          <CodeHover
+            key={framework}
+            className={cn(
+              "flex-1 outline-none px-5 pt-4 pb-5 font-mono text-xs leading-5.5 text-[hsl(var(--sh-faint))] [font-variant-ligatures:none] transition-opacity duration-200 ease-out",
+              switched && "starting:opacity-0",
+            )}
+            docs={docs}
+          >
+            <CodeLines code={code} docs={docs} />
+          </CodeHover>
+        </div>
+      </div>
+      {canToggle ? (
+        <button
+          aria-expanded={expanded}
+          className={cn(
+            "relative flex h-11 w-full shrink-0 cursor-pointer items-center justify-between px-5 font-mono text-[11px] text-muted-foreground outline-none transition-colors duration-150 ease-out hover:text-foreground focus-visible:text-foreground",
+            cut && "-mt-11",
+          )}
+          onClick={(event) => {
+            event.stopPropagation();
+            toggleCode();
+          }}
+          type="button"
+        >
+          {expanded ? "Show less" : `View all ${lineCount} lines`}
+          <KeyCap>V</KeyCap>
+        </button>
+      ) : null}
       <button
         className={cn(
-          "flex h-11 shrink-0 cursor-copy items-center justify-between border-t border-(--color-border-subtle) px-5 font-mono text-[11px] outline-none transition-colors duration-150 ease-out group-hover:bg-foreground/3 group-hover:text-foreground focus-visible:bg-foreground/5 focus-visible:text-foreground",
+          "flex h-11 shrink-0 items-center justify-between border-t border-(--color-border-subtle) px-5 font-mono text-[11px] outline-none transition-colors duration-150 ease-out group-hover:bg-foreground/3 group-hover:text-foreground focus-visible:bg-foreground/5 focus-visible:text-foreground",
           status ? "text-foreground" : "text-muted-foreground",
         )}
+        data-copy
         onClick={(event) => {
           event.stopPropagation();
           void copy();

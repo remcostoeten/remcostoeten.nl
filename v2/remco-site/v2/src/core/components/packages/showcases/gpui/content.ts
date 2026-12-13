@@ -120,17 +120,17 @@ export const gpuiFaq = [
   {
     question: "Can GPUI run in the browser?",
     answer:
-      "Yes. GPUI has a web platform that compiles to WebAssembly and draws on a canvas with WebGPU, falling back to WebGL2. The editor on this page is the editor feature of this crate built for wasm32-unknown-unknown, so it is the same Rust that draws the native window. A browser build has no system fonts, so the app loads its own.",
+      "Yes. GPUI has a web platform that compiles to WebAssembly and draws on a canvas with WebGPU, falling back to WebGL2. The web version of the editor is this crate built for wasm32-unknown-unknown, so it is the same Rust that draws the native window. A browser build has no system fonts, so the app loads its own.",
   },
   {
     question: "Is there an editor or playground for gpui-empty-states?",
     answer:
-      "Yes. The crate ships an editor behind the editor feature. Run cargo install gpui-empty-states --features editor and start gpui-empty-states-editor, or use the WebAssembly build of the same editor on this page. It writes the Rust, a complete main.rs and the install commands for the state on screen.",
+      "Yes. The crate ships an editor behind the editor feature. Run cargo install gpui-empty-states --features editor and start gpui-empty-states-editor, or open the WebAssembly build of the same editor from the links on this page. It writes the Rust, a complete main.rs and the install commands for the state on screen.",
   },
   {
     question: "Is the illustration picker on this page GPUI?",
     answer:
-      "No. The picker is the React component the crate is generated from, so it loads instantly and matches the Rust code under it. The live demo below it is the real GPUI build.",
+      "No. The picker is the React component the crate is generated from, so it loads instantly and matches the Rust code under it. The editor in the links on this page is the real GPUI build.",
   },
   {
     question: "What does the looping animation cost?",
@@ -183,43 +183,10 @@ export const gpuiIllustrations = [
   ["Recordings", "a microphone that writes a transcript for calls"],
 ] as const;
 
-export const gpuiHighlights = [
-  "One element for the whole empty screen: illustration, title, description, actions, a help link and quick guides.",
-  "41 illustrations compiled into the crate, with no image files and no AssetSource.",
-  "Colors mixed from four theme colors at render time, so it fits a light, a dark or a custom GPUI theme.",
-  "Two entrances and three loops with a speed you set.",
-  "A compact size for panels and lists and a full-page size for a first-run screen.",
-] as const;
-
 export const gpuiSteps = [
   "Add gpui-empty-states to Cargo.toml next to gpui-pre 0.3.10, or next to gpui-component or gpui-kit 0.8.",
   "Build an EmptyState with a title, a description and one of the 41 Illustration variants.",
   "Add actions with on_click handlers, then return it from render or pass it to .child() where the list would be.",
-] as const;
-
-export const gpuiEcosystem = [
-  {
-    name: "GPUI",
-    href: "https://www.gpui.rs",
-    description:
-      "The GPU-accelerated UI framework for Rust from the Zed team. The crate is a plain GPUI element.",
-  },
-  {
-    name: "gpui-component",
-    href: "https://github.com/longbridge/gpui-component",
-    description:
-      "A component library for GPUI with buttons, inputs, tables and more. Its buttons can go in the action row of an empty state.",
-  },
-  {
-    name: "awesome-gpui",
-    href: "https://github.com/zed-industries/awesome-gpui",
-    description: "The list of GPUI apps, libraries and tools kept by Zed Industries.",
-  },
-  {
-    name: "Zed",
-    href: "https://zed.dev",
-    description: "The code editor GPUI was built for.",
-  },
 ] as const;
 
 export const gpuiLinks = [
@@ -234,5 +201,9 @@ export const gpuiLinks = [
   {
     label: "docs.rs",
     href: "https://docs.rs/gpui-empty-states",
+  },
+  {
+    label: "Editor",
+    href: "/gpui-empty-states/demo/index.html",
   },
 ] as const;

@@ -6,6 +6,7 @@ import { EmptyState } from "@/core/components/packages/empty-state/empty-state";
 import { CodePane } from "./code-pane";
 import type { DemoEntry, DemoValues } from "./entries";
 import type { Framework } from "./framework";
+import { useFramework } from "./framework-context";
 import { KeyCap } from "./key-cap";
 import { PropEditor } from "./prop-editor";
 import { buildRustUsage, rustCall, rustLink } from "./rust-usage";
@@ -19,7 +20,6 @@ import {
 } from "./usage";
 
 type Props = {
-  framework: Framework;
   entry: DemoEntry;
   side?: "left" | "right";
   still: boolean;
@@ -64,7 +64,6 @@ function usageCode(framework: Framework, entry: DemoEntry, values: DemoValues) {
 }
 
 export function WallDetail({
-  framework,
   entry,
   side = "left",
   still,
@@ -72,6 +71,7 @@ export function WallDetail({
   onEditingChange,
   onClose,
 }: Props) {
+  const { framework } = useFramework();
   const codeLeft = side === "right";
   const slide = !still && slideClass;
   const isGpui = framework === "gpui";
@@ -111,7 +111,7 @@ export function WallDetail({
         <div className={cn("flex min-w-0 flex-col", codeLeft && "sm:order-2")}>
           <div
             className={cn(
-              "relative flex min-h-72 flex-1 items-center py-12 sm:[&_.grid-cols-2]:grid-cols-1",
+              "relative flex min-h-72 sm:min-h-86 flex-1 items-center py-12 sm:[&_.grid-cols-2]:grid-cols-1",
               slide,
               codeLeft
                 ? "sm:starting:-translate-x-1/2 sm:in-data-[state=warm]:-translate-x-1/2"
@@ -193,6 +193,7 @@ export function WallDetail({
                 textButton,
                 codeLeft ? "right-5" : "left-5",
               )}
+              data-close=""
               onClick={onClose}
               type="button"
             >
@@ -238,13 +239,14 @@ export function WallDetail({
         ) : null}
         <CodePane
           className={cn(
-            "max-sm:border-t sm:h-0 sm:min-h-full",
+            "max-sm:border-t",
             slide,
             codeLeft
               ? "sm:border-r sm:starting:-translate-x-full sm:in-data-[state=warm]:-translate-x-full"
               : "sm:border-l sm:starting:translate-x-full sm:in-data-[state=warm]:translate-x-full",
           )}
           code={code}
+          framework={framework}
         />
       </div>
     </div>

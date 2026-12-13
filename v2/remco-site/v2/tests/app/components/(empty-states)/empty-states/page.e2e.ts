@@ -8,7 +8,7 @@ async function expectEmptyStatesShell(page: Page) {
     page.getByRole("heading", { level: 1, name: "Empty states for React" }),
   ).toBeVisible();
   await expect(page.getByText("React empty state components I've built")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Releases" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /^View \d+ more$/ })).toBeVisible();
 }
 
 test("empty states shell is served on initial load", async ({ page, baseURL }) => {
@@ -36,10 +36,8 @@ test("components grid link commits the empty states page", async ({ page }) => {
 
 test("framework switch keeps the open tile and shows Rust", async ({ page }) => {
   await page.goto(`${path}?component=activity`);
-  await expect(page.getByRole("button", { name: "Activity" })).toHaveAttribute(
-    "aria-expanded",
-    "true",
-  );
+  await expect(page.getByRole("heading", { level: 2, name: "No activity yet" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Activity" })).toBeHidden();
 
   await page
     .getByRole("navigation", { name: "Framework" })
@@ -50,9 +48,7 @@ test("framework switch keeps the open tile and shows Rust", async ({ page }) => 
   await expect(
     page.getByRole("heading", { level: 1, name: "Empty states for GPUI" }),
   ).toBeVisible();
-  await expect(page.getByRole("button", { name: "Activity" })).toHaveAttribute(
-    "aria-expanded",
-    "true",
-  );
+  await expect(page.getByRole("heading", { level: 2, name: "No activity yet" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Activity" })).toBeHidden();
   await expect(page.getByText(".illustration(Illustration::Activity)").first()).toBeVisible();
 });
