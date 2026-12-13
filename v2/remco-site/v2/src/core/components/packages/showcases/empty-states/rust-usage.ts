@@ -1,7 +1,7 @@
 import type { DemoAction, DemoEntry, DemoValues } from "./entries";
 import { actionLabel, parseEntrance } from "./usage";
 
-const importWidth = 72;
+const importWidth = 54;
 const docsHost = "https://example.com";
 
 const illustrationNames: Record<string, string> = {

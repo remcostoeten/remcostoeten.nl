@@ -4,6 +4,7 @@ export type RowState = "warm" | "open" | "closed";
 
 type Props = {
   id: string;
+  below: string;
   state: RowState;
   children: React.ReactNode;
 };
@@ -14,10 +15,11 @@ const placement: Record<RowState, string> = {
   closed: "absolute inset-x-0",
 };
 
-export function WallRow({ id, state, children }: Props) {
+export function WallRow({ id, below, state, children }: Props) {
   return (
     <div
       className={cn("min-w-0 overflow-hidden", placement[state])}
+      data-below={below}
       data-state={state}
       data-wall-row={id}
       inert={state !== "open"}

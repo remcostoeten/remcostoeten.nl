@@ -105,13 +105,13 @@ export function WallDetail({
       <div
         className={cn(
           "grid overflow-hidden",
-          codeLeft ? "sm:grid-cols-[8fr_5fr]" : "sm:grid-cols-[5fr_8fr]",
+          codeLeft ? "sm:grid-cols-[2fr_1fr]" : "sm:grid-cols-[1fr_2fr]",
         )}
       >
         <div className={cn("flex min-w-0 flex-col", codeLeft && "sm:order-2")}>
           <div
             className={cn(
-              "relative flex min-h-[320px] flex-1 items-center py-12",
+              "relative flex min-h-72 flex-1 items-center py-12 sm:[&_.grid-cols-2]:grid-cols-1",
               slide,
               codeLeft
                 ? "sm:starting:-translate-x-1/2 sm:in-data-[state=warm]:-translate-x-1/2"

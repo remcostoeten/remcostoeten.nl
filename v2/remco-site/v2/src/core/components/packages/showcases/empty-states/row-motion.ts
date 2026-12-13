@@ -7,10 +7,13 @@ const holdMs = 520;
 
 type Edges = { top: number; bottom: number };
 
+type Swap = { from: string; to: string };
+
 export type WallSnapshot = {
   anchor: HTMLElement;
   edges: Map<HTMLElement, Edges>;
   revealed: Map<HTMLElement, number>;
+  arriving: HTMLElement | null;
 };
 
 let running: Animation[] = [];
@@ -25,8 +28,7 @@ function rowsIn(grid: HTMLElement) {
 }
 
 function ownerOf(row: HTMLElement) {
-  const owner = row.previousElementSibling;
-  return owner instanceof HTMLElement ? owner : null;
+  return document.getElementById(row.dataset.below ?? "");
 }
 
 function movers(grid: HTMLElement) {
@@ -55,14 +57,27 @@ function slide(element: Element, from: number, to: number, duration: number) {
 
 /**
  * @name snapshotWall
- * @description Records where everything on the page is on screen, before a row of the wall opens or closes. Call it right before the state change and pass the result to playWall.
+ * @description Records where everything on the page is on screen, before a row of the wall opens or closes. With a swap, one tile takes over the place of another. Call it right before the state change and pass the result to playWall.
  * @example
- * snapshotRef.current = snapshotWall(grid, tile);
+ * snapshotRef.current = snapshotWall(grid, tile, null);
  */
-export function snapshotWall(grid: HTMLElement, anchor: HTMLElement): WallSnapshot {
+export function snapshotWall(
+  grid: HTMLElement,
+  anchor: HTMLElement,
+  swap: Swap | null,
+): WallSnapshot {
+  const edges = new Map(movers(grid).map((element) => [element, edgesOf(element)]));
+  const leaving = swap && document.getElementById(swap.from);
+  const arriving = swap && document.getElementById(swap.to);
+  const place = leaving && edges.get(leaving);
+  if (leaving && arriving && place) {
+    edges.set(arriving, place);
+    edges.delete(leaving);
+  }
   return {
     anchor,
-    edges: new Map(movers(grid).map((element) => [element, edgesOf(element)])),
+    edges,
+    arriving,
     revealed: new Map(
       rowsIn(grid).map((row) => {
         if (row.dataset.state === "warm") return [row, 0];
@@ -82,12 +97,14 @@ export function snapshotWall(grid: HTMLElement, anchor: HTMLElement): WallSnapsh
  */
 export function playWall(
   grid: HTMLElement,
-  { anchor, edges, revealed }: WallSnapshot,
+  { anchor, edges, revealed, arriving }: WallSnapshot,
   onClosed: (id: string) => void,
 ) {
   for (const animation of running) animation.cancel();
   running = [];
   holdLoops(holdMs);
+  if (arriving)
+    running.push(arriving.animate({ opacity: [0, 1] }, { duration: openMs, easing: easeOut }));
 
   const rows = rowsIn(grid).filter((row) => row.dataset.state !== "warm");
   for (const row of rows) {

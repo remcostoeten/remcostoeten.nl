@@ -8,6 +8,7 @@ import { playWhileVisible } from "./tile-motion";
 type Props = {
   entry: DemoEntry;
   open: boolean;
+  hidden: boolean;
   onToggle: () => void;
   onWarm: (pressed: boolean) => void;
   onWarmCancel: () => void;
@@ -16,14 +17,17 @@ type Props = {
 const illustrationTokens =
   "[--es-background:var(--color-page-bg)] [--es-border:var(--border)] [--es-foreground:var(--foreground)] [--es-muted:var(--muted-foreground)] [--es-surface:var(--color-page-bg)]";
 
-export function WallTile({ entry, open, onToggle, onWarm, onWarmCancel }: Props) {
+export function WallTile({ entry, open, hidden, onToggle, onWarm, onWarmCancel }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => playWhileVisible(ref.current), []);
 
   return (
     <div
-      className="relative min-w-0 border-r border-b border-(--color-border-subtle)"
+      className={cn(
+        "relative min-w-0 border-r border-b border-(--color-border-subtle)",
+        hidden && "sm:hidden",
+      )}
       id={entry.id}
     >
       <section
@@ -34,14 +38,7 @@ export function WallTile({ entry, open, onToggle, onWarm, onWarmCancel }: Props)
         )}
         ref={ref}
       >
-        <div
-          className={cn(
-            "shrink-0 scale-70 transition-[opacity,translate,visibility] duration-300 ease-(--ease-out-quint)",
-            open && "invisible translate-y-10 opacity-0",
-          )}
-        >
-          {entry.illustration(entry.defaults.variant)}
-        </div>
+        <div className="shrink-0 scale-70">{entry.illustration(entry.defaults.variant)}</div>
       </section>
       <button
         aria-expanded={open}

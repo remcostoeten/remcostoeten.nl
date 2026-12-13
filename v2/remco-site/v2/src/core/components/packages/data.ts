@@ -631,12 +631,19 @@ upload.on('done', () => notify.update(id, { title: 'Uploaded', progress: 100 }))
     name: "Empty States",
     packageName: "remcostoeten.nl/r/empty-state.json",
     tagline: "Empty states with copy, actions and motion.",
-    seoTitle: "React Empty State Component",
+    seoTitle: "React Empty State Components and Blocks",
     seoDescription:
-      "React empty state component with 41 animated illustrations for lists, searches, inboxes and uploads. Install it with shadcn or copy the JSX. Uses Tailwind v4.",
+      "41 animated React empty state blocks for lists, searches, inboxes and uploads. Install them with shadcn or copy the JSX. Built with Tailwind v4.",
     description:
       "One React EmptyState component and a set of illustrations for empty lists, searches, inboxes, uploads and offline screens. Styled with Tailwind v4 and themed through CSS variables.",
-    keywords: ["React empty state", "empty state component", "shadcn", "Tailwind v4", "TypeScript"],
+    keywords: [
+      "React empty state",
+      "empty state component",
+      "empty state blocks",
+      "shadcn blocks",
+      "Tailwind v4",
+      "TypeScript",
+    ],
     registryUrl: "https://www.remcostoeten.nl/r/empty-state.json",
     install: "npx shadcn@latest add https://www.remcostoeten.nl/r/empty-state.json",
     quickStartFile: "components/records-empty.tsx",

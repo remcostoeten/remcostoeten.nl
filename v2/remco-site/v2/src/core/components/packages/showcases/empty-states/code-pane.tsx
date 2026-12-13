@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { cn } from "@/core/components/packages/cn";
 import { HighlightedLine } from "@/core/components/packages/code/highlight";
 import { useCopy } from "@/core/components/packages/use-copy";
+import { CopyLabel } from "./copy-label";
 import { CopyMark } from "./copy-mark";
 import { KeyCap } from "./key-cap";
 
@@ -18,19 +19,24 @@ function hangingIndent(line: string): React.CSSProperties {
 }
 
 function ImportLine({ line }: { line: string }) {
-  const pathStart = line.indexOf('"');
-  if (pathStart < 0) return line;
   return (
-    <>
-      {line.slice(0, pathStart)}
-      <span className="inline-block indent-0">{line.slice(pathStart)}</span>
-    </>
+    <span className="-mr-5 block overflow-hidden whitespace-pre mask-r-from-[calc(100%-2.5rem)]">
+      {line.split(/(\b[A-Z]\w*)/).map((part, index) =>
+        index % 2 ? (
+          <span className="text-[hsl(var(--sh-soft))]" key={index}>
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </span>
   );
 }
 
 function CodeLine({ line }: { line: string }) {
   const isBareProp = /^\s+\w+$/.test(line);
-  if (isBareProp) return <span className="text-[hsl(var(--sh-soft))]">{line}</span>;
+  if (isBareProp) return <span className="text-[hsl(var(--sh-muted))]">{line}</span>;
   return <HighlightedLine line={line} />;
 }
 
@@ -40,7 +46,7 @@ function isTyping(target: EventTarget | null) {
 
 export function CodePane({ code, className }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const { status, count, copy } = useCopy(code);
+  const { status, copy } = useCopy(code);
   const lines = code.split("\n");
   const importEnd = lines.indexOf("");
 
@@ -61,26 +67,20 @@ export function CodePane({ code, className }: Props) {
   return (
     <div
       className={cn(
-        "group relative flex min-w-0 cursor-copy flex-col border-(--color-border-subtle) bg-[hsl(var(--sh-background))] [--sh-function:var(--sh-soft)] [--sh-keyword:var(--sh-faint)] [--sh-string:var(--sh-accent)] [--sh-tag:var(--sh-text)]",
+        "group relative flex min-w-0 cursor-copy flex-col border-(--color-border-subtle) [--sh-function:var(--sh-muted)] [--sh-keyword:var(--sh-faint)] [--sh-string:var(--sh-strong)] [--sh-tag:var(--sh-soft)]",
         className,
       )}
       onClick={copyUnlessSelecting}
       ref={ref}
     >
-      <pre className="min-h-0 flex-1 overflow-y-auto py-4 pr-2.5 pl-9 font-mono text-[11px] leading-5 text-[hsl(var(--sh-faint))] [font-variant-ligatures:none] [scrollbar-width:thin]">
-        <code>
+      <pre className="flex min-h-0 flex-1 flex-col overflow-y-auto px-5 py-4.5 font-mono text-xs leading-5.5 text-[hsl(var(--sh-faint))] [font-variant-ligatures:none] [scrollbar-width:thin]">
+        <code className="my-auto">
           {lines.map((line, index) => (
             <span
-              className="relative block min-h-5 whitespace-pre-wrap [overflow-wrap:anywhere]"
+              className="block min-h-5.5 whitespace-pre-wrap [overflow-wrap:anywhere]"
               key={`${index}-${line}`}
-              style={hangingIndent(line)}
+              style={index < importEnd ? undefined : hangingIndent(line)}
             >
-              <span
-                aria-hidden="true"
-                className="absolute top-0 -left-7 w-4 text-right indent-0 text-[9px] text-[hsl(var(--sh-faint))] opacity-60 select-none"
-              >
-                {index + 1}
-              </span>
               {index < importEnd ? <ImportLine line={line} /> : <CodeLine line={line} />}
             </span>
           ))}
@@ -99,19 +99,10 @@ export function CodePane({ code, className }: Props) {
       >
         <span className="flex items-center gap-2.5">
           <CopyMark done={status === "Copied"} />
-          <span aria-live="polite">{status ?? "Copy code"}</span>
+          <CopyLabel status={status} />
         </span>
-        <KeyCap>C</KeyCap>
+        <KeyCap lit={status === "Copied"}>C</KeyCap>
       </button>
-      {count > 0 ? (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden"
-          key={count}
-        >
-          <span className="absolute inset-0 animate-[pk-sweep_600ms_var(--ease-out-quint)_both] bg-linear-to-b from-transparent via-foreground/12 to-transparent" />
-        </span>
-      ) : null}
     </div>
   );
 }

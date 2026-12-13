@@ -21,6 +21,7 @@ type Props = {
 };
 
 const columns = 3;
+const lastOfFirstRow = columns - 1;
 
 function isTyping(target: EventTarget | null) {
   return target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
@@ -47,7 +48,9 @@ export function EmptyStatesWall({ installs }: Props) {
   const [touched, setTouched] = useState(false);
   const [editing, setEditing] = useState(false);
   const { warmId, warm, cancel, cool } = useWarmTile();
-  const { entries, ready } = useWallOrder();
+  const [leaving, setLeaving] = useState(false);
+  const { entries, ready, pinned, displaced, release } = useWallOrder();
+  const leadId = entries[lastOfFirstRow].id;
   const openEntry = wallEntries.find((entry) => entry.id === openId);
 
   function rowState(id: string): RowState | null {
@@ -63,8 +66,13 @@ export function EmptyStatesWall({ installs }: Props) {
 
   function open(id: string | null) {
     const grid = gridRef.current;
-    const anchor = grid?.querySelector<HTMLElement>(`#${id ?? openId}`);
-    if (grid && anchor) snapshotRef.current = snapshotWall(grid, anchor);
+    const anchor = grid?.querySelector<HTMLElement>(`#${id ?? (pinned ? leadId : openId)}`);
+    const swap = pinned ? { from: displaced(id), to: featuredId } : null;
+    if (grid && anchor) snapshotRef.current = snapshotWall(grid, anchor, swap);
+    if (pinned) {
+      release(id);
+      setLeaving(true);
+    } else if (id === featuredId) setLeaving(false);
     const url = new URL(location.href);
     if (id) url.searchParams.set(openParam, id);
     else url.searchParams.delete(openParam);
@@ -83,6 +91,7 @@ export function EmptyStatesWall({ installs }: Props) {
     if (!snapshot || !gridRef.current) return;
     playWall(gridRef.current, snapshot, (id) => {
       setMounted((ids) => ids.filter((mountedId) => mountedId !== id));
+      if (id === featuredId) setLeaving(false);
       cool(id);
     });
   }, [openId]);
@@ -138,26 +147,28 @@ export function EmptyStatesWall({ installs }: Props) {
         >
           {entries.map((entry, index) => {
             const state = rowState(entry.id);
+            const highlighted = entry.id === featuredId && (pinned || leaving);
             return (
               <Fragment key={entry.id}>
                 <WallTile
                   entry={entry}
+                  hidden={highlighted && pinned}
                   onToggle={() => toggle(entry.id)}
                   onWarm={(pressed) => {
                     if (!state) warm(entry, pressed);
                   }}
                   onWarmCancel={cancel}
-                  open={state === "open"}
+                  open={state === "open" && !highlighted}
                 />
                 {state ? (
-                  <WallRow id={entry.id} state={state}>
+                  <WallRow below={highlighted ? leadId : entry.id} id={entry.id} state={state}>
                     <WallDetail
                       editing={editing}
                       entry={entry}
                       framework={framework}
                       onClose={() => open(null)}
                       onEditingChange={setEditing}
-                      side={previewSide(index)}
+                      side={highlighted ? "right" : previewSide(index)}
                       still={!touched}
                     />
                   </WallRow>

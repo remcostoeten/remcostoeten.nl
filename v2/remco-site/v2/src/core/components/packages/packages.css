@@ -11,7 +11,8 @@
   --sh-function: 270 70% 78%;
   --sh-number: 40 80% 70%;
   --sh-tag: 120 60% 72%;
-  --sh-accent: 24 72% 76%;
+  --sh-strong: 0 0% 97%;
+  --sh-muted: 0 0% 60%;
   --sh-soft: 0 0% 74%;
   --sh-faint: 0 0% 50%;
 }
@@ -27,7 +28,8 @@
   --sh-function: 250 50% 45%;
   --sh-number: 25 80% 38%;
   --sh-tag: 210 50% 38%;
-  --sh-accent: 24 66% 36%;
+  --sh-strong: 0 0% 9%;
+  --sh-muted: 0 0% 42%;
   --sh-soft: 0 0% 30%;
   --sh-faint: 0 0% 46%;
 }
@@ -203,16 +205,6 @@
 .pk-scroll::-webkit-scrollbar-thumb:hover,
 .pk-scroll::-webkit-scrollbar-thumb:active {
   background-color: var(--thumb-hover);
-}
-
-@keyframes pk-sweep {
-  from {
-    transform: translateY(-100%);
-  }
-
-  to {
-    transform: translateY(100%);
-  }
 }
 
 @keyframes pk-step-click {

@@ -35,7 +35,7 @@ export function InstallCommand({ command, framework }: Props) {
       </span>
       <span className="min-w-0 flex-1 truncate">
         <span className="text-foreground">{program}</span> {rest.join(" ")}{" "}
-        <span className="text-[hsl(var(--sh-accent))]">{target}</span>
+        <span className="text-foreground">{target}</span>
       </span>
       <span
         aria-live="polite"
@@ -48,7 +48,7 @@ export function InstallCommand({ command, framework }: Props) {
       </span>
       <CopyMark done={status === "Copied"} />
       <span
-        className="pointer-events-none absolute bottom-full left-6 z-20 mb-0.5 translate-y-1 rounded-md border border-(--color-border-subtle) bg-(--color-card-bg) px-2 py-0.5 text-[10px] leading-3.5 whitespace-nowrap text-foreground opacity-0 blur-[2px] shadow-lg transition-[opacity,translate,filter] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-hover:blur-none group-hover:delay-200 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:blur-none"
+        className="pointer-events-none absolute max-sm:hidden bottom-full left-6 z-20 mb-0.5 translate-y-1 rounded-md border border-(--color-border-subtle) bg-(--color-card-bg) px-2 py-0.5 text-[10px] leading-3.5 whitespace-nowrap text-foreground opacity-0 blur-[2px] shadow-lg transition-[opacity,translate,filter] duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-hover:blur-none group-hover:delay-200 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:blur-none"
         id={tooltipId}
         role="tooltip"
       >
