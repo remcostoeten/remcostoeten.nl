@@ -11,13 +11,14 @@ import {
   type Conditions,
 } from "./lemmer-weather";
 
-type SceneNodes = {
+type SceneOptions = {
   space: HTMLElement;
   foot: HTMLElement;
   canvas: HTMLCanvasElement;
   inner: HTMLElement;
   clock: HTMLElement;
   readout: HTMLButtonElement;
+  weather: LemmerWeather | null;
 };
 
 type HouseType = "klok" | "tuit" | "lijst" | "zadel" | "step";
@@ -134,10 +135,18 @@ function smooth(from: number, to: number, value: number) {
  * @name createLemmerScene
  * @description Starts the hand-drawn Lemmer night scene in the footer canvas. It renders only while the footer is on screen and the tab is visible, holds still until a third of it has been revealed, runs at 30 frames per second once scrolling stops, draws a single still frame under reduced motion, keeps the footer clock in sync and draws the weather Lemmer has right now. Pressing the readout previews other weather.
  * @example
- * const destroy = createLemmerScene({ space, foot, canvas, inner, clock, readout });
+ * const destroy = createLemmerScene({ space, foot, canvas, inner, clock, readout, weather });
  * destroy();
  */
-export function createLemmerScene({ space, foot, canvas, inner, clock, readout }: SceneNodes) {
+export function createLemmerScene({
+  space,
+  foot,
+  canvas,
+  inner,
+  clock,
+  readout,
+  weather,
+}: SceneOptions) {
   const ctx = canvas.getContext("2d");
   const off = document.createElement("canvas");
   const oc = off.getContext("2d");
@@ -198,13 +207,12 @@ export function createLemmerScene({ space, foot, canvas, inner, clock, readout }
   let paintedAt = 0;
   let cost = 0;
   const sky = createLemmerSky();
-  const request = new AbortController();
   const phase = moonPhase(new Date());
   const moonlight = (1 - Math.cos(phase * Math.PI * 2)) / 2;
-  const drawn: Conditions = { ...calm };
+  const live = weather ? toConditions(weather) : calm;
+  const drawn: Conditions = { ...live };
   const air = { blow: calm.wind, drift: 0, side: 1, spin: 0, flap: 0 };
-  let target: Conditions = calm;
-  let live: LemmerWeather | null = null;
+  let target = live;
   let preview = -1;
 
   function readClock() {
@@ -1695,11 +1703,9 @@ export function createLemmerScene({ space, foot, canvas, inner, clock, readout }
 
   function showWeather() {
     const shown = preview < 0 ? null : previews[preview];
-    if (shown) target = shown.conditions;
-    else if (live) target = toConditions(live);
+    target = shown ? shown.conditions : live;
     if (shown) readout.textContent = `Preview · ${shown.label}`;
-    else if (live) readout.textContent = describeWeather(live);
-    readout.hidden = !live;
+    else if (weather) readout.textContent = describeWeather(weather);
     if (reduced && visible) render(performance.now());
     else wake(WEATHER_SETTLE_MS);
   }
@@ -1707,19 +1713,6 @@ export function createLemmerScene({ space, foot, canvas, inner, clock, readout }
   function onReadoutClick() {
     preview = preview + 1 < previews.length ? preview + 1 : -1;
     showWeather();
-  }
-
-  function loadWeather() {
-    fetch("/api/weather", { signal: request.signal })
-      .then((response): Promise<LemmerWeather | null> | null =>
-        response.ok ? response.json() : null,
-      )
-      .then((weather) => {
-        if (!weather) return;
-        live = weather;
-        showWeather();
-      })
-      .catch(() => undefined);
   }
 
   function onScroll() {
@@ -1773,7 +1766,7 @@ export function createLemmerScene({ space, foot, canvas, inner, clock, readout }
   document.addEventListener("visibilitychange", onVisibility);
   reduceQuery.addEventListener("change", onReduceChange);
   reveal();
-  loadWeather();
+  showWeather();
 
   return () => {
     stop();
@@ -1781,7 +1774,6 @@ export function createLemmerScene({ space, foot, canvas, inner, clock, readout }
     clearInterval(clockTimer);
     onScreen.disconnect();
     resize.disconnect();
-    request.abort();
     canvas.removeEventListener("pointermove", onPointerMove);
     readout.removeEventListener("click", onReadoutClick);
     document.removeEventListener("visibilitychange", onVisibility);

@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { getLemmerWeather } from "@/core/lib/weather";
 import { ContactLink, ResumeLink } from "./footer-links";
 import { FooterStage } from "./footer-stage";
+import { describeWeather } from "./lemmer-weather";
 import "./footer.css";
 
 const pages = [
@@ -12,9 +14,11 @@ const pages = [
   { href: "https://github.com/remcostoeten", label: "GitHub" },
 ];
 
-export function Footer() {
+export async function Footer() {
+  const weather = await getLemmerWeather();
+
   return (
-    <FooterStage>
+    <FooterStage summary={weather && describeWeather(weather)} weather={weather}>
       <span className="lm-links">
         <ContactLink />
         <ResumeLink />

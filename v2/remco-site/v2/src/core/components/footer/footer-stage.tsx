@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { LemmerWeather } from "@/types/semantics";
 
 type Props = {
   children: React.ReactNode;
+  summary: string | null;
+  weather: LemmerWeather | null;
 };
 
-export function FooterStage({ children }: Props) {
+export function FooterStage({ children, summary, weather }: Props) {
   const spaceRef = useRef<HTMLElement>(null);
   const footRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -32,7 +35,7 @@ export function FooterStage({ children }: Props) {
         near.disconnect();
         void import("./lemmer-scene").then(({ createLemmerScene }) => {
           if (cancelled) return;
-          destroy = createLemmerScene({ space, foot, canvas, inner, clock, readout });
+          destroy = createLemmerScene({ space, foot, canvas, inner, clock, readout, weather });
         });
       },
       { rootMargin: "600px 0px" },
@@ -44,7 +47,7 @@ export function FooterStage({ children }: Props) {
       near.disconnect();
       destroy?.();
     };
-  }, []);
+  }, [weather]);
 
   return (
     <footer aria-label="Footer" className="lm-space" ref={spaceRef}>
@@ -61,11 +64,13 @@ export function FooterStage({ children }: Props) {
             <span className="lm-now">
               <button
                 className="lm-wx"
-                hidden
+                hidden={!weather}
                 ref={readoutRef}
                 title="Live weather in Lemmer. Press to preview other weather."
                 type="button"
-              />
+              >
+                {summary}
+              </button>
               <span>
                 Lemmer · <b ref={clockRef}>00:00</b>
               </span>
