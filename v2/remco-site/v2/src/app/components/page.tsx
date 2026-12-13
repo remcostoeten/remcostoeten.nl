@@ -27,7 +27,6 @@ export default function ComponentsPage() {
             Rust crate. For npm libraries, see the <Link href="/packages">packages</Link>.
           </>
         }
-        meta={`${uiComponents.length} collections`}
         title="Components"
         trail={[{ href: "/components", label: "Components" }]}
       />
