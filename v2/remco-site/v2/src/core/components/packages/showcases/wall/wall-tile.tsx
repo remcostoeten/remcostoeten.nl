@@ -8,6 +8,7 @@ type Props = {
   id: string;
   name: string;
   hoverPlays: boolean;
+  dense: boolean;
   children: React.ReactNode;
   order?: number;
   hidden: boolean;
@@ -22,6 +23,7 @@ export function WallTile({
   id,
   name,
   hoverPlays,
+  dense,
   children,
   order,
   hidden,
@@ -40,7 +42,8 @@ export function WallTile({
       className={cn(
         "relative min-w-0 border-r border-b border-(--color-border-subtle)",
         more && "transition-opacity duration-300 ease-out starting:opacity-0",
-        peek && "h-44 overflow-hidden border-b-0 mask-b-from-10% mask-b-to-75%",
+        peek && "overflow-hidden border-b-0 mask-b-from-10% mask-b-to-75%",
+        peek && (dense ? "h-28" : "h-44"),
         hidden && "hidden",
       )}
       data-icon-trigger={hoverPlays ? "" : undefined}
@@ -51,14 +54,22 @@ export function WallTile({
     >
       <section
         aria-hidden="true"
-        className="flex h-40 items-center justify-center overflow-hidden text-foreground"
+        className={cn(
+          "flex items-center justify-center overflow-hidden text-foreground",
+          dense ? "h-20 pt-2" : "h-40",
+        )}
         ref={ref}
       >
         {children}
       </section>
       <button
         aria-expanded={false}
-        className="flex w-full cursor-pointer items-baseline justify-between px-4 pb-3 text-left text-xs text-muted-foreground outline-none transition-colors duration-150 ease-out after:absolute after:inset-0 hover:text-foreground focus-visible:text-foreground"
+        className={cn(
+          "flex w-full cursor-pointer items-baseline text-xs text-muted-foreground outline-none transition-colors duration-150 ease-out after:absolute after:inset-0 hover:text-foreground focus-visible:text-foreground",
+          dense
+            ? "justify-center px-1 pb-3.5 whitespace-nowrap"
+            : "justify-between px-4 pb-3 text-left",
+        )}
         onClick={onOpen}
         onFocus={() => onWarm(false)}
         onPointerDown={() => onWarm(true)}
@@ -67,9 +78,11 @@ export function WallTile({
         type="button"
       >
         {name}
-        <span aria-hidden="true" className="font-mono text-[11px]">
-          +
-        </span>
+        {dense ? null : (
+          <span aria-hidden="true" className="font-mono text-[11px]">
+            +
+          </span>
+        )}
       </button>
     </div>
   );

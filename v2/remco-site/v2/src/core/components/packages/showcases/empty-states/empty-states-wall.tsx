@@ -1,9 +1,12 @@
 "use client";
 
-import { Wall } from "../wall/wall";
+import { EmptyState } from "@/core/components/packages/empty-state/empty-state";
+import { LensIllustration } from "@/core/components/packages/empty-state/motion-illustrations";
+import { Wall, type WallFinder } from "../wall/wall";
 import { EmptyStatesHeader } from "./empty-states-header";
 import { wallEntries, type DemoEntry } from "./entries";
 import type { Framework } from "./framework";
+import { findStates } from "./find-states";
 import { useFramework } from "./framework-context";
 import { FrameworkSwitch } from "./framework-switch";
 import { WallDetail } from "./wall-detail";
@@ -20,6 +23,22 @@ const explanations: Record<Framework, string> = {
 const docs = {
   react: { id: "when-to-use", label: "How to use them" },
   gpui: { id: "install", label: "Docs and FAQ" },
+};
+
+const finder: WallFinder = {
+  label: `Search ${wallEntries.length} states`,
+  find: findStates,
+  noMatches: (query, clear) => (
+    <EmptyState
+      actions={[{ id: "clear", label: "Clear search", onClick: clear, variant: "secondary" }]}
+      className="border-b border-(--color-border-subtle) [--es-background:var(--color-page-bg)]"
+      description="Try the thing that can be empty, such as files, people or payments."
+      headingLevel="p"
+      illustration={<LensIllustration />}
+      loop
+      title={`No state found for “${query}”`}
+    />
+  ),
 };
 
 function drawTile(entry: DemoEntry) {
@@ -44,6 +63,7 @@ export function EmptyStatesWall({ installs }: Props) {
       docs={docs[framework]}
       entries={wallEntries}
       featuredId="photos"
+      finder={finder}
       header={(search) => (
         <EmptyStatesHeader>
           <FrameworkSwitch search={search} />

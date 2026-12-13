@@ -20,7 +20,7 @@ const shadcn = {
 };
 
 function drawTile(entry: IconEntry) {
-  return <entry.Icon size={40} />;
+  return <entry.Icon size={28} />;
 }
 
 function drawHeader() {
@@ -60,6 +60,7 @@ export function IconsWall({ install }: Props) {
   return (
     <Wall
       Detail={IconDetail}
+      dense
       docs={docs}
       entries={iconEntries}
       featuredId="search"

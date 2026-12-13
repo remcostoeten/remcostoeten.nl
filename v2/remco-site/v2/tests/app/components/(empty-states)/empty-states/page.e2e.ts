@@ -52,3 +52,27 @@ test("framework switch keeps the open tile and shows Rust", async ({ page }) => 
   await expect(page.getByRole("button", { name: "Activity" })).toBeHidden();
   await expect(page.getByText(".illustration(Illustration::Activity)").first()).toBeVisible();
 });
+
+test("search finds states by synonym and opens the best match", async ({ page }) => {
+  await page.goto(path);
+  const search = page.getByRole("searchbox", { name: /^Search \d+ states$/ });
+  await expect(page.getByText("No photos yet", { exact: true })).toBeVisible();
+
+  await expect(async () => {
+    await page.keyboard.press("/");
+    await expect(search).toBeFocused({ timeout: 250 });
+  }).toPass();
+  await expect(search).toHaveValue("");
+  await search.fill("shopping basket");
+  await expect(page.getByRole("button", { name: "Cart" })).toBeVisible();
+  await expect(page.getByText("No photos yet", { exact: true })).toBeHidden();
+
+  await search.press("Enter");
+  await expect(page.getByText("Your cart is empty", { exact: true })).toBeVisible();
+  await expect(page).toHaveURL(/component=cart/);
+
+  await search.fill("xyzzy");
+  await expect(page.getByText("No state found for “xyzzy”")).toBeVisible();
+  await page.getByRole("button", { name: "Clear search" }).click();
+  await expect(page.getByRole("button", { name: /^View \d+ more$/ })).toBeVisible();
+});

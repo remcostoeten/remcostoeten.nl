@@ -4,19 +4,22 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { cn } from "@/core/components/packages/cn";
 import { InstallCommand } from "./install-command";
+import { isTyping } from "./is-typing";
 import { useWarmTile } from "./use-warm-tile";
 import { playWall, snapshotWall, type WallSnapshot } from "./row-motion";
 import { MoreBelow, type WallDocs } from "./more-below";
 import {
+  denseLayout,
   initialTileCount,
   openParam,
   previewSide,
-  tileLimit,
+  roomyLayout,
   useWallOrder,
   WallOrderScript,
   type WallEntry,
 } from "./wall-order";
 import { WallRow, type RowState } from "./wall-row";
+import { WallSearch } from "./wall-search";
 import { WallSteps } from "./wall-steps";
 import { WallTile } from "./wall-tile";
 
@@ -29,21 +32,25 @@ export type WallDetailProps<Entry extends WallEntry> = {
   onClose: () => void;
 };
 
+export type WallFinder = {
+  label: string;
+  find: (query: string) => readonly string[];
+  noMatches: (query: string, clear: () => void) => React.ReactNode;
+};
+
 type Props<Entry extends WallEntry> = {
   entries: readonly Entry[];
   featuredId: string;
   install: { command: string; explanation: string };
   docs: WallDocs;
   hoverPlays?: boolean;
+  dense?: boolean;
   header: (search: string) => React.ReactNode;
   illustration: (entry: Entry) => React.ReactNode;
   canWarm?: (entry: Entry) => boolean;
+  finder?: WallFinder;
   Detail: React.ComponentType<WallDetailProps<Entry>>;
 };
-
-function isTyping(target: EventTarget | null) {
-  return target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
-}
 
 function writeParam(id: string | null) {
   const url = new URL(location.href);
@@ -64,19 +71,37 @@ export function Wall<Entry extends WallEntry>({
   install,
   docs,
   hoverPlays = false,
+  dense = false,
   header,
   illustration,
   canWarm,
+  finder,
   Detail,
 }: Props<Entry>) {
+  const layout = dense ? denseLayout : roomyLayout;
+  const { tileLimit } = layout;
+  const initialCount = initialTileCount(layout);
   const gridRef = useRef<HTMLDivElement>(null);
   const snapshotRef = useRef<WallSnapshot | null>(null);
   const refocusRef = useRef<string | null>(null);
   const [touched, setTouched] = useState(false);
   const [editing, setEditing] = useState(false);
   const { warmId, warm, cancel, cool } = useWarmTile();
-  const { entries, tiles, opened, closing, ready, expanded, columns, move, toggleAll, forget } =
-    useWallOrder(source, featuredId);
+  const [query, setQuery] = useState("");
+  const {
+    entries,
+    tiles,
+    opened,
+    closing,
+    ready,
+    expanded,
+    columns,
+    move,
+    search: showMatches,
+    toggleAll,
+    forget,
+  } = useWallOrder(source, featuredId, layout);
+  const searching = query.trim() !== "";
   const moreRef = useRef<HTMLButtonElement>(null);
   const openId = opened?.id ?? null;
   const search = openId && openId !== featuredId ? `?${openParam}=${openId}` : "";
@@ -91,12 +116,20 @@ export function Wall<Entry extends WallEntry>({
     const next = move(id);
     const below = (next.opened ?? next.closing.at(-1))?.below;
     const grid = gridRef.current;
-    const anchor = below ? document.getElementById(below) : null;
-    if (grid && anchor) snapshotRef.current = snapshotWall(grid, anchor);
+    const tile = below ? document.getElementById(below) : null;
+    if (grid) snapshotRef.current = snapshotWall(grid, tile?.offsetParent ? tile : grid);
     if (grid?.contains(document.activeElement))
       refocusRef.current = id ? `[data-wall-row="${id}"] [data-close]` : `#${openId} > button`;
     writeParam(id);
     setTouched(true);
+  }
+
+  function changeQuery(next: string) {
+    const stillSearching = next.trim() !== "";
+    if (searching && stillSearching && openId) writeParam(null);
+    if (finder && (searching || stillSearching))
+      showMatches(stillSearching ? finder.find(next) : null);
+    setQuery(next);
   }
 
   function showAll() {
@@ -144,27 +177,42 @@ export function Wall<Entry extends WallEntry>({
 
   return (
     <div className="pk">
-      <WallOrderScript entries={source} featuredId={featuredId} />
+      <WallOrderScript entries={source} featuredId={featuredId} layout={layout} />
       {header(search)}
       <InstallCommand {...install} />
       <div className="overflow-x-clip [overflow-anchor:none]">
         <WallSteps />
+        {finder ? (
+          <WallSearch
+            count={searching ? `${entries.length} of ${source.length}` : ""}
+            label={finder.label}
+            onChange={changeQuery}
+            onSubmit={() => {
+              if (searching && entries[0] && entries[0].id !== openId) open(entries[0].id);
+            }}
+            query={query}
+          />
+        ) : null}
         <div
-          className="relative -mr-px grid grid-flow-dense grid-cols-2 sm:grid-cols-3"
+          className={cn(
+            "relative -mr-px grid grid-flow-dense",
+            dense ? "grid-cols-3 sm:grid-cols-6" : "grid-cols-2 sm:grid-cols-3",
+          )}
           ref={gridRef}
         >
           {entries.map((entry) => {
             const state = rowState(entry.id);
             const isOpen = state === "open";
             const place = tiles.indexOf(entry.id);
-            const more = ready && !isOpen && place >= tileLimit;
+            const more = ready && !searching && !isOpen && place >= tileLimit;
             const peek = more && !expanded && place < tileLimit + columns;
             const hidden =
-              isOpen || (!ready && place >= initialTileCount) || (more && !expanded && !peek);
+              isOpen || (!ready && place >= initialCount) || (more && !expanded && !peek);
             const panel = isOpen ? opened : closing.find(({ id }) => id === entry.id);
             return (
               <Fragment key={entry.id}>
                 <WallTile
+                  dense={dense}
                   hidden={hidden}
                   hoverPlays={hoverPlays}
                   id={entry.id}
@@ -178,7 +226,7 @@ export function Wall<Entry extends WallEntry>({
                   onWarmCancel={cancel}
                   order={ready && !isOpen ? place * 2 : undefined}
                 >
-                  {(ready ? !hidden : place < initialTileCount) ? illustration(entry) : null}
+                  {(ready ? !hidden : place < initialCount) ? illustration(entry) : null}
                 </WallTile>
                 {state ? (
                   <WallRow
@@ -192,7 +240,7 @@ export function Wall<Entry extends WallEntry>({
                       entry={entry}
                       onClose={() => open(null)}
                       onEditingChange={setEditing}
-                      side={panel?.side ?? previewSide(tiles.indexOf(entry.id))}
+                      side={panel?.side ?? previewSide(tiles.indexOf(entry.id), layout)}
                       still={!touched}
                     />
                   </WallRow>
@@ -201,11 +249,16 @@ export function Wall<Entry extends WallEntry>({
             );
           })}
         </div>
+        {searching && entries.length === 0
+          ? finder?.noMatches(query.trim(), () => changeQuery(""))
+          : null}
         <button
           aria-expanded={expanded}
           className={cn(
+            searching && "hidden",
             "group/more relative flex h-16 w-full cursor-pointer items-center justify-center font-mono text-xs text-foreground outline-none",
-            !expanded && "-mt-16 after:absolute after:inset-x-0 after:-top-28 after:bottom-0",
+            !expanded && "-mt-16 after:absolute after:inset-x-0 after:bottom-0",
+            !expanded && (dense ? "after:-top-12" : "after:-top-28"),
           )}
           onClick={showAll}
           ref={moreRef}

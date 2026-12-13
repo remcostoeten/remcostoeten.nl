@@ -72,7 +72,7 @@ function slide(element: Element, from: Offset, to: Offset, duration: number) {
 export function snapshotWall(grid: HTMLElement, anchor: HTMLElement): WallSnapshot {
   return {
     anchor,
-    edges: new Map(movers(grid).map((element) => [element, edgesOf(element)])),
+    edges: new Map([anchor, ...movers(grid)].map((element) => [element, edgesOf(element)])),
     revealed: new Map(
       rowsIn(grid).map((row) => {
         if (row.dataset.state === "warm") return [row, 0];
