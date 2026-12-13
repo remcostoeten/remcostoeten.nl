@@ -4,6 +4,13 @@ import type { NextConfig } from "next";
 const root = import.meta.dirname;
 const exposeTestingApi = process.env.EXPOSE_TESTING_API === "1";
 
+//allows to open the dev server on another local device
+// value  e.g.: 192.xxx.x.xx
+const allowedDevOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
 const nextConfig: NextConfig = {
   pageExtensions: ["ts", "tsx", "js", "jsx", "mdx"],
   turbopack: {
@@ -12,6 +19,7 @@ const nextConfig: NextConfig = {
       "*.css": { loaders: ["@tailwindcss/turbopack"] },
     },
   },
+  allowedDevOrigins,
   cacheComponents: true,
   partialPrefetching: true,
   experimental: {
