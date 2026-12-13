@@ -8,7 +8,7 @@ import { TermLink } from "../wall/term-link";
 import { Wall, type WallFinder } from "../wall/wall";
 import { WallHeader, wallLinkClass } from "../wall/wall-header";
 import { iconEntries, type IconEntry } from "./entries";
-import { findIcons } from "./find-icons";
+import { iconFinder } from "./find-icons";
 import { IconDetail } from "./icon-detail";
 
 type Props = {
@@ -24,7 +24,7 @@ const shadcn = {
 
 const finder: WallFinder = {
   label: `Search ${iconEntries.length} icons`,
-  find: findIcons,
+  ...iconFinder,
   noMatches: (query, clear) => (
     <EmptyState
       actions={[{ id: "clear", label: "Clear search", onClick: clear, variant: "secondary" }]}

@@ -55,7 +55,7 @@ test("framework switch keeps the open tile and shows Rust", async ({ page }) => 
 
 test("search finds states by synonym and opens the best match", async ({ page }) => {
   await page.goto(path);
-  const search = page.getByRole("searchbox", { name: /^Search \d+ states$/ });
+  const search = page.getByRole("combobox", { name: /^Search \d+ states$/ });
   await expect(page.getByText("No photos yet", { exact: true })).toBeVisible();
 
   await expect(async () => {

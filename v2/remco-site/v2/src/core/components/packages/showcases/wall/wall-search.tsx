@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { cn } from "@/core/components/packages/cn";
 import { isTyping } from "./is-typing";
 import { KeyCap } from "./key-cap";
 
@@ -8,12 +9,63 @@ type Props = {
   label: string;
   query: string;
   count: string;
+  suggest: (query: string) => readonly string[];
   onChange: (query: string) => void;
   onSubmit: () => void;
 };
 
-export function WallSearch({ label, query, count, onChange, onSubmit }: Props) {
+const narrowLimit = 2;
+
+export function WallSearch({ label, query, count, suggest, onChange, onSubmit }: Props) {
   const ref = useRef<HTMLInputElement>(null);
+  const listId = useId();
+  const [picking, setPicking] = useState<{ index: number; chosen: boolean } | null>(null);
+  const suggestions = picking ? suggest(query) : [];
+  const current = picking ? suggestions[picking.index] : undefined;
+  const typed = query.trimStart();
+
+  function type(next: string) {
+    setPicking(next ? { index: 0, chosen: false } : null);
+    onChange(next);
+  }
+
+  function accept(suggestion: string) {
+    setPicking(null);
+    onChange(typed + suggestion.slice(typed.length));
+  }
+
+  function pick(step: number) {
+    if (!picking) return;
+    const index = (picking.index + step + suggestions.length) % suggestions.length;
+    setPicking({ index, chosen: true });
+  }
+
+  function onKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+    if (event.nativeEvent.isComposing) return;
+    const input = event.currentTarget;
+    const plain = !event.shiftKey && !event.metaKey && !event.ctrlKey && !event.altKey;
+    const atEnd = input.selectionStart === query.length && input.selectionEnd === query.length;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      if (query) type("");
+      else input.blur();
+      return;
+    }
+    if (current && plain) {
+      const accepts =
+        event.key === "Tab" ||
+        (event.key === "ArrowRight" && atEnd) ||
+        (event.key === "Enter" && picking?.chosen);
+      if (accepts || event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        if (accepts) accept(current);
+        else pick(event.key === "ArrowDown" ? 1 : -1);
+        return;
+      }
+    }
+    if (event.key === "Enter") onSubmit();
+  }
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -40,36 +92,79 @@ export function WallSearch({ label, query, count, onChange, onSubmit }: Props) {
         <circle cx="7" cy="7" r="4.5" />
         <path d="m10.5 10.5 3.5 3.5" />
       </svg>
-      <input
-        aria-label={label}
-        autoCapitalize="none"
-        autoComplete="off"
-        className="h-full min-w-0 flex-1 appearance-none bg-transparent text-[13px] text-foreground outline-none placeholder:text-muted-foreground pointer-coarse:text-base [&::-webkit-search-cancel-button]:hidden"
-        enterKeyHint="search"
-        onChange={(event) => onChange(event.target.value)}
-        onKeyDown={(event) => {
-          if (event.nativeEvent.isComposing) return;
-          if (event.key === "Enter") onSubmit();
-          if (event.key !== "Escape") return;
-          event.preventDefault();
-          event.stopPropagation();
-          if (query) onChange("");
-          else event.currentTarget.blur();
-        }}
-        placeholder={label}
-        ref={ref}
-        spellCheck={false}
-        type="search"
-        value={query}
-      />
-      <span className="font-mono text-[11px] text-muted-foreground" role="status">
+      <div className="relative h-full min-w-0 flex-1 text-[13px] pointer-coarse:text-base">
+        <input
+          aria-activedescendant={
+            current && picking?.chosen ? `${listId}-${picking.index}` : undefined
+          }
+          aria-autocomplete="both"
+          aria-controls={listId}
+          aria-expanded={suggestions.length > 0}
+          aria-label={label}
+          autoCapitalize="none"
+          autoComplete="off"
+          className="size-full appearance-none bg-transparent text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
+          enterKeyHint="search"
+          onBlur={() => setPicking(null)}
+          onChange={(event) => type(event.target.value)}
+          onKeyDown={onKeyDown}
+          placeholder={label}
+          ref={ref}
+          role="combobox"
+          spellCheck={false}
+          type="search"
+          value={query}
+        />
+        {current ? (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 flex items-center overflow-hidden whitespace-pre"
+            data-completion=""
+          >
+            <span className="invisible">{query}</span>
+            <span className="opacity-70">{current.slice(typed.length)}</span>
+          </span>
+        ) : null}
+      </div>
+      <div
+        aria-label="Suggestions"
+        className={cn("-mx-1 flex shrink-0 items-center", suggestions.length === 0 && "hidden")}
+        id={listId}
+        role="listbox"
+      >
+        {suggestions.map((suggestion, index) => (
+          <button
+            aria-selected={index === picking?.index}
+            className={cn(
+              "h-7 cursor-pointer rounded-sm px-2 text-xs whitespace-nowrap text-muted-foreground transition-colors duration-150 ease-out hover:text-foreground aria-selected:bg-foreground/8 aria-selected:text-foreground pointer-coarse:h-9",
+              index >= narrowLimit && "max-sm:hidden",
+            )}
+            id={`${listId}-${index}`}
+            key={suggestion}
+            onClick={() => accept(suggestion)}
+            onPointerDown={(event) => event.preventDefault()}
+            role="option"
+            tabIndex={-1}
+            type="button"
+          >
+            {suggestion}
+          </button>
+        ))}
+      </div>
+      <span
+        className={cn(
+          "font-mono text-[11px] text-muted-foreground",
+          suggestions.length > 0 && "max-sm:sr-only",
+        )}
+        role="status"
+      >
         {count}
       </span>
       {query ? (
         <button
           className="-mr-2 h-7 cursor-pointer rounded-sm px-2 font-mono text-[11px] text-muted-foreground outline-none transition-colors duration-150 ease-out hover:text-foreground focus-visible:bg-foreground/8 focus-visible:text-foreground pointer-coarse:h-9"
           onClick={() => {
-            onChange("");
+            type("");
             ref.current?.focus();
           }}
           type="button"

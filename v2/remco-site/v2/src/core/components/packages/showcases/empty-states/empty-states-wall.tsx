@@ -6,7 +6,7 @@ import { Wall, type WallFinder } from "../wall/wall";
 import { EmptyStatesHeader } from "./empty-states-header";
 import { wallEntries, type DemoEntry } from "./entries";
 import type { Framework } from "./framework";
-import { findStates } from "./find-states";
+import { stateFinder } from "./find-states";
 import { useFramework } from "./framework-context";
 import { FrameworkSwitch } from "./framework-switch";
 import { WallDetail } from "./wall-detail";
@@ -27,7 +27,7 @@ const docs = {
 
 const finder: WallFinder = {
   label: `Search ${wallEntries.length} states`,
-  find: findStates,
+  ...stateFinder,
   noMatches: (query, clear) => (
     <EmptyState
       actions={[{ id: "clear", label: "Clear search", onClick: clear, variant: "secondary" }]}

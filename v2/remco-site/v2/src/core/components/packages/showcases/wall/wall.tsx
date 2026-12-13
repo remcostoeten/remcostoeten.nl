@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { cn } from "@/core/components/packages/cn";
+import { playFilter, snapshotFilter, type FilterSnapshot } from "./filter-motion";
 import { InstallCommand } from "./install-command";
 import { isTyping } from "./is-typing";
 import { useWarmTile } from "./use-warm-tile";
@@ -35,6 +36,7 @@ export type WallDetailProps<Entry extends WallEntry> = {
 export type WallFinder = {
   label: string;
   find: (query: string) => readonly string[];
+  suggest: (query: string) => readonly string[];
   noMatches: (query: string, clear: () => void) => React.ReactNode;
 };
 
@@ -83,6 +85,7 @@ export function Wall<Entry extends WallEntry>({
   const initialCount = initialTileCount(layout);
   const gridRef = useRef<HTMLDivElement>(null);
   const snapshotRef = useRef<WallSnapshot | null>(null);
+  const filterRef = useRef<FilterSnapshot | null>(null);
   const refocusRef = useRef<string | null>(null);
   const [touched, setTouched] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -127,6 +130,7 @@ export function Wall<Entry extends WallEntry>({
   function changeQuery(next: string) {
     const stillSearching = next.trim() !== "";
     if (searching && stillSearching && openId) writeParam(null);
+    if (gridRef.current) filterRef.current = snapshotFilter(gridRef.current);
     if (finder && (searching || stillSearching))
       showMatches(stillSearching ? finder.find(next) : null);
     setQuery(next);
@@ -154,6 +158,12 @@ export function Wall<Entry extends WallEntry>({
     if (refocus)
       gridRef.current.querySelector<HTMLElement>(refocus)?.focus({ preventScroll: true });
   }, [openId]);
+
+  useLayoutEffect(() => {
+    const snapshot = filterRef.current;
+    filterRef.current = null;
+    if (snapshot && gridRef.current) playFilter(gridRef.current, snapshot);
+  }, [query]);
 
   useEffect(() => {
     if (ready && opened && new URLSearchParams(location.search).has(openParam))
@@ -191,6 +201,7 @@ export function Wall<Entry extends WallEntry>({
               if (searching && entries[0] && entries[0].id !== openId) open(entries[0].id);
             }}
             query={query}
+            suggest={finder.suggest}
           />
         ) : null}
         <div

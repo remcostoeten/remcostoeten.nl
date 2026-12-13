@@ -19,6 +19,28 @@ export type WallSnapshot = {
 
 let running: Animation[] = [];
 
+/**
+ * @name track
+ * @description Remembers an animation of the wall, so the next change can stop it.
+ * @example
+ * track(tile.animate({ opacity: [0, 1] }, 200));
+ */
+export function track(animation: Animation) {
+  running.push(animation);
+  return animation;
+}
+
+/**
+ * @name stopMotion
+ * @description Stops every animation of the wall that still runs. Measure positions first, because elements jump to their final place.
+ * @example
+ * stopMotion();
+ */
+export function stopMotion() {
+  for (const animation of running) animation.cancel();
+  running = [];
+}
+
 function edgesOf(element: HTMLElement): Edges {
   const { top, bottom, left } = element.getBoundingClientRect();
   return { top, bottom, left, order: Number(element.style.order) };
@@ -38,8 +60,14 @@ function ownerOf(row: HTMLElement) {
   return document.getElementById(row.dataset.below ?? "");
 }
 
-function movers(grid: HTMLElement) {
-  const found = tilesIn(grid);
+/**
+ * @name aroundGrid
+ * @description Returns everything on the page that a change in the height of the wall can move.
+ * @example
+ * for (const element of aroundGrid(grid)) measure(element);
+ */
+export function aroundGrid(grid: HTMLElement) {
+  const found: HTMLElement[] = [];
   for (let node = grid; node.parentElement && node !== document.body; node = node.parentElement) {
     for (const sibling of node.parentElement.children) {
       if (sibling !== node && sibling instanceof HTMLElement) found.push(sibling);
@@ -48,19 +76,23 @@ function movers(grid: HTMLElement) {
   return found;
 }
 
+function movers(grid: HTMLElement) {
+  return [...tilesIn(grid), ...aroundGrid(grid)];
+}
+
 function crossesScreen(before: Edges, after: Edges) {
   return Math.max(before.bottom, after.bottom) > 0 && Math.min(before.top, after.top) < innerHeight;
 }
 
 function slide(element: Element, from: Offset, to: Offset, duration: number) {
   const keyframes = [from, to].map(({ x, y }) => ({ translate: `${x}px ${y}px` }));
-  const animation = element.animate(keyframes, {
-    duration,
-    easing: easeOut,
-    fill: to.x === 0 && to.y === 0 ? "none" : "forwards",
-  });
-  running.push(animation);
-  return animation;
+  return track(
+    element.animate(keyframes, {
+      duration,
+      easing: easeOut,
+      fill: to.x === 0 && to.y === 0 ? "none" : "forwards",
+    }),
+  );
 }
 
 /**
@@ -95,8 +127,7 @@ export function playWall(
   { anchor, edges, revealed }: WallSnapshot,
   onClosed: (id: string) => void,
 ) {
-  for (const animation of running) animation.cancel();
-  running = [];
+  stopMotion();
   holdLoops(holdMs);
 
   const rows = rowsIn(grid).filter((row) => row.dataset.state !== "warm");
@@ -139,7 +170,7 @@ export function playWall(
     const x = Math.max(0, ...neighbours.map((neighbour) => neighbour.x));
     const y = neighbours[0]?.y ?? 0;
     if (x || y) slide(tile, { x, y }, still, duration);
-    running.push(tile.animate({ opacity: [0, 1] }, { duration, easing: easeOut }));
+    track(tile.animate({ opacity: [0, 1] }, { duration, easing: easeOut }));
   }
 
   for (const [index, row] of rows.entries()) {

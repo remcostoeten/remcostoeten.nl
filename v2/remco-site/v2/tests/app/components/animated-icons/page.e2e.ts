@@ -48,7 +48,7 @@ test("icon link opens its tile and the props change the code", async ({ page }) 
 
 test("search finds icons by synonym and opens the best match", async ({ page }) => {
   await page.goto(path);
-  const search = page.getByRole("searchbox", { name: /^Search \d+ icons$/ });
+  const search = page.getByRole("combobox", { name: /^Search \d+ icons$/ });
   await expect(async () => {
     await page.keyboard.press("/");
     await expect(search).toBeFocused({ timeout: 250 });
@@ -63,4 +63,28 @@ test("search finds icons by synonym and opens the best match", async ({ page }) 
   await expect(page.getByText("No icon found for “xyzzy”")).toBeVisible();
   await page.getByRole("button", { name: "Clear search" }).click();
   await expect(page.getByRole("button", { name: /^View \d+ more$/ })).toBeVisible();
+});
+
+test("search completes what is typed", async ({ page }) => {
+  await page.goto(path);
+  const search = page.getByRole("combobox", { name: /^Search \d+ icons$/ });
+  await expect(async () => {
+    await page.keyboard.press("/");
+    await expect(search).toBeFocused({ timeout: 250 });
+  }).toPass();
+
+  await search.pressSequentially("mon");
+  await expect(page.getByRole("option")).toHaveText(["monitor", "money", "month"]);
+  await search.press("ArrowDown");
+  await search.press("Tab");
+  await expect(search).toHaveValue("money");
+  await expect(search).toBeFocused();
+  await expect(page.getByRole("option")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Credit card", exact: true })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Monitor", exact: true })).toBeHidden();
+
+  await search.fill("fing");
+  await page.getByRole("option", { name: "fingerprint" }).click();
+  await expect(search).toHaveValue("fingerprint");
+  await expect(search).toBeFocused();
 });
