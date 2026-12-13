@@ -10,14 +10,49 @@
 		/>
 		<title>gpui-empty-states running in the browser</title>
 		<style>
-			html,
-			body {
-				margin: 0;
-				height: 100%;
+			html {
 				overflow: hidden;
 				background: #0a0a0a;
+			}
+			body {
+				position: fixed;
+				inset: 40px 0 0;
+				margin: 0;
 				color: #8a8a8a;
 				font: 13px ui-sans-serif, system-ui, sans-serif;
+			}
+			nav {
+				position: fixed;
+				inset: 0 0 auto;
+				display: flex;
+				box-sizing: border-box;
+				height: 40px;
+				border-bottom: 1px solid #262626;
+			}
+			nav > span {
+				margin-left: auto;
+				padding: 0 16px;
+				line-height: 39px;
+				white-space: nowrap;
+			}
+			@media (max-width: 480px) {
+				nav > span {
+					display: none;
+				}
+			}
+			a {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				padding: 0 16px;
+				color: inherit;
+				text-decoration: none;
+				outline: none;
+				transition: color 150ms ease-out;
+			}
+			a:hover,
+			a:focus-visible {
+				color: #ededed;
 			}
 			p {
 				position: absolute;
@@ -31,6 +66,12 @@
 		</style>
 	</head>
 	<body>
+		<nav aria-label="Editor">
+			<a href="/components/gpui-empty-states"
+				><span aria-hidden="true">←</span>Back to GPUI empty states</a
+			>
+			<span>Rust running in your browser as WebAssembly</span>
+		</nav>
 		<p id="status">Loading the GPUI build</p>
 		<script type="module">
 			import init from './editor.js'
