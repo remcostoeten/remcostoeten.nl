@@ -124,7 +124,7 @@ export function EmptyStateCycle({ first, load, label, offset = 0 }: Props) {
           title={state.title}
           description={state.description}
           illustration={<state.Illustration />}
-          headingLevel="h3"
+          headingLevel="p"
           loop={inView}
         />
       </div>

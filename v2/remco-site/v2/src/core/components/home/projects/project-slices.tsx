@@ -42,7 +42,7 @@ export function ProjectSlices() {
             <div className="pointer-events-none invisible absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-linear-to-t from-black/90 via-black/55 to-transparent px-3 pt-12 pb-3 opacity-0 transition-[opacity,visibility] duration-200 ease-out group-data-[open]/slice:visible group-data-[open]/slice:opacity-100 group-data-[open]/slice:delay-150 max-sm:visible max-sm:opacity-100">
               <div className="min-w-0">
                 <h3 className="flex items-center gap-2 text-[15px] font-medium text-white">
-                  {name}
+                  {name}{" "}
                   <span className="rounded-[3px] border border-white/25 px-1 font-mono text-[9px]/[14px] tracking-[0.06em] text-white/70 uppercase">
                     {project.badge}
                   </span>
@@ -52,10 +52,22 @@ export function ProjectSlices() {
                 </p>
               </div>
               <p className="flex shrink-0 gap-1.5">
-                <a className={linkClass} href={project.href} rel="noopener" target="_blank">
+                <a
+                  aria-label={`${name}, live site`}
+                  className={linkClass}
+                  href={project.href}
+                  rel="noopener"
+                  target="_blank"
+                >
                   Live
                 </a>
-                <a className={linkClass} href={project.github} rel="noopener" target="_blank">
+                <a
+                  aria-label={`${name} on GitHub`}
+                  className={linkClass}
+                  href={project.github}
+                  rel="noopener"
+                  target="_blank"
+                >
                   GitHub
                 </a>
               </p>

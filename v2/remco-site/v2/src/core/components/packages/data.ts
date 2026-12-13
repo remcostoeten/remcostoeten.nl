@@ -748,8 +748,19 @@ export function RecordsEmpty() {
       "71 animated React SVG icons whose parts move on hover, focus or state change. Plain CSS keyframes, no animation library, installed with shadcn.",
     description:
       "71 React stroke icons where each part has its own CSS keyframes. They play on hover or focus of a trigger, on a loop, or from code when state changes. No animation library.",
-    keywords: ["React animated icons", "animated SVG icons", "CSS keyframes", "TypeScript"],
+    keywords: [
+      "React animated icons",
+      "animated SVG icons",
+      "shadcn icons",
+      "React stroke icons",
+      "CSS keyframes",
+      "hover animation icons",
+      "Tailwind v4",
+      "TypeScript",
+    ],
+    sourceUrl: "https://github.com/remcostoeten/remcostoeten.nl",
     registryUrl: "https://www.remcostoeten.nl/r/animated-icons.json",
+    updatedAt: "2026-12-13",
     install: "npx shadcn@latest add https://www.remcostoeten.nl/r/animated-icons.json",
     quickStartFile: "components/search-button.tsx",
     quickStart: `import { useEffect } from 'react'

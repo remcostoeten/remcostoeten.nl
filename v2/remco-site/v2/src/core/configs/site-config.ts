@@ -3,7 +3,7 @@ export const site = {
   url: "https://www.remcostoeten.nl",
   title: "Remco Stoeten, Dutch software engineer",
   description:
-    "Dutch software engineer with a degree in graphic design. Front-end for SaaS, agencies, gov tech and e-learning, now building for the automotive business, plus open source tools like Dora, Skriuw and Kiekje.",
+    "Dutch software engineer with a graphic design background. Front-end for SaaS, gov tech and automotive, plus open source tools like Dora, Skriuw and Kiekje.",
   jobTitle: "Software Engineer",
   locale: "en",
   country: "NL",

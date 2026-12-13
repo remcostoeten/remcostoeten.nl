@@ -1,4 +1,6 @@
+import Link from "next/link";
 import { AnimatedBellIcon } from "@/core/components/packages/animated-icons/icons/bell";
+import { wallLinkClass } from "../wall/wall-header";
 import { CopyButton } from "../wall/copy-button";
 import { Branch, codeClass, Extension, Folder, Section, Step, Strong } from "../wall/guide-parts";
 import { iconEntries } from "./entries";
@@ -21,7 +23,16 @@ export function IconsGuide() {
   return (
     <Section id="install" title="Add the icons to your React app">
       <Step
-        text="One command copies every icon into your project as source code. To add a single icon, open it above and copy its own install command."
+        text={
+          <>
+            One command copies every icon into your project as source code. To add a single icon,
+            open it above and copy its own install command. Pairs with the{" "}
+            <Link className={wallLinkClass} href="/components/empty-states">
+              React empty states
+            </Link>{" "}
+            from the same registry.
+          </>
+        }
         title="Install with shadcn"
       >
         <pre className={`pk-ink ${codeClass}`}>

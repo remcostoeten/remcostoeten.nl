@@ -55,7 +55,7 @@ export async function CvSheet() {
     <CvPaper>
       <header className="cv-top">
         <div>
-          <h3 className="cv-name">Remco Stoeten</h3>
+          <p className="cv-name">Remco Stoeten</p>
           <p className="cv-role">Front-end engineer. TypeScript, React, Next.js.</p>
           <p className="cv-meta">
             LEMMER, NL &nbsp;/&nbsp; REMCOSTOETEN.NL &nbsp;/&nbsp; DUTCH, FRISIAN, ENGLISH
@@ -95,7 +95,7 @@ export async function CvSheet() {
         </div>
       </div>
       <section className="cv-sec">
-        <h3>About</h3>
+        <div className="cv-sec-title">About</div>
         <div>
           <p>
             Front-end engineer with a background in graphic design and ten years of building for the
@@ -108,13 +108,13 @@ export async function CvSheet() {
         </div>
       </section>
       <section className="cv-sec">
-        <h3>Experience</h3>
+        <div className="cv-sec-title">Experience</div>
         <div>
           {cvJobs.map((job) => (
             <div key={job.key} className="cv-job" data-key={job.key}>
-              <h4>
+              <div className="cv-job-title">
                 {job.role} <em>at {job.company}</em>
-              </h4>
+              </div>
               <time>{job.when}</time>
               <ul>
                 {job.points.map((point) => (
@@ -126,7 +126,7 @@ export async function CvSheet() {
         </div>
       </section>
       <section className="cv-sec">
-        <h3>Skills</h3>
+        <div className="cv-sec-title">Skills</div>
         <dl className="cv-skills">
           {cvSkills.map(([term, value]) => (
             <Fragment key={term}>
@@ -137,11 +137,11 @@ export async function CvSheet() {
         </dl>
       </section>
       <section className="cv-sec">
-        <h3>Education</h3>
+        <div className="cv-sec-title">Education</div>
         <div className="cv-job" data-key="roc">
-          <h4>
+          <div className="cv-job-title">
             Interactive Graphic Design <em>at ROC Friese Poort</em>
-          </h4>
+          </div>
           <time>2012 - 2016</time>
           <ul>
             <li>

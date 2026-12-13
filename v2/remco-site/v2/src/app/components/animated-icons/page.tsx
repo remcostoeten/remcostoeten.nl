@@ -6,7 +6,12 @@ import { IconsWall } from "@/core/components/packages/showcases/animated-icons/i
 
 const pkg = requirePackage("animated-icons");
 
-export const metadata = packageMetadata(pkg);
+export const metadata = packageMetadata(pkg, {
+  url: "/components/animated-icons/opengraph-image",
+  width: 1200,
+  height: 630,
+  alt: "Animated icons for React — 71 animated SVG stroke icons with CSS keyframes for shadcn",
+});
 
 export const instant = true;
 
@@ -15,7 +20,13 @@ export default function AnimatedIconsPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: packageJsonLd(pkg, null) }}
+        dangerouslySetInnerHTML={{
+          __html: packageJsonLd(pkg, null, {
+            license: "https://opensource.org/licenses/MIT",
+            image: "/components/animated-icons/opengraph-image",
+            dateModified: pkg.updatedAt,
+          }),
+        }}
       />
       <div className="[--font-geist:var(--font-figtree)]">
         <IconsWall install={pkg.install} />
