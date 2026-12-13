@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "animated-icon-volume",
+	"type": "registry:component",
+	"title": "Volume Icon",
+	"description": "Animated volume icon. Each wave moves out one place.",
+	"registryDependencies": [
+		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+	],
+	"files": [
+		{
+			"path": "registry/animated-icon-volume/icons/volume.tsx",
+			"type": "registry:component",
+			"target": "@components/animated-icons/icons/volume.tsx",
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./volume.css\";\n\nconst arc = {\n  cx: 12,\n  cy: 12,\n  pathLength: 360,\n  strokeDasharray: \"88 272\",\n  strokeDashoffset: 44,\n};\n\ntype Props = AnimatedIconProps & {\n  muted?: boolean;\n};\n\nexport function AnimatedVolumeIcon({ muted = false, ...props }: Props) {\n  return (\n    <AnimatedIconFrame name=\"volume\" data-muted={muted ? \"\" : undefined} {...props}>\n      <path d=\"M4 8.5h2.6l4-3.4a.85.85 0 0 1 1.4.65v12.5a.85.85 0 0 1-1.4.65l-4-3.4H4A1.5 1.5 0 0 1 2.5 14v-4A1.5 1.5 0 0 1 4 8.5z\" />\n      <circle data-part=\"wave\" data-wave=\"new\" {...arc} r=\"0.01\" />\n      <circle data-part=\"wave\" data-wave=\"near\" {...arc} r=\"4\" />\n      <circle data-part=\"wave\" data-wave=\"far\" {...arc} r=\"8\" />\n      <path data-part=\"cross\" d=\"M16.5 9.5l5 5M21.5 9.5l-5 5\" />\n    </AnimatedIconFrame>\n  );\n}\n"
+		},
+		{
+			"path": "registry/animated-icon-volume/icons/volume.css",
+			"type": "registry:file",
+			"target": "@components/animated-icons/icons/volume.css",
+			"content": ".animated-icon[data-icon=\"volume\"] {\n  & [data-part=\"wave\"] {\n    transition:\n      r 320ms var(--ease-icon),\n      opacity 120ms linear;\n  }\n\n  & [data-wave=\"new\"],\n  & [data-part=\"cross\"] {\n    opacity: 0;\n  }\n\n  & [data-part=\"cross\"] {\n    transform: translateX(-3px);\n    transition:\n      transform 320ms var(--ease-icon),\n      opacity 160ms linear;\n  }\n\n  &[data-muted] [data-part=\"wave\"] {\n    r: 0.01px;\n    opacity: 0;\n    transition-delay: 0ms, 200ms;\n  }\n\n  &[data-muted] [data-part=\"cross\"] {\n    opacity: 1;\n    transform: none;\n    transition-delay: 120ms;\n  }\n}\n\n:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"volume\"]:not([data-muted]) [data-part=\"wave\"] {\n    animation-duration: var(--icon-duration-long);\n  }\n\n  &[data-icon=\"volume\"]:not([data-muted]) [data-wave=\"new\"] {\n    animation-name: icon-volume-new;\n  }\n\n  &[data-icon=\"volume\"]:not([data-muted]) [data-wave=\"near\"] {\n    animation-name: icon-volume-near;\n  }\n\n  &[data-icon=\"volume\"]:not([data-muted]) [data-wave=\"far\"] {\n    animation-name: icon-volume-far;\n  }\n}\n\n@keyframes icon-volume-new {\n  0%,\n  25% {\n    r: 0.01px;\n    opacity: 1;\n  }\n  85%,\n  100% {\n    r: 4px;\n    opacity: 1;\n  }\n}\n\n@keyframes icon-volume-near {\n  0%,\n  12% {\n    r: 4px;\n  }\n  78%,\n  100% {\n    r: 8px;\n  }\n}\n\n@keyframes icon-volume-far {\n  45% {\n    opacity: 1;\n  }\n  70%,\n  100% {\n    r: 11.5px;\n    opacity: 0;\n  }\n}\n"
+		}
+	]
+}

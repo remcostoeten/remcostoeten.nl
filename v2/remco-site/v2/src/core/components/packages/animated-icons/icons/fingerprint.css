@@ -1,0 +1,29 @@
+:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
+  &[data-icon="fingerprint"] [data-ridge] {
+    animation-name: icon-fingerprint-read;
+    animation-duration: 800ms;
+  }
+
+  &[data-icon="fingerprint"] [data-ridge="inner"] {
+    --icon-delay: 110ms;
+  }
+
+  &[data-icon="fingerprint"] [data-ridge="middle"] {
+    --icon-delay: 220ms;
+  }
+
+  &[data-icon="fingerprint"] [data-ridge="outer"] {
+    --icon-delay: 330ms;
+  }
+}
+
+@keyframes icon-fingerprint-read {
+  from {
+    stroke-dasharray: 1 0.3;
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dasharray: 1 0.3;
+    stroke-dashoffset: -1.3;
+  }
+}

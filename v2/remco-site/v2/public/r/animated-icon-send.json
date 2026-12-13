@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "animated-icon-send",
+	"type": "registry:component",
+	"title": "Send Icon",
+	"description": "Animated send icon. Plane does a barrel roll.",
+	"registryDependencies": [
+		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+	],
+	"files": [
+		{
+			"path": "registry/animated-icon-send/icons/send.tsx",
+			"type": "registry:component",
+			"target": "@components/animated-icons/icons/send.tsx",
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./send.css\";\n\nexport function AnimatedSendIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"send\" {...props}>\n      <g data-part=\"plane\">\n        <path\n          data-part=\"wings\"\n          d=\"M19 3.4L4.6 8.2c-1.6.5-1.7 2.2-.2 2.9l6.1 2.4l2.4 6.1c.7 1.5 2.4 1.4 2.9-.2L20.6 5a1.3 1.3 0 0 0-1.6-1.6z\"\n        />\n        <path d=\"M10.5 13.5l4.4-4.4\" />\n        <path data-part=\"spine\" d=\"M10.5 13.5l9.6-9.6\" />\n      </g>\n    </AnimatedIconFrame>\n  );\n}\n"
+		},
+		{
+			"path": "registry/animated-icon-send/icons/send.css",
+			"type": "registry:file",
+			"target": "@components/animated-icons/icons/send.css",
+			"content": ".animated-icon[data-icon=\"send\"] [data-part=\"spine\"] {\n  opacity: 0;\n}\n\n:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"send\"] [data-part] {\n    animation-duration: 1100ms;\n  }\n\n  &[data-icon=\"send\"] [data-part=\"plane\"] {\n    animation-name: icon-send-fly;\n  }\n\n  &[data-icon=\"send\"] [data-part=\"wings\"] {\n    animation-name: icon-send-roll;\n  }\n\n  &[data-icon=\"send\"] [data-part=\"spine\"] {\n    animation-name: icon-send-spine;\n    animation-timing-function: linear;\n  }\n}\n\n@keyframes icon-send-fly {\n  18% {\n    transform: translate(-1.2px, 1.2px);\n  }\n  58% {\n    transform: translate(1.6px, -1.6px);\n  }\n}\n\n@keyframes icon-send-roll {\n  0%,\n  10% {\n    transform: rotate(-45deg) scaleY(1) rotate(45deg);\n  }\n  48% {\n    transform: rotate(-45deg) scaleY(-1) rotate(45deg);\n  }\n  100% {\n    transform: rotate(-45deg) scaleY(1) rotate(45deg);\n  }\n}\n\n@keyframes icon-send-spine {\n  0%,\n  19% {\n    opacity: 0;\n  }\n  25%,\n  33% {\n    opacity: 1;\n  }\n  39%,\n  64% {\n    opacity: 0;\n  }\n  70%,\n  78% {\n    opacity: 1;\n  }\n  85%,\n  100% {\n    opacity: 0;\n  }\n}\n"
+		}
+	]
+}

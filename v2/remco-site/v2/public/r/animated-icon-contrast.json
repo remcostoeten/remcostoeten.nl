@@ -3,7 +3,7 @@
 	"name": "animated-icon-contrast",
 	"type": "registry:component",
 	"title": "Contrast Icon",
-	"description": "Animated contrast icon. Dark half turns over.",
+	"description": "Animated contrast icon. Goes through the phases of the moon.",
 	"registryDependencies": [
 		"https://www.remcostoeten.nl/r/animated-icon-base.json"
 	],
@@ -12,13 +12,13 @@
 			"path": "registry/animated-icon-contrast/icons/contrast.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/contrast.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./contrast.css\";\n\nexport function AnimatedContrastIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"contrast\" {...props}>\n      <circle data-part=\"ring\" cx=\"12\" cy=\"12\" r=\"9\" />\n      <path data-part=\"half\" d=\"M12 3a9 9 0 0 1 0 18z\" fill=\"currentColor\" stroke=\"none\" />\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { useId } from \"react\";\nimport { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./contrast.css\";\n\nexport function AnimatedContrastIcon(props: AnimatedIconProps) {\n  const mask = useId();\n  return (\n    <AnimatedIconFrame name=\"contrast\" {...props}>\n      <mask id={mask} maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"24\" height=\"24\">\n        <rect data-part=\"half\" x=\"12\" y=\"0\" width=\"12\" height=\"24\" fill=\"#fff\" stroke=\"none\" />\n        <ellipse\n          data-part=\"terminator\"\n          cx=\"12\"\n          cy=\"12\"\n          rx=\"0.01\"\n          ry=\"9.1\"\n          fill=\"#000\"\n          stroke=\"none\"\n        />\n      </mask>\n      <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"currentColor\" stroke=\"none\" mask={`url(#${mask})`} />\n      <circle cx=\"12\" cy=\"12\" r=\"9\" />\n    </AnimatedIconFrame>\n  );\n}\n"
 		},
 		{
 			"path": "registry/animated-icon-contrast/icons/contrast.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/contrast.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"contrast\"] [data-part=\"half\"] {\n    --icon-turn: -180deg;\n    animation-name: icon-turn;\n    animation-duration: var(--icon-duration-long);\n    animation-timing-function: var(--ease-icon);\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"contrast\"] mask > * {\n    animation-duration: 1100ms;\n  }\n\n  &[data-icon=\"contrast\"] [data-part=\"half\"] {\n    animation-name: icon-contrast-half;\n    animation-timing-function: step-end;\n  }\n\n  &[data-icon=\"contrast\"] [data-part=\"terminator\"] {\n    animation-name: icon-contrast-terminator, icon-contrast-shade;\n  }\n}\n\n@keyframes icon-contrast-half {\n  0%,\n  75% {\n    x: 12px;\n  }\n  25% {\n    x: 0;\n  }\n}\n\n@keyframes icon-contrast-terminator {\n  0%,\n  50%,\n  100% {\n    rx: 0.01px;\n    animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1);\n  }\n  25%,\n  75% {\n    rx: 9.1px;\n    animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0);\n  }\n}\n\n@keyframes icon-contrast-shade {\n  0% {\n    fill: #000;\n    animation-timing-function: step-end;\n  }\n  50%,\n  100% {\n    fill: #fff;\n  }\n}\n"
 		}
 	]
 }

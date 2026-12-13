@@ -8,7 +8,7 @@
     & [data-part="slot"] {
       --icon-delay: 200ms;
       animation-name: icon-draw;
-      animation-duration: var(--icon-duration-short);
+      animation-duration: var(--icon-duration);
       animation-timing-function: var(--ease-icon);
     }
   }

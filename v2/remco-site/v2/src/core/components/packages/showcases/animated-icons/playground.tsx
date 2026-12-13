@@ -281,24 +281,28 @@ export function Playground({ config, entry, notify }: Props) {
                 onChange={(value) => update("trigger", parseTrigger(value))}
               />
             </div>
-            <div className={`grid gap-[15px] p-[18px] ${ruleTop}`}>
-              <p className={`m-0 ${fieldLabel}`}>Hugeicons {entry.hugeicon}</p>
-              {entry.state && (
-                <label className="flex items-center justify-between text-[11px]">
-                  <span>{entry.state.label}</span>
-                  <input
-                    className={toggleInput}
-                    type="checkbox"
-                    role="switch"
-                    checked={values.on}
-                    onChange={(event) => {
-                      update("on", event.target.checked);
-                      play();
-                    }}
-                  />
-                </label>
-              )}
-            </div>
+            {(entry.hugeicon || entry.state) && (
+              <div className={`grid gap-[15px] p-[18px] ${ruleTop}`}>
+                {entry.hugeicon && (
+                  <p className={`m-0 ${fieldLabel}`}>Hugeicons {entry.hugeicon}</p>
+                )}
+                {entry.state && (
+                  <label className="flex items-center justify-between text-[11px]">
+                    <span>{entry.state.label}</span>
+                    <input
+                      className={toggleInput}
+                      type="checkbox"
+                      role="switch"
+                      checked={values.on}
+                      onChange={(event) => {
+                        update("on", event.target.checked);
+                        play();
+                      }}
+                    />
+                  </label>
+                )}
+              </div>
+            )}
           </aside>
         </div>
       </section>

@@ -1,0 +1,30 @@
+:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
+  &[data-icon="terminal"] [data-part="lines"] {
+    animation-name: icon-terminal-scroll;
+    animation-duration: 1100ms;
+  }
+
+  &[data-icon="terminal"] [data-part="typed"] {
+    animation-name: icon-terminal-type;
+    animation-duration: 1100ms;
+  }
+}
+
+@keyframes icon-terminal-scroll {
+  55%,
+  100% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes icon-terminal-type {
+  0%,
+  58% {
+    stroke-dasharray: 0.01 20;
+    animation-timing-function: steps(3, end);
+  }
+  94%,
+  100% {
+    stroke-dasharray: 4.5 20;
+  }
+}

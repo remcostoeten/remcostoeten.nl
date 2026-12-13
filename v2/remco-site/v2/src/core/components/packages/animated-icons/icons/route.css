@@ -1,0 +1,13 @@
+:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
+  &[data-icon="route"] [data-part="dots"] {
+    animation-name: icon-route-march;
+    animation-duration: 1300ms;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+}
+
+@keyframes icon-route-march {
+  to {
+    stroke-dashoffset: -4;
+  }
+}

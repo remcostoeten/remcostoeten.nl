@@ -1,0 +1,14 @@
+:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
+  &[data-icon="coffee"] [data-part="steam"] > path {
+    --icon-stagger: 170ms;
+    animation-name: icon-coffee-steam;
+    animation-duration: 1200ms;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+}
+
+@keyframes icon-coffee-steam {
+  to {
+    stroke-dashoffset: -1.34;
+  }
+}

@@ -1,0 +1,25 @@
+:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
+  &[data-icon="aperture"] [data-part="blade"] {
+    transform-origin: 12px 2.5px;
+    animation-name: icon-aperture-close;
+    animation-duration: 1100ms;
+  }
+}
+
+@keyframes icon-aperture-close {
+  0%,
+  100% {
+    transform: rotate(0deg);
+    stroke-dasharray: 10.97 30;
+  }
+  24%,
+  74% {
+    transform: rotate(16deg);
+    stroke-dasharray: 10.55 30;
+  }
+  42%,
+  54% {
+    transform: rotate(30deg);
+    stroke-dasharray: 9.5 30;
+  }
+}

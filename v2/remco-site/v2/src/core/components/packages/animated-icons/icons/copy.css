@@ -1,16 +1,33 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="copy"] {
-    & [data-part="back"] {
-      --icon-x: -1.5px;
-      --icon-y: -1.5px;
-      animation-name: icon-nudge;
-    }
+  &[data-icon="copy"] [data-part] {
+    animation-duration: var(--icon-duration-long);
+  }
 
-    & [data-part="front"] {
-      --icon-x: 1.75px;
-      --icon-y: 1.75px;
-      --icon-delay: 70ms;
-      animation-name: icon-nudge;
-    }
+  &[data-icon="copy"] [data-part="sheets"] {
+    animation-name: icon-copy-center;
+  }
+
+  &[data-icon="copy"] [data-part="front"] {
+    animation-name: icon-copy-press;
+  }
+}
+
+@keyframes icon-copy-center {
+  36%,
+  50% {
+    transform: translate(2.5px, 2.5px);
+  }
+  82% {
+    transform: translate(-0.3px, -0.3px);
+  }
+}
+
+@keyframes icon-copy-press {
+  36%,
+  50% {
+    transform: translate(-5px, -5px);
+  }
+  82% {
+    transform: translate(0.9px, 0.9px);
   }
 }

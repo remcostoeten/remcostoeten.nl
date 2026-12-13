@@ -1,0 +1,24 @@
+:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
+  &[data-icon="globe"] [data-part="meridian"] {
+    animation-name: icon-globe-turn;
+    animation-duration: 1100ms;
+  }
+}
+
+@keyframes icon-globe-turn {
+  0% {
+    rx: 4px;
+    animation-timing-function: cubic-bezier(0.45, 0.2, 0.75, 1);
+  }
+  36% {
+    rx: 9.5px;
+    animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0);
+  }
+  74% {
+    rx: 0.01px;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);
+  }
+  100% {
+    rx: 4px;
+  }
+}

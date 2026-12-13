@@ -1,6 +1,41 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="layers"] [data-part="layers"] > path {
-    --icon-y: -1.25px;
-    animation-name: icon-nudge;
+  &[data-icon="layers"] [data-part="sheet"] {
+    animation-name: icon-layers-lap;
+    animation-duration: 800ms;
+  }
+
+  &[data-icon="layers"] [data-part="edge"] {
+    --icon-delay: 130ms;
+    animation-name: icon-layers-run;
+  }
+
+  &[data-icon="layers"] [data-edge="last"] {
+    --icon-delay: 260ms;
+  }
+}
+
+@keyframes icon-layers-lap {
+  0% {
+    stroke-dasharray: 100 0;
+    stroke-dashoffset: 0;
+  }
+  30%,
+  70% {
+    stroke-dasharray: 82 18;
+  }
+  100% {
+    stroke-dasharray: 100 0;
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes icon-layers-run {
+  from {
+    stroke-dasharray: 1 0.32;
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dasharray: 1 0.32;
+    stroke-dashoffset: -1.32;
   }
 }

@@ -18,7 +18,7 @@
 			"path": "registry/animated-icon-refresh/icons/refresh.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/refresh.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"refresh\"] [data-part=\"loop\"] {\n    --icon-turn: -180deg;\n    animation-name: icon-turn;\n    animation-duration: var(--icon-duration-long);\n    animation-timing-function: var(--ease-icon);\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"refresh\"] [data-part=\"loop\"] {\n    --icon-turn: 180deg;\n    animation-name: icon-turn;\n    animation-duration: var(--icon-duration-long);\n    animation-timing-function: var(--ease-icon);\n  }\n}\n"
 		}
 	]
 }

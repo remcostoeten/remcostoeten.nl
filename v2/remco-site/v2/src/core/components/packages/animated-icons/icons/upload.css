@@ -1,0 +1,59 @@
+:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
+  &[data-icon="upload"] [data-part] {
+    animation-duration: 1100ms;
+  }
+
+  &[data-icon="upload"] [data-part="arrow"] {
+    animation-name: icon-upload-shoot;
+  }
+
+  &[data-icon="upload"] [data-part="string-left"] {
+    --icon-turn: 24deg;
+    transform-origin: 6.5px 20px;
+    animation-name: icon-upload-string;
+  }
+
+  &[data-icon="upload"] [data-part="string-right"] {
+    --icon-turn: -24deg;
+    transform-origin: 17.5px 20px;
+    animation-name: icon-upload-string;
+  }
+}
+
+@keyframes icon-upload-shoot {
+  24% {
+    transform: translateY(5.5px);
+  }
+  46%,
+  52% {
+    transform: translateY(7.95px);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+  }
+  70% {
+    transform: translateY(-2.5px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes icon-upload-string {
+  0%,
+  24% {
+    transform: rotate(0deg) scaleX(1);
+  }
+  46%,
+  52% {
+    transform: rotate(var(--icon-turn)) scaleX(1.095);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1);
+  }
+  62% {
+    transform: rotate(calc(var(--icon-turn) * -0.5)) scaleX(1.02);
+  }
+  74% {
+    transform: rotate(calc(var(--icon-turn) * 0.3)) scaleX(1.01);
+  }
+  86% {
+    transform: rotate(calc(var(--icon-turn) * -0.12)) scaleX(1);
+  }
+}

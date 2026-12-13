@@ -3,7 +3,7 @@
 	"name": "animated-icon-dashboard",
 	"type": "registry:component",
 	"title": "Dashboard Icon",
-	"description": "Animated dashboard icon. Tiles lift in turn.",
+	"description": "Animated dashboard icon. Tiles trade heights.",
 	"registryDependencies": [
 		"https://www.remcostoeten.nl/r/animated-icon-base.json"
 	],
@@ -12,13 +12,13 @@
 			"path": "registry/animated-icon-dashboard/icons/dashboard.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/dashboard.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./dashboard.css\";\n\nexport function AnimatedDashboardIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"dashboard\" {...props}>\n      <g data-part=\"tiles\" data-stagger=\"\">\n        <rect x=\"3\" y=\"3\" width=\"8\" height=\"10\" rx=\"2\" />\n        <rect x=\"13\" y=\"3\" width=\"8\" height=\"6\" rx=\"2\" />\n        <rect x=\"3\" y=\"15\" width=\"8\" height=\"6\" rx=\"2\" />\n        <rect x=\"13\" y=\"11\" width=\"8\" height=\"10\" rx=\"2\" />\n      </g>\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./dashboard.css\";\n\nexport function AnimatedDashboardIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"dashboard\" {...props}>\n      <rect data-part=\"top-left\" x=\"3\" y=\"3\" width=\"8\" height=\"10\" rx=\"2\" />\n      <rect data-part=\"top-right\" x=\"13\" y=\"3\" width=\"8\" height=\"6\" rx=\"2\" />\n      <rect data-part=\"bottom-left\" x=\"3\" y=\"15\" width=\"8\" height=\"6\" rx=\"2\" />\n      <rect data-part=\"bottom-right\" x=\"13\" y=\"11\" width=\"8\" height=\"10\" rx=\"2\" />\n    </AnimatedIconFrame>\n  );\n}\n"
 		},
 		{
 			"path": "registry/animated-icon-dashboard/icons/dashboard.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/dashboard.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"dashboard\"] [data-part=\"tiles\"] > rect {\n    --icon-y: -1.5px;\n    animation-name: icon-nudge;\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"dashboard\"] > rect {\n    animation-duration: var(--icon-duration-long);\n  }\n\n  &[data-icon=\"dashboard\"] [data-part$=\"right\"] {\n    --icon-delay: 90ms;\n  }\n\n  &[data-icon=\"dashboard\"] [data-part=\"top-left\"] {\n    animation-name: icon-dashboard-top-left;\n  }\n\n  &[data-icon=\"dashboard\"] [data-part=\"bottom-left\"] {\n    animation-name: icon-dashboard-bottom-left;\n  }\n\n  &[data-icon=\"dashboard\"] [data-part=\"top-right\"] {\n    animation-name: icon-dashboard-top-right;\n  }\n\n  &[data-icon=\"dashboard\"] [data-part=\"bottom-right\"] {\n    animation-name: icon-dashboard-bottom-right;\n  }\n}\n\n@keyframes icon-dashboard-top-left {\n  36%,\n  52% {\n    height: 5px;\n  }\n  84% {\n    height: 10.6px;\n  }\n}\n\n@keyframes icon-dashboard-bottom-left {\n  36%,\n  52% {\n    y: 10px;\n    height: 11px;\n  }\n  84% {\n    y: 15.6px;\n    height: 5.4px;\n  }\n}\n\n@keyframes icon-dashboard-top-right {\n  36%,\n  52% {\n    height: 11px;\n  }\n  84% {\n    height: 5.4px;\n  }\n}\n\n@keyframes icon-dashboard-bottom-right {\n  36%,\n  52% {\n    y: 16px;\n    height: 5px;\n  }\n  84% {\n    y: 10.4px;\n    height: 10.6px;\n  }\n}\n"
 		}
 	]
 }

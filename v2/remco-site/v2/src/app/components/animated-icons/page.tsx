@@ -20,7 +20,7 @@ export default function AnimatedIconsPage() {
       />
       <PageHeader
         lead="Stroke icons whose parts move on hover, focus or state changes. Each part has its own CSS keyframes, so there is no animation library. Pick an icon, tune it, and take the source."
-        meta="45 icons · TSX + CSS"
+        meta="71 icons · TSX + CSS"
         title="Animated icons"
         trail={[
           { href: "/components", label: "Components" },
@@ -29,7 +29,7 @@ export default function AnimatedIconsPage() {
       />
       <SectionBand />
       <LazyDemo name="animated-icons">
-        <ShowcaseFallback count="45 icons" />
+        <ShowcaseFallback count="71 icons" />
       </LazyDemo>
     </>
   );

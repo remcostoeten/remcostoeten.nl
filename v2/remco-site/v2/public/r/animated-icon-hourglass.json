@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "animated-icon-hourglass",
+	"type": "registry:component",
+	"title": "Hourglass Icon",
+	"description": "Animated hourglass icon. Flips over and runs out.",
+	"registryDependencies": [
+		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+	],
+	"files": [
+		{
+			"path": "registry/animated-icon-hourglass/icons/hourglass.tsx",
+			"type": "registry:component",
+			"target": "@components/animated-icons/icons/hourglass.tsx",
+			"content": "import { useId } from \"react\";\nimport { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./hourglass.css\";\n\nconst glass = \"M7 3v3.2c0 2.9 5 3.6 5 5.8s-5 2.9-5 5.8V21h10v-3.2c0-2.9-5-3.6-5-5.8s5-2.9 5-5.8V3z\";\n\nexport function AnimatedHourglassIcon(props: AnimatedIconProps) {\n  const clip = useId();\n  return (\n    <AnimatedIconFrame name=\"hourglass\" {...props}>\n      <clipPath id={clip}>\n        <path d={glass} />\n      </clipPath>\n      <g data-part=\"frame\">\n        <g clipPath={`url(#${clip})`} fill=\"currentColor\" stroke=\"none\">\n          <rect data-part=\"spent\" x=\"5\" y=\"16.5\" width=\"14\" height=\"4.5\" />\n          <rect data-part=\"filling\" x=\"5\" y=\"3\" width=\"14\" height=\"0.01\" />\n        </g>\n        <path data-part=\"stream\" strokeDasharray=\"0.01 20\" d=\"M12 12V4\" />\n        <path d=\"M5.5 3h13M5.5 21h13\" />\n        <path d={glass} />\n      </g>\n    </AnimatedIconFrame>\n  );\n}\n"
+		},
+		{
+			"path": "registry/animated-icon-hourglass/icons/hourglass.css",
+			"type": "registry:file",
+			"target": "@components/animated-icons/icons/hourglass.css",
+			"content": ".animated-icon[data-icon=\"hourglass\"] [data-part=\"stream\"] {\n  opacity: 0;\n}\n\n:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"hourglass\"] [data-part] {\n    animation-duration: 1300ms;\n  }\n\n  &[data-icon=\"hourglass\"] [data-part=\"frame\"] {\n    animation-name: icon-hourglass-turn;\n  }\n\n  &[data-icon=\"hourglass\"] [data-part=\"spent\"] {\n    animation-name: icon-hourglass-drain;\n  }\n\n  &[data-icon=\"hourglass\"] [data-part=\"filling\"] {\n    animation-name: icon-hourglass-fill;\n  }\n\n  &[data-icon=\"hourglass\"] [data-part=\"stream\"] {\n    animation-name: icon-hourglass-stream;\n  }\n}\n\n@keyframes icon-hourglass-turn {\n  42%,\n  100% {\n    transform: rotate(180deg);\n  }\n}\n\n@keyframes icon-hourglass-drain {\n  0%,\n  34% {\n    y: 16.5px;\n    height: 4.5px;\n  }\n  52% {\n    y: 12px;\n    height: 6.5px;\n  }\n  92%,\n  100% {\n    y: 12px;\n    height: 0.01px;\n  }\n}\n\n@keyframes icon-hourglass-fill {\n  0%,\n  54% {\n    height: 0.01px;\n  }\n  96%,\n  100% {\n    height: 4.5px;\n  }\n}\n\n@keyframes icon-hourglass-stream {\n  0%,\n  46% {\n    opacity: 1;\n    stroke-dasharray: 0.01 20;\n    stroke-dashoffset: 0;\n  }\n  56%,\n  84% {\n    stroke-dasharray: 8 20;\n    stroke-dashoffset: 0;\n  }\n  96%,\n  100% {\n    opacity: 1;\n    stroke-dasharray: 8 20;\n    stroke-dashoffset: -8;\n  }\n}\n"
+		}
+	]
+}

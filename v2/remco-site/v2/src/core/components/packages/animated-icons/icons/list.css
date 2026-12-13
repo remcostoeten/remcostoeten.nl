@@ -1,6 +1,15 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="list"] [data-part="rows"] > path {
-    --icon-x: 1.5px;
-    animation-name: icon-nudge;
+  &[data-icon="list"] [data-part="lines"] > path {
+    --icon-stagger: 110ms;
+    animation-name: icon-list-write;
+  }
+}
+
+@keyframes icon-list-write {
+  38% {
+    stroke-dasharray: 4 30;
+  }
+  82% {
+    stroke-dasharray: 12.8 30;
   }
 }

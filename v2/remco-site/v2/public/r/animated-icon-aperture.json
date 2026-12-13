@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "animated-icon-aperture",
+	"type": "registry:component",
+	"title": "Aperture Icon",
+	"description": "Animated aperture icon. Six blades close and open.",
+	"registryDependencies": [
+		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+	],
+	"files": [
+		{
+			"path": "registry/animated-icon-aperture/icons/aperture.tsx",
+			"type": "registry:component",
+			"target": "@components/animated-icons/icons/aperture.tsx",
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./aperture.css\";\n\nconst blades = [0, 60, 120, 180, 240, 300];\n\nexport function AnimatedApertureIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"aperture\" {...props}>\n      <circle cx=\"12\" cy=\"12\" r=\"9.5\" />\n      {blades.map((turn) => (\n        <g key={turn} transform={`rotate(${turn})`}>\n          <path data-part=\"blade\" strokeDasharray=\"10.97 30\" d=\"M12 2.5l7.5 12.99\" />\n        </g>\n      ))}\n    </AnimatedIconFrame>\n  );\n}\n"
+		},
+		{
+			"path": "registry/animated-icon-aperture/icons/aperture.css",
+			"type": "registry:file",
+			"target": "@components/animated-icons/icons/aperture.css",
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"aperture\"] [data-part=\"blade\"] {\n    transform-origin: 12px 2.5px;\n    animation-name: icon-aperture-close;\n    animation-duration: 1100ms;\n  }\n}\n\n@keyframes icon-aperture-close {\n  0%,\n  100% {\n    transform: rotate(0deg);\n    stroke-dasharray: 10.97 30;\n  }\n  24%,\n  74% {\n    transform: rotate(16deg);\n    stroke-dasharray: 10.55 30;\n  }\n  42%,\n  54% {\n    transform: rotate(30deg);\n    stroke-dasharray: 9.5 30;\n  }\n}\n"
+		}
+	]
+}
