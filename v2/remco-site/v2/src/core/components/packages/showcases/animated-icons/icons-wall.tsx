@@ -2,10 +2,13 @@
 
 import { useEffect } from "react";
 import { installIconHover } from "@/core/components/packages/animated-icons/icon-frame";
+import { AnimatedSearchIcon } from "@/core/components/packages/animated-icons/icons/search";
+import { EmptyState } from "@/core/components/packages/empty-state/empty-state";
 import { TermLink } from "../wall/term-link";
-import { Wall } from "../wall/wall";
+import { Wall, type WallFinder } from "../wall/wall";
 import { WallHeader, wallLinkClass } from "../wall/wall-header";
 import { iconEntries, type IconEntry } from "./entries";
+import { findIcons } from "./find-icons";
 import { IconDetail } from "./icon-detail";
 
 type Props = {
@@ -17,6 +20,21 @@ const docs = { id: "install", label: "How to use them" };
 const shadcn = {
   signature: 'import { Button } from "@/components/ui/button"',
   text: "Ready-made React components that are copied into your project as source code, so you can change them. Its command also installs components from other sites, like this one.",
+};
+
+const finder: WallFinder = {
+  label: `Search ${iconEntries.length} icons`,
+  find: findIcons,
+  noMatches: (query, clear) => (
+    <EmptyState
+      actions={[{ id: "clear", label: "Clear search", onClick: clear, variant: "secondary" }]}
+      className="border-b border-(--color-border-subtle) [--es-background:var(--color-page-bg)] [--font-geist:var(--font-figtree)]"
+      description="Try what the icon shows or does, such as arrow, delete or money."
+      headingLevel="p"
+      illustration={<AnimatedSearchIcon size={40} />}
+      title={`No icon found for “${query}”`}
+    />
+  ),
 };
 
 function drawTile(entry: IconEntry) {
@@ -64,6 +82,7 @@ export function IconsWall({ install }: Props) {
       docs={docs}
       entries={iconEntries}
       featuredId="search"
+      finder={finder}
       header={drawHeader}
       hoverPlays
       illustration={drawTile}

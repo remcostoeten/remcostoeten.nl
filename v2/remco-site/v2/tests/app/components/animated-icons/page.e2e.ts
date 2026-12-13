@@ -45,3 +45,22 @@ test("icon link opens its tile and the props change the code", async ({ page }) 
   await page.getByRole("button", { name: "Play the Heart icon" }).click();
   await expect(code).toContainText("<AnimatedHeartIcon size={32} filled />");
 });
+
+test("search finds icons by synonym and opens the best match", async ({ page }) => {
+  await page.goto(path);
+  const search = page.getByRole("searchbox", { name: /^Search \d+ icons$/ });
+  await expect(async () => {
+    await page.keyboard.press("/");
+    await expect(search).toBeFocused({ timeout: 250 });
+  }).toPass();
+
+  await search.fill("dark mode");
+  await expect(page.getByRole("button", { name: "Theme", exact: true })).toBeVisible();
+  await search.press("Enter");
+  await expect(page.getByRole("button", { name: "Play the Theme icon" })).toBeVisible();
+
+  await search.fill("xyzzy");
+  await expect(page.getByText("No icon found for “xyzzy”")).toBeVisible();
+  await page.getByRole("button", { name: "Clear search" }).click();
+  await expect(page.getByRole("button", { name: /^View \d+ more$/ })).toBeVisible();
+});
