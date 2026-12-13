@@ -1,7 +1,7 @@
 "use client";
 
 import { HighlightedLine } from "@/core/components/packages/code/highlight";
-import { CodeHover } from "@/core/components/packages/showcases/empty-states/code-hover";
+import { CodeHover } from "@/core/components/packages/showcases/wall/code-hover";
 import { symbolDocs } from "@/core/components/packages/showcases/empty-states/symbol-docs";
 import { gpuiApi } from "./content";
 

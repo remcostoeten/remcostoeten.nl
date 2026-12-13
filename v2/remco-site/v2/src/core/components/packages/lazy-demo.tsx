@@ -18,11 +18,6 @@ const demos = {
       default: module.AuthDrawerPreview,
     })),
   ),
-  "animated-icons": lazy(() =>
-    import("./showcases/animated-icons/showcase").then((module) => ({
-      default: module.AnimatedIconsShowcase,
-    })),
-  ),
 };
 
 export type DemoName = keyof typeof demos;

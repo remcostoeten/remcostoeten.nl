@@ -82,9 +82,20 @@
   gap: 0 18px;
 }
 
-.lm-links a {
+.lm-links a,
+.lm-links button {
   display: inline-block;
   padding-block: 6px;
+}
+
+.lm-links button {
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
 }
 
 .lm-now {
@@ -113,14 +124,16 @@
   text-underline-offset: 3px;
 }
 
-.lm-bot a {
+.lm-bot a,
+.lm-links button {
   pointer-events: auto;
   color: #878787;
   outline: none;
   transition: color 150ms ease;
 }
 
-.lm-bot a:focus-visible {
+.lm-bot a:focus-visible,
+.lm-links button:focus-visible {
   color: oklch(98.5% 0 0);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -169,6 +182,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .lm-bot a:hover,
+  .lm-links button:hover,
   .lm-wx:hover {
     color: oklch(98.5% 0 0);
   }

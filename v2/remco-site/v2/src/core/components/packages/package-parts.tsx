@@ -98,19 +98,3 @@ export function ApiDetails({ pkg }: PackageProps) {
     </div>
   );
 }
-
-type FallbackProps = {
-  count: string;
-};
-
-export function ShowcaseFallback({ count }: FallbackProps) {
-  return (
-    <section aria-busy="true" className="ps-sec pk" data-shown="">
-      <header className="ps-head">
-        <h2>Components</h2>
-        <span className="ps-meta">{count}</span>
-      </header>
-      <div className="min-h-[640px]" />
-    </section>
-  );
-}

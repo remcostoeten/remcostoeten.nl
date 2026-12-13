@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { cn } from "@/core/components/packages/cn";
 import { EmptyState } from "@/core/components/packages/empty-state/empty-state";
-import { CodePane } from "./code-pane";
+import { DetailFrame } from "../wall/detail-frame";
+import type { WallDetailProps } from "../wall/wall";
 import type { DemoEntry, DemoValues } from "./entries";
 import type { Framework } from "./framework";
 import { useFramework } from "./framework-context";
-import { KeyCap } from "./key-cap";
 import { PropEditor } from "./prop-editor";
 import { buildRustUsage, rustCall, rustLink } from "./rust-usage";
+import { symbolDocs } from "./symbol-docs";
 import {
   actionLabel,
   buildUsage,
@@ -18,20 +18,6 @@ import {
   parsePointer,
   supportedValues,
 } from "./usage";
-
-type Props = {
-  entry: DemoEntry;
-  side?: "left" | "right";
-  still: boolean;
-  editing: boolean;
-  onEditingChange: (editing: boolean) => void;
-  onClose: () => void;
-};
-
-const textButton =
-  "cursor-pointer font-mono text-[11px] outline-none transition-colors duration-150 ease-out hover:text-foreground focus-visible:text-foreground after:absolute after:-inset-x-2 after:-inset-y-3.5";
-
-const slideClass = "transition-[translate] duration-400 ease-(--ease-out-quint) delay-100";
 
 const colors = {
   background: "var(--color-page-bg)",
@@ -63,17 +49,8 @@ function usageCode(framework: Framework, entry: DemoEntry, values: DemoValues) {
   return [...importLines(entry), "", buildUsage(entry, values)].join("\n");
 }
 
-export function WallDetail({
-  entry,
-  side = "left",
-  still,
-  editing,
-  onEditingChange,
-  onClose,
-}: Props) {
-  const { framework } = useFramework();
-  const codeLeft = side === "right";
-  const slide = !still && slideClass;
+export function WallDetail({ entry, ...panel }: WallDetailProps<DemoEntry>) {
+  const { framework, switched } = useFramework();
   const isGpui = framework === "gpui";
   const previewRef = useRef<HTMLDivElement>(null);
   const [pressed, setPressed] = useState("");
@@ -101,154 +78,91 @@ export function WallDetail({
   }
 
   return (
-    <div className="col-span-full min-w-0 border-r border-b border-(--color-border-subtle)">
-      <div
-        className={cn(
-          "grid overflow-hidden",
-          codeLeft ? "sm:grid-cols-[59fr_41fr]" : "sm:grid-cols-[41fr_59fr]",
-        )}
+    <DetailFrame
+      {...panel}
+      code={code}
+      docs={symbolDocs[framework]}
+      editor={<PropEditor entry={entry} framework={framework} onChange={update} values={values} />}
+      language={framework}
+      onReset={edited ? () => setValues(initial) : undefined}
+      previewClassName="sm:[&_.grid-cols-2]:grid-cols-1"
+      previewRef={previewRef}
+      switched={switched}
+    >
+      <EmptyState
+        actions={
+          values.showActions
+            ? entry.actions.map((action, index) => ({
+                id: action.id,
+                label: actionLabel(values, index),
+                icon: action.icon,
+                variant: action.variant,
+                onClick: () =>
+                  setPressed(
+                    `This button calls ${isGpui ? rustCall(action) : action.call}(), which you write.`,
+                  ),
+              }))
+            : []
+        }
+        animated={parseEntrance(values.animated)}
+        colors={colors}
+        description={values.description}
+        guides={
+          values.showGuides
+            ? entry.guides?.items.map(({ id, label, icon, href }) => ({
+                id,
+                label,
+                icon,
+                href,
+                onClick: (event) => {
+                  event.preventDefault();
+                  setPressed(
+                    isGpui
+                      ? `This guide opens ${rustLink(href)}.`
+                      : `This guide links to ${href} in your app.`,
+                  );
+                },
+              }))
+            : undefined
+        }
+        guidesTitle={entry.guides?.title}
+        headingLevel="p"
+        illustration={
+          <div style={{ zoom: values.scale }}>{entry.illustration(values.variant)}</div>
+        }
+        key={replay}
+        link={
+          entry.link && values.showLink
+            ? {
+                label: (
+                  <>
+                    Learn more about <strong>{values.linkTopic}</strong>
+                  </>
+                ),
+                href: entry.link.href,
+                onClick: (event) => {
+                  event.preventDefault();
+                  setPressed(
+                    isGpui
+                      ? `This link opens ${rustLink(entry.link?.href ?? "")}.`
+                      : `This link opens ${entry.link?.href} in your app.`,
+                  );
+                },
+              }
+            : undefined
+        }
+        loop={parseLoop(entry, values.loop)}
+        pointer={parsePointer(values.pointer)}
+        size={values.size === "lg" ? "lg" : "md"}
+        style={{ minHeight: 0, paddingBlock: 0 }}
+        title={values.title}
+      />
+      <p
+        aria-live="polite"
+        className="absolute inset-x-5 bottom-3 text-center font-mono text-[11px] text-muted-foreground"
       >
-        <div className={cn("flex min-w-0 flex-col", codeLeft && "sm:order-2")}>
-          <div
-            className={cn(
-              "relative flex flex-1 items-center py-8 sm:[&_.grid-cols-2]:grid-cols-1",
-              slide,
-              codeLeft
-                ? "sm:starting:-translate-x-1/2 sm:in-data-[state=warm]:-translate-x-1/2"
-                : "sm:starting:translate-x-1/2 sm:in-data-[state=warm]:translate-x-1/2",
-            )}
-            ref={previewRef}
-          >
-            <EmptyState
-              actions={
-                values.showActions
-                  ? entry.actions.map((action, index) => ({
-                      id: action.id,
-                      label: actionLabel(values, index),
-                      icon: action.icon,
-                      variant: action.variant,
-                      onClick: () =>
-                        setPressed(
-                          `This button calls ${isGpui ? rustCall(action) : action.call}(), which you write.`,
-                        ),
-                    }))
-                  : []
-              }
-              animated={parseEntrance(values.animated)}
-              colors={colors}
-              description={values.description}
-              guides={
-                values.showGuides
-                  ? entry.guides?.items.map(({ id, label, icon, href }) => ({
-                      id,
-                      label,
-                      icon,
-                      href,
-                      onClick: (event) => {
-                        event.preventDefault();
-                        setPressed(
-                          isGpui
-                            ? `This guide opens ${rustLink(href)}.`
-                            : `This guide links to ${href} in your app.`,
-                        );
-                      },
-                    }))
-                  : undefined
-              }
-              guidesTitle={entry.guides?.title}
-              headingLevel="h2"
-              illustration={
-                <div style={{ zoom: values.scale }}>{entry.illustration(values.variant)}</div>
-              }
-              key={replay}
-              link={
-                entry.link && values.showLink
-                  ? {
-                      label: (
-                        <>
-                          Learn more about <strong>{values.linkTopic}</strong>
-                        </>
-                      ),
-                      href: entry.link.href,
-                      onClick: (event) => {
-                        event.preventDefault();
-                        setPressed(
-                          isGpui
-                            ? `This link opens ${rustLink(entry.link?.href ?? "")}.`
-                            : `This link opens ${entry.link?.href} in your app.`,
-                        );
-                      },
-                    }
-                  : undefined
-              }
-              loop={parseLoop(entry, values.loop)}
-              pointer={parsePointer(values.pointer)}
-              size={values.size === "lg" ? "lg" : "md"}
-              style={{ minHeight: 0, paddingBlock: 0 }}
-              title={values.title}
-            />
-            <button
-              className={cn(
-                "absolute top-4 text-muted-foreground",
-                textButton,
-                codeLeft ? "right-5" : "left-5",
-              )}
-              data-close=""
-              onClick={onClose}
-              type="button"
-            >
-              Close
-            </button>
-            <p
-              aria-live="polite"
-              className="absolute inset-x-5 bottom-3 text-center font-mono text-[11px] text-muted-foreground"
-            >
-              {pressed}
-            </p>
-          </div>
-          <div className="flex h-11 shrink-0 items-center gap-5 border-t border-(--color-border-subtle) px-5">
-            <button
-              aria-controls="prop-editor"
-              aria-expanded={editing}
-              className={cn(
-                "relative flex items-center gap-2.5",
-                textButton,
-                editing ? "text-foreground" : "text-muted-foreground",
-              )}
-              onClick={() => onEditingChange(!editing)}
-              type="button"
-            >
-              {editing ? "Done editing" : "Edit props"}
-              <KeyCap>E</KeyCap>
-            </button>
-            {edited ? (
-              <button
-                className={`relative text-muted-foreground ${textButton}`}
-                onClick={() => setValues(initial)}
-                type="button"
-              >
-                Reset
-              </button>
-            ) : null}
-          </div>
-        </div>
-        {editing ? (
-          <div className="min-w-0 sm:order-3 sm:col-span-2">
-            <PropEditor entry={entry} framework={framework} onChange={update} values={values} />
-          </div>
-        ) : null}
-        <CodePane
-          className={cn(
-            "max-sm:border-t",
-            slide,
-            codeLeft
-              ? "sm:border-r sm:starting:-translate-x-full sm:in-data-[state=warm]:-translate-x-full"
-              : "sm:border-l sm:starting:translate-x-full sm:in-data-[state=warm]:translate-x-full",
-          )}
-          code={code}
-          framework={framework}
-        />
-      </div>
-    </div>
+        {pressed}
+      </p>
+    </DetailFrame>
   );
 }

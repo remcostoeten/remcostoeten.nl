@@ -21,6 +21,7 @@ export type DeveloperPackage = {
   registryUrl?: Href;
   docsUrl?: Href;
   sourceUrl?: Href;
+  updatedAt?: string;
   install: string;
   quickStart: string;
   quickStartFile: string;
@@ -646,6 +647,8 @@ upload.on('done', () => notify.update(id, { title: 'Uploaded', progress: 100 }))
       "TypeScript",
     ],
     registryUrl: "https://www.remcostoeten.nl/r/empty-state.json",
+    sourceUrl: "https://github.com/remcostoeten/remcostoeten.nl",
+    updatedAt: "2026-12-13",
     install: "npx shadcn@latest add https://www.remcostoeten.nl/r/empty-state.json",
     quickStartFile: "components/records-empty.tsx",
     quickStart: `import { EmptyState } from '@/core/components/packages/empty-state/empty-state'
@@ -696,11 +699,36 @@ export function RecordsEmpty() {
     name: "GPUI Empty States",
     packageName: "gpui-empty-states",
     tagline: "Empty states for GPUI apps in Rust.",
+    seoTitle: "GPUI Empty State Component for Rust",
+    seoDescription:
+      "gpui-empty-states is a Rust crate with an empty state element for GPUI apps: 41 illustrations, actions, guides, themes and looping animation.",
     description:
       "A Rust crate with one EmptyState element for GPUI and 41 illustrations that are recolored from your theme and can loop.",
-    keywords: ["GPUI", "Rust", "GPUI components", "empty state"],
+    keywords: [
+      "GPUI",
+      "GPUI components",
+      "GPUI empty state",
+      "GPUI component library",
+      "GPUI crate",
+      "GPUI examples",
+      "GPUI animation",
+      "GPUI SVG",
+      "GPUI WASM",
+      "GPUI in the browser",
+      "GPUI WebAssembly",
+      "Rust GUI components",
+      "Rust empty state",
+      "Rust desktop app UI",
+      "gpui-empty-states",
+      "gpui-component",
+      "gpui-kit",
+      "Zed GPUI",
+      "Zed UI framework",
+      "Remco Stoeten",
+    ],
     docsUrl: "https://docs.rs/gpui-empty-states",
     sourceUrl: "https://github.com/remcostoeten/gpui-empty-states",
+    updatedAt: "2026-12-12",
     install: "cargo add gpui-empty-states",
     quickStartFile: "src/projects.rs",
     quickStart: `EmptyState::new("projects", "No projects to show")

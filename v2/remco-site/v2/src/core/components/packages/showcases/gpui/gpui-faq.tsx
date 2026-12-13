@@ -11,8 +11,8 @@ import {
   DomainsIllustration,
   IntegrationsIllustration,
 } from "@/core/components/packages/empty-state/scene-illustrations";
-import { LoopWhileVisible } from "@/core/components/packages/showcases/empty-states/loop-while-visible";
-import { Peek } from "@/core/components/packages/showcases/empty-states/peek";
+import { LoopWhileVisible } from "@/core/components/packages/showcases/wall/loop-while-visible";
+import { Peek } from "@/core/components/packages/showcases/wall/peek";
 import { RevealSection } from "@/core/components/ui/reveal-section";
 import { SectionBand } from "@/core/components/ui/section-band";
 import { gpuiFaq } from "./content";

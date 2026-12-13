@@ -4,21 +4,13 @@ import { useId } from "react";
 import { cn } from "@/core/components/packages/cn";
 import { useCopy } from "@/core/components/packages/use-copy";
 import { CopyMark } from "./copy-mark";
-import type { Framework } from "./framework";
-import { useFramework } from "./framework-context";
 
 type Props = {
-  commands: Record<Framework, string>;
+  command: string;
+  explanation: string;
 };
 
-const explanations: Record<Framework, string> = {
-  react: "Adds the component and all illustrations to components/empty-state",
-  gpui: "Adds the gpui-empty-states crate to your Cargo.toml",
-};
-
-export function InstallCommand({ commands }: Props) {
-  const { framework } = useFramework();
-  const command = commands[framework];
+export function InstallCommand({ command, explanation }: Props) {
   const tooltipId = useId();
   const [program, ...rest] = command.split(" ");
   const target = rest.pop();
@@ -54,7 +46,7 @@ export function InstallCommand({ commands }: Props) {
         id={tooltipId}
         role="tooltip"
       >
-        {explanations[framework]}
+        {explanation}
       </span>
     </button>
   );

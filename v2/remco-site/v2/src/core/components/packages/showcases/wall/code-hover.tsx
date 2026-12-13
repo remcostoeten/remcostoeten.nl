@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { closeDelay, HoverCard, openDelay } from "./hover-card";
-import type { SymbolDoc } from "./symbol-docs";
+import { closeDelay, HoverCard, openDelay, type SymbolDoc } from "./hover-card";
 
 type Props = {
   docs: ReadonlyMap<string, SymbolDoc>;

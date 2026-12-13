@@ -8,22 +8,22 @@ import { useCopy } from "@/core/components/packages/use-copy";
 import { CodeHover } from "./code-hover";
 import { CopyLabel } from "./copy-label";
 import { CopyMark } from "./copy-mark";
-import type { Framework } from "./framework";
-import { useFramework } from "./framework-context";
+import type { SymbolDoc } from "./hover-card";
 import { KeyCap } from "./key-cap";
-import { symbolDocs, type SymbolDoc } from "./symbol-docs";
 import { useClippedHeight } from "./use-clipped-height";
 
 type Props = {
   code: string;
-  framework: Framework;
+  docs: ReadonlyMap<string, SymbolDoc>;
+  language?: string;
+  switched?: boolean;
   className?: string;
 };
 
 const headerHeight = 40;
 
 function CodeLine({ line, docs }: { line: string; docs: ReadonlyMap<string, SymbolDoc> }) {
-  const bareProp = line.match(/^\s+(\w+)$/)?.[1];
+  const bareProp = line.match(/^\s+([a-z]\w*)$/)?.[1];
   if (!bareProp) return <HighlightedLine line={line} symbols={docs} />;
   return (
     <>
@@ -64,12 +64,10 @@ function isTyping(target: EventTarget | null) {
   return target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
 }
 
-export function CodePane({ code, framework, className }: Props) {
+export function CodePane({ code, docs, language, switched = false, className }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const { status, copy } = useCopy(code);
   const lineCount = code.split("\n").length;
-  const { switched } = useFramework();
-  const docs = symbolDocs[framework];
   const { frameRef, contentRef, clipped, cut, height, expanded, toggle } = useClippedHeight();
   const canToggle = cut || (clipped && expanded);
 
@@ -126,7 +124,7 @@ export function CodePane({ code, framework, className }: Props) {
       >
         <div ref={contentRef}>
           <CodeHover
-            key={framework}
+            key={language}
             className={cn(
               "flex-1 outline-none pt-4 pr-4 pb-5 pl-5 font-mono text-[11.5px] leading-5.5 text-[hsl(var(--sh-faint))] [font-variant-ligatures:none] transition-opacity duration-200 ease-out",
               switched && "starting:opacity-0",

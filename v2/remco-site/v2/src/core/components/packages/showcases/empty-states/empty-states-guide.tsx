@@ -6,18 +6,20 @@ import {
   RecordIllustration,
   SearchIllustration,
 } from "@/core/components/packages/empty-state/illustrations";
-import { RevealSection } from "@/core/components/ui/reveal-section";
-import { SectionBand } from "@/core/components/ui/section-band";
-import { CopyButton } from "./copy-button";
+import { CopyButton } from "../wall/copy-button";
+import {
+  Branch,
+  codeClass,
+  Extension,
+  Folder,
+  Section,
+  Step,
+  Strong,
+  Text,
+} from "../wall/guide-parts";
+import { LoopWhileVisible } from "../wall/loop-while-visible";
 import { wallEntries } from "./entries";
 import { EntrancePicker } from "./entrance-picker";
-import { LoopWhileVisible } from "./loop-while-visible";
-
-type SectionProps = {
-  id: string;
-  title: string;
-  children: React.ReactNode;
-};
 
 type PartProps = {
   name: string;
@@ -27,17 +29,8 @@ type PartProps = {
   children: React.ReactNode;
 };
 
-type StepProps = {
-  title: string;
-  text: React.ReactNode;
-  children: React.ReactNode;
-};
-
 const tokens =
   "[--es-background:var(--color-page-bg)] [--es-border:var(--border)] [--es-foreground:var(--foreground)] [--es-muted:var(--muted-foreground)] [--es-surface:var(--color-page-bg)]";
-
-const codeClass =
-  "font-mono text-[11px] leading-5 text-muted-foreground [font-variant-ligatures:none]";
 
 const moments = [
   {
@@ -78,43 +71,6 @@ const ownButtonExample = `<EmptyState title="No records yet">
   <Button>Connect source</Button>
 </EmptyState>`;
 
-function Section({ id, title, children }: SectionProps) {
-  return (
-    <>
-      <SectionBand />
-      <RevealSection className="ps-sec pk [content-visibility:visible]!" id={id}>
-        <header className="ps-head">
-          <h2>{title}</h2>
-        </header>
-        {children}
-      </RevealSection>
-    </>
-  );
-}
-
-function Text({ children }: { children: React.ReactNode }) {
-  return <b className="font-normal text-foreground">&quot;{children}&quot;</b>;
-}
-
-function Strong({ children }: { children: React.ReactNode }) {
-  return <b className="font-normal text-[hsl(var(--sh-soft))]">{children}</b>;
-}
-
-function Branch({ children }: { children: React.ReactNode }) {
-  return <span className="text-[hsl(var(--sh-faint)/0.7)]">{children}</span>;
-}
-
-function Folder({ name }: { name: string }) {
-  return (
-    <>
-      <span className="text-[color-mix(in_oklab,hsl(var(--sh-function))_75%,hsl(var(--sh-faint)))]">
-        {name}
-      </span>
-      <Branch>/</Branch>
-    </>
-  );
-}
-
 function Part({ name, text, side, className, children }: PartProps) {
   const isLeft = side === "left";
   return (
@@ -152,20 +108,6 @@ function Part({ name, text, side, className, children }: PartProps) {
           {text}
         </p>
       </div>
-    </div>
-  );
-}
-
-function Step({ title, text, children }: StepProps) {
-  return (
-    <div className="grid items-center gap-x-8 gap-y-4 border-(--color-border-subtle) p-6 not-first:border-t sm:grid-cols-[minmax(0,1fr)_18.75rem]">
-      <div>
-        <h3 className="text-[13.5px] leading-5 font-medium">{title}</h3>
-        <p className="mt-1 max-w-[44ch] text-[13px] leading-[1.6] text-pretty text-muted-foreground [&_code]:font-mono [&_code]:text-[11px] [&_code]:text-foreground">
-          {text}
-        </p>
-      </div>
-      <div className="min-w-0">{children}</div>
     </div>
   );
 }
@@ -269,9 +211,7 @@ export function EmptyStatesGuide() {
               <span key={file}>
                 <Branch>{"\n   ├─ "}</Branch>
                 <Strong>{file}</Strong>
-                <span className="text-[color-mix(in_oklab,hsl(var(--sh-tag))_65%,hsl(var(--sh-faint)))]">
-                  .tsx
-                </span>
+                <Extension>.tsx</Extension>
               </span>
             ))}
             <Branch>{"\n   └─ "}</Branch>4 more

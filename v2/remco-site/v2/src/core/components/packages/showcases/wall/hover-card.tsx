@@ -2,7 +2,11 @@
 
 import { useLayoutEffect, useRef } from "react";
 import { HighlightedLine } from "@/core/components/packages/code/highlight";
-import type { SymbolDoc } from "./symbol-docs";
+
+export type SymbolDoc = {
+  signature: string;
+  text: string;
+};
 
 type Props = {
   anchor: HTMLElement | null;

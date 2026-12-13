@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { StaticCode } from "@/core/components/packages/code/static-code";
 import { requirePackage } from "@/core/components/packages/data";
 import { packageJsonLd } from "@/core/components/packages/package-seo";
-import { Peek } from "@/core/components/packages/showcases/empty-states/peek";
-import { PageTop } from "@/core/components/packages/showcases/empty-states/page-top";
+import { Peek } from "@/core/components/packages/showcases/wall/peek";
+import { PageTop } from "@/core/components/packages/showcases/wall/page-top";
 import {
   gpuiApi,
   gpuiFaq,
@@ -37,7 +37,12 @@ export const metadata = pageSEO({
   title: gpuiPage.title,
   description: gpuiPage.description,
   path: gpuiPage.path,
-  image: gpuiPage.image,
+  image: {
+    url: gpuiPage.image,
+    width: 1200,
+    height: 630,
+    alt: "GPUI Empty States — 41 Rust empty state illustrations for GPUI apps",
+  },
 });
 
 export const instant = true;
@@ -75,6 +80,8 @@ export default function GpuiEmptyStatesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: packageJsonLd(pkg, null, {
+            description: gpuiPage.description,
+            keywords: gpuiPage.keywords,
             license: "https://opensource.org/licenses/MIT",
             image: gpuiPage.image,
             dateModified: gpuiPage.updatedAt,
@@ -141,6 +148,21 @@ export default function GpuiEmptyStatesPage() {
           <code>render</code> or pass it to <code>.child()</code> like a <code>div</code>. This view
           centers a full-page empty state with two actions, a link and two quick guides.
         </p>
+        <figure className="overflow-hidden rounded-[3px] border border-(--color-border-subtle) bg-(--color-project-card-inner)">
+          <img
+            alt="Native GPUI desktop window rendering the gpui-empty-states crate with an animated empty state, action buttons and quick guides"
+            className="block h-auto w-full"
+            decoding="async"
+            height={1075}
+            loading="lazy"
+            src="/gpui-empty-states/gpui-empty-state-window.webp"
+            width={1575}
+          />
+          <figcaption className="border-t border-(--color-border-subtle) px-4 py-2.5 font-mono text-[11px] text-muted-foreground">
+            Native GPUI desktop window rendering a full-page empty state with actions and quick
+            guides.
+          </figcaption>
+        </figure>
         <Peek className="-mx-6 -mb-6" more="View the whole file">
           <div className="px-6 pb-6">
             <StaticCode contents={fullExample} lang="rust" name="src/projects.rs" />

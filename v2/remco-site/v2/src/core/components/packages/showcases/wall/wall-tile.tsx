@@ -2,11 +2,13 @@
 
 import { useEffect, useRef } from "react";
 import { cn } from "@/core/components/packages/cn";
-import type { DemoEntry } from "./entries";
 import { playWhileVisible } from "./tile-motion";
 
 type Props = {
-  entry: DemoEntry;
+  id: string;
+  name: string;
+  hoverPlays: boolean;
+  children: React.ReactNode;
   order?: number;
   hidden: boolean;
   more: boolean;
@@ -16,11 +18,11 @@ type Props = {
   onWarmCancel: () => void;
 };
 
-const illustrationTokens =
-  "[--es-background:var(--color-page-bg)] [--es-border:var(--border)] [--es-foreground:var(--foreground)] [--es-muted:var(--muted-foreground)] [--es-surface:var(--color-page-bg)]";
-
 export function WallTile({
-  entry,
+  id,
+  name,
+  hoverPlays,
+  children,
   order,
   hidden,
   more,
@@ -41,20 +43,18 @@ export function WallTile({
         peek && "h-44 overflow-hidden border-b-0 mask-b-from-10% mask-b-to-75%",
         hidden && "hidden",
       )}
+      data-icon-trigger={hoverPlays ? "" : undefined}
       data-more={more ? "" : undefined}
-      id={entry.id}
+      id={id}
       inert={peek}
       style={{ order }}
     >
       <section
         aria-hidden="true"
-        className={cn(
-          "flex h-40 items-center justify-center overflow-hidden text-foreground",
-          illustrationTokens,
-        )}
+        className="flex h-40 items-center justify-center overflow-hidden text-foreground"
         ref={ref}
       >
-        <div className="shrink-0 scale-70">{entry.illustration(entry.defaults.variant)}</div>
+        {children}
       </section>
       <button
         aria-expanded={false}
@@ -66,7 +66,7 @@ export function WallTile({
         onPointerLeave={onWarmCancel}
         type="button"
       >
-        {entry.name}
+        {name}
         <span aria-hidden="true" className="font-mono text-[11px]">
           +
         </span>

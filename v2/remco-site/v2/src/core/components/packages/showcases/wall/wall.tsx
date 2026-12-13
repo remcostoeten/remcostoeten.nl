@@ -3,29 +3,42 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { cn } from "@/core/components/packages/cn";
-import { EmptyStatesHeader } from "./empty-states-header";
-import { wallEntries } from "./entries";
-import type { Framework } from "./framework";
-import { FrameworkSwitch } from "./framework-switch";
 import { InstallCommand } from "./install-command";
 import { useWarmTile } from "./use-warm-tile";
 import { playWall, snapshotWall, type WallSnapshot } from "./row-motion";
-import { MoreBelow } from "./more-below";
-import { WallDetail } from "./wall-detail";
+import { MoreBelow, type WallDocs } from "./more-below";
 import {
-  featuredId,
+  initialTileCount,
   openParam,
   previewSide,
   tileLimit,
   useWallOrder,
   WallOrderScript,
+  type WallEntry,
 } from "./wall-order";
 import { WallRow, type RowState } from "./wall-row";
 import { WallSteps } from "./wall-steps";
 import { WallTile } from "./wall-tile";
 
-type Props = {
-  installs: Record<Framework, string>;
+export type WallDetailProps<Entry extends WallEntry> = {
+  entry: Entry;
+  side: "left" | "right";
+  still: boolean;
+  editing: boolean;
+  onEditingChange: (editing: boolean) => void;
+  onClose: () => void;
+};
+
+type Props<Entry extends WallEntry> = {
+  entries: readonly Entry[];
+  featuredId: string;
+  install: { command: string; explanation: string };
+  docs: WallDocs;
+  hoverPlays?: boolean;
+  header: (search: string) => React.ReactNode;
+  illustration: (entry: Entry) => React.ReactNode;
+  canWarm?: (entry: Entry) => boolean;
+  Detail: React.ComponentType<WallDetailProps<Entry>>;
 };
 
 function isTyping(target: EventTarget | null) {
@@ -39,7 +52,23 @@ function writeParam(id: string | null) {
   history.replaceState(null, "", url);
 }
 
-export function EmptyStatesWall({ installs }: Props) {
+/**
+ * @name Wall
+ * @description Template of a component showcase: a header, the install command and a wall of tiles. A click opens a tile in place with its preview, props and code.
+ * @example
+ * <Wall Detail={IconDetail} docs={docs} entries={iconEntries} featuredId="search" header={header} illustration={drawIcon} install={install} />
+ */
+export function Wall<Entry extends WallEntry>({
+  entries: source,
+  featuredId,
+  install,
+  docs,
+  hoverPlays = false,
+  header,
+  illustration,
+  canWarm,
+  Detail,
+}: Props<Entry>) {
   const gridRef = useRef<HTMLDivElement>(null);
   const snapshotRef = useRef<WallSnapshot | null>(null);
   const refocusRef = useRef<string | null>(null);
@@ -47,10 +76,10 @@ export function EmptyStatesWall({ installs }: Props) {
   const [editing, setEditing] = useState(false);
   const { warmId, warm, cancel, cool } = useWarmTile();
   const { entries, tiles, opened, closing, ready, expanded, columns, move, toggleAll, forget } =
-    useWallOrder();
+    useWallOrder(source, featuredId);
   const moreRef = useRef<HTMLButtonElement>(null);
   const openId = opened?.id ?? null;
-  const openEntry = wallEntries.find((entry) => entry.id === openId);
+  const search = openId && openId !== featuredId ? `?${openParam}=${openId}` : "";
 
   function rowState(id: string): RowState | null {
     if (openId === id) return "open";
@@ -115,13 +144,9 @@ export function EmptyStatesWall({ installs }: Props) {
 
   return (
     <div className="pk">
-      <WallOrderScript />
-      <EmptyStatesHeader>
-        <FrameworkSwitch
-          search={openEntry && openEntry.id !== featuredId ? `?${openParam}=${openEntry.id}` : ""}
-        />
-      </EmptyStatesHeader>
-      <InstallCommand commands={installs} />
+      <WallOrderScript entries={source} featuredId={featuredId} />
+      {header(search)}
+      <InstallCommand {...install} />
       <div className="overflow-x-clip [overflow-anchor:none]">
         <WallSteps />
         <div
@@ -134,21 +159,27 @@ export function EmptyStatesWall({ installs }: Props) {
             const place = tiles.indexOf(entry.id);
             const more = ready && !isOpen && place >= tileLimit;
             const peek = more && !expanded && place < tileLimit + columns;
+            const hidden =
+              isOpen || (!ready && place >= initialTileCount) || (more && !expanded && !peek);
             const panel = isOpen ? opened : closing.find(({ id }) => id === entry.id);
             return (
               <Fragment key={entry.id}>
                 <WallTile
-                  entry={entry}
-                  hidden={isOpen || (more && !expanded && !peek)}
+                  hidden={hidden}
+                  hoverPlays={hoverPlays}
+                  id={entry.id}
                   more={more}
+                  name={entry.name}
                   peek={peek}
                   onOpen={() => open(entry.id)}
                   onWarm={(pressed) => {
-                    if (!state) warm(entry, pressed);
+                    if (!state && (canWarm?.(entry) ?? true)) warm(entry.id, pressed);
                   }}
                   onWarmCancel={cancel}
-                  order={ready && !isOpen ? tiles.indexOf(entry.id) * 2 : undefined}
-                />
+                  order={ready && !isOpen ? place * 2 : undefined}
+                >
+                  {(ready ? !hidden : place < initialTileCount) ? illustration(entry) : null}
+                </WallTile>
                 {state ? (
                   <WallRow
                     below={panel?.below}
@@ -156,7 +187,7 @@ export function EmptyStatesWall({ installs }: Props) {
                     order={ready && isOpen ? opened?.order : undefined}
                     state={state}
                   >
-                    <WallDetail
+                    <Detail
                       editing={editing}
                       entry={entry}
                       onClose={() => open(null)}
@@ -185,7 +216,7 @@ export function EmptyStatesWall({ installs }: Props) {
             <span aria-hidden="true">{expanded ? "↑" : "↓"}</span>
           </span>
         </button>
-        <MoreBelow gridRef={gridRef} openId={openId} />
+        <MoreBelow docs={docs} gridRef={gridRef} openId={openId} />
       </div>
     </div>
   );

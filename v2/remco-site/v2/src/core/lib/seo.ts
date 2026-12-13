@@ -1,11 +1,20 @@
 import type { Metadata } from "next";
 import { site } from "@/core/configs/site-config";
 
+export type SEOImage =
+  | `/${string}`
+  | {
+      url: `/${string}`;
+      width?: number;
+      height?: number;
+      alt?: string;
+    };
+
 type PageSEO = {
   title: string;
   description: string;
   path: `/${string}`;
-  image?: `/${string}`;
+  image?: SEOImage;
   article?: {
     publishedTime: string;
     modifiedTime?: string;
@@ -20,6 +29,19 @@ const defaultImage = {
   height: 630,
   alt: `${site.name}, ${site.jobTitle.toLowerCase()} from the Netherlands`,
 };
+
+function resolveImage(image: SEOImage | undefined, fallbackAlt: string) {
+  if (!image) return defaultImage;
+  if (typeof image === "string") {
+    return { url: image, width: 1200, height: 630, alt: fallbackAlt };
+  }
+  return {
+    url: image.url,
+    width: image.width ?? 1200,
+    height: image.height ?? 630,
+    alt: image.alt ?? fallbackAlt,
+  };
+}
 
 export function pageSEO({ title, description, path, image, article }: PageSEO): Metadata {
   const url = new URL(path, site.url).toString();
@@ -37,7 +59,7 @@ export function pageSEO({ title, description, path, image, article }: PageSEO): 
       title: socialTitle,
       description,
       url,
-      images: [image ? { url: image } : defaultImage],
+      images: [resolveImage(image, title)],
       ...(article
         ? {
             type: "article" as const,

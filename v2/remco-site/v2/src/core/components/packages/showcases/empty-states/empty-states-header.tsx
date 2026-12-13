@@ -1,21 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { cn } from "@/core/components/packages/cn";
 import { cargoToml } from "@/core/components/packages/showcases/gpui/states";
-import { IntentLink } from "@/core/components/ui/intent-link";
+import type { SymbolDoc } from "../wall/hover-card";
+import { TermLink } from "../wall/term-link";
+import { WallHeader, wallLinkClass } from "../wall/wall-header";
 import { wallEntries } from "./entries";
 import { frameworks, type Framework } from "./framework";
 import { useFramework } from "./framework-context";
-import type { SymbolDoc } from "./symbol-docs";
-import { TermLink } from "./term-link";
 
 type Props = {
   children: React.ReactNode;
 };
-
-const linkClass =
-  "text-foreground underline decoration-foreground/25 underline-offset-3 outline-none transition-colors duration-150 hover:decoration-foreground focus-visible:decoration-foreground";
 
 const wordColors: Record<Framework, string> = {
   react: "text-[hsl(var(--sh-function))]",
@@ -58,22 +54,22 @@ const intros: Record<Framework, React.ReactNode> = {
       </p>
       <p>
         Building a native app in Rust? The same set is available as{" "}
-        <Link className={linkClass} href="/components/gpui-empty-states">
+        <Link className={wallLinkClass} href="/components/gpui-empty-states">
           GPUI empty states
         </Link>
         .
       </p>
       <p>
         Further down you can read{" "}
-        <a className={linkClass} href="#when-to-use">
+        <a className={wallLinkClass} href="#when-to-use">
           when to use one
         </a>
         ,{" "}
-        <a className={linkClass} href="#anatomy">
+        <a className={wallLinkClass} href="#anatomy">
           what goes in it
         </a>{" "}
         and{" "}
-        <a className={linkClass} href="#install">
+        <a className={wallLinkClass} href="#install">
           how to install it
         </a>
         .
@@ -104,26 +100,26 @@ const intros: Record<Framework, React.ReactNode> = {
       </p>
       <p>
         Building for the web? The same set is available as{" "}
-        <Link className={linkClass} href="/components/empty-states">
+        <Link className={wallLinkClass} href="/components/empty-states">
           React empty states
         </Link>
         .
       </p>
       <p>
         Further down you can read how to{" "}
-        <a className={linkClass} href="#install">
+        <a className={wallLinkClass} href="#install">
           install
         </a>{" "}
         and{" "}
-        <a className={linkClass} href="#usage">
+        <a className={wallLinkClass} href="#usage">
           use
         </a>{" "}
         it, the{" "}
-        <a className={linkClass} href="#api">
+        <a className={wallLinkClass} href="#api">
           API
         </a>{" "}
         and the{" "}
-        <a className={linkClass} href="#faq">
+        <a className={wallLinkClass} href="#faq">
           FAQ
         </a>
         .
@@ -134,61 +130,18 @@ const intros: Record<Framework, React.ReactNode> = {
 
 export function EmptyStatesHeader({ children }: Props) {
   const { framework, switched } = useFramework();
-  const label = frameworks.find(({ id }) => id === framework)?.label;
+  const label = frameworks.find(({ id }) => id === framework)?.label ?? "";
 
   return (
-    <header className="px-6 pt-6 pb-6">
-      <nav aria-label="Breadcrumb">
-        <ol className="flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
-          <li>
-            <Link className="ps-crumb" href="/">
-              Home
-            </Link>
-          </li>
-          <li className="flex gap-1.5">
-            <span aria-hidden="true">/</span>
-            <IntentLink className="ps-crumb" href="/components">
-              Components
-            </IntentLink>
-          </li>
-          <li className="flex gap-1.5">
-            <span aria-hidden="true">/</span>
-            <span aria-current="page" className="text-foreground">
-              Empty states
-            </span>
-          </li>
-        </ol>
-      </nav>
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
-        <h1 className="font-reckless text-[28px] leading-9 font-light tracking-[-0.01em]">
-          Empty states for{" "}
-          <span
-            className={cn(
-              "pk-ink inline-block font-mono text-[0.86em] tracking-[-0.04em] transition-[opacity,translate] duration-250 ease-(--ease-out-quint)",
-              wordColors[framework],
-              switched && "starting:translate-y-1.5 starting:opacity-0",
-            )}
-            key={framework}
-          >
-            {label}
-          </span>
-        </h1>
-        {children}
-      </div>
-      <div className="mt-3 grid max-w-[62ch] text-[13px] leading-[1.65] text-balance text-muted-foreground">
-        {frameworks.map(({ id }) => (
-          <div
-            className={cn(
-              "col-start-1 row-start-1 space-y-3 transition-opacity ease-out",
-              id === framework ? "duration-200" : "invisible opacity-0 duration-0",
-            )}
-            inert={id !== framework}
-            key={id}
-          >
-            {intros[id]}
-          </div>
-        ))}
-      </div>
-    </header>
+    <WallHeader
+      aside={children}
+      color={wordColors[framework]}
+      framework={label}
+      name={framework === "gpui" ? "GPUI Empty States" : "Empty States"}
+      switched={switched}
+      title="Empty states for"
+    >
+      {intros[framework]}
+    </WallHeader>
   );
 }

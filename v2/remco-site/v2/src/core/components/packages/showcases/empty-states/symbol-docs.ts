@@ -1,11 +1,7 @@
 import { gpuiIllustrations } from "@/core/components/packages/showcases/gpui/content";
 import { wallEntries } from "./entries";
+import type { SymbolDoc } from "../wall/hover-card";
 import type { Framework } from "./framework";
-
-export type SymbolDoc = {
-  signature: string;
-  text: string;
-};
 
 const clickHandler =
   "fn on_click(\n    handler: impl Fn(&ClickEvent, &mut Window, &mut App)\n) -> Self";

@@ -65,7 +65,8 @@ export function Resources() {
         <p className="ps-lead">
           Components I built for my own projects, published as a shadcn registry. One command copies
           the source into your codebase, so you can edit it like any other file. Nothing lands in{" "}
-          <code>node_modules</code>.
+          <code>node_modules</code>. Building a native app in Rust? The empty states are also
+          available as a <IntentLink href="/components/gpui-empty-states">GPUI crate</IntentLink>.
         </p>
         <div className="rs-grid">
           <ResourceCard

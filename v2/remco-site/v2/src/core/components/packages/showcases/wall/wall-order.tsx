@@ -1,7 +1,11 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useState } from "react";
-import { wallEntries, type DemoEntry } from "./entries";
+import { memo, useEffect, useLayoutEffect, useState } from "react";
+
+export type WallEntry = {
+  id: string;
+  name: string;
+};
 
 export type Panel = {
   id: string;
@@ -10,6 +14,11 @@ export type Panel = {
   side: "left" | "right";
   below: string;
   order: number;
+};
+
+type Props = {
+  entries: readonly WallEntry[];
+  featuredId: string;
 };
 
 type Wall = {
@@ -23,18 +32,16 @@ const featuredIndex = 3;
 const wideColumns = 3;
 
 export const tileLimit = 12;
+export const initialTileCount = tileLimit + wideColumns;
 
-export const featuredId = "photos";
 export const openParam = "component";
 export const wideQuery = "(min-width: 40rem)";
 
-function pinFeatured(entries: readonly DemoEntry[]) {
+function pinFeatured<Entry extends WallEntry>(entries: readonly Entry[], featuredId: string) {
   const others = entries.filter((entry) => entry.id !== featuredId);
   const featured = entries.filter((entry) => entry.id === featuredId);
   return others.toSpliced(featuredIndex, 0, ...featured);
 }
-
-const fixedOrder = pinFeatured(wallEntries);
 
 function columnCount() {
   return matchMedia(wideQuery).matches ? wideColumns : 2;
@@ -115,7 +122,7 @@ function rearrange({ tiles, opened, closing }: Wall, id: string | null): Wall {
   };
 }
 
-function startingWall(entries: readonly DemoEntry[]): Wall {
+function startingWall(entries: readonly WallEntry[], featuredId: string): Wall {
   const tiles = entries.map((entry) => entry.id).filter((id) => id !== featuredId);
   return {
     tiles,
@@ -131,11 +138,11 @@ function startingWall(entries: readonly DemoEntry[]): Wall {
   };
 }
 
-function firstWall(entries: readonly DemoEntry[]): Wall {
+function firstWall(entries: readonly WallEntry[], featuredId: string): Wall {
   const asked = new URLSearchParams(location.search).get(openParam);
   const id = entries.find((entry) => entry.id === asked)?.id ?? null;
   if ((id ?? featuredId) === featuredId && matchMedia(wideQuery).matches)
-    return startingWall(entries);
+    return startingWall(entries, featuredId);
   const closed = { tiles: entries.map((entry) => entry.id), opened: null, closing: [] };
   return id ? rearrange(closed, id) : closed;
 }
@@ -147,11 +154,18 @@ function isPastLimit(panel: Panel | null) {
 const peekStyle =
   "height:11rem;overflow:hidden;border-bottom-width:0;mask-image:linear-gradient(to bottom,#000 10%,transparent 75%)";
 
-const orderScript = `(() => {
-  const ids = ${JSON.stringify(wallEntries.filter((entry) => entry.id !== featuredId).map((entry) => entry.id))}
-    .map((id) => [Math.random(), id])
-    .sort((a, b) => a[0] - b[0])
-    .map((pair) => pair[1]);
+function orderScript(entries: readonly WallEntry[], featuredId: string) {
+  const ids = entries.filter((entry) => entry.id !== featuredId).map((entry) => entry.id);
+  return `(() => {
+  const shuffle = (list) =>
+    list
+      .map((id) => [Math.random(), id])
+      .sort((a, b) => a[0] - b[0])
+      .map((pair) => pair[1]);
+  const ids = [
+    ...shuffle(${JSON.stringify(ids.slice(0, initialTileCount))}),
+    ...shuffle(${JSON.stringify(ids.slice(initialTileCount))}),
+  ];
   ids.splice(${featuredIndex}, 0, "${featuredId}");
   const id = new URLSearchParams(location.search).get("${openParam}") ?? "${featuredId}";
   const keep = id === "${featuredId}" && matchMedia("${wideQuery}").matches;
@@ -166,47 +180,52 @@ const orderScript = `(() => {
       : "");
   document.head.append(style);
 })()`;
+}
 
-function shuffled() {
+function shuffled<Entry extends WallEntry>(entries: readonly Entry[], featuredId: string) {
   return pinFeatured(
-    wallEntries
+    entries
       .map((entry) => ({ entry, rank: Math.random() }))
       .sort((a, b) => a.rank - b.rank)
       .map(({ entry }) => entry),
+    featuredId,
   );
 }
 
-function orderFromScript() {
+function orderFromScript<Entry extends WallEntry>(entries: readonly Entry[]) {
   const ids = document.getElementById(styleId)?.dataset.ids?.split(" ");
   if (!ids) return null;
-  return wallEntries.toSorted((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
+  return entries.toSorted((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
 }
 
 /**
  * @name WallOrderScript
- * @description Shuffles the server-rendered tiles with CSS before the first paint, so a full page load never shows the fixed order. Hides the featured row on phones and for links to another state.
+ * @description Shuffles the initial visible/peek pool and the collapsed pool separately with CSS before the first paint, so a full page load never shows the fixed order while keeping deferred tiles off-screen until hydrated. Hides the featured row on phones and for links to another state.
  * @example
- * <WallOrderScript />
+ * <WallOrderScript entries={wallEntries} featuredId="photos" />
  */
-export function WallOrderScript() {
+export const WallOrderScript = memo(function WallOrderScript({ entries, featuredId }: Props) {
   return (
     <script
-      dangerouslySetInnerHTML={{ __html: orderScript }}
+      dangerouslySetInnerHTML={{ __html: orderScript(entries, featuredId) }}
       suppressHydrationWarning
       type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
     />
   );
-}
+});
 
 /**
  * @name useWallOrder
  * @description Keeps the place of every tile on the wall. The entries are in a random order per visit and never move in the DOM, the tiles list says where each one is shown. An open entry has no tile: its neighbours close the gap and the last tile of the wall fills the end of the row, so the other rows stay as they are. Closing puts both back. Until it is expanded the wall shows the first twelve tiles, unless a link opens a later one.
  * @example
- * const { entries, tiles, opened, closing, ready, expanded, move, toggleAll, forget } = useWallOrder();
+ * const { entries, tiles, opened, closing, ready, expanded, move, toggleAll, forget } = useWallOrder(wallEntries, "photos");
  */
-export function useWallOrder() {
-  const [entries, setEntries] = useState<readonly DemoEntry[]>(fixedOrder);
-  const [wall, setWall] = useState<Wall>(() => startingWall(fixedOrder));
+export function useWallOrder<Entry extends WallEntry>(
+  source: readonly Entry[],
+  featuredId: string,
+) {
+  const [entries, setEntries] = useState<readonly Entry[]>(() => pinFeatured(source, featuredId));
+  const [wall, setWall] = useState<Wall>(() => startingWall(source, featuredId));
   const [ready, setReady] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [columns, setColumns] = useState(wideColumns);
@@ -216,9 +235,9 @@ export function useWallOrder() {
       document.getElementById(styleId)?.remove();
       return;
     }
-    const order = orderFromScript() ?? shuffled();
+    const order = orderFromScript(source) ?? shuffled(source, featuredId);
     setEntries(order);
-    const first = firstWall(order);
+    const first = firstWall(order, featuredId);
     setWall(first);
     setExpanded(isPastLimit(first.opened));
     setColumns(columnCount());

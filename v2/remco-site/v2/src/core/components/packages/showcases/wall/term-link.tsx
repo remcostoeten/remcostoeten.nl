@@ -2,8 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/core/components/packages/cn";
-import { closeDelay, HoverCard, openDelay } from "./hover-card";
-import type { SymbolDoc } from "./symbol-docs";
+import { closeDelay, HoverCard, openDelay, type SymbolDoc } from "./hover-card";
 
 type Props = {
   href: string;

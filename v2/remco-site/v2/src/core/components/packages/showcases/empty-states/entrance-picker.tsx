@@ -24,7 +24,7 @@ export function EntrancePicker() {
       <EmptyState
         animated={plays > 0 && entrance}
         className="flex-1 [--font-geist:var(--font-figtree)]"
-        headingLevel="h4"
+        headingLevel="p"
         illustration={<CalendarIllustration className="-my-3" />}
         key={plays}
         style={{ minHeight: 0, padding: 0 }}

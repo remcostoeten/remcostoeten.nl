@@ -2,26 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/core/components/packages/cn";
-import type { Framework } from "./framework";
-import { useFramework } from "./framework-context";
+
+export type WallDocs = {
+  id: string;
+  label: string;
+};
 
 type Props = {
+  docs: WallDocs;
   gridRef: React.RefObject<HTMLDivElement | null>;
   openId: string | null;
 };
 
 const revealedPx = 160;
 const toggleHeight = 64;
-
-const firstSections: Record<Framework, string> = {
-  react: "when-to-use",
-  gpui: "install",
-};
-
-const docsLabels: Record<Framework, string> = {
-  react: "How to use them",
-  gpui: "Docs and FAQ",
-};
 
 function tilesBelow(grid: HTMLElement) {
   const row = grid.querySelector<HTMLElement>(':scope > [data-state="open"]');
@@ -31,12 +25,11 @@ function tilesBelow(grid: HTMLElement) {
     .toSorted((a, b) => a.offsetTop - b.offsetTop);
 }
 
-export function MoreBelow({ gridRef, openId }: Props) {
+export function MoreBelow({ docs, gridRef, openId }: Props) {
   const [count, setCount] = useState(0);
   const [hidden, setHidden] = useState(true);
   const [atEnd, setAtEnd] = useState(true);
   const endRef = useRef<HTMLDivElement>(null);
-  const { framework } = useFramework();
 
   useEffect(() => {
     const grid = gridRef.current;
@@ -85,8 +78,7 @@ export function MoreBelow({ gridRef, openId }: Props) {
   }, []);
 
   function showNext() {
-    if (hidden)
-      document.getElementById(firstSections[framework])?.scrollIntoView({ behavior: "smooth" });
+    if (hidden) document.getElementById(docs.id)?.scrollIntoView({ behavior: "smooth" });
     else if (gridRef.current)
       tilesBelow(gridRef.current)[0]?.scrollIntoView({ behavior: "smooth", block: "center" });
   }
@@ -103,7 +95,7 @@ export function MoreBelow({ gridRef, openId }: Props) {
           onClick={showNext}
           type="button"
         >
-          {hidden ? docsLabels[framework] : `${count} more below`}
+          {hidden ? docs.label : `${count} more below`}
           <span aria-hidden="true">↓</span>
         </button>
       </div>

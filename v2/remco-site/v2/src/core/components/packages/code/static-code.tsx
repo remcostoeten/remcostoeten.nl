@@ -1,7 +1,7 @@
 "use client";
 
-import { CodeHover } from "@/core/components/packages/showcases/empty-states/code-hover";
-import { CopyButton } from "@/core/components/packages/showcases/empty-states/copy-button";
+import { CodeHover } from "@/core/components/packages/showcases/wall/code-hover";
+import { CopyButton } from "@/core/components/packages/showcases/wall/copy-button";
 import { symbolDocs } from "@/core/components/packages/showcases/empty-states/symbol-docs";
 import { hangingIndent } from "./hanging-indent";
 import { HighlightedLine } from "./highlight";

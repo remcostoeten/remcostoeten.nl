@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { cn } from "@/core/components/packages/cn";
+import { Choice, editorClass, rowClass, toggleOptions } from "../wall/choice";
 import type { DemoEntry, DemoValues } from "./entries";
 import type { Framework } from "./framework";
 import {
@@ -26,17 +26,6 @@ type Props = {
   values: DemoValues;
   onChange: (key: keyof DemoValues, value: string | boolean) => void;
 };
-
-type ChoiceProps = {
-  label: string;
-  options: readonly string[];
-  value: string;
-  onChange: (value: string) => void;
-};
-
-const toggleOptions = ["off", "on"] as const;
-
-const rowClass = "grid grid-cols-[96px_minmax(0,1fr)] items-center gap-x-4";
 
 function textFields(entry: DemoEntry, values: DemoValues): { key: TextKey; label: string }[] {
   const two = entry.actions.length > 1;
@@ -86,40 +75,11 @@ function toggles(entry: DemoEntry): { key: ToggleKey; label: string }[] {
   ];
 }
 
-function Choice({ label, options, value, onChange }: ChoiceProps) {
-  return (
-    <div aria-label={label} className={rowClass} role="group">
-      <span className="text-muted-foreground">{label}</span>
-      <div className="-ml-2 flex flex-wrap pointer-coarse:-ml-3">
-        {options.map((option) => (
-          <button
-            aria-pressed={option === value}
-            className={cn(
-              "h-7 cursor-pointer rounded-sm px-2 pointer-coarse:h-9 pointer-coarse:px-3 outline-none transition-colors duration-150 ease-out",
-              option === value
-                ? "bg-foreground/8 text-foreground focus-visible:bg-foreground/14"
-                : "text-muted-foreground hover:text-foreground focus-visible:bg-foreground/5 focus-visible:text-foreground",
-            )}
-            key={option}
-            onClick={() => onChange(option)}
-            type="button"
-          >
-            {option}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function PropEditor({ framework, entry, values, onChange }: Props) {
   const id = useId();
 
   return (
-    <div
-      className="grid gap-y-2 border-t border-(--color-border-subtle) px-6 py-5 font-mono text-[11px] transition-opacity duration-150 ease-out starting:opacity-0"
-      id="prop-editor"
-    >
+    <div className={editorClass} id="prop-editor">
       {textFields(entry, values).map(({ key, label }) => (
         <div className={rowClass} key={key}>
           <label className="text-muted-foreground" htmlFor={`${id}-${key}`}>

@@ -1,0 +1,47 @@
+import { instant } from "@next/playwright";
+import { expect, test, type Page } from "@playwright/test";
+
+const path = "/components/animated-icons";
+
+async function expectIconsShell(page: Page) {
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Animated icons for React" }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: /^View \d+ more$/ })).toBeVisible();
+}
+
+test("animated icons shell is served on initial load", async ({ page, baseURL }) => {
+  await instant(
+    page,
+    async () => {
+      await page.goto(path);
+      await expectIconsShell(page);
+    },
+    { baseURL },
+  );
+});
+
+test("components grid link commits the animated icons page", async ({ page }) => {
+  await page.goto("/components");
+  const trigger = page.getByRole("link", { name: "Animated Icons", exact: true });
+  await expect(trigger).toBeVisible();
+
+  await instant(page, async () => {
+    await trigger.click();
+    await page.waitForURL((url) => url.pathname === path);
+    await expectIconsShell(page);
+  });
+});
+
+test("icon link opens its tile and the props change the code", async ({ page }) => {
+  await page.goto(`${path}?component=heart`);
+  await expect(page.getByRole("button", { name: "Play the Heart icon" })).toBeVisible();
+  const code = page.getByRole("group", { name: /^Code/ });
+  await expect(code).toContainText("<AnimatedHeartIcon size={20} />");
+
+  await page.getByRole("button", { name: /^Edit props/ }).click();
+  const size = page.getByRole("group", { name: "Size" });
+  await size.getByRole("button", { name: "32" }).click();
+  await page.getByRole("button", { name: "Play the Heart icon" }).click();
+  await expect(code).toContainText("<AnimatedHeartIcon size={32} filled />");
+});

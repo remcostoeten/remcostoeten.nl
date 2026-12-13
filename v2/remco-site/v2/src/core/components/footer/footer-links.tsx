@@ -5,29 +5,28 @@ import { setResumeView } from "@/core/state/resume-view";
 
 export function ContactLink() {
   return (
-    <a
-      href="#"
-      onClick={(event) => {
-        event.preventDefault();
+    <button
+      onClick={() => {
         location.href = `mailto:${[site.email.user, site.email.domain].join("@")}`;
       }}
+      type="button"
     >
       Contact
-    </a>
+    </button>
   );
 }
 
 export function ResumeLink() {
   return (
     <a
-      href="#experience"
+      href="/#experience"
       onClick={(event) => {
+        const target = document.getElementById("experience");
+        if (!target) return;
         event.preventDefault();
         setResumeView("cv");
         const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        document
-          .getElementById("experience")
-          ?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+        target.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
       }}
     >
       Resume

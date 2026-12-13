@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { site } from "@/core/configs/site-config";
-import { pageSEO } from "@/core/lib/seo";
+import { pageSEO, type SEOImage } from "@/core/lib/seo";
 import { packagePath, packageSection, type DeveloperPackage, type NpmPackage } from "./data";
 
 type SourceCodeExtras = {
@@ -9,6 +9,8 @@ type SourceCodeExtras = {
   dateModified?: string;
   sameAs?: readonly string[];
   runtimePlatform?: string;
+  keywords?: readonly string[];
+  description?: string;
 };
 
 /**
@@ -16,7 +18,7 @@ type SourceCodeExtras = {
  * @description Builds the page metadata for a package page from its data entry.
  * @example export const metadata = packageMetadata(getDeveloperPackage("notifier"));
  */
-export function packageMetadata(pkg: DeveloperPackage, image?: `/${string}`): Metadata {
+export function packageMetadata(pkg: DeveloperPackage, image?: SEOImage): Metadata {
   return pageSEO({
     title: pkg.seoTitle ?? `${pkg.name}: ${pkg.tagline.replace(/\.$/, "")}`,
     description: pkg.seoDescription ?? pkg.description,
@@ -45,7 +47,8 @@ export function packageJsonLd(
         "@type": "SoftwareSourceCode",
         "@id": `${pageUrl}#software`,
         name: pkg.name,
-        description: npm?.description ?? pkg.seoDescription ?? pkg.description,
+        description:
+          extras.description ?? npm?.description ?? pkg.seoDescription ?? pkg.description,
         url: pageUrl,
         codeRepository: pkg.sourceUrl,
         programmingLanguage: isRust ? "Rust" : "TypeScript",
@@ -56,7 +59,7 @@ export function packageJsonLd(
         dateModified: extras.dateModified,
         sameAs: extras.sameAs ?? [pkg.npmUrl, pkg.registryUrl, pkg.docsUrl].filter(Boolean),
         isAccessibleForFree: true,
-        keywords: pkg.keywords.join(", "),
+        keywords: (extras.keywords ?? pkg.keywords).join(", "),
         author: { "@type": "Person", name: site.name, url: site.url },
       },
       {

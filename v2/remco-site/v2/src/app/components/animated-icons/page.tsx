@@ -1,9 +1,8 @@
 import { requirePackage } from "@/core/components/packages/data";
-import { LazyDemo } from "@/core/components/packages/lazy-demo";
-import { ShowcaseFallback } from "@/core/components/packages/package-parts";
 import { packageJsonLd, packageMetadata } from "@/core/components/packages/package-seo";
-import { PageHeader } from "@/core/components/ui/page-header";
-import { SectionBand } from "@/core/components/ui/section-band";
+import "@/core/components/packages/packages.css";
+import { IconsGuide } from "@/core/components/packages/showcases/animated-icons/icons-guide";
+import { IconsWall } from "@/core/components/packages/showcases/animated-icons/icons-wall";
 
 const pkg = requirePackage("animated-icons");
 
@@ -18,19 +17,10 @@ export default function AnimatedIconsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: packageJsonLd(pkg, null) }}
       />
-      <PageHeader
-        lead="Stroke icons whose parts move on hover, focus or state changes. Each part has its own CSS keyframes, so there is no animation library. Pick an icon, tune it, and take the source."
-        meta="71 icons · TSX + CSS"
-        title="Animated icons"
-        trail={[
-          { href: "/components", label: "Components" },
-          { href: "/components/animated-icons", label: "Animated icons" },
-        ]}
-      />
-      <SectionBand />
-      <LazyDemo name="animated-icons">
-        <ShowcaseFallback count="71 icons" />
-      </LazyDemo>
+      <div className="[--font-geist:var(--font-figtree)]">
+        <IconsWall install={pkg.install} />
+      </div>
+      <IconsGuide />
     </>
   );
 }

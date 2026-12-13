@@ -1,7 +1,6 @@
 "use client";
 
 import { startTransition, useEffect, useRef, useState } from "react";
-import type { DemoEntry } from "./entries";
 
 const hoverMs = 80;
 
@@ -17,11 +16,10 @@ export function useWarmTile() {
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
-  function warm(entry: DemoEntry, pressed: boolean) {
+  function warm(id: string, pressed: boolean) {
     clearTimeout(timerRef.current);
-    if (entry.defaults.animated !== "off") return;
     timerRef.current = window.setTimeout(
-      () => startTransition(() => setWarmId(entry.id)),
+      () => startTransition(() => setWarmId(id)),
       pressed ? 0 : hoverMs,
     );
   }

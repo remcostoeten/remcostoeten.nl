@@ -1,7 +1,7 @@
 import { requirePackage } from "@/core/components/packages/data";
 import "@/core/components/packages/packages.css";
 import { FrameworkProvider } from "@/core/components/packages/showcases/empty-states/framework-context";
-import { EmptyStatesWall } from "@/core/components/packages/showcases/empty-states/wall";
+import { EmptyStatesWall } from "@/core/components/packages/showcases/empty-states/empty-states-wall";
 
 type Props = {
   children: React.ReactNode;

@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...posts.map((post) => entry(`/blog/${post.slug}`, post.updatedAt ?? post.publishedAt)),
     entry("/packages"),
     entry("/components"),
-    ...developerPackages.map((pkg) => entry(packagePath(pkg))),
+    ...developerPackages.map((pkg) => entry(packagePath(pkg), pkg.updatedAt)),
     entry("/tools"),
     ...getAvailableTools().map((tool) => entry(`/tools/${tool.slug}`)),
     entry("/privacy", "2026-12-10"),

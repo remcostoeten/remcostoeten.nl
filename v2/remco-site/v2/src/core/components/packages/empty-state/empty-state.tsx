@@ -54,7 +54,7 @@ export type EmptyStateProps = Omit<ComponentPropsWithoutRef<"section">, "title">
   pointer?: boolean | EmptyStatePointer;
   theme?: "system" | "light" | "dark";
   colors?: EmptyStateColors;
-  headingLevel?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+  headingLevel?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "div";
   children?: ReactNode;
 };
 
