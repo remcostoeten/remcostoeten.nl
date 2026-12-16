@@ -15,10 +15,7 @@ export function ConvertPanel({ store }: Props) {
   const canRun = store.file !== null && !busy;
 
   return (
-    <section
-      aria-label="Preview and convert"
-      className="flex flex-col gap-3 border border-(--color-border-subtle) bg-(--color-card-bg) p-3"
-    >
+    <section aria-label="Preview and convert" className="flex flex-col gap-3 tool-panel p-3">
       <div className="flex flex-wrap items-center gap-2">
         <Button
           size="sm"

@@ -75,7 +75,7 @@ export function AdvancedReplace({ store }: Props) {
     <div
       role="group"
       aria-label="Advanced replace"
-      className="flex flex-wrap items-center gap-2 border border-(--color-border-subtle) bg-(--color-card-bg) p-2"
+      className="flex flex-wrap items-center gap-2 tool-panel p-2"
     >
       <label htmlFor="advanced-mode" className="sr-only">
         Advanced replace mode
@@ -84,7 +84,7 @@ export function AdvancedReplace({ store }: Props) {
         id="advanced-mode"
         value={mode}
         onChange={(event) => setMode(event.target.value as TAdvancedMode)}
-        className="h-8 rounded-sm border border-(--color-border-subtle) bg-background px-1.5 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="h-8 rounded-sm border border-(--color-border-subtle) bg-background px-1.5 text-xs text-foreground focus-visible:outline-none focus-visible:border-foreground/45"
       >
         {(Object.keys(MODE_LABELS) as TAdvancedMode[]).map((key) => (
           <option key={key} value={key}>

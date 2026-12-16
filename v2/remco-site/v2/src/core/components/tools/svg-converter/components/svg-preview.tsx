@@ -76,10 +76,10 @@ export function SvgPreview({ item }: Props) {
     >
       <div className="mb-3 flex items-center justify-between">
         <div>
-          <h2 id="preview-title" className="text-xs font-semibold uppercase tracking-wider">
+          <h2 id="preview-title" className="text-sm font-medium">
             Preview
           </h2>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="font-mono text-[11px] text-muted-foreground">
             {item.width ?? "auto"} × {item.height ?? "auto"} · {item.viewBox ?? "No viewBox"}
           </p>
         </div>

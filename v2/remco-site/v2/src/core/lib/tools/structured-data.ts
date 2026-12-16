@@ -68,3 +68,48 @@ export function breadcrumbJsonLd(crumbs: readonly Crumb[]) {
     })),
   });
 }
+
+type FaqEntry = {
+  question: string;
+  answer: string;
+};
+
+type ToolListEntry = {
+  name: string;
+  slug: string;
+};
+
+/**
+ * @name faqJsonLd
+ * @description Serialises a FAQPage schema from question and answer pairs that are also visible on the page, escaped for inline script use.
+ * @example faqJsonLd([{ question: "Is my file uploaded?", answer: "No." }])
+ */
+export function faqJsonLd(entries: readonly FaqEntry[]) {
+  return serialise({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: entries.map((entry) => ({
+      "@type": "Question",
+      name: entry.question,
+      acceptedAnswer: { "@type": "Answer", text: entry.answer },
+    })),
+  });
+}
+
+/**
+ * @name toolListJsonLd
+ * @description Serialises an ItemList schema of every tool page for the tools index, escaped for inline script use.
+ * @example toolListJsonLd(TOOLS.map((tool) => ({ name: tool.name, slug: tool.slug })))
+ */
+export function toolListJsonLd(entries: readonly ToolListEntry[]) {
+  return serialise({
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: entries.map((entry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: entry.name,
+      url: new URL(`/tools/${entry.slug}`, site.url).toString(),
+    })),
+  });
+}

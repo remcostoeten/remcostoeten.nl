@@ -35,7 +35,7 @@ export function Segmented<TValue extends string>({
           title={option.hint}
           onClick={() => onChange(option.value)}
           className={cn(
-            "h-7 rounded-[5px] px-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            "h-7 rounded-[5px] px-2 text-xs transition-colors focus-visible:outline-none focus-visible:bg-(--color-button-bg-hover) focus-visible:text-foreground",
             option.value === value
               ? "bg-(--color-button-bg-hover) text-foreground"
               : "text-muted-foreground hover:text-foreground",
@@ -63,7 +63,7 @@ export function ToggleChip({ pressed, label, hint, onToggle }: TChipProps) {
       title={hint}
       onClick={onToggle}
       className={cn(
-        "inline-flex h-7 items-center rounded-md border px-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "inline-flex h-7 items-center rounded-md border px-2 text-xs transition-colors focus-visible:outline-none focus-visible:border-foreground/45",
         pressed
           ? "border-(--color-border-subtle) bg-(--color-button-bg-hover) text-foreground"
           : "border-(--color-border-subtle) text-muted-foreground hover:text-foreground",

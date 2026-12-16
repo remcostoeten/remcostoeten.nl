@@ -10,6 +10,7 @@ export const DEFAULT_OPTIONS: TFindOptions = {
   multiline: false,
   preserveCase: false,
   trimWhitespace: false,
+  extract: false,
 };
 
 export const MAX_UNDO_STEPS = 50;

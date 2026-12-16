@@ -29,6 +29,13 @@ export function ToolGuide({ name, content }: Props) {
           </ol>
           <h3>Supported formats</h3>
           <p>{content.formats}</p>
+          <h3>Questions</h3>
+          {content.faqs.map((faq) => (
+            <div key={faq.question}>
+              <h4 className="font-medium text-foreground">{faq.question}</h4>
+              <p className="mt-1">{faq.answer}</p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

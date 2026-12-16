@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState, useCallback } from "react";
 import { MapPin, Trash2, Layers, Loader2, LocateFixed, Search, Check } from "lucide-react";
+import { PasteButton } from "../components/clipboard-buttons";
 import { toast } from "@/core/components/tools/ui/toast";
 import { noop } from "@/core/components/tools/shared/noop";
 import "leaflet/dist/leaflet.css";
 import type * as L from "leaflet";
 import { SendToTool } from "../components/send-to-tool";
-import { CoordinateMarkerSkeleton } from "../components/tool-skeletons";
 import { geolocationErrorMessage, locate } from "../utils/geolocation";
 import { consumeLocations } from "../utils/location-handoff";
 import {
@@ -19,6 +19,7 @@ import {
   type TSavedLocation,
 } from "../utils/locations";
 import { reverseGeocode } from "../utils/reverse-geocode";
+import { addDarkBaseTiles } from "../utils/map-tiles";
 
 type SearchResult = {
   place_id: number;
@@ -83,7 +84,7 @@ function popupHtml(p: SavedPoint): string {
 
   const fieldRow = (label: string, value: string) =>
     `<div style="display:flex;gap:8px;align-items:baseline;font-size:11px;line-height:1.5">
-      <span style="color:#878787;min-width:44px;text-transform:uppercase;letter-spacing:0.04em;font-size:10px">${label}</span>
+      <span style="color:#878787;min-width:44px;font-family:var(--font-jetbrains_mono);font-size:11px">${label}</span>
       <button type="button" class="crds-copy" data-copy="${escapeHtml(value)}" title="Click to copy">
         <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(value)}</span>
         <span class="crds-copy-ind" aria-hidden="true"></span>
@@ -236,12 +237,7 @@ export default function CoordinateMarkerTool() {
         zoomControl: true,
       });
 
-      leaflet
-        .tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-          attribution: "&copy; OpenStreetMap &copy; CARTO",
-          maxZoom: 19,
-        })
-        .addTo(map);
+      addDarkBaseTiles(leaflet, map);
 
       map.on("click", (e: L.LeafletMouseEvent) => {
         if (!addModeRef.current) return;
@@ -369,10 +365,6 @@ export default function CoordinateMarkerTool() {
     [addPoint],
   );
 
-  if (!ready) {
-    return <CoordinateMarkerSkeleton />;
-  }
-
   return (
     <>
       <style>{`
@@ -470,14 +462,24 @@ export default function CoordinateMarkerTool() {
               }}
               onFocus={() => setShowSuggestions(true)}
               placeholder="Search for an address, city or place…"
-              className="w-full h-10 rounded-md border border-(--color-border-subtle) bg-(--color-card-bg) pl-9 pr-9 text-sm placeholder:text-muted-foreground focus:outline-none focus:border-(--color-border-subtle) focus-visible:outline-none focus:ring-1 focus:ring-muted-foreground/30"
+              className="w-full h-10 rounded-md border border-(--color-border-subtle) bg-(--color-card-bg) pl-9 pr-9 text-sm placeholder:text-muted-foreground focus:outline-none focus:border-(--color-border-subtle) focus-visible:outline-none focus:border-foreground/45"
             />
             {searching ? (
               <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground animate-spin" />
-            ) : null}
+            ) : (
+              <PasteButton
+                label="Paste an address or coordinates"
+                tipAlign="end"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2"
+                onPaste={(text) => {
+                  setQuery(text.trim());
+                  setShowSuggestions(true);
+                }}
+              />
+            )}
             {showSuggestions && query.trim().length >= 3 ? (
               <div className="absolute z-[2000] mt-1.5 left-0 right-0 rounded-md border border-(--color-border-subtle) bg-(--color-card-bg) shadow-2xl shadow-black/60 overflow-hidden">
-                <div className="flex items-center justify-between px-3 py-1.5 border-b border-(--color-border-subtle) bg-(--color-button-bg) text-[10px] uppercase tracking-wider text-muted-foreground">
+                <div className="flex items-center justify-between px-3 py-1.5 border-b border-(--color-border-subtle) bg-(--color-button-bg) font-mono text-[11px] text-muted-foreground">
                   <span>
                     {searching
                       ? "Searching…"
@@ -529,13 +531,11 @@ export default function CoordinateMarkerTool() {
             ) : null}
           </div>
 
-          <div className="relative">
+          <div className="ps-card">
             <div
               ref={containerRef}
-              className={`h-[420px] w-full rounded-md border overflow-hidden transition-colors @3xl:h-[560px] ${
-                addMode
-                  ? "border-foreground/40 ring-1 ring-foreground/20"
-                  : "border-(--color-border-subtle)"
+              className={`h-[420px] w-full rounded-[3px] border overflow-hidden transition-colors @3xl:h-[560px] ${
+                addMode ? "border-foreground/40" : "border-(--color-border-subtle)"
               }`}
               style={{ cursor: addMode ? "crosshair" : "" }}
               role="application"
@@ -654,7 +654,7 @@ export default function CoordinateMarkerTool() {
                     <dl className="px-3 py-2 grid grid-cols-[52px_1fr] gap-x-3 gap-y-1 text-[11px]">
                       {street ? (
                         <>
-                          <dt className="text-muted-foreground uppercase tracking-wider text-[10px] pt-0.5">
+                          <dt className="pt-0.5 font-mono text-[11px] text-muted-foreground">
                             Street
                           </dt>
                           <dd className="text-foreground/90 truncate">{street}</dd>
@@ -662,7 +662,7 @@ export default function CoordinateMarkerTool() {
                       ) : null}
                       {cityLine ? (
                         <>
-                          <dt className="text-muted-foreground uppercase tracking-wider text-[10px] pt-0.5">
+                          <dt className="pt-0.5 font-mono text-[11px] text-muted-foreground">
                             City
                           </dt>
                           <dd>
@@ -676,15 +676,13 @@ export default function CoordinateMarkerTool() {
                       ) : null}
                       {p.region ? (
                         <>
-                          <dt className="text-muted-foreground uppercase tracking-wider text-[10px] pt-0.5">
+                          <dt className="pt-0.5 font-mono text-[11px] text-muted-foreground">
                             Region
                           </dt>
                           <dd className="text-foreground/90 truncate">{p.region}</dd>
                         </>
                       ) : null}
-                      <dt className="text-muted-foreground uppercase tracking-wider text-[10px] pt-0.5">
-                        Lat
-                      </dt>
+                      <dt className="pt-0.5 font-mono text-[11px] text-muted-foreground">Lat</dt>
                       <dd>
                         <CopyValue
                           value={p.lat.toFixed(6)}
@@ -693,9 +691,7 @@ export default function CoordinateMarkerTool() {
                           onCopy={() => copyToClipboard(p.lat.toFixed(6), `${p.id}:lat`)}
                         />
                       </dd>
-                      <dt className="text-muted-foreground uppercase tracking-wider text-[10px] pt-0.5">
-                        Lng
-                      </dt>
+                      <dt className="pt-0.5 font-mono text-[11px] text-muted-foreground">Lng</dt>
                       <dd>
                         <CopyValue
                           value={p.lng.toFixed(6)}

@@ -7,6 +7,7 @@ import { cn } from "@/core/components/tools/shared/cn";
 import { bearing, circleContains, compass, formatKm, haversineKm } from "../utils/geo";
 import type { TTrilaterationEstimate } from "../utils/trilateration";
 import type { TRadiusCircle, TSpot } from "../types";
+import { addDarkBaseTiles } from "../../utils/map-tiles";
 
 type TFocus = { lat: number; lng: number; radiusKm: number; nonce: number };
 
@@ -122,12 +123,7 @@ export function MapCanvas({
         zoom: 8,
         zoomControl: true,
       });
-      leaflet
-        .tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-          attribution: "&copy; OpenStreetMap &copy; CARTO",
-          maxZoom: 19,
-        })
-        .addTo(map);
+      addDarkBaseTiles(leaflet, map);
 
       map.on("click", (event: L.LeafletMouseEvent) => {
         if (measuringRef.current) {
@@ -465,16 +461,22 @@ export function MapCanvas({
   }
 
   return (
-    <div
-      ref={containerRef}
-      className={cn(
-        "relative w-full overflow-hidden rounded-none border border-(--color-border-subtle) bg-muted/40 transition-[height] duration-200",
-        expanded ? "h-[560px] @3xl:h-[80vh]" : "h-[420px] @3xl:h-[560px]",
-      )}
-      role="application"
-      aria-label="Interactive radius map of the Netherlands"
-    >
-      <canvas ref={heatRef} aria-hidden className="pointer-events-none absolute inset-0 z-[350]" />
+    <div className="ps-card">
+      <div
+        ref={containerRef}
+        className={cn(
+          "relative w-full overflow-hidden rounded-[3px] border border-(--color-border-subtle) bg-muted/40 transition-[height] duration-200",
+          expanded ? "h-[560px] @3xl:h-[80vh]" : "h-[420px] @3xl:h-[560px]",
+        )}
+        role="application"
+        aria-label="Interactive radius map of the Netherlands"
+      >
+        <canvas
+          ref={heatRef}
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-[350]"
+        />
+      </div>
     </div>
   );
 }

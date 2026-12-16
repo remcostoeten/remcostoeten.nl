@@ -45,11 +45,9 @@ const MapCanvas = nextDynamic(
   {
     ssr: false,
     loading: () => (
-      <div
-        role="status"
-        aria-label="Loading map"
-        className="h-[420px] w-full animate-pulse border border-(--color-border-subtle) bg-muted/40 @3xl:h-[560px]"
-      />
+      <div role="status" aria-label="Loading map" className="ps-card">
+        <div className="h-[420px] w-full animate-pulse rounded-[3px] border border-(--color-border-subtle) bg-muted/40 @3xl:h-[560px]" />
+      </div>
     ),
   },
 );
@@ -368,10 +366,7 @@ export default function HemelsbreedTool() {
 
   return (
     <div className={cn("grid gap-4", expanded ? "@5xl:grid-cols-1" : "@5xl:grid-cols-[1fr_360px]")}>
-      <link rel="preconnect" href="https://a.basemaps.cartocdn.com" />
-      <link rel="dns-prefetch" href="https://b.basemaps.cartocdn.com" />
-      <link rel="dns-prefetch" href="https://c.basemaps.cartocdn.com" />
-      <link rel="dns-prefetch" href="https://d.basemaps.cartocdn.com" />
+      <link rel="preconnect" href="https://server.arcgisonline.com" />
       <div className="flex flex-col gap-3">
         <MapsBar
           maps={maps}

@@ -2,10 +2,13 @@
 
 import { useRef } from "react";
 import type { ReactNode } from "react";
-import { ClipboardPaste, Copy, Eraser, Upload } from "lucide-react";
+import { Eraser, Upload } from "lucide-react";
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
 import { cn } from "@/core/components/tools/shared/cn";
+import { plural } from "@/core/components/tools/shared/plural";
+import { CopyButton, PasteButton } from "../../components/clipboard-buttons";
+import type { TResizableHeight } from "../../components/resize-handle";
 import { ACCEPT_ATTRIBUTE } from "../../find-replace/constants";
 import { readTextFile, useFileDrop } from "../../find-replace/hooks/use-file-drop";
 
@@ -16,20 +19,22 @@ function PanelAction({
   label,
   onClick,
   disabled,
+  last,
   children,
 }: {
   label: string;
   onClick: () => void;
   disabled?: boolean;
+  last?: boolean;
   children: ReactNode;
 }) {
   return (
     <Button
       variant="ghost"
       size="sm"
-      className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
-      aria-label={label}
-      title={label}
+      className="size-7 p-0 text-muted-foreground hover:text-foreground"
+      tip={label}
+      tipAlign={last ? "end" : undefined}
       disabled={disabled}
       onClick={onClick}
     >
@@ -47,22 +52,15 @@ function countLines(text: string): number {
   return lines;
 }
 
-async function copyToClipboard(text: string, subject: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    toast.success(`${subject} copied to clipboard`);
-  } catch {
-    toast.error("Clipboard access was denied");
-  }
-}
-
 type Props = {
   label: string;
   value: string;
   onChange: (text: string) => void;
+  resize: TResizableHeight;
+  measure?: boolean;
 };
 
-export function TextPanel({ label, value, onChange }: Props) {
+export function TextPanel({ label, value, onChange, resize, measure }: Props) {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const { dragging, dropProps } = useFileDrop((result) => {
@@ -74,39 +72,18 @@ export function TextPanel({ label, value, onChange }: Props) {
     toast.success(`Loaded “${result.name}”`);
   });
 
-  async function pasteFromClipboard() {
-    try {
-      const text = await navigator.clipboard.readText();
-      if (text === "") {
-        toast.info("Clipboard is empty");
-        return;
-      }
-      onChange(text);
-      toast.success("Pasted from clipboard");
-    } catch {
-      toast.error("Clipboard access was denied");
-    }
-  }
-
   return (
     <section aria-label={label} className="relative flex min-w-0 flex-col" {...dropProps}>
-      <header className="flex items-center justify-between border-b border-(--color-border-subtle) px-3 py-1.5">
-        <h3 className="text-xs font-medium text-muted-foreground">{label}</h3>
+      <header className="flex items-center justify-between border-b border-(--color-border-subtle) px-3 py-1">
+        <h3 className="font-mono text-[11px] text-muted-foreground">{label}</h3>
         <div className="flex items-center gap-0.5">
-          <PanelAction label="Paste from clipboard" onClick={() => void pasteFromClipboard()}>
-            <ClipboardPaste aria-hidden className="size-3.5" />
-          </PanelAction>
+          <PasteButton onPaste={onChange} />
           <PanelAction label="Upload a text file" onClick={() => fileInputRef.current?.click()}>
             <Upload aria-hidden className="size-3.5" />
           </PanelAction>
+          <CopyButton text={value} label={`Copy ${label.toLowerCase()}`} disabled={value === ""} />
           <PanelAction
-            label={`Copy ${label.toLowerCase()}`}
-            disabled={value === ""}
-            onClick={() => void copyToClipboard(value, label)}
-          >
-            <Copy aria-hidden className="size-3.5" />
-          </PanelAction>
-          <PanelAction
+            last
             label={`Clear ${label.toLowerCase()}`}
             disabled={value === ""}
             onClick={() => onChange("")}
@@ -116,7 +93,11 @@ export function TextPanel({ label, value, onChange }: Props) {
         </div>
       </header>
 
-      <div className="relative h-64 @3xl:h-80 grow">
+      <div
+        ref={measure ? resize.measureRef : undefined}
+        style={resize.style}
+        className="relative h-40 grow @3xl:h-64"
+      >
         <textarea
           value={value}
           onChange={(event) => onChange(event.target.value)}
@@ -132,9 +113,9 @@ export function TextPanel({ label, value, onChange }: Props) {
         )}
       </div>
 
-      <footer className="flex items-center justify-between border-t border-(--color-border-subtle) px-3 py-1 text-xs tabular-nums text-muted-foreground">
+      <footer className="flex items-center justify-between border-t border-(--color-border-subtle) px-3 py-1.5 font-mono text-[11px] tabular-nums text-muted-foreground">
         <span>
-          {value.length.toLocaleString()} chars · {countLines(value).toLocaleString()} lines
+          {plural(value.length, "char")} · {plural(countLines(value), "line")}
         </span>
       </footer>
 

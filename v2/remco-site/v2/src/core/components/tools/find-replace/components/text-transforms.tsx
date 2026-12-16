@@ -33,13 +33,13 @@ export function TextTransforms({ store }: Props) {
     <div
       role="group"
       aria-label="Line transforms"
-      className="flex flex-wrap items-center gap-1 border border-(--color-border-subtle) bg-(--color-card-bg) p-2"
+      className="flex flex-wrap items-center gap-1 tool-panel p-2"
     >
       <Button
         variant="ghost"
         size="sm"
         className="h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
-        title="Sort lines A → Z"
+        data-tip="Sort lines A → Z"
         onClick={() =>
           apply("Sorted A → Z", (text) => sortLines(text, "asc", workspace.options.caseSensitive))
         }
@@ -51,7 +51,7 @@ export function TextTransforms({ store }: Props) {
         variant="ghost"
         size="sm"
         className="h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
-        title="Sort lines Z → A"
+        data-tip="Sort lines Z → A"
         onClick={() =>
           apply("Sorted Z → A", (text) => sortLines(text, "desc", workspace.options.caseSensitive))
         }
@@ -63,7 +63,7 @@ export function TextTransforms({ store }: Props) {
         variant="ghost"
         size="sm"
         className="h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
-        title="Remove empty lines"
+        data-tip="Remove empty lines"
         onClick={() => apply("Removed empty lines", removeEmptyLines)}
       >
         <Rows2 aria-hidden className="size-3.5" />
@@ -73,7 +73,7 @@ export function TextTransforms({ store }: Props) {
         variant="ghost"
         size="sm"
         className="h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
-        title="Collapse runs of blank lines into one"
+        data-tip="Collapse runs of blank lines into one"
         onClick={() => apply("Collapsed blank lines", collapseBlankLines)}
       >
         <WrapText aria-hidden className="size-3.5" />
@@ -83,7 +83,7 @@ export function TextTransforms({ store }: Props) {
         variant="ghost"
         size="sm"
         className="h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
-        title="Trim leading and trailing whitespace on every line"
+        data-tip="Trim leading and trailing whitespace on every line"
         onClick={() => apply("Trimmed whitespace", trimLines)}
       >
         <Eraser aria-hidden className="size-3.5" />
@@ -93,7 +93,7 @@ export function TextTransforms({ store }: Props) {
         variant="ghost"
         size="sm"
         className="h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
-        title="Remove duplicate lines, keeping the first occurrence"
+        data-tip="Remove duplicate lines, keeping the first occurrence"
         onClick={() => apply("Removed duplicate lines", dedupeLines)}
       >
         <Copy aria-hidden className="size-3.5" />

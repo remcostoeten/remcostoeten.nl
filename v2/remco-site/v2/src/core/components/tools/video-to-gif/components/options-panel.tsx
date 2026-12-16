@@ -14,7 +14,7 @@ export function OptionsPanel({ store }: Props) {
   return (
     <section
       aria-label="GIF settings"
-      className="flex flex-wrap items-center gap-x-4 gap-y-2 border border-(--color-border-subtle) bg-(--color-card-bg) p-3"
+      className="flex flex-wrap items-center gap-x-4 gap-y-2 tool-panel p-3"
     >
       <div className="flex items-center gap-2">
         <span className="text-xs text-muted-foreground">Framerate</span>

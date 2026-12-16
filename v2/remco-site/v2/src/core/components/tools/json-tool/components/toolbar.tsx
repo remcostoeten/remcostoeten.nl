@@ -57,7 +57,7 @@ export function Toolbar({ store }: Props) {
   return (
     <section
       aria-label="Output options"
-      className="flex flex-wrap items-center gap-2 border border-(--color-border-subtle) bg-(--color-card-bg) p-3"
+      className="flex flex-wrap items-center gap-2 tool-panel p-3"
     >
       <Segmented
         label="Output format"

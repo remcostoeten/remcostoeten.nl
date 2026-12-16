@@ -1,6 +1,6 @@
 "use client";
 
-import { MediaDropzone } from "../components/media-dropzone";
+import { fileSelection, MediaDropzone } from "../components/media-dropzone";
 import { ConvertPanel } from "./components/convert-panel";
 import { ACCEPTED_INPUT, MAX_INPUT_MB } from "./constants";
 import { useGifToVideoStore } from "./hooks/use-gif-to-video-store";
@@ -11,13 +11,14 @@ export default function GifToVideo() {
   return (
     <div className="flex flex-col gap-3">
       <MediaDropzone
-        file={store.file}
+        selection={fileSelection(store.file)}
         disabled={store.busy}
         accept={ACCEPTED_INPUT}
-        emptyTitle="Drop a GIF or click to select"
-        emptyHint={`Animated GIF up to ${MAX_INPUT_MB} MB. Nothing leaves your browser`}
+        emptyTitle="Drop an animated GIF"
+        chooseLabel="Choose a GIF"
+        emptyHint={`Animated GIF up to ${MAX_INPUT_MB} MB. Nothing leaves your browser.`}
         inputLabel="Select a GIF"
-        onSelect={store.selectFile}
+        onSelect={(files) => store.selectFile(files[0] ?? null)}
       />
       {store.fileUrl && !store.output ? (
         <figure className="flex flex-col gap-1">

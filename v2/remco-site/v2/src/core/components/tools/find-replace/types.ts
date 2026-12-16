@@ -5,6 +5,7 @@ export type TFindOptions = {
   multiline: boolean;
   preserveCase: boolean;
   trimWhitespace: boolean;
+  extract: boolean;
 };
 
 export type TSnapshot = {

@@ -77,7 +77,7 @@ export function WorkspaceBar({ store }: Props) {
                   onChange={(event) => setDraftName(event.target.value)}
                   onBlur={commitRename}
                   onKeyDown={handleRenameKeys}
-                  className="h-7 w-32 rounded-sm border border-(--color-border-subtle) bg-background px-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="h-7 w-32 rounded-sm border border-(--color-border-subtle) bg-background px-2 text-xs focus-visible:outline-none focus-visible:border-foreground/45"
                 />
               ) : (
                 <button
@@ -85,11 +85,10 @@ export function WorkspaceBar({ store }: Props) {
                   aria-current={active ? "true" : undefined}
                   onClick={() => switchWorkspace(item.id)}
                   onDoubleClick={() => startRename(item.id, item.name)}
-                  title={
-                    active ? `${item.name} (double-click to rename)` : `Switch to ${item.name}`
-                  }
+                  data-tip={active ? "Double-click to rename" : undefined}
+                  data-tip-align="start"
                   className={cn(
-                    "flex h-7 items-center gap-1 rounded-sm border px-2.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "flex h-7 items-center gap-1 rounded-sm border px-2.5 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:border-foreground/45",
                     active
                       ? "border-(--color-border-subtle) bg-(--color-button-bg-hover) text-foreground"
                       : "border-(--color-border-subtle) text-muted-foreground hover:text-foreground",
@@ -108,9 +107,8 @@ export function WorkspaceBar({ store }: Props) {
         <Button
           variant="ghost"
           size="sm"
-          className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
-          aria-label="New workspace"
-          title="New workspace"
+          className="size-7 p-0 text-muted-foreground hover:text-foreground"
+          tip="New workspace"
           disabled={workspaces.length >= MAX_WORKSPACES}
           onClick={createWorkspace}
         >
@@ -119,9 +117,8 @@ export function WorkspaceBar({ store }: Props) {
         <Button
           variant="ghost"
           size="sm"
-          className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
-          aria-label={`Rename workspace ${workspace.name}`}
-          title="Rename active workspace"
+          className="size-7 p-0 text-muted-foreground hover:text-foreground"
+          tip="Rename active workspace"
           onClick={() => startRename(workspace.id, workspace.name)}
         >
           <Pencil aria-hidden className="size-3.5" />
@@ -129,9 +126,8 @@ export function WorkspaceBar({ store }: Props) {
         <Button
           variant="ghost"
           size="sm"
-          className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
-          aria-label={`Duplicate workspace ${workspace.name}`}
-          title="Duplicate active workspace"
+          className="size-7 p-0 text-muted-foreground hover:text-foreground"
+          tip="Duplicate active workspace"
           disabled={workspaces.length >= MAX_WORKSPACES}
           onClick={() => duplicateWorkspace(workspace.id)}
         >
@@ -140,14 +136,9 @@ export function WorkspaceBar({ store }: Props) {
         <Button
           variant="ghost"
           size="sm"
-          className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
-          aria-label={
-            workspace.pinned
-              ? `Unpin workspace ${workspace.name}`
-              : `Pin workspace ${workspace.name}`
-          }
+          className="size-7 p-0 text-muted-foreground hover:text-foreground"
           aria-pressed={workspace.pinned}
-          title={workspace.pinned ? "Unpin workspace" : "Pin workspace"}
+          tip={workspace.pinned ? "Unpin workspace" : "Pin workspace"}
           onClick={() => togglePinWorkspace(workspace.id)}
         >
           <Pin aria-hidden className={cn("size-3.5", workspace.pinned && "fill-current")} />
@@ -155,9 +146,8 @@ export function WorkspaceBar({ store }: Props) {
         <Button
           variant="ghost"
           size="sm"
-          className="h-7 w-7 p-0 text-muted-foreground hover:text-red-400"
-          aria-label={`Delete workspace ${workspace.name}`}
-          title="Delete active workspace"
+          className="size-7 p-0 text-muted-foreground hover:text-red-400"
+          tip="Delete active workspace"
           onClick={() => removeWorkspace(workspace.id, workspace.name)}
         >
           <Trash2 aria-hidden className="size-3.5" />

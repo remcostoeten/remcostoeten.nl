@@ -22,7 +22,9 @@ const nextConfig: NextConfig = {
   allowedDevOrigins,
   cacheComponents: true,
   partialPrefetching: true,
+  reactCompiler: true,
   experimental: {
+    turbopackRustReactCompiler: true,
     exposeTestingApiInProductionBuild: exposeTestingApi,
   },
   images: {

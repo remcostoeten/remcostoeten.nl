@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import { TOOL_SKELETONS } from "@/core/components/tools/components/tool-skeletons";
 import { getToolSeoContent } from "@/core/components/tools/constants/tool-seo";
 import {
   getToolBySlug,
@@ -10,12 +8,13 @@ import {
   TOOLS,
 } from "@/core/components/tools/constants/tools";
 import { ToolGuide } from "@/core/components/tools/hub/tool-guide";
+import { RelatedTools } from "@/core/components/tools/hub/related-tools";
 import { ToolQuickNav } from "@/core/components/tools/hub/tool-quick-nav";
 import { ToolIsland } from "@/core/components/tools/tool-island";
 import { PageHeader } from "@/core/components/ui/page-header";
 import { SectionBand } from "@/core/components/ui/section-band";
 import { notFoundMetadata, pageSEO } from "@/core/lib/seo";
-import { breadcrumbJsonLd, toolJsonLd } from "@/core/lib/tools/structured-data";
+import { breadcrumbJsonLd, faqJsonLd, toolJsonLd } from "@/core/lib/tools/structured-data";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -41,7 +40,6 @@ export default async function ToolPage({ params }: Props) {
   const tool = getToolBySlug(slug);
   if (!tool || !isToolSlug(slug)) notFound();
   const seo = getToolSeoContent(slug);
-  const Skeleton = TOOL_SKELETONS[slug];
 
   return (
     <>
@@ -68,6 +66,10 @@ export default async function ToolPage({ params }: Props) {
         }}
         type="application/ld+json"
       />
+      <script
+        dangerouslySetInnerHTML={{ __html: faqJsonLd(seo.faqs) }}
+        type="application/ld+json"
+      />
       <PageHeader
         lead={tool.description}
         meta={TOOL_CATEGORY_LABELS[tool.category]}
@@ -79,10 +81,16 @@ export default async function ToolPage({ params }: Props) {
       />
       <SectionBand />
       <section aria-label={tool.name} className="ps-sec">
-        <div className="@container ps-body min-h-[70vh]">
-          <Suspense fallback={<Skeleton />}>
-            <ToolIsland slug={slug} />
-          </Suspense>
+        <div className="@container ps-body">
+          <ToolIsland slug={slug} />
+        </div>
+      </section>
+      <section aria-labelledby="related-tools" className="ps-sec" data-shown="">
+        <header className="ps-head">
+          <h2 id="related-tools">Related tools</h2>
+        </header>
+        <div className="@container ps-body">
+          <RelatedTools slug={slug} />
         </div>
       </section>
       <SectionBand />

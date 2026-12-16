@@ -1,6 +1,6 @@
 "use client";
 
-import { MediaDropzone } from "../components/media-dropzone";
+import { fileSelection, MediaDropzone } from "../components/media-dropzone";
 import { MediaTrimPanel } from "../components/media-trim-panel";
 import { ConvertPanel } from "./components/convert-panel";
 import { OptionsPanel } from "./components/options-panel";
@@ -13,13 +13,14 @@ export default function VideoToGif() {
   return (
     <div className="flex flex-col gap-3">
       <MediaDropzone
-        file={store.file}
+        selection={fileSelection(store.file)}
         disabled={store.busy}
         accept={ACCEPTED_INPUT}
-        emptyTitle="Drop a video or click to select"
-        emptyHint={`MP4, MOV, MKV, WEBM or AVI up to ${MAX_INPUT_MB} MB. Nothing leaves your browser`}
+        emptyTitle="Drop a video"
+        chooseLabel="Choose a video"
+        emptyHint={`MP4, MOV, MKV, WEBM or AVI up to ${MAX_INPUT_MB} MB. Nothing leaves your browser.`}
         inputLabel="Select a video"
-        onSelect={store.selectFile}
+        onSelect={(files) => store.selectFile(files[0] ?? null)}
       />
       {store.fileUrl ? (
         <MediaTrimPanel

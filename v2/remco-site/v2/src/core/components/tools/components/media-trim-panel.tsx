@@ -61,10 +61,7 @@ export function MediaTrimPanel({
   }
 
   return (
-    <section
-      aria-label="Trim"
-      className="flex flex-col gap-3 border border-(--color-border-subtle) bg-(--color-card-bg) p-3"
-    >
+    <section aria-label="Trim" className="flex flex-col gap-3 tool-panel p-3">
       <header className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-col">
           <p className="text-sm text-foreground">Trim your clip (optional)</p>

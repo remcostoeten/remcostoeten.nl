@@ -55,6 +55,7 @@ function sanitizeOptions(value: unknown): TFindOptions {
     multiline: source.multiline === true,
     preserveCase: source.preserveCase === true,
     trimWhitespace: source.trimWhitespace === true,
+    extract: source.extract === true,
   };
 }
 

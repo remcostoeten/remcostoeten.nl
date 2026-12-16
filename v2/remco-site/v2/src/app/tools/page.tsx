@@ -3,7 +3,7 @@ import { ToolsHub } from "@/core/components/tools/hub/tools-hub";
 import { PageHeader } from "@/core/components/ui/page-header";
 import { SectionBand } from "@/core/components/ui/section-band";
 import { pageSEO } from "@/core/lib/seo";
-import { breadcrumbJsonLd } from "@/core/lib/tools/structured-data";
+import { breadcrumbJsonLd, toolListJsonLd } from "@/core/lib/tools/structured-data";
 
 export const metadata = pageSEO({
   title: "Tools",
@@ -21,6 +21,12 @@ export default function ToolsPage() {
             { name: "Home", path: "/" },
             { name: "Tools", path: "/tools" },
           ]),
+        }}
+        type="application/ld+json"
+      />
+      <script
+        dangerouslySetInnerHTML={{
+          __html: toolListJsonLd(TOOLS.map((tool) => ({ name: tool.name, slug: tool.slug }))),
         }}
         type="application/ld+json"
       />

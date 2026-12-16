@@ -86,16 +86,16 @@ export function SvgList({
     >
       <div className="mb-2 flex items-end justify-between gap-2">
         <div>
-          <h2 id="collection-title" className="text-xs font-semibold uppercase tracking-wider">
+          <h2 id="collection-title" className="text-sm font-medium">
             Collection
           </h2>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="font-mono text-[11px] text-muted-foreground">
             {counts.valid} valid · {counts.warning} warning · {counts.invalid} invalid
           </p>
         </div>
         <button
           type="button"
-          className="p-2 text-muted-foreground hover:text-foreground focus-visible:ring-2"
+          className="p-2 text-muted-foreground hover:text-foreground focus-visible:border-foreground/45"
           aria-label="Remove selected SVGs"
           disabled={!selected.size}
           onClick={() => onRemove(selected)}
@@ -115,7 +115,7 @@ export function SvgList({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Search icons…"
-          className="h-9 w-full border bg-background pl-8 pr-2 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="h-9 w-full border border-(--color-border-subtle) bg-(--color-project-card-inner) pl-8 pr-2 text-xs outline-none focus-visible:border-foreground/45"
         />
       </div>
       <div className="mb-2 flex flex-wrap items-center gap-1 text-[11px]">
@@ -129,10 +129,7 @@ export function SvgList({
             type="button"
             aria-pressed={filter === value}
             onClick={() => setFilter(value)}
-            className={cn(
-              "border px-2 py-1 capitalize",
-              filter === value && "bg-foreground text-background",
-            )}
+            className="tag cursor-pointer font-normal capitalize text-muted-foreground outline-none focus-visible:border-foreground/40 aria-pressed:border-foreground/40 aria-pressed:text-foreground"
           >
             {value}
           </button>
@@ -141,7 +138,7 @@ export function SvgList({
       <div
         tabIndex={0}
         aria-label="SVG collection"
-        className="max-h-[560px] overflow-y-auto border outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="max-h-[560px] overflow-y-auto border outline-none focus-visible:border-foreground/45"
         onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
       >
         {filtered.length ? (
@@ -231,7 +228,7 @@ function CollectionRow({
       <button
         type="button"
         onClick={onFocus}
-        className="min-w-0 grow text-left outline-none focus-visible:ring-2"
+        className="min-w-0 grow text-left outline-none focus-visible:border-foreground/45"
       >
         <span className="block truncate text-xs font-medium">{item.component}</span>
         <span className="block truncate font-mono text-[10px] text-muted-foreground">
@@ -239,7 +236,7 @@ function CollectionRow({
         </span>
         <span
           className={cn(
-            "mt-1 inline-block text-[10px] uppercase tracking-wide",
+            "mt-1 inline-block font-mono text-[10px]",
             item.state === "invalid"
               ? "text-red-500"
               : item.state === "warning"

@@ -6,6 +6,8 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "default" | "outline" | "secondary" | "ghost" | "link";
   size?: "default" | "sm" | "lg" | "icon";
   asChild?: boolean;
+  tip?: string;
+  tipAlign?: "start" | "end";
   ref?: Ref<HTMLButtonElement>;
 };
 
@@ -36,6 +38,8 @@ export function Button({
   variant = "default",
   size = "default",
   asChild,
+  tip,
+  tipAlign,
   children,
   ref,
   ...props
@@ -46,7 +50,15 @@ export function Button({
     return cloneElement(child, { className: cn(classes, child.props.className) });
   }
   return (
-    <button className={classes} ref={ref} type="button" {...props}>
+    <button
+      aria-label={tip}
+      className={classes}
+      data-tip={tip}
+      data-tip-align={tip ? tipAlign : undefined}
+      ref={ref}
+      type="button"
+      {...props}
+    >
       {children}
     </button>
   );

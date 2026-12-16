@@ -279,7 +279,7 @@ export default function MyLocationTool() {
       )}
 
       {status === "idle" && (
-        <div className="border border-dashed border-(--color-border-subtle) p-6 text-center text-sm text-muted-foreground">
+        <div className="tool-panel p-6 text-center text-sm text-muted-foreground">
           Your browser will ask for permission. Coordinates are resolved to an address via
           OpenStreetMap, and only stored if you save them as a pin or send them to another tool.
         </div>
@@ -287,7 +287,7 @@ export default function MyLocationTool() {
 
       {location && (
         <div className="flex flex-col gap-3">
-          <div className="border border-(--color-border-subtle) bg-(--color-card-bg)">
+          <div className="tool-panel p-[4px]">
             {fields.map((field) => (
               <FieldRow
                 key={field.key}

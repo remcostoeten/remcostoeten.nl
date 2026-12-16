@@ -4,6 +4,8 @@ import { Fragment, useMemo, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, Columns2, Rows3 } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
 import { cn } from "@/core/components/tools/shared/cn";
+import { plural } from "@/core/components/tools/shared/plural";
+import { SegmentedControl } from "../../components/segmented-control";
 import type { TDiffGranularity, TDiffLine } from "../types";
 import { diffLines, diffSegments, summarizeDiff } from "../utils/diff";
 
@@ -237,57 +239,35 @@ export function DiffOutput({ leftText, rightText, leftLabel, rightLabel }: Props
   const seenHunks = new Set<number>();
 
   return (
-    <div className="flex flex-col gap-3 border border-(--color-border-subtle) bg-(--color-card-bg) p-3">
+    <div className="flex flex-col gap-3 tool-panel p-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p aria-live="polite" className="text-xs text-muted-foreground">
-          Comparing <strong>{leftLabel}</strong> with <strong>{rightLabel}</strong>: {summary.added}{" "}
-          added, {summary.removed} removed line
-          {summary.added + summary.removed === 1 ? "" : "s"} across {hunkCount} change
-          {hunkCount === 1 ? "" : "s"}.
+        <p aria-live="polite" className="font-mono text-[11px] text-muted-foreground">
+          <span className="text-foreground">{leftLabel}</span> →{" "}
+          <span className="text-foreground">{rightLabel}</span> · {summary.added} added ·{" "}
+          {summary.removed} removed · {plural(hunkCount, "change")}
         </p>
 
-        <div className="flex items-center gap-1">
-          <div
-            role="group"
-            aria-label="Diff granularity"
-            className="mr-1 flex items-center rounded-md border border-(--color-border-subtle)"
-          >
-            {GRANULARITIES.map((option) => (
-              <button
-                key={option.value}
-                type="button"
-                title={option.hint}
-                aria-pressed={granularity === option.value}
-                onClick={() => setGranularity(option.value)}
-                className={cn(
-                  "h-8 px-2.5 text-xs transition-colors first:rounded-l-[5px] last:rounded-r-[5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
-                  granularity === option.value
-                    ? "bg-muted font-medium text-foreground"
-                    : "text-muted-foreground hover:text-foreground",
-                )}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
+        <div className="flex flex-wrap items-center gap-1">
+          <SegmentedControl
+            label="Diff granularity"
+            value={granularity}
+            segments={GRANULARITIES}
+            onChange={setGranularity}
+          />
           <Button
             variant="outline"
-            size="sm"
-            className="h-8 w-8 p-0"
-            aria-label="Previous change"
-            title="Previous change"
-            disabled={hunkCount === 0}
+            size="icon"
+            tip="Previous change"
+            disabled={hunkCount <= 1}
             onClick={() => jumpToHunk(activeHunk - 1)}
           >
             <ChevronUp aria-hidden className="size-3.5" />
           </Button>
           <Button
             variant="outline"
-            size="sm"
-            className="h-8 w-8 p-0"
-            aria-label="Next change"
-            title="Next change"
-            disabled={hunkCount === 0}
+            size="icon"
+            tip="Next change"
+            disabled={hunkCount <= 1}
             onClick={() => jumpToHunk(activeHunk + 1)}
           >
             <ChevronDown aria-hidden className="size-3.5" />
@@ -295,10 +275,10 @@ export function DiffOutput({ leftText, rightText, leftLabel, rightLabel }: Props
           <Button
             variant="outline"
             size="sm"
-            className="h-8 gap-1.5 px-2 text-xs"
-            aria-pressed={!inline}
+            className="h-8 gap-1.5 px-2.5 font-mono text-[11px] font-normal"
+            data-tip={inline ? "Show both sides next to each other" : "Show changes in one column"}
+            data-tip-align="end"
             onClick={() => setInline((value) => !value)}
-            title={inline ? "Switch to side-by-side view" : "Switch to inline view"}
           >
             {inline ? (
               <Columns2 aria-hidden className="size-3.5" />
@@ -335,7 +315,7 @@ export function DiffOutput({ leftText, rightText, leftLabel, rightLabel }: Props
                       return next;
                     })
                   }
-                  className="block w-full border-y border-(--color-border-subtle) bg-muted/40 px-3 py-1 text-center text-[11px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                  className="block w-full border-y border-(--color-border-subtle) bg-muted/40 px-3 py-1 text-center text-[11px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:border-foreground/45"
                 >
                   Expand {row.count} unchanged lines
                 </button>

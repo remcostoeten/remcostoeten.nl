@@ -25,7 +25,7 @@ export function ConvertOptions({
   return (
     <section aria-labelledby="options-title" className="pt-3">
       <div className="mb-3 flex items-center justify-between">
-        <h2 id="options-title" className="text-xs font-semibold uppercase tracking-wider">
+        <h2 id="options-title" className="text-sm font-medium">
           Conversion
         </h2>
         <button
@@ -43,7 +43,7 @@ export function ConvertOptions({
             autoComplete="off"
             value={item.name}
             onChange={(event) => onRename(event.target.value)}
-            className="mt-1 h-9 w-full border bg-background px-2 outline-none focus-visible:ring-2"
+            className="mt-1 h-9 w-full border border-(--color-border-subtle) bg-(--color-project-card-inner) px-2 outline-none focus-visible:border-foreground/45"
           />
         </label>
         <label>
@@ -61,7 +61,7 @@ export function ConvertOptions({
             autoComplete="off"
             value={item.filename}
             onChange={(event) => onFilename(event.target.value)}
-            className="mt-1 h-9 w-full border bg-background px-2 font-mono text-[11px] outline-none focus-visible:ring-2"
+            className="mt-1 h-9 w-full border border-(--color-border-subtle) bg-(--color-project-card-inner) px-2 font-mono text-[11px] outline-none focus-visible:border-foreground/45"
           />
         </label>
         <label>
@@ -73,7 +73,7 @@ export function ConvertOptions({
                 colorMode: event.target.value as ConversionSettings["colorMode"],
               })
             }
-            className="mt-1 h-9 w-full border bg-background px-2"
+            className="mt-1 h-9 w-full border border-(--color-border-subtle) bg-(--color-project-card-inner) px-2"
           >
             <option value="preserve">Preserve original</option>
             <option value="fill">Fill icon</option>
@@ -86,7 +86,7 @@ export function ConvertOptions({
             autoComplete="off"
             value={settings.defaultSize}
             onChange={(event) => onChange({ defaultSize: event.target.value })}
-            className="mt-1 h-9 w-full border bg-background px-2"
+            className="mt-1 h-9 w-full border border-(--color-border-subtle) bg-(--color-project-card-inner) px-2"
           />
         </label>
       </div>
@@ -172,7 +172,7 @@ export function ConvertOptions({
             max="8"
             value={settings.precision}
             onChange={(event) => onChange({ precision: Number(event.target.value) })}
-            className="ml-2 h-7 w-16 border bg-background px-2"
+            className="ml-2 h-7 w-16 border border-(--color-border-subtle) bg-(--color-project-card-inner) px-2"
           />
         </label>
       ) : null}

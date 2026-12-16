@@ -13,7 +13,7 @@ const jetbrainsMono = localFont({
   weight: "400 500",
   variable: "--font-jetbrains-mono",
   fallback: ["ui-monospace", "monospace"],
-  preload: false,
+  adjustFontFallback: false,
 });
 const newsreader = localFont({
   src: [

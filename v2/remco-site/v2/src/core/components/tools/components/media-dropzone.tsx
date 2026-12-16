@@ -1,76 +1,159 @@
 "use client";
 
-import { useState } from "react";
-import { Upload } from "lucide-react";
+import { useEffect, useRef, useState, type DragEvent } from "react";
+import { EmptyState } from "@/core/components/packages/empty-state/empty-state";
+import { UploadIllustration } from "@/core/components/packages/empty-state/illustrations";
+import { installIconHover } from "@/core/components/packages/animated-icons/icon-frame";
+import { AnimatedUploadIcon } from "@/core/components/packages/animated-icons/icons/upload";
 import { cn } from "@/core/components/tools/shared/cn";
 import { bytesToHuman } from "../utils/format";
 
+export type MediaSelection = {
+  name: string;
+  detail: string;
+};
+
+/**
+ * @name fileSelection
+ * @description Describes a single selected file for the media dropzone, or null when nothing is selected.
+ * @example <MediaDropzone selection={fileSelection(store.file)} />
+ */
+export function fileSelection(file: File | null): MediaSelection | null {
+  if (!file) return null;
+  return { name: file.name, detail: bytesToHuman(file.size) };
+}
+
 type Props = {
-  file: File | null;
+  selection: MediaSelection | null;
   disabled: boolean;
   accept: string;
+  multiple?: boolean;
   emptyTitle: string;
   emptyHint: string;
+  chooseLabel: string;
   inputLabel: string;
-  onSelect: (file: File | null) => void;
+  onSelect: (files: FileList) => void;
 };
 
 export function MediaDropzone({
-  file,
+  selection,
   disabled,
   accept,
+  multiple = false,
   emptyTitle,
   emptyHint,
+  chooseLabel,
   inputLabel,
   onSelect,
 }: Props) {
   const [dragging, setDragging] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => installIconHover(), []);
+
+  function openPicker() {
+    if (!disabled) inputRef.current?.click();
+  }
+
+  function handleDragOver(event: DragEvent<HTMLDivElement>) {
+    event.preventDefault();
+    if (!disabled) setDragging(true);
+  }
+
+  function handleDragLeave(event: DragEvent<HTMLDivElement>) {
+    const next = event.relatedTarget;
+    if (next instanceof Node && event.currentTarget.contains(next)) return;
+    setDragging(false);
+  }
+
+  function handleDrop(event: DragEvent<HTMLDivElement>) {
+    event.preventDefault();
+    setDragging(false);
+    if (disabled || event.dataTransfer.files.length === 0) return;
+    onSelect(event.dataTransfer.files);
+  }
+
+  const input = (
+    <input
+      ref={inputRef}
+      type="file"
+      accept={accept}
+      multiple={multiple}
+      disabled={disabled}
+      aria-label={inputLabel}
+      className="sr-only"
+      tabIndex={-1}
+      onChange={(event) => {
+        if (event.target.files && event.target.files.length > 0) onSelect(event.target.files);
+        event.target.value = "";
+      }}
+    />
+  );
+
+  if (selection) {
+    return (
+      <div
+        data-icon-trigger=""
+        data-dragging={dragging || undefined}
+        onDragOver={handleDragOver}
+        onDragLeave={handleDragLeave}
+        onDrop={handleDrop}
+        className={cn("ps-card data-dragging:border-foreground/40!", disabled && "opacity-60")}
+      >
+        <span aria-hidden="true" className="ps-marks" />
+        <div className="ps-card-in flex items-center gap-3 px-3.5 py-3">
+          {input}
+          <AnimatedUploadIcon size={18} className="shrink-0 text-muted-foreground" />
+          <div className="flex min-w-0 flex-1 flex-col">
+            <span className="truncate text-sm font-medium text-foreground">{selection.name}</span>
+            <span className="font-mono text-[11px] text-muted-foreground">{selection.detail}</span>
+          </div>
+          <button
+            type="button"
+            disabled={disabled}
+            onClick={openPicker}
+            className="btn shrink-0 rounded-sm px-2.5 py-1.5 disabled:cursor-not-allowed"
+          >
+            Replace
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <label
-      onDragOver={(event) => {
-        event.preventDefault();
-        if (!disabled) setDragging(true);
-      }}
-      onDragLeave={() => setDragging(false)}
-      onDrop={(event) => {
-        event.preventDefault();
-        setDragging(false);
-        if (disabled) return;
-        onSelect(event.dataTransfer.files?.[0] ?? null);
-      }}
-      className={cn(
-        "flex cursor-pointer flex-col items-center gap-1 border border-dashed border-(--color-border-subtle) bg-(--color-card-bg) px-4 py-8 text-center transition-colors focus-within:ring-2 focus-within:ring-ring hover:bg-muted/40",
-        dragging && "border-ring bg-muted/60",
-        file && "border-solid py-5",
-        disabled && "cursor-not-allowed opacity-60",
-      )}
+    <div
+      data-icon-trigger=""
+      data-dragging={dragging || undefined}
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
+      className={cn("ps-card data-dragging:border-foreground/40!", disabled && "opacity-60")}
     >
-      <input
-        type="file"
-        accept={accept}
-        disabled={disabled}
-        aria-label={inputLabel}
-        className="sr-only"
-        onChange={(event) => {
-          onSelect(event.target.files?.[0] ?? null);
-          event.target.value = "";
-        }}
-      />
-      <Upload aria-hidden className="size-5 text-muted-foreground" />
-      {file ? (
-        <>
-          <span className="max-w-full truncate text-sm text-foreground">{file.name}</span>
-          <span className="text-xs text-muted-foreground">
-            {bytesToHuman(file.size)} - drop or click to replace
-          </span>
-        </>
-      ) : (
-        <>
-          <span className="text-sm text-foreground">{emptyTitle}</span>
-          <span className="text-xs text-muted-foreground">{emptyHint}</span>
-        </>
-      )}
-    </label>
+      <span aria-hidden="true" className="ps-marks" />
+      <div className="ps-card-in bg-[radial-gradient(70%_90%_at_50%_0%,color-mix(in_oklab,var(--foreground)_5%,transparent),transparent_70%)]">
+        {input}
+        <EmptyState
+          animated
+          loop={dragging ? "float" : false}
+          headingLevel="h2"
+          illustration={<UploadIllustration />}
+          title={dragging ? "Drop to load it" : emptyTitle}
+          description={emptyHint}
+          actions={[
+            {
+              id: "choose",
+              label: chooseLabel,
+              icon: <AnimatedUploadIcon />,
+              variant: "secondary",
+              disabled,
+              onClick: openPicker,
+            },
+          ]}
+          className="min-h-80"
+          style={{ fontFamily: "inherit" }}
+        />
+      </div>
+    </div>
   );
 }

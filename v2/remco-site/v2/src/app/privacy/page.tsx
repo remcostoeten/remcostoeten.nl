@@ -60,7 +60,7 @@ const en: LegalCopy = {
           ],
           list: [
             "Last.fm image servers: album covers on the home page.",
-            "CARTO and OpenStreetMap: map tiles and place search in the map tools.",
+            "Esri and OpenStreetMap: map tiles from Esri and place search through OpenStreetMap in the map tools.",
             "PDOK (Dutch government): address search in the Hemelsbreed tool.",
             "unpkg: the video engine for the video tools, loaded only when you use them.",
           ],
@@ -144,7 +144,7 @@ const nl: LegalCopy = {
           ],
           list: [
             "Beeldservers van Last.fm: albumhoezen op de homepage.",
-            "CARTO en OpenStreetMap: kaarttegels en plaatsen zoeken in de kaarttools.",
+            "Esri en OpenStreetMap: kaarttegels van Esri en plaatsen zoeken via OpenStreetMap in de kaarttools.",
             "PDOK (Rijksoverheid): adressen zoeken in de tool Hemelsbreed.",
             "unpkg: de video-engine van de videotools, alleen geladen als je ze gebruikt.",
           ],

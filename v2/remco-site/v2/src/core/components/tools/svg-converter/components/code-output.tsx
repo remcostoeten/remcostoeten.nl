@@ -69,7 +69,7 @@ export function CodeOutput({
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
         <div>
-          <h2 id="output-title" className="text-xs font-semibold uppercase tracking-wider">
+          <h2 id="output-title" className="text-sm font-medium">
             Output
           </h2>
           <p className="font-mono text-[10px] text-muted-foreground">

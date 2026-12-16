@@ -1,4 +1,6 @@
-import { AlertTriangle, CircleCheck, CircleX, Wrench } from "lucide-react";
+import { AlertTriangle, CircleCheck, CircleX, FileCode, Wrench } from "lucide-react";
+import { EmptyState } from "@/core/components/packages/empty-state/empty-state";
+import { IconStack } from "@/core/components/packages/empty-state/illustrations";
 import { ColorList } from "./color-list";
 import { ConvertOptions } from "./convert-options";
 import { SvgPreview } from "./svg-preview";
@@ -26,9 +28,14 @@ export function SvgDetail({
 }: Props) {
   if (!item)
     return (
-      <div className="grid min-h-[680px] place-items-center border border-dashed p-8 text-center text-xs text-muted-foreground">
-        Paste or drop one or more SVGs to inspect them here.
-      </div>
+      <EmptyState
+        className="min-h-[680px] border border-dashed border-(--color-border-subtle)"
+        style={{ fontFamily: "inherit" }}
+        headingLevel="h3"
+        illustration={<IconStack icon={<FileCode aria-hidden />} />}
+        title="No SVG selected"
+        description="Paste SVG markup or drop .svg files. Pick one to see it here with its React component, warnings and export options."
+      />
     );
   return (
     <div>

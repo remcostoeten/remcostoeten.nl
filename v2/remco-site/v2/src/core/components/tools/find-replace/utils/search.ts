@@ -115,7 +115,7 @@ function countMatches(regex: RegExp, text: string): number {
 
 /**
  * @name applyReplacement
- * @description Replaces occurrences of the search pattern in `text`. Supports `$1`-style group references in regex mode and case-preserving substitution.
+ * @description Replaces occurrences of the search pattern in `text`. Supports `$1`-style group references in regex mode and case-preserving substitution. With `options.extract` it returns only the replaced matches, one per line, or the raw matches when the replacement is empty.
  * @example applyReplacement(text, search, replaceValue, options, mode)
  */
 export function applyReplacement(
@@ -146,6 +146,7 @@ export function applyReplacement(
 
   let count = 0;
   let occurrence = -1;
+  const extracted: string[] = [];
 
   const result = text.replace(built.regex, (...args) => {
     const matched = args[0] as string;
@@ -165,10 +166,12 @@ export function applyReplacement(
     }
 
     count += 1;
+    if (options.extract) extracted.push(replaceValue === "" ? matched : substitution);
     return substitution;
   });
 
-  const finalText = options.trimWhitespace ? trimOutput(result) : result;
+  const output = options.extract ? extracted.join("\n") : result;
+  const finalText = options.trimWhitespace ? trimOutput(output) : output;
   return { ok: true, text: finalText, count };
 }
 

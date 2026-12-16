@@ -58,10 +58,7 @@ export function FilterControls({ store }: Props) {
   const { options, setOption, toggleOption, resetOptions, result } = store;
 
   return (
-    <section
-      aria-label="Filters"
-      className="flex flex-col gap-2 border border-(--color-border-subtle) bg-(--color-card-bg) p-3"
-    >
+    <section aria-label="Filters" className="flex flex-col gap-2 tool-panel p-3">
       <div className="flex flex-wrap items-center gap-2">
         <Input
           value={options.keyword}

@@ -8,6 +8,7 @@ import { parseLatLng } from "../utils/geo";
 import { isGoogleMapsShortLink, parseGoogleMapsUrl } from "../utils/google-maps";
 import { lookupLocation, suggestLocations } from "../utils/pdok";
 import type { TPdokLocation, TPdokSuggestion } from "../types";
+import { PasteButton } from "../../components/clipboard-buttons";
 
 type Props = {
   onPick: (location: TPdokLocation) => void;
@@ -137,14 +138,24 @@ export function LocationSearch({ onPick }: Props) {
           onFocus={() => (coords || gmaps || shortLink || suggestions.length > 0) && setOpen(true)}
           onKeyDown={onKeyDown}
           placeholder="Address, postcode, place or Google Maps link"
-          className="pl-8 pr-8 transition-colors focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:bg-muted/50"
+          className="pl-8 pr-8 transition-colors focus-visible:bg-muted/50"
           aria-label="Search a location in the Netherlands"
           autoComplete="off"
         />
-        {loading && (
+        {loading ? (
           <Loader2
             aria-hidden
             className="absolute right-2.5 top-1/2 size-4 -translate-y-1/2 animate-spin text-muted-foreground"
+          />
+        ) : (
+          <PasteButton
+            label="Paste an address, postcode or Maps link"
+            tipAlign="end"
+            className="absolute right-1 top-1/2 -translate-y-1/2"
+            onPaste={(text) => {
+              setQuery(text.trim());
+              setOpen(true);
+            }}
           />
         )}
       </div>
