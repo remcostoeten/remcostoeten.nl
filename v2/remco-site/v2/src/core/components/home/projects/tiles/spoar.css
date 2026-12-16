@@ -1,0 +1,232 @@
+.sp-hop,
+.sp-shade {
+  animation: sp-hop 8s linear infinite;
+}
+
+.sp-shade {
+  animation-name: sp-shade;
+}
+
+.sp-dot {
+  fill: color-mix(in oklab, #000 42%, transparent);
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sp-squash {
+  animation: sp-squash 2s infinite;
+}
+
+.sp-pin {
+  fill: var(--t);
+}
+
+.sp-path {
+  fill: var(--foreground);
+  stroke: none;
+  font: 500 7.4px var(--font-mono, monospace);
+}
+
+.sp-print {
+  fill: color-mix(in oklab, var(--foreground) 62%, var(--ob-bg));
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sp-print 8s both infinite;
+}
+
+.sp-press {
+  animation: sp-press 8s infinite;
+}
+
+.sp-lit {
+  opacity: 0;
+  animation: sp-lit 8s infinite;
+}
+
+.sp-heat {
+  opacity: 0;
+  animation: sp-heat 8s infinite;
+}
+
+.sp-pump {
+  animation: sp-pump 8s infinite;
+}
+
+.sp-track {
+  stroke: color-mix(in oklab, var(--foreground) 26%, var(--ob-bg));
+  stroke-width: 2.4;
+}
+
+.sp-signal {
+  stroke: var(--ob-hot);
+  stroke-width: 2.4;
+  stroke-linecap: butt;
+  stroke-dasharray: 0.5 3;
+  stroke-dashoffset: 0.5;
+  animation: sp-signal 8s infinite;
+}
+
+.sp-graph {
+  stroke: var(--ob-hot);
+  stroke-width: 1.6;
+}
+
+.sp-area {
+  fill: color-mix(in oklab, var(--ob-hot) 13%, transparent);
+  stroke: none;
+}
+
+.sp-scroll {
+  animation: sp-scroll 8s linear infinite;
+}
+
+@keyframes sp-scroll {
+  to {
+    transform: translateX(-160px);
+  }
+}
+
+@keyframes sp-squash {
+  0% {
+    transform: scale(1.22, 0.74);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  9% {
+    transform: scale(0.92, 1.1);
+    animation-timing-function: ease-in-out;
+  }
+  17%,
+  36% {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+  49% {
+    transform: scale(1.14, 0.82);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  60% {
+    transform: scale(0.92, 1.1);
+  }
+  80% {
+    transform: none;
+  }
+  99% {
+    transform: scale(0.94, 1.07);
+  }
+  100% {
+    transform: scale(1.22, 0.74);
+  }
+}
+
+@keyframes sp-press {
+  0%,
+  62.5% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  1.2%,
+  12%,
+  63.7%,
+  74.5% {
+    transform: translateY(2.6px);
+    animation-timing-function: cubic-bezier(0.3, 1.8, 0.5, 1);
+  }
+  16%,
+  62.4%,
+  78.5%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes sp-lit {
+  0%,
+  22%,
+  62.5%,
+  84%,
+  100% {
+    opacity: 0;
+  }
+  0.8%,
+  12%,
+  63.3%,
+  74% {
+    opacity: 1;
+  }
+}
+
+@keyframes sp-signal {
+  0%,
+  62.5% {
+    stroke-dashoffset: 0.5;
+  }
+  4.5%,
+  62.4%,
+  67%,
+  100% {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes sp-pump {
+  0%,
+  62.5% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 1.7, 0.4, 1);
+  }
+  5%,
+  9%,
+  67.5%,
+  71.5% {
+    transform: translateY(-15px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  36%,
+  62.4%,
+  98%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes sp-heat {
+  0%,
+  30%,
+  62.5%,
+  92%,
+  100% {
+    opacity: 0;
+  }
+  1.4%,
+  10%,
+  63.9%,
+  72% {
+    opacity: 1;
+  }
+}
+
+@keyframes sp-print {
+  0%,
+  62.5% {
+    opacity: 0;
+    transform: scale(0.45);
+    animation-timing-function: cubic-bezier(0.2, 1.9, 0.4, 1);
+  }
+  2.5%,
+  24%,
+  65%,
+  86% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  31%,
+  62.4%,
+  93%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}

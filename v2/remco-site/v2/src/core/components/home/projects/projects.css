@@ -1,3 +1,22 @@
+.pj-light {
+  clip-path: polygon(72% 0, 100% 0, 100% 100%, 56% 100%);
+}
+
+@supports (animation-timeline: view()) {
+  .pj-light {
+    animation-name: pj-light;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-range: entry 75% cover 62%;
+  }
+}
+
+@keyframes pj-light {
+  from {
+    clip-path: polygon(116% 0, 116% 0, 100% 100%, 100% 100%);
+  }
+}
+
 .pj-more {
   margin-top: 32px;
 }
