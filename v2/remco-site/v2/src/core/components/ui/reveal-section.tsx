@@ -27,8 +27,7 @@ function revealObserver() {
 
 /**
  * @name RevealSection
- * @description Section that fades in once it scrolls into view. It marks itself only after it has
- * hydrated, so streamed sections never differ from the server markup.
+ * @description Section that plays its entrance from CSS at first paint. After hydration, a section that is still below the viewport hides itself and fades in once it scrolls into view.
  *
  * @example
  * <RevealSection className="ps-sec" id="projects">...</RevealSection>
@@ -39,6 +38,11 @@ export function RevealSection(props: Props) {
   useEffect(() => {
     const node = ref.current;
     if (!node) return;
+    if (node.getBoundingClientRect().top < innerHeight) {
+      node.setAttribute("data-shown", "");
+      return;
+    }
+    node.setAttribute("data-pending", "");
     const reveal = revealObserver();
     reveal.observe(node);
     return () => reveal.unobserve(node);

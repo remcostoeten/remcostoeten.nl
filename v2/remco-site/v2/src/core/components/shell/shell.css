@@ -202,20 +202,57 @@
   transition-delay: var(--reveal-delay, 0ms);
 }
 
+main > section:nth-of-type(2) {
+  --reveal-i: 1;
+}
+
+main > section:nth-of-type(3) {
+  --reveal-i: 2;
+}
+
+main > section:nth-of-type(n + 4) {
+  --reveal-i: 3;
+}
+
+[data-reveal]:not([data-pending]) .ps-head::after {
+  transform: none;
+}
+
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-reveal]:not([data-shown]):not(main > section:first-of-type) {
-    opacity: 0;
-    transform: translateY(8px);
+  [data-reveal]:not([data-pending]) {
+    animation: ps-reveal 500ms var(--ease-out-quint) calc(var(--reveal-i, 0) * 80ms) both;
   }
 
   main > section:first-of-type[data-reveal] {
-    animation: ps-reveal 500ms var(--ease-out-quint) both;
+    animation-name: ps-rise;
+  }
+
+  [data-reveal]:not([data-pending]) .ps-head::after {
+    animation: ps-line 1000ms var(--ease-out-quint) calc(var(--reveal-i, 0) * 80ms + 140ms) both;
+  }
+
+  [data-reveal][data-pending]:not([data-shown]) {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes ps-rise {
+  from {
+    transform: translateY(8px);
   }
 }
 
 @keyframes ps-reveal {
   from {
+    opacity: 0;
     transform: translateY(8px);
+  }
+}
+
+@keyframes ps-line {
+  from {
+    transform: scaleX(0);
   }
 }
 
