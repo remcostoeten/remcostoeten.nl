@@ -1,8 +1,8 @@
 import type { LemmerWeather } from "@/types/semantics";
+import { SCENE_H, type HostMessage, type SceneMessage } from "./lemmer-protocol";
 import { createLemmerSky } from "./lemmer-sky";
 import {
   calm,
-  describeWeather,
   easeConditions,
   moonPhase,
   previews,
@@ -12,22 +12,10 @@ import {
 } from "./lemmer-weather";
 
 type SceneOptions = {
-  space: HTMLElement;
-  foot: HTMLElement;
-  canvas: HTMLCanvasElement;
-  inner: HTMLElement;
-  clock: HTMLTimeElement;
-  readout: HTMLButtonElement;
+  canvas: OffscreenCanvas;
   weather: LemmerWeather | null;
-};
-
-type DigitSlot = {
-  el: HTMLElement;
-  max: number;
-  value: number;
-  wrapped: boolean;
-  noTransition: boolean;
-  onEnd: (event: TransitionEvent) => void;
+  reduced: boolean;
+  post: (message: SceneMessage) => void;
 };
 
 type HouseType = "klok" | "tuit" | "lijst" | "zadel" | "step";
@@ -87,7 +75,7 @@ type Ripple = { x: number; y: number; t: number; amp: number };
 type Puff = { x: number; y: number; t: number; scale: number; rise: number; bright: number };
 type Shooting = { x: number; y: number; t: number; vx: number; vy: number };
 type Sailer = {
-  sprite: HTMLCanvasElement;
+  sprite: OffscreenCanvas;
   len: number;
   mast: number;
   width: number;
@@ -96,7 +84,7 @@ type Sailer = {
   ox: number;
 };
 
-const H = 440;
+const H = SCENE_H;
 const BASE = 262;
 const EDGE = 278;
 const ROAD = EDGE - 3;
@@ -123,12 +111,11 @@ const WEATHER_SETTLE_MS = 3000;
 const RIPPLE_MS = 2400;
 const LIVE_FROM = 0.35;
 const MAX_PIXELS = 750_000;
-const DIGIT_H = 16;
 const BACK_TYPES: HouseType[] = ["klok", "tuit", "zadel", "lijst", "zadel", "step"];
 
 function makeGlow(radius: number, rgb: string) {
   const size = radius * 2;
-  const sprite = document.createElement("canvas");
+  const sprite = new OffscreenCanvas(1, 1);
   sprite.width = size;
   sprite.height = size;
   const c = sprite.getContext("2d");
@@ -178,24 +165,24 @@ function rgbCss(color: Rgb) {
 
 /**
  * @name createLemmerScene
- * @description Starts the hand-drawn Lemmer night scene in the footer canvas. It renders only while the footer is on screen and the tab is visible, holds still until a third of it has been revealed, runs at 30 frames per second once scrolling stops, draws a single still frame under reduced motion, keeps the footer clock in sync and draws the weather Lemmer has right now. Pressing the readout previews other weather.
+ * @description Runs the hand-drawn Lemmer night scene on an OffscreenCanvas inside a worker. It renders only while the host reports the footer on screen and the tab visible, holds still until a third of it has been revealed, runs at 30 frames per second once scrolling stops, draws a single still frame under reduced motion and draws the weather Lemmer has right now. The host forwards scroll, size, pointer and weather preview changes through `receive`.
  * @example
- * const destroy = createLemmerScene({ space, foot, canvas, inner, clock, readout, weather });
- * destroy();
+ * const scene = createLemmerScene({ canvas, weather, reduced, post });
+ * scene.receive({ type: "visible", value: true });
+ * scene.dispose();
  */
-export function createLemmerScene({
-  space,
-  foot,
-  canvas,
-  inner,
-  clock,
-  readout,
-  weather,
-}: SceneOptions) {
+export function createLemmerScene({ canvas, weather, reduced: startReduced, post }: SceneOptions) {
   const ctx = canvas.getContext("2d", { alpha: false });
-  const off = document.createElement("canvas");
+  const off = new OffscreenCanvas(1, 1);
   const oc = off.getContext("2d", { alpha: false });
-  if (!ctx || !oc) return () => undefined;
+  if (!ctx || !oc)
+    return { receive: (_message: HostMessage) => undefined, dispose: () => undefined };
+  const frame: (callback: FrameRequestCallback) => number =
+    typeof requestAnimationFrame === "function"
+      ? requestAnimationFrame
+      : (callback) => self.setTimeout(() => callback(performance.now()), 16);
+  const cancelFrame: (id: number) => void =
+    typeof cancelAnimationFrame === "function" ? cancelAnimationFrame : self.clearTimeout;
 
   const glowMine = makeGlow(40, "255,214,150");
   const glowGemaal = makeGlow(95, "255,214,170");
@@ -218,8 +205,8 @@ export function createLemmerScene({
   let cachedMurkKey = -1;
   let cachedAtmoGrad: CanvasGradient = hazeGrad;
 
-  const reduceQuery = matchMedia("(prefers-reduced-motion: reduce)");
-  let reduced = reduceQuery.matches;
+  let reduced = startReduced;
+  let hidden = false;
   const seed = (Math.random() * 2 ** 32) >>> 0;
   const timeFmt = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/Amsterdam",
@@ -229,27 +216,6 @@ export function createLemmerScene({
     hourCycle: "h23",
   });
   const clockNow = { h: 0, m: 0, s: 0, hms: "00:00:00", digits: [0, 0, 0, 0, 0, 0] };
-  let lastClockHms = "";
-  const clockSlots: DigitSlot[] = Array.from(clock.querySelectorAll<HTMLElement>(".lm-reel")).map(
-    (el) => {
-      const slot: DigitSlot = {
-        el,
-        max: Number(el.dataset.max ?? "9"),
-        value: -1,
-        wrapped: false,
-        noTransition: false,
-        onEnd: (event: TransitionEvent) => {
-          if (event.propertyName !== "transform" || !slot.wrapped) return;
-          slot.wrapped = false;
-          slot.noTransition = true;
-          slot.el.style.transition = "none";
-          slot.el.style.transform = "translateY(0)";
-        },
-      };
-      el.addEventListener("transitionend", slot.onEnd);
-      return slot;
-    },
-  );
   const bridge = { a: OPEN };
   const bike = { x: 0, pedal: 0, rest: 0 };
   const sailer = { x: 0, wake: 0, speed: 10 };
@@ -271,7 +237,7 @@ export function createLemmerScene({
   let gap: { x: number; w: number } | null = null;
   let gemaal = { x: 0, w: 132 };
   let lake: { end: number } | null = null;
-  let flag: { x: number; tex: HTMLCanvasElement } | null = null;
+  let flag: { x: number; tex: OffscreenCanvas } | null = null;
   let moon = { x: 0, y: 0 };
   let racers: Racer[] = [];
   let shimmer: Dash[] = [];
@@ -288,7 +254,6 @@ export function createLemmerScene({
   let lighthouseFacing = 0;
   let skyOpen = 1;
   let flickerTimer = 0;
-  let clockTimer = 0;
   let smokeAt = 0;
   let shooting: Shooting | null = null;
   let nextShoot = Number.POSITIVE_INFINITY;
@@ -296,15 +261,13 @@ export function createLemmerScene({
   let lastRipple = { x: -99, y: -99, t: 0 };
   let splashed = false;
   let flipK = 0;
-  let scrollQueued = false;
   let scrolledAt = Number.NEGATIVE_INFINITY;
   let awakeUntil = 0;
   let paintedAt = 0;
   let cost = 0;
   let spaceTop = 0;
-  let lastScrollY = scrollY;
-  let viewH = innerHeight;
-  let lastInnerTransform = "";
+  let lastScrollY = 0;
+  let viewH = 0;
   let lastCursor = "";
   let wavePoints = new Float32Array(0);
   const sky = createLemmerSky();
@@ -316,7 +279,7 @@ export function createLemmerScene({
   let target = live;
   let preview = -1;
 
-  function skyBackdrop(c: CanvasRenderingContext2D) {
+  function skyBackdrop(c: OffscreenCanvasRenderingContext2D) {
     const bucket = clockNow.h * 4 + Math.floor(clockNow.m / 15);
     if (bucket === cachedSkyKey) return backdropGrad;
     cachedSkyKey = bucket;
@@ -609,7 +572,7 @@ export function createLemmerScene({
     }
   }
 
-  function facade(c: CanvasRenderingContext2D, house: Shape) {
+  function facade(c: OffscreenCanvasRenderingContext2D, house: Shape) {
     const { x, w, gh } = house;
     const top = BASE - house.h;
     c.moveTo(x, BASE);
@@ -657,7 +620,12 @@ export function createLemmerScene({
     c.closePath();
   }
 
-  function snowCap(c: CanvasRenderingContext2D, house: Shape, depth: number, tone: string) {
+  function snowCap(
+    c: OffscreenCanvasRenderingContext2D,
+    house: Shape,
+    depth: number,
+    tone: string,
+  ) {
     if (drawn.lying < 0.02) return;
     c.save();
     c.translate(0, -depth * drawn.lying);
@@ -668,7 +636,7 @@ export function createLemmerScene({
     c.restore();
   }
 
-  function drawFront(c: CanvasRenderingContext2D, k: number, t: number) {
+  function drawFront(c: OffscreenCanvasRenderingContext2D, k: number, t: number) {
     const edgeStroke =
       stormFlash > 0.04
         ? `rgba(212,226,255,${(0.04 + 0.16 * stormFlash).toFixed(3)})`
@@ -740,7 +708,7 @@ export function createLemmerScene({
     }
   }
 
-  function drawLandmarks(c: CanvasRenderingContext2D) {
+  function drawLandmarks(c: OffscreenCanvasRenderingContext2D) {
     const ch = church.x;
     const shaft = BASE - 130;
     const belfry = shaft - 30;
@@ -826,7 +794,7 @@ export function createLemmerScene({
     c.stroke();
   }
 
-  function drawLighthouse(c: CanvasRenderingContext2D, t: number) {
+  function drawLighthouse(c: OffscreenCanvasRenderingContext2D, t: number) {
     if (!lake) {
       lighthouseFacing = 0;
       return;
@@ -925,7 +893,7 @@ export function createLemmerScene({
     return clamp(ramp(0.12, 0.85, drawn.rain + drawn.thunder * 0.35) + steamSurge);
   }
 
-  function drawSmoke(c: CanvasRenderingContext2D, t: number, cx: number, top: number) {
+  function drawSmoke(c: OffscreenCanvasRenderingContext2D, t: number, cx: number, top: number) {
     const pump = pumpStrength();
     const cadence = 0.42 - pump * 0.2;
     if (!reduced && visible && t - smokeAt > cadence) {
@@ -956,7 +924,7 @@ export function createLemmerScene({
     c.globalAlpha = 1;
   }
 
-  function drawGemaal(c: CanvasRenderingContext2D, t: number) {
+  function drawGemaal(c: OffscreenCanvasRenderingContext2D, t: number) {
     const gx = gemaal.x;
     const w = gemaal.w;
     const cx = gx + w - 20;
@@ -1045,7 +1013,7 @@ export function createLemmerScene({
   }
 
   function drawTurbine(
-    c: CanvasRenderingContext2D,
+    c: OffscreenCanvasRenderingContext2D,
     turbine: Turbine,
     baseY: number,
     t: number,
@@ -1083,7 +1051,7 @@ export function createLemmerScene({
     c.fillRect(x - 1, hub - 2 * s - 1, 2, 2);
   }
 
-  function drawLake(c: CanvasRenderingContext2D, t: number, dt: number) {
+  function drawLake(c: OffscreenCanvasRenderingContext2D, t: number, dt: number) {
     if (!lake) return;
     const hy = HORIZON + lift.far * 0.5;
     const depth = EDGE - hy;
@@ -1156,7 +1124,7 @@ export function createLemmerScene({
   function makeFlag() {
     const fw = 30;
     const fh = 20;
-    const tex = document.createElement("canvas");
+    const tex = new OffscreenCanvas(1, 1);
     tex.width = Math.round(fw * dpr);
     tex.height = Math.round(fh * dpr);
     const c = tex.getContext("2d");
@@ -1201,7 +1169,7 @@ export function createLemmerScene({
     return tex;
   }
 
-  function drawFlag(c: CanvasRenderingContext2D) {
+  function drawFlag(c: OffscreenCanvasRenderingContext2D) {
     if (!flag) return;
     const px = flag.x;
     const top = ROAD - 70;
@@ -1237,7 +1205,7 @@ export function createLemmerScene({
     return lake ? lake.end - 34 : -40;
   }
 
-  function drawBack(c: CanvasRenderingContext2D) {
+  function drawBack(c: OffscreenCanvasRenderingContext2D) {
     c.save();
     c.translate(W / 2, BASE + lift.back);
     c.scale(0.8, 0.8);
@@ -1257,7 +1225,7 @@ export function createLemmerScene({
     c.restore();
   }
 
-  function drawBridge(c: CanvasRenderingContext2D, span: { x: number; w: number }) {
+  function drawBridge(c: OffscreenCanvasRenderingContext2D, span: { x: number; w: number }) {
     const hx = span.x + 3;
     const length = span.w - 6;
     const a = bridge.a;
@@ -1328,7 +1296,7 @@ export function createLemmerScene({
     }
   }
 
-  function drawQuay(c: CanvasRenderingContext2D, t: number) {
+  function drawQuay(c: OffscreenCanvasRenderingContext2D, t: number) {
     const quayStart = lake ? lake.end - 40 : 0;
     function fillQuayStrip(y: number, h: number) {
       if (gap) {
@@ -1395,7 +1363,7 @@ export function createLemmerScene({
     }
   }
 
-  function drawBike(c: CanvasRenderingContext2D, bx: number, pedal: number, rest: number) {
+  function drawBike(c: OffscreenCanvasRenderingContext2D, bx: number, pedal: number, rest: number) {
     const wy = ROAD - 4.5;
     c.fillStyle = "rgba(255,246,220,0.09)";
     c.beginPath();
@@ -1458,7 +1426,7 @@ export function createLemmerScene({
   }
 
   function drawSkutsje(
-    c: CanvasRenderingContext2D,
+    c: OffscreenCanvasRenderingContext2D,
     x: number,
     wl: number,
     len: number,
@@ -1557,7 +1525,7 @@ export function createLemmerScene({
     c.stroke();
   }
 
-  function drawTop(c: CanvasRenderingContext2D, mx: number, top: number) {
+  function drawTop(c: OffscreenCanvasRenderingContext2D, mx: number, top: number) {
     const prev = c.globalAlpha;
     c.globalAlpha = prev * 0.16;
     c.drawImage(glowTop, mx - 16, top - 16, 32, 32);
@@ -1579,7 +1547,7 @@ export function createLemmerScene({
     const mast = 104;
     const width = len + 40;
     const height = mast + 16;
-    const sprite = document.createElement("canvas");
+    const sprite = new OffscreenCanvas(1, 1);
     sprite.width = Math.round(width * dpr);
     sprite.height = Math.round(height * dpr);
     const wl = mast + 8;
@@ -1591,7 +1559,7 @@ export function createLemmerScene({
     return { sprite, len, mast, width, height, wl, ox: 14 };
   }
 
-  function drawSailer(c: CanvasRenderingContext2D, t: number, dt: number, settle: number) {
+  function drawSailer(c: OffscreenCanvasRenderingContext2D, t: number, dt: number, settle: number) {
     if (!sail || drawn.ice > 0.98) return;
     const afloat = 1 - drawn.ice;
     sailer.speed = Math.min(26, 2 + air.blow * 0.62) * afloat;
@@ -1685,7 +1653,7 @@ export function createLemmerScene({
 
   let homeAutoLit = false;
 
-  function drawScene(c: CanvasRenderingContext2D, t: number, dt: number) {
+  function drawScene(c: OffscreenCanvasRenderingContext2D, t: number, dt: number) {
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.fillStyle = skyBackdrop(c);
     c.fillRect(0, 0, W, EDGE);
@@ -1803,7 +1771,7 @@ export function createLemmerScene({
     }
   }
 
-  function drawRising(c: CanvasRenderingContext2D, t: number, k: number) {
+  function drawRising(c: OffscreenCanvasRenderingContext2D, t: number, k: number) {
     const band = 34;
     const stepX = 24;
     const cols = Math.ceil(W / stepX) + 1;
@@ -1880,7 +1848,7 @@ export function createLemmerScene({
   }
 
   function drawWater(
-    c: CanvasRenderingContext2D,
+    c: OffscreenCanvasRenderingContext2D,
     t: number,
     settle: number,
     mirrorStrength: number,
@@ -2004,7 +1972,7 @@ export function createLemmerScene({
     }
   }
 
-  function drawWaterGlints(c: CanvasRenderingContext2D, t: number, settle: number) {
+  function drawWaterGlints(c: OffscreenCanvasRenderingContext2D, t: number, settle: number) {
     const fade = settle * (1 - drawn.ice * 0.72) * (1 - drawn.fog * 0.55);
     if (fade < 0.03) return;
     const chop = Math.min(2, 0.4 + air.blow / 26);
@@ -2078,6 +2046,7 @@ export function createLemmerScene({
     const t = now / 1000;
     const dt = last ? Math.min(0.1, t - last) : 0.016;
     last = t;
+    readClock();
     reveal(true);
     breathe(t, dt);
     drawScene(oc, t, dt);
@@ -2140,19 +2109,17 @@ export function createLemmerScene({
       cost += (elapsed - cost) * (elapsed > cost ? 0.5 : 0.1);
     }
     const live = revealP >= LIVE_FROM || now < awakeUntil;
-    raf = visible && live && !reduced && !document.hidden ? requestAnimationFrame(loop) : 0;
+    raf = visible && live && !reduced && !hidden ? frame(loop) : 0;
   }
 
   function wake(duration: number) {
     awakeUntil = Math.max(awakeUntil, performance.now() + duration);
-    if (raf || !visible || reduced || document.hidden) return;
+    if (raf || !visible || reduced || hidden) return;
     last = 0;
-    raf = requestAnimationFrame(loop);
+    raf = frame(loop);
   }
 
   function start() {
-    lastScrollY = scrollY;
-    viewH = innerHeight;
     if (reduced) {
       render(performance.now());
       return;
@@ -2168,25 +2135,17 @@ export function createLemmerScene({
   }
 
   function stop() {
-    cancelAnimationFrame(raf);
+    cancelFrame(raf);
     raf = 0;
   }
 
-  function measureSpace() {
-    lastScrollY = scrollY;
-    viewH = innerHeight;
-    spaceTop = space.getBoundingClientRect().top + lastScrollY;
-  }
-
-  function size() {
-    const width = foot.clientWidth;
-    const height = foot.clientHeight;
+  function size(width: number, height: number, ratio: number) {
     if (!width || !height) return;
     S = height / H;
     const rebuilt = width !== cssW;
     cssW = width;
     W = width / S;
-    const rawDpr = Math.min(1.5, devicePixelRatio || 1) * S;
+    const rawDpr = Math.min(1.5, ratio || 1) * S;
     const rawPixels = W * H * rawDpr * rawDpr;
     dpr = rawPixels > MAX_PIXELS ? rawDpr * Math.sqrt(MAX_PIXELS / rawPixels) : rawDpr;
     canvas.width = Math.round(W * dpr);
@@ -2199,7 +2158,6 @@ export function createLemmerScene({
       sail = makeSailer();
       if (flag) flag.tex = makeFlag();
     }
-    measureSpace();
     reveal();
     if (visible || reduced) render(performance.now());
   }
@@ -2246,15 +2204,15 @@ export function createLemmerScene({
     return null;
   }
 
-  function onPointerMove(event: PointerEvent) {
-    const rect = canvas.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / S;
-    const y = (event.clientY - rect.top) / S;
+  function onPointerMove(px: number, py: number) {
+    if (!S) return;
+    const x = px / S;
+    const y = py / S;
     const zone = hitZone(x, y);
     const nextCursor = zone === "bridge" || zone === "home" || zone === "gemaal" ? "pointer" : "";
     if (nextCursor !== lastCursor) {
       lastCursor = nextCursor;
-      canvas.style.cursor = nextCursor;
+      post({ type: "cursor", value: nextCursor });
     }
     const now = performance.now();
     if (
@@ -2268,10 +2226,10 @@ export function createLemmerScene({
     }
   }
 
-  function onCanvasClick(event: MouseEvent) {
-    const rect = canvas.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / S;
-    const y = (event.clientY - rect.top) / S;
+  function onCanvasClick(px: number, py: number) {
+    if (!S) return;
+    const x = px / S;
+    const y = py / S;
     const now = performance.now();
     const t = now / 1000;
     const zone = hitZone(x, y);
@@ -2322,12 +2280,7 @@ export function createLemmerScene({
 
   function reveal(inFrame = false) {
     const top = spaceTop - lastScrollY;
-    revealP = clamp((viewH - top) / (H * S));
-    const nextTransform = reduced ? "" : `translate3d(0,${((1 - revealP) * -36).toFixed(1)}px,0)`;
-    if (nextTransform !== lastInnerTransform) {
-      lastInnerTransform = nextTransform;
-      inner.style.transform = nextTransform;
-    }
+    revealP = S ? clamp((viewH - top) / (H * S)) : 0;
     if (revealP > 0.97 && !homeAutoLit && myWin) {
       homeAutoLit = true;
       homeLit = true;
@@ -2336,188 +2289,80 @@ export function createLemmerScene({
     if (reduced && visible && !inFrame) render(performance.now());
   }
 
-  function setSlot(slot: DigitSlot, next: number, instant: boolean) {
-    if (instant || slot.value < 0) {
-      slot.value = next;
-      slot.wrapped = false;
-      slot.noTransition = true;
-      slot.el.style.transition = "none";
-      slot.el.style.transform = `translateY(${-next * DIGIT_H}px)`;
-      return;
-    }
-    if (next === slot.value) {
-      if (slot.wrapped) {
-        slot.wrapped = false;
-        slot.noTransition = true;
-        slot.el.style.transition = "none";
-        slot.el.style.transform = `translateY(${-next * DIGIT_H}px)`;
-      }
-      return;
-    }
-    if (slot.wrapped) {
-      slot.value = next;
-      slot.wrapped = false;
-      slot.noTransition = true;
-      slot.el.style.transition = "none";
-      slot.el.style.transform = `translateY(${-next * DIGIT_H}px)`;
-      return;
-    }
-    const wrapping = slot.value === slot.max && next === 0;
-    const row = wrapping ? slot.max + 1 : next;
-    if (slot.noTransition) {
-      slot.noTransition = false;
-      slot.el.style.transition = "";
-    }
-    slot.value = next;
-    slot.wrapped = wrapping;
-    slot.el.style.transform = `translateY(${-row * DIGIT_H}px)`;
-  }
-
-  function tick(instant = false) {
-    readClock();
-    if (!instant && clockNow.hms === lastClockHms) return;
-    lastClockHms = clockNow.hms;
-    clock.dateTime = clockNow.hms;
-    clock.setAttribute("aria-label", clockNow.hms);
-    for (let i = 0; i < clockSlots.length; i++) {
-      setSlot(clockSlots[i], clockNow.digits[i], instant);
-    }
-  }
-
-  function stopClock() {
-    clearTimeout(clockTimer);
-    clockTimer = 0;
-  }
-
-  function scheduleClock() {
-    stopClock();
-    if (!visible || document.hidden) return;
-    const delay = 1000 - (Date.now() % 1000) + 20;
-    clockTimer = window.setTimeout(() => {
-      tick(false);
-      scheduleClock();
-    }, delay);
-  }
-
   function showWeather() {
     const shown = preview < 0 ? null : previews[preview];
     target = shown ? shown.conditions : live;
-    if (shown) readout.textContent = `${shown.label} · ${preview + 1}/${previews.length}`;
-    else readout.textContent = weather ? describeWeather(weather) : "Calm";
     if (reduced && visible) render(performance.now());
     else wake(WEATHER_SETTLE_MS);
   }
 
-  function onReadoutClick() {
-    preview = preview + 1 < previews.length ? preview + 1 : -1;
-    showWeather();
-  }
-
-  function onReadoutDblClick() {
+  function setVisible(next: boolean) {
+    visible = next;
+    clearInterval(flickerTimer);
+    if (visible) {
+      flickerTimer = self.setInterval(flicker, 2400);
+      start();
+      return;
+    }
+    stop();
+    bridgeOverride = null;
     if (preview < 0) return;
     preview = -1;
     showWeather();
   }
 
-  function onReadoutKeyDown(event: KeyboardEvent) {
-    if (event.key !== "Escape" || preview < 0) return;
-    preview = -1;
-    showWeather();
-  }
-
-  function onScroll() {
-    lastScrollY = scrollY;
-    scrolledAt = performance.now();
-    wake(SCROLL_SETTLE_MS);
-    if (raf || scrollQueued) return;
-    scrollQueued = true;
-    requestAnimationFrame(() => {
-      scrollQueued = false;
-      if (!raf) reveal();
-    });
-  }
-
-  function onWindowResize() {
-    measureSpace();
-  }
-
-  function onVisibility() {
-    if (document.hidden) {
-      stop();
-      stopClock();
-    } else if (visible) {
-      tick(true);
-      scheduleClock();
-      start();
+  function receive(message: HostMessage) {
+    switch (message.type) {
+      case "size":
+        size(message.width, message.height, message.dpr);
+        break;
+      case "view":
+        spaceTop = message.spaceTop;
+        lastScrollY = message.scrollY;
+        viewH = message.viewH;
+        if (!raf) reveal();
+        break;
+      case "scroll":
+        lastScrollY = message.scrollY;
+        scrolledAt = performance.now();
+        wake(SCROLL_SETTLE_MS);
+        if (!raf) reveal();
+        break;
+      case "visible":
+        setVisible(message.value);
+        break;
+      case "hidden":
+        hidden = message.value;
+        if (hidden) stop();
+        else if (visible) start();
+        break;
+      case "reduced":
+        reduced = message.value;
+        stop();
+        reveal();
+        if (visible) start();
+        break;
+      case "pointer":
+        onPointerMove(message.x, message.y);
+        break;
+      case "click":
+        onCanvasClick(message.x, message.y);
+        break;
+      case "preview":
+        preview = message.index;
+        showWeather();
+        break;
     }
   }
 
-  function onReduceChange(event: MediaQueryListEvent) {
-    reduced = event.matches;
-    stop();
-    reveal();
-    if (visible) start();
-  }
-
-  const onScreen = new IntersectionObserver(([entry]) => {
-    lastScrollY = scrollY;
-    viewH = innerHeight;
-    spaceTop = entry.boundingClientRect.top + lastScrollY;
-    visible = entry.isIntersecting;
-    clearInterval(flickerTimer);
-    stopClock();
-    removeEventListener("scroll", onScroll);
-    if (visible) {
-      tick(true);
-      flickerTimer = window.setInterval(flicker, 2400);
-      scheduleClock();
-      addEventListener("scroll", onScroll, { passive: true });
-      start();
-    } else {
-      stop();
-      bridgeOverride = null;
-      if (preview < 0) return;
-      preview = -1;
-      showWeather();
-    }
-  });
-  const resize = new ResizeObserver(size);
-  const docResize = new ResizeObserver(measureSpace);
-
-  tick(true);
-  measureSpace();
-  onScreen.observe(space);
-  resize.observe(foot);
-  docResize.observe(document.documentElement);
-  canvas.addEventListener("pointermove", onPointerMove);
-  canvas.addEventListener("click", onCanvasClick);
-  readout.addEventListener("click", onReadoutClick);
-  readout.addEventListener("dblclick", onReadoutDblClick);
-  readout.addEventListener("keydown", onReadoutKeyDown);
-  document.addEventListener("visibilitychange", onVisibility);
-  reduceQuery.addEventListener("change", onReduceChange);
-  addEventListener("resize", onWindowResize, { passive: true });
-  reveal();
+  readClock();
   showWeather();
 
-  return () => {
-    stop();
-    clearInterval(flickerTimer);
-    stopClock();
-    for (const slot of clockSlots) {
-      slot.el.removeEventListener("transitionend", slot.onEnd);
-    }
-    onScreen.disconnect();
-    resize.disconnect();
-    docResize.disconnect();
-    canvas.removeEventListener("pointermove", onPointerMove);
-    canvas.removeEventListener("click", onCanvasClick);
-    readout.removeEventListener("click", onReadoutClick);
-    readout.removeEventListener("dblclick", onReadoutDblClick);
-    readout.removeEventListener("keydown", onReadoutKeyDown);
-    document.removeEventListener("visibilitychange", onVisibility);
-    reduceQuery.removeEventListener("change", onReduceChange);
-    removeEventListener("resize", onWindowResize);
-    removeEventListener("scroll", onScroll);
+  return {
+    receive,
+    dispose() {
+      stop();
+      clearInterval(flickerTimer);
+    },
   };
 }

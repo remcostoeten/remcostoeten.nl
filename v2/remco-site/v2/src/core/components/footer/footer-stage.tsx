@@ -42,9 +42,9 @@ export function FooterStage({ children, summary, weather }: Props) {
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
         near.disconnect();
-        void import("./lemmer-scene").then(({ createLemmerScene }) => {
+        void import("./lemmer-host").then(({ mountLemmerScene }) => {
           if (cancelled) return;
-          destroy = createLemmerScene({ space, foot, canvas, inner, clock, readout, weather });
+          destroy = mountLemmerScene({ space, foot, canvas, inner, clock, readout, weather });
         });
       },
       { rootMargin: "600px 0px" },

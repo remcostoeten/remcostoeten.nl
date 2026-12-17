@@ -1,7 +1,7 @@
 import { ramp, unit, type Conditions } from "./lemmer-weather";
 
 type Frame = { w: number; h: number; edge: number };
-type Puff = { dark: HTMLCanvasElement; light: HTMLCanvasElement };
+type Puff = { dark: OffscreenCanvas; light: OffscreenCanvas };
 type Cloud = { x: number; y: number; s: number; puff: number; rank: number; depth: number };
 type Drop = { x: number; y: number; v: number; len: number; near: boolean };
 type Flake = { x: number; y: number; v: number; r: number; p: number };
@@ -30,7 +30,7 @@ const PUFF_TEX_H = 56;
 const MOON_HALF = 84;
 
 function tintPuff(blobs: number[][], tone: string, warm: boolean) {
-  const puff = document.createElement("canvas");
+  const puff = new OffscreenCanvas(1, 1);
   puff.width = PUFF_TEX_W;
   puff.height = PUFF_TEX_H;
   const c = puff.getContext("2d");
@@ -72,7 +72,7 @@ function makePuff(): Puff {
 }
 
 function makeFlake() {
-  const flake = document.createElement("canvas");
+  const flake = new OffscreenCanvas(1, 1);
   flake.width = 16;
   flake.height = 16;
   const c = flake.getContext("2d");
@@ -87,7 +87,7 @@ function makeFlake() {
 }
 
 function makeMoon(phase: number) {
-  const sprite = document.createElement("canvas");
+  const sprite = new OffscreenCanvas(1, 1);
   sprite.width = MOON_HALF * 2;
   sprite.height = MOON_HALF * 2;
   const c = sprite.getContext("2d");
@@ -134,7 +134,7 @@ function makeMoon(phase: number) {
 }
 
 function drawSkater(
-  c: CanvasRenderingContext2D,
+  c: OffscreenCanvasRenderingContext2D,
   x: number,
   y: number,
   facing: number,
@@ -187,7 +187,7 @@ function drawSkater(
 export function createLemmerSky() {
   const puffs = [makePuff(), makePuff(), makePuff()];
   const dot = makeFlake();
-  const cloudLayer = document.createElement("canvas");
+  const cloudLayer = new OffscreenCanvas(1, 1);
   const layer = cloudLayer.getContext("2d");
   const rings: Ring[] = [];
   let frame: Frame = { w: 0, h: 0, edge: 0 };
@@ -201,7 +201,7 @@ export function createLemmerSky() {
   let nextBolt = 0;
   let ringDebt = 0;
   let rippleDebt = 0;
-  let moonSprite: HTMLCanvasElement | null = null;
+  let moonSprite: OffscreenCanvas | null = null;
   let moonPhaseCached = -1;
   let cloudAcc = 0;
   let cloudDirty = true;
@@ -279,7 +279,13 @@ export function createLemmerSky() {
     rings.length = 0;
   }
 
-  function moon(c: CanvasRenderingContext2D, x: number, y: number, phase: number, shine: number) {
+  function moon(
+    c: OffscreenCanvasRenderingContext2D,
+    x: number,
+    y: number,
+    phase: number,
+    shine: number,
+  ) {
     if (!moonSprite || moonPhaseCached !== phase) {
       moonSprite = makeMoon(phase);
       moonPhaseCached = phase;
@@ -291,7 +297,7 @@ export function createLemmerSky() {
   }
 
   function drawClouds(
-    c: CanvasRenderingContext2D,
+    c: OffscreenCanvasRenderingContext2D,
     dt: number,
     conditions: Conditions,
     drift: number,
@@ -372,7 +378,7 @@ export function createLemmerSky() {
     return { paths, t };
   }
 
-  function storm(c: CanvasRenderingContext2D, t: number, power: number, still: boolean) {
+  function storm(c: OffscreenCanvasRenderingContext2D, t: number, power: number, still: boolean) {
     if (power < 0.5 || still) {
       bolt = null;
       nextBolt = 0;
@@ -416,7 +422,7 @@ export function createLemmerSky() {
   }
 
   function rain(
-    c: CanvasRenderingContext2D,
+    c: OffscreenCanvasRenderingContext2D,
     t: number,
     dt: number,
     strength: number,
@@ -490,7 +496,7 @@ export function createLemmerSky() {
   }
 
   function snow(
-    c: CanvasRenderingContext2D,
+    c: OffscreenCanvasRenderingContext2D,
     t: number,
     dt: number,
     strength: number,
@@ -527,7 +533,7 @@ export function createLemmerSky() {
   }
 
   function mist(
-    c: CanvasRenderingContext2D,
+    c: OffscreenCanvasRenderingContext2D,
     dt: number,
     strength: number,
     drift: number,
@@ -549,7 +555,7 @@ export function createLemmerSky() {
   }
 
   function skate(
-    c: CanvasRenderingContext2D,
+    c: OffscreenCanvasRenderingContext2D,
     t: number,
     dt: number,
     alpha: number,
