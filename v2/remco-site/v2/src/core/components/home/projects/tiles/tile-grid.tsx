@@ -20,6 +20,7 @@ type Snapshot = {
 
 const SLIDE = "cubic-bezier(0.32,0.72,0,1)";
 const DURATION = 480;
+const RUN_RATIO = 0.35;
 
 function measure(grid: HTMLElement) {
   return new Map(
@@ -39,9 +40,13 @@ export function TileGrid({ items }: Props) {
   useEffect(() => {
     const grid = gridRef.current;
     if (!grid) return;
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) entry.target.toggleAttribute("data-run", entry.isIntersecting);
-    });
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          entry.target.toggleAttribute("data-run", entry.intersectionRatio >= RUN_RATIO);
+      },
+      { threshold: [0, RUN_RATIO] },
+    );
     for (const tile of grid.querySelectorAll("article")) observer.observe(tile);
     return () => observer.disconnect();
   }, []);

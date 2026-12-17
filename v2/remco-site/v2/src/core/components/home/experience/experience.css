@@ -59,7 +59,7 @@ span.job-mark {
   position: absolute;
   inset: 0;
   background: linear-gradient(to top, rgb(255 140 60 / 0.22), rgb(255 140 60 / 0.04));
-  transform: scaleY(var(--p, 0));
+  transform: scaleY(0);
   transform-origin: bottom;
 }
 

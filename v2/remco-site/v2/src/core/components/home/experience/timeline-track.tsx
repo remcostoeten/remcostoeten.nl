@@ -72,21 +72,38 @@ export function TimelineTrack({ initialOpen, children }: Props) {
     let frame = 0;
     let active = false;
 
+    const glowMasks = glows.map(() => "");
+    const written = new Map<HTMLElement, string>();
+
+    function write(node: HTMLElement | null, name: string, value: string) {
+      if (!node || written.get(node) === `${name}:${value}`) return;
+      written.set(node, `${name}:${value}`);
+      node.style.setProperty(name, value);
+    }
+
     function paint() {
       frame = 0;
       const line = innerHeight * 0.6;
-      const glowTops = glows.map((glow) => glow.getBoundingClientRect().top);
+      const glowBoxes = glows.map((glow) => glow.getBoundingClientRect());
       const boxes = jobs.map((job) => job.node.getBoundingClientRect());
       glows.forEach((glow, index) => {
-        glow.style.maskImage = railMask(line - glowTops[index]);
+        const box = glowBoxes[index];
+        const offset = line - box.top;
+        const mask =
+          offset < -72 || offset > box.height + 72
+            ? "linear-gradient(transparent, transparent)"
+            : railMask(Math.round(offset));
+        if (glowMasks[index] === mask) return;
+        glowMasks[index] = mask;
+        glow.style.maskImage = mask;
       });
       jobs.forEach((job, index) => {
         const box = boxes[index];
         if (box.height === 0) return;
         const progress = Math.min(1, Math.max(0, (line - box.top) / box.height));
-        job.fill?.style.setProperty("--p", progress.toFixed(3));
+        write(job.fill, "transform", `scaleY(${progress.toFixed(3)})`);
         const focus = focusOf(box, line);
-        job.logo?.style.setProperty("--f", focus.toFixed(1));
+        write(job.logo, "--f", focus.toFixed(1));
         job.logo?.toggleAttribute("data-lit", focus > 0.85);
         const now = progress > 0 && progress < 1;
         if (now && !job.node.hasAttribute("data-now") && !still)

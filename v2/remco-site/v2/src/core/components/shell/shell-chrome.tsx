@@ -17,6 +17,10 @@ function pad(value: number, length = 2) {
   return String(Math.max(0, Math.round(value))).padStart(length, "0");
 }
 
+function writeLabel(label: HTMLElement | null, text: string) {
+  if (label && label.textContent !== text) label.textContent = text;
+}
+
 function tickLength(top: number) {
   if (top % MARK_STEP === 0) return 12;
   if (top % 32 === 0) return 8;
@@ -79,6 +83,7 @@ export function ShellChrome() {
 
     function layoutRails() {
       if (!column || !left || !right) return;
+      column.style.setProperty("--edge-travel", `${document.documentElement.scrollHeight - 180}px`);
       const next = Math.max(0, Math.floor((column.offsetHeight - 33) / MARK_STEP));
       if (next === marks) return;
       let markup = "";
@@ -112,10 +117,8 @@ export function ShellChrome() {
       const x = pointer.x - rect.left;
       cursor.setAttribute("data-on", "");
       cursor.style.transform = `translateY(${Math.round(y)}px)`;
-      if (cursorYRef.current) cursorYRef.current.textContent = `y ${pad(y, 4)}`;
-      if (cursorXRef.current) {
-        cursorXRef.current.textContent = x < 0 || x > rect.width ? "x out" : `x ${pad(x, 3)}`;
-      }
+      writeLabel(cursorYRef.current, `y ${pad(y, 4)}`);
+      writeLabel(cursorXRef.current, x < 0 || x > rect.width ? "x out" : `x ${pad(x, 3)}`);
     }
 
     function onPointerMove(event: PointerEvent) {

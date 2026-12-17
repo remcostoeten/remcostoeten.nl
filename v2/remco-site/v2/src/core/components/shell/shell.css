@@ -4,6 +4,7 @@
   margin: 0 auto;
   border-inline: 1px solid var(--color-border-subtle);
   background: var(--color-page-bg);
+  overflow-y: clip;
 }
 
 @supports (animation-timeline: scroll()) {
@@ -12,17 +13,16 @@
     content: "";
     position: absolute;
     top: 0;
-    bottom: 0;
     z-index: 41;
     width: 1px;
+    height: 180px;
     pointer-events: none;
     background: linear-gradient(
-        to bottom,
-        transparent,
-        color-mix(in oklab, var(--foreground) 55%, transparent),
-        transparent
-      )
-      0 0 / 100% 180px no-repeat fixed;
+      to bottom,
+      transparent,
+      color-mix(in oklab, var(--foreground) 55%, transparent),
+      transparent
+    );
     animation-name: ps-edge-run;
     animation-duration: auto;
     animation-timing-function: linear;
@@ -41,11 +41,11 @@
 
 @keyframes ps-edge-run {
   from {
-    background-position-y: 0%;
+    transform: translateY(0);
   }
 
   to {
-    background-position-y: 100%;
+    transform: translateY(var(--edge-travel, calc(100vh - 180px)));
   }
 }
 
@@ -139,6 +139,7 @@
 
 .ps-cursor i {
   position: absolute;
+  contain: layout style;
   top: 0;
   width: 48px;
   height: 1px;
