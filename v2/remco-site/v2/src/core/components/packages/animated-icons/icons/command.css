@@ -1,0 +1,21 @@
+:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
+  &[data-icon="command"] [data-part="knot"] {
+    animation-name: icon-command-run;
+    animation-duration: 1100ms;
+  }
+}
+
+@keyframes icon-command-run {
+  0% {
+    stroke-dasharray: 1 0;
+    stroke-dashoffset: 0;
+  }
+  35%,
+  65% {
+    stroke-dasharray: 0.78 0.22;
+  }
+  100% {
+    stroke-dasharray: 1 0;
+    stroke-dashoffset: -1;
+  }
+}

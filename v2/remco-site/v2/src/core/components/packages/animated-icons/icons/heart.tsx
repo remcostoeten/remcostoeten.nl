@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { AnimatedIconFrame, type AnimatedIconProps } from "../icon-frame";
 import "./heart.css";
 
@@ -9,12 +10,23 @@ type Props = AnimatedIconProps & {
 };
 
 export function AnimatedHeartIcon({ filled = false, ...props }: Props) {
+  const clip = useId();
   return (
     <AnimatedIconFrame name="heart" data-filled={filled ? "" : undefined} {...props}>
-      <g data-part="heart">
-        <path data-part="fill" d={heartPath} />
+      <clipPath id={clip}>
         <path d={heartPath} />
+      </clipPath>
+      <g clipPath={`url(#${clip})`}>
+        <g data-part="level">
+          <path
+            data-part="wave"
+            d="M-12 3q3-2.4 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0V30H-12z"
+            fill="currentColor"
+            stroke="none"
+          />
+        </g>
       </g>
+      <path d={heartPath} />
     </AnimatedIconFrame>
   );
 }

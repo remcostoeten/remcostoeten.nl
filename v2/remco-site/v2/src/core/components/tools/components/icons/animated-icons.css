@@ -346,3 +346,122 @@
     animation: none !important;
   }
 }
+
+:is(.ai-icon:hover, .ai-trigger:hover .ai-icon) .tag-left {
+  animation: ai-tag-left 0.9s cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+:is(.ai-icon:hover, .ai-trigger:hover .ai-icon) .tag-right {
+  animation: ai-tag-right 0.9s cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+:is(.ai-icon:hover, .ai-trigger:hover .ai-icon) .tag-slash {
+  animation: ai-tag-slash 0.9s cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+@keyframes ai-tag-left {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  45% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes ai-tag-right {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  45% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes ai-tag-slash {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(14deg);
+  }
+}
+
+:is(.ai-icon:hover, .ai-trigger:hover .ai-icon) .dedupe-copy {
+  animation: ai-dedupe-copy 0.9s cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+:is(.ai-icon:hover, .ai-trigger:hover .ai-icon) .dedupe-rest {
+  animation: ai-dedupe-rest 0.9s cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+@keyframes ai-dedupe-copy {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  45% {
+    transform: translateY(-3px);
+    opacity: 0.35;
+  }
+}
+
+@keyframes ai-dedupe-rest {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-1.5px);
+  }
+}
+
+.ai-icon .sort-bar-long,
+.ai-icon .sort-bar-short {
+  transform-origin: left center;
+}
+
+:is(.ai-icon:hover, .ai-trigger:hover .ai-icon) .sort-arrow {
+  animation: ai-sort-arrow 0.9s cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+:is(.ai-icon:hover, .ai-trigger:hover .ai-icon) .sort-bar-long {
+  animation: ai-sort-bar-long 0.9s cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+:is(.ai-icon:hover, .ai-trigger:hover .ai-icon) .sort-bar-short {
+  animation: ai-sort-bar-short 0.9s cubic-bezier(0.45, 0, 0.15, 1);
+}
+
+@keyframes ai-sort-arrow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(1.5px);
+  }
+}
+
+@keyframes ai-sort-bar-long {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  45% {
+    transform: scaleX(0.6);
+  }
+}
+
+@keyframes ai-sort-bar-short {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  45% {
+    transform: scaleX(1.8);
+  }
+}

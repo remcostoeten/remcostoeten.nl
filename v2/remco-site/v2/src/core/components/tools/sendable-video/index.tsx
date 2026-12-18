@@ -2,7 +2,7 @@
 
 import { X } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
-import { MediaDropzone } from "../components/media-dropzone";
+import { fileSelection, MediaDropzone } from "../components/media-dropzone";
 import { MediaTrimPanel } from "../components/media-trim-panel";
 import { ExportPanel } from "./components/export-panel";
 import { ACCEPTED_INPUT, MAX_INPUT_MB } from "./constants";
@@ -15,13 +15,14 @@ export default function SendableVideo() {
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-2">
         <MediaDropzone
-          file={store.file}
+          selection={fileSelection(store.file)}
           disabled={store.busy}
           accept={ACCEPTED_INPUT}
-          emptyTitle="Drop a video or click to select"
-          emptyHint={`MP4, MOV, MKV, WEBM or AVI up to ${MAX_INPUT_MB} MB - nothing leaves your browser`}
+          emptyTitle="Drop a video"
+          chooseLabel="Choose a video"
+          emptyHint={`MP4, MOV, MKV, WEBM or AVI up to ${MAX_INPUT_MB} MB. Nothing leaves your browser.`}
           inputLabel="Select a video"
-          onSelect={store.selectFile}
+          onSelect={(files) => store.selectFile(files[0] ?? null)}
         />
         {store.file ? (
           <Button

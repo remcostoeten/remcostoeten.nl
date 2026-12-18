@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PostList } from "@/core/components/blog/post-list";
-import { getTopic, getTopics, topicSlug } from "@/core/components/blog/posts";
+import { BlogIndex } from "@/core/components/blog/components/blog-index";
+import { getTopic, getTopics, topicSlug } from "@/core/components/blog/data/posts";
 import { PageHeader } from "@/core/components/ui/page-header";
 import { SectionBand } from "@/core/components/ui/section-band";
-import { notFoundMetadata, pageSEO } from "@/core/lib/seo";
+import { notFoundMetadata, pageSEO } from "@/core/seo/metadata";
 import type { BlogTopic } from "@/types/semantics";
 
 type Props = {
@@ -47,14 +47,17 @@ export default async function TopicPage({ params }: Props) {
         title={archive.name}
         trail={[
           { href: "/blog", label: "Blog" },
-          { href: "/blog/topics", label: "Topics" },
           { href: `/blog/topics/${topicSlug(archive.name)}`, label: archive.name },
         ]}
       />
       <SectionBand />
       <section className="ps-sec" data-shown="">
+        <header className="ps-head">
+          <h2>The logbook</h2>
+          <span className="ps-meta">{archive.name.toLowerCase()} only</span>
+        </header>
         <div className="ps-body">
-          <PostList posts={archive.posts} showTopic={false} />
+          <BlogIndex active={archive.name} posts={archive.posts} />
         </div>
       </section>
     </>

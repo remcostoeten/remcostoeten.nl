@@ -1,4 +1,4 @@
-import type { TDiffGranularity, TDiffLine, TDiffSegment } from "../types";
+import type { DiffGranularity, DiffLine, DiffSegment } from "../types";
 
 const LCS_LINE_LIMIT = 3000;
 const WORD_DIFF_CHAR_LIMIT = 2000;
@@ -18,10 +18,10 @@ function buildLcsTable(a: string[], b: string[]): Uint32Array {
   return table;
 }
 
-function diffTokens(a: string[], b: string[], aOffset: number, bOffset: number): TDiffLine[] {
+function diffTokens(a: string[], b: string[], aOffset: number, bOffset: number): DiffLine[] {
   const table = buildLcsTable(a, b);
   const width = b.length + 1;
-  const result: TDiffLine[] = [];
+  const result: DiffLine[] = [];
   let i = 0;
   let j = 0;
 
@@ -79,7 +79,7 @@ function diffTokens(a: string[], b: string[], aOffset: number, bOffset: number):
  * @description Line-level diff. Trims the common prefix/suffix first, then runs an LCS diff on the changed middle. Very large middles (beyond {@link LCS_LINE_LIMIT} lines per side) fall back to a plain removed/added block to stay fast.
  * @example diffLines(a, b)
  */
-export function diffLines(a: string, b: string): TDiffLine[] {
+export function diffLines(a: string, b: string): DiffLine[] {
   if (a === b) {
     return a.split("\n").map((text, index) => ({
       type: "equal",
@@ -109,14 +109,14 @@ export function diffLines(a: string, b: string): TDiffLine[] {
   const aMiddle = aLines.slice(prefix, aLines.length - suffix);
   const bMiddle = bLines.slice(prefix, bLines.length - suffix);
 
-  const head: TDiffLine[] = aLines.slice(0, prefix).map((text, index) => ({
+  const head: DiffLine[] = aLines.slice(0, prefix).map((text, index) => ({
     type: "equal",
     text,
     aLine: index + 1,
     bLine: index + 1,
   }));
 
-  let middle: TDiffLine[];
+  let middle: DiffLine[];
   if (aMiddle.length > LCS_LINE_LIMIT || bMiddle.length > LCS_LINE_LIMIT) {
     middle = [
       ...aMiddle.map((text, index) => ({
@@ -136,7 +136,7 @@ export function diffLines(a: string, b: string): TDiffLine[] {
     middle = diffTokens(aMiddle, bMiddle, prefix, prefix);
   }
 
-  const tail: TDiffLine[] = aLines.slice(aLines.length - suffix).map((text, index) => ({
+  const tail: DiffLine[] = aLines.slice(aLines.length - suffix).map((text, index) => ({
     type: "equal",
     text,
     aLine: aLines.length - suffix + index + 1,
@@ -146,7 +146,7 @@ export function diffLines(a: string, b: string): TDiffLine[] {
   return [...head, ...middle, ...tail];
 }
 
-function tokenize(text: string, granularity: TDiffGranularity): string[] {
+function tokenize(text: string, granularity: DiffGranularity): string[] {
   if (granularity === "char") return Array.from(text);
   return text.split(/(\s+)/).filter((token) => token !== "");
 }
@@ -159,8 +159,8 @@ function tokenize(text: string, granularity: TDiffGranularity): string[] {
 export function diffSegments(
   a: string,
   b: string,
-  granularity: TDiffGranularity = "word",
-): TDiffSegment[] {
+  granularity: DiffGranularity = "word",
+): DiffSegment[] {
   const limit = granularity === "char" ? CHAR_DIFF_CHAR_LIMIT : WORD_DIFF_CHAR_LIMIT;
 
   if (granularity === "line" || a.length > limit || b.length > limit) {
@@ -174,11 +174,11 @@ export function diffSegments(
   const bTokens = tokenize(b, granularity);
   const table = buildLcsTable(aTokens, bTokens);
   const width = bTokens.length + 1;
-  const segments: TDiffSegment[] = [];
+  const segments: DiffSegment[] = [];
   let i = 0;
   let j = 0;
 
-  function push(type: TDiffSegment["type"], text: string) {
+  function push(type: DiffSegment["type"], text: string) {
     const last = segments[segments.length - 1];
     if (last && last.type === type) {
       last.text += text;
@@ -212,15 +212,15 @@ export function diffSegments(
   return segments;
 }
 
-export function diffWords(a: string, b: string): TDiffSegment[] {
+export function diffWords(a: string, b: string): DiffSegment[] {
   return diffSegments(a, b, "word");
 }
 
-export function diffChars(a: string, b: string): TDiffSegment[] {
+export function diffChars(a: string, b: string): DiffSegment[] {
   return diffSegments(a, b, "char");
 }
 
-export function summarizeDiff(lines: TDiffLine[]): {
+export function summarizeDiff(lines: DiffLine[]): {
   added: number;
   removed: number;
 } {

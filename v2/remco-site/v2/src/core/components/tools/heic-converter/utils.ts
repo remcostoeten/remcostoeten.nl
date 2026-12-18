@@ -1,6 +1,6 @@
 import { stem } from "../utils/format";
 import { MAX_FILE_MB } from "./constants";
-import type { TImageFormat } from "./types";
+import type { ImageFormat } from "./types";
 
 const HEIC_EXTENSION = /\.(?:heic|heif)$/i;
 const HEIC_MIME = /^image\/(?:heic|heif)$/i;
@@ -19,7 +19,7 @@ export function validateHeicFile(file: File): string | null {
 
 export function outputName(
   sourceName: string,
-  format: TImageFormat,
+  format: ImageFormat,
   index?: number,
   collisionDiscriminator?: number,
 ): string {
@@ -30,6 +30,6 @@ export function outputName(
   return `${stem(sourceName)}${multiImageSuffix}${collisionSuffix}.${extension}`;
 }
 
-export function outputMime(format: TImageFormat): string {
+export function outputMime(format: ImageFormat): string {
   return format === "jpeg" ? "image/jpeg" : "image/png";
 }

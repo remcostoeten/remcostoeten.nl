@@ -1,0 +1,13 @@
+:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
+  &[data-icon="planet"] [data-part="moon"] {
+    animation-name: icon-planet-orbit;
+    animation-duration: 1400ms;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+  }
+}
+
+@keyframes icon-planet-orbit {
+  to {
+    stroke-dashoffset: -1;
+  }
+}

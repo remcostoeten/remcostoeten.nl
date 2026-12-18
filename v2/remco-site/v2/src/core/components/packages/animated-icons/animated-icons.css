@@ -65,29 +65,29 @@
 }
 
 @keyframes icon-draw {
-  from {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 0.4;
-  }
+  from,
   to {
     stroke-dasharray: 1;
     stroke-dashoffset: 0;
   }
+  38% {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0.4;
+  }
 }
 
 @keyframes icon-turn {
-  from {
-    transform: rotate(var(--icon-turn)) scale(var(--icon-scale, 1));
+  to {
+    transform: rotate(var(--icon-turn));
   }
 }
 
 @keyframes icon-pop {
-  from {
-    transform: rotate(var(--icon-turn, 0deg)) scale(var(--icon-scale));
+  34% {
+    transform: scale(var(--icon-scale));
   }
-  62% {
-    transform: rotate(calc(var(--icon-turn, 0deg) * -0.12))
-      scale(calc(1 + (1 - var(--icon-scale)) * var(--icon-overshoot, 0.25)));
+  72% {
+    transform: scale(calc(1 + (1 - var(--icon-scale)) * var(--icon-overshoot, 0.25)));
   }
 }
 

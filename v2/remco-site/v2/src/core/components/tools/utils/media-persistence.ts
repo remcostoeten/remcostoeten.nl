@@ -1,22 +1,22 @@
 "use client";
 
-import type { TTrimRange } from "../types/media";
+import type { TrimRange } from "../types/media";
 
 const DB_NAME = "media-tools";
 const STORE_NAME = "sessions";
 const DB_VERSION = 1;
 const MAX_PERSISTED_INPUT_BYTES = 150 * 1024 * 1024;
 
-export type TPersistedOutput = {
+export type PersistedOutput = {
   blob: Blob;
   name: string;
   mime: string;
 };
 
-export type TPersistedSession = {
+export type PersistedSession = {
   file: File | null;
-  trim: TTrimRange | null;
-  output: TPersistedOutput | null;
+  trim: TrimRange | null;
+  output: PersistedOutput | null;
 };
 
 function inputKey(toolKey: string): string {
@@ -83,12 +83,12 @@ async function mutateKeys(deletes: string[], writes: Array<[string, unknown]>): 
  * @description Loads a tool's persisted media session (input file, trim range, output) from IndexedDB. Missing pieces come back as null.
  * @example loadMediaSession(toolKey)
  */
-export async function loadMediaSession(toolKey: string): Promise<TPersistedSession> {
+export async function loadMediaSession(toolKey: string): Promise<PersistedSession> {
   if (!supportsIndexedDB()) return { file: null, trim: null, output: null };
   const [file, trim, output] = await Promise.all([
     readKey<File>(inputKey(toolKey)),
-    readKey<TTrimRange>(trimKey(toolKey)),
-    readKey<TPersistedOutput>(outputKey(toolKey)),
+    readKey<TrimRange>(trimKey(toolKey)),
+    readKey<PersistedOutput>(outputKey(toolKey)),
   ]);
   return { file: file ?? null, trim: trim ?? null, output: output ?? null };
 }
@@ -112,7 +112,7 @@ export async function saveMediaFile(toolKey: string, file: File | null): Promise
  * @description Persists the current trim range, or clears it when null.
  * @example saveMediaTrim(toolKey, trim)
  */
-export async function saveMediaTrim(toolKey: string, trim: TTrimRange | null): Promise<void> {
+export async function saveMediaTrim(toolKey: string, trim: TrimRange | null): Promise<void> {
   if (!supportsIndexedDB()) return;
   if (!trim) {
     await mutateKeys([trimKey(toolKey)], []);
@@ -128,7 +128,7 @@ export async function saveMediaTrim(toolKey: string, trim: TTrimRange | null): P
  */
 export async function saveMediaOutput(
   toolKey: string,
-  output: TPersistedOutput | null,
+  output: PersistedOutput | null,
 ): Promise<void> {
   if (!supportsIndexedDB()) return;
   if (!output) {

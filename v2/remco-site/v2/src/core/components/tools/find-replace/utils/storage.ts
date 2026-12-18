@@ -1,5 +1,5 @@
 import { DEFAULT_OPTIONS, STORAGE_KEY, STORAGE_VERSION } from "../constants";
-import type { TFindOptions, TPersistedState, TWorkspace } from "../types";
+import type { FindOptions, PersistedState, Workspace } from "../types";
 
 export function createId(): string {
   if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
@@ -8,7 +8,7 @@ export function createId(): string {
   return `id-${Math.random().toString(36).slice(2)}-${Date.now()}`;
 }
 
-export function createWorkspace(name: string): TWorkspace {
+export function createWorkspace(name: string): Workspace {
   const now = Date.now();
   return {
     id: createId(),
@@ -25,8 +25,8 @@ export function createWorkspace(name: string): TWorkspace {
   };
 }
 
-export function createInitialState(): TPersistedState {
-  const workspace: TWorkspace = {
+export function createInitialState(): PersistedState {
+  const workspace: Workspace = {
     id: "workspace-initial",
     name: "Workspace 1",
     pinned: false,
@@ -46,8 +46,8 @@ export function createInitialState(): TPersistedState {
   };
 }
 
-function sanitizeOptions(value: unknown): TFindOptions {
-  const source = (value ?? {}) as Partial<TFindOptions>;
+function sanitizeOptions(value: unknown): FindOptions {
+  const source = (value ?? {}) as Partial<FindOptions>;
   return {
     caseSensitive: source.caseSensitive === true,
     wholeWord: source.wholeWord === true,
@@ -55,12 +55,13 @@ function sanitizeOptions(value: unknown): TFindOptions {
     multiline: source.multiline === true,
     preserveCase: source.preserveCase === true,
     trimWhitespace: source.trimWhitespace === true,
+    extract: source.extract === true,
   };
 }
 
-function sanitizeWorkspace(value: unknown): TWorkspace | null {
+function sanitizeWorkspace(value: unknown): Workspace | null {
   if (typeof value !== "object" || value === null) return null;
-  const source = value as Partial<TWorkspace>;
+  const source = value as Partial<Workspace>;
   if (typeof source.id !== "string" || typeof source.name !== "string") {
     return null;
   }
@@ -88,18 +89,18 @@ function sanitizeWorkspace(value: unknown): TWorkspace | null {
   };
 }
 
-export function sanitizeWorkspaces(value: unknown): TWorkspace[] {
+export function sanitizeWorkspaces(value: unknown): Workspace[] {
   if (!Array.isArray(value)) return [];
   return value
     .map(sanitizeWorkspace)
-    .filter((workspace): workspace is TWorkspace => workspace !== null);
+    .filter((workspace): workspace is Workspace => workspace !== null);
 }
 
-export function loadPersistedState(): TPersistedState {
+export function loadPersistedState(): PersistedState {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw === null) return createInitialState();
-    const parsed = JSON.parse(raw) as Partial<TPersistedState>;
+    const parsed = JSON.parse(raw) as Partial<PersistedState>;
     const workspaces = sanitizeWorkspaces(parsed.workspaces);
     if (workspaces.length === 0) return createInitialState();
     const activeWorkspaceId = workspaces.some(
@@ -114,7 +115,7 @@ export function loadPersistedState(): TPersistedState {
   }
 }
 
-export function savePersistedState(state: TPersistedState): void {
+export function savePersistedState(state: PersistedState): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (error) {

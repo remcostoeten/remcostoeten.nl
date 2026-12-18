@@ -1,37 +1,37 @@
-export type TKeywordMode = "remove" | "keep";
+export type KeywordMode = "remove" | "keep";
 
-export type TLinkFilter = "all" | "links-only" | "no-links";
+export type LinkFilter = "all" | "links-only" | "no-links";
 
-export type TSortMode = "none" | "az" | "za" | "shortest" | "longest";
+export type SortMode = "none" | "az" | "za" | "shortest" | "longest";
 
-export type TExtractorOptions = {
+export type ExtractorOptions = {
   keyword: string;
-  keywordMode: TKeywordMode;
+  keywordMode: KeywordMode;
   caseSensitive: boolean;
   useRegex: boolean;
-  linkFilter: TLinkFilter;
+  linkFilter: LinkFilter;
   explodeLinks: boolean;
   dedupe: boolean;
   trimEmpty: boolean;
-  sort: TSortMode;
+  sort: SortMode;
 };
 
-export type TLine = {
+export type Line = {
   key: string;
   text: string;
   url: string | null;
 };
 
-export type TExtractorResult = {
-  lines: TLine[];
+export type ExtractorResult = {
+  lines: Line[];
   inputLines: number;
   linkCount: number;
   error: string | null;
 };
 
-export type TPersistedState = {
+export type PersistedState = {
   version: 1;
   input: string;
-  options: TExtractorOptions;
+  options: ExtractorOptions;
   openBatchSize: number;
 };

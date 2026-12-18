@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useInView } from "@/core/hooks/use-in-view";
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 
 type Tab = "logs" | "visitors" | "speed";
 

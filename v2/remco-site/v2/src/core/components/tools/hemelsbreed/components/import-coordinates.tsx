@@ -3,18 +3,18 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Check, ChevronDown, MapPin, Import } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
-import type { TLocationPoint } from "../../utils/location-handoff";
+import { cn } from "@/core/utils/cn";
+import type { LocationPoint } from "../../utils/location-handoff";
 import { loadSavedLocations, toLocationPoints } from "../../utils/locations";
 
 type Props = {
   existsAt: (lat: number, lng: number) => boolean;
-  onImport: (points: TLocationPoint[]) => void;
+  onImport: (points: LocationPoint[]) => void;
 };
 
 export function ImportCoordinates({ existsAt, onImport }: Props) {
   const [open, setOpen] = useState(false);
-  const [points, setPoints] = useState<TLocationPoint[]>([]);
+  const [points, setPoints] = useState<LocationPoint[]>([]);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const rootRef = useRef<HTMLDivElement>(null);
   const panelId = useId();

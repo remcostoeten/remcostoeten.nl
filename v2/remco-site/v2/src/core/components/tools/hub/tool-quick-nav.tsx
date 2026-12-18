@@ -10,7 +10,7 @@ export function ToolQuickNav({ currentSlug }: Props) {
     <nav aria-label="Other tools" className="flex flex-col gap-4">
       {getToolsGroupedByCategory().map((group) => (
         <div className="flex flex-col gap-2" key={group.category}>
-          <h3 className="font-mono text-[11px] text-muted-foreground uppercase">
+          <h3 className="font-mono text-[11px] text-muted-foreground">
             {TOOL_CATEGORY_LABELS[group.category]}
           </h3>
           <ul className="flex flex-wrap gap-2">

@@ -1,4 +1,4 @@
-import type { SvgItem } from "../types/svg-converter";
+import type { SvgItem } from "../types";
 
 export function ColorList({
   item,
@@ -9,7 +9,7 @@ export function ColorList({
 }) {
   return (
     <div className="border-t border-(--color-border-subtle) py-3">
-      <h3 className="mb-2 text-[11px] font-semibold uppercase tracking-wider">Detected colors</h3>
+      <h3 className="mb-2 text-xs font-medium text-muted-foreground">Detected colors</h3>
       {item.colors.length ? (
         <div className="flex flex-wrap gap-1.5">
           {item.colors.map((color) => (
@@ -19,7 +19,7 @@ export function ColorList({
               title={color.locations.join(", ")}
               aria-pressed={item.settings.primaryColor === color.value}
               onClick={() => onPrimary(color.value)}
-              className="flex items-center gap-1.5 border px-2 py-1 text-[11px] aria-pressed:ring-2 aria-pressed:ring-ring"
+              className="flex items-center gap-1.5 border px-2 py-1 text-[11px] aria-pressed:border-foreground/40 aria-pressed:text-foreground"
             >
               <span className="size-3 border" style={{ backgroundColor: color.value }} />
               <span className="font-mono">{color.value}</span>

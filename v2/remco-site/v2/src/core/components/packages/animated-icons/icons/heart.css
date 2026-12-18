@@ -1,40 +1,49 @@
-.animated-icon[data-icon="heart"] [data-part="fill"] {
-  fill: currentColor;
-  stroke: none;
-  opacity: 0;
-  transform: scale(0);
-  transition:
-    transform 180ms var(--ease-icon),
-    opacity 120ms linear;
+.animated-icon[data-icon="heart"] [data-part="level"] {
+  transform: translateY(20px);
+  transition: transform 520ms var(--ease-icon);
 }
 
-.animated-icon[data-icon="heart"][data-filled] [data-part="fill"] {
-  opacity: 1;
-  transform: none;
-  transition:
-    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    opacity 120ms linear;
-}
-
-.animated-icon[data-icon="heart"] :is([data-part="heart"], [data-part="fill"]) {
-  transform-origin: 12px 13px;
+.animated-icon[data-icon="heart"][data-filled] [data-part="level"] {
+  transform: translateY(-2px);
 }
 
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="heart"] [data-part="heart"] {
-    animation-name: icon-heart-beat;
-    animation-duration: var(--icon-duration-long);
+  &[data-icon="heart"] [data-part="level"] {
+    animation-name: icon-heart-fill;
+    animation-duration: 1100ms;
+  }
+
+  &[data-icon="heart"][data-filled] [data-part="level"] {
+    animation-name: icon-heart-slosh;
+  }
+
+  &[data-icon="heart"] [data-part="wave"] {
+    animation-name: icon-heart-wave;
+    animation-duration: 1100ms;
+    animation-timing-function: linear;
   }
 }
 
-@keyframes icon-heart-beat {
-  18% {
-    transform: rotate(-8deg) scale(0.9);
+@keyframes icon-heart-fill {
+  0% {
+    transform: translateY(20px);
   }
-  46% {
-    transform: rotate(6deg) scale(1.16);
+  50% {
+    transform: translateY(6.5px);
   }
-  72% {
-    transform: rotate(-2deg) scale(0.98);
+  100% {
+    transform: translateY(20px);
+  }
+}
+
+@keyframes icon-heart-slosh {
+  45% {
+    transform: translateY(6.5px);
+  }
+}
+
+@keyframes icon-heart-wave {
+  to {
+    transform: translateX(12px);
   }
 }

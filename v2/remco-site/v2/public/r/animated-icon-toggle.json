@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "animated-icon-toggle",
+	"type": "registry:component",
+	"title": "Toggle Icon",
+	"description": "Animated toggle icon. Knob reaches for the other side.",
+	"registryDependencies": [
+		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+	],
+	"files": [
+		{
+			"path": "registry/animated-icon-toggle/icons/toggle.tsx",
+			"type": "registry:component",
+			"target": "@components/animated-icons/icons/toggle.tsx",
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./toggle.css\";\n\ntype Props = AnimatedIconProps & {\n  on?: boolean;\n};\n\nexport function AnimatedToggleIcon({ on = false, ...props }: Props) {\n  return (\n    <AnimatedIconFrame name=\"toggle\" data-on={on ? \"\" : undefined} {...props}>\n      <rect x=\"2\" y=\"6.5\" width=\"20\" height=\"11\" rx=\"5.5\" />\n      <rect data-part=\"knob\" x=\"5\" y=\"9.5\" width=\"5\" height=\"5\" rx=\"2.5\" />\n    </AnimatedIconFrame>\n  );\n}\n"
+		},
+		{
+			"path": "registry/animated-icon-toggle/icons/toggle.css",
+			"type": "registry:file",
+			"target": "@components/animated-icons/icons/toggle.css",
+			"content": ".animated-icon[data-icon=\"toggle\"] [data-part=\"knob\"] {\n  fill: currentColor;\n  fill-opacity: 0;\n  transition:\n    x 360ms var(--ease-icon),\n    fill-opacity 200ms linear;\n}\n\n.animated-icon[data-icon=\"toggle\"][data-on] [data-part=\"knob\"] {\n  x: 14px;\n  fill-opacity: 1;\n}\n\n:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"toggle\"] [data-part=\"knob\"] {\n    animation-name: icon-toggle-reach;\n    animation-duration: 800ms;\n  }\n\n  &[data-icon=\"toggle\"][data-on] [data-part=\"knob\"] {\n    animation-name: icon-toggle-reach-back;\n  }\n}\n\n@keyframes icon-toggle-reach {\n  45% {\n    width: 9px;\n  }\n}\n\n@keyframes icon-toggle-reach-back {\n  45% {\n    x: 10px;\n    width: 9px;\n  }\n}\n"
+		}
+	]
+}

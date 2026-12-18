@@ -1,7 +1,6 @@
 ---
 title: 'JavaScript biggest secret'
 publishedAt: '2026-10-31'
-updatedAt: '2026-06-30'
 summary: 'Only ELITE engineers know this secret.'
 tags: ['Engineering', 'Personal']
 author: 'Remco Stoeten'

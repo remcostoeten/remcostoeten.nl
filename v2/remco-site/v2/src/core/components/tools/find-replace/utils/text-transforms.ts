@@ -1,6 +1,6 @@
-export type TSortOrder = "asc" | "desc";
+export type SortOrder = "asc" | "desc";
 
-export function sortLines(text: string, order: TSortOrder, caseSensitive: boolean): string {
+export function sortLines(text: string, order: SortOrder, caseSensitive: boolean): string {
   const lines = text.split("\n");
   const compare = (a: string, b: string) =>
     caseSensitive ? (a < b ? -1 : a > b ? 1 : 0) : a.toLowerCase().localeCompare(b.toLowerCase());

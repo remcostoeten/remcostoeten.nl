@@ -1,9 +1,9 @@
 ---
-title: 'Scalability #1: Semantic types are awesome'
+title: 'Semantic types are awesome'
 publishedAt: '2026-02-11'
-updatedAt: '2026-02-11'
-summary: 'A beautiful way of writing types for maintainable code.'
-tags: ['Architecture', 'TypeScript', 'Engineering']
+updatedAt: '2026-12-18'
+summary: 'Name what a value is, not just its shape. How I use semantic types in the frontend, and the Drizzle schema helpers that give every table the same ID and timestamps.'
+tags: ['Architecture', 'TypeScript', 'Drizzle', 'Engineering']
 author: 'Remco Stoeten'
 slug: 'semantic-types-are-awesome'
 draft: false
@@ -51,13 +51,13 @@ export type Entity = {
 ```
 
 This ensures consistency. We're almost certain that every persisted object will (or should) have an `id`, `createdAt`, and `updatedAt`.
-In the drizzle article I cover optionally `deletedAt` usage.
+The [Drizzle section](#the-same-idea-in-drizzle) below adds an optional `deletedAt` for soft deletes.
 
 This might seem like overengineering, but it greatly reduces onboarding time and discrepancies. It prevents the "Wait, is usage time in milliseconds (number) or an ISO string?" questions months down the line. And not only that, it sets guidelines to follow instead of free-for-all.
 
 ## A Full Domain Example
 
-This is the frontend part of the implementation. For the backend I use a similar strategy which you can read in [Part two: Scalable Drizzle ORM setup](/blog/scalable-drizzle-orm-setup).
+This is the frontend part. The database side follows in [the Drizzle section](#the-same-idea-in-drizzle).
 
 I'll be showcasing the code I have running in production for [Skriuw](https://skriuw.vercel.app). The source for [semantics](https://github.com/remcostoeten/skriuw/blob/daddy/packages/shared/src/types/semantics.ts) and [base](https://github.com/remcostoeten/skriuw/blob/daddy/packages/shared/src/types/base.ts) types lives in the shared package.
 
@@ -139,3 +139,56 @@ export async function create<T extends Entity>(
 This ensures that your data layer is predictable and consistent. It is impossible to accidentally pass an object that does not have an ID or timestamps to your database layer, the compiler will not allow it.
 
 By defining your semantics upfront, what an ID is, what a timestamp is, and what an Entity must look like, you stop writing defensive code to check if properties exist, and start writing domain logic that just works.
+
+## The same idea in Drizzle
+
+The database schema repeats the same pattern: every table needs an ID and timestamps. Instead of writing those columns in every table, I put them in two helpers and type each column with its semantic type.
+
+The timestamps helper adds `createdAt` and `updatedAt`, and `deletedAt` only when a table opts in to soft deletes:
+
+```ts title="schema-helpers/base.ts"
+import { timestamp, uuid } from 'drizzle-orm/pg-core'
+import type { ID, Timestamp } from '@/types/semantics'
+
+export function timestampsSchema(opts?: { withDeleted?: boolean }) {
+	return {
+		createdAt: timestamp('created_at', { withTimezone: true })
+			.notNull()
+			.defaultNow()
+			.$type<Timestamp>(),
+		updatedAt: timestamp('updated_at', { withTimezone: true })
+			.notNull()
+			.defaultNow()
+			.$type<Timestamp>(),
+		...(opts?.withDeleted
+			? {
+					deletedAt: timestamp('deleted_at', {
+						withTimezone: true
+					}).$type<Timestamp>()
+				}
+			: {})
+	}
+}
+
+export function baseEntitySchema(opts?: { withDeleted?: boolean }) {
+	return {
+		id: uuid('id').primaryKey().defaultRandom().$type<ID>(),
+		...timestampsSchema(opts)
+	}
+}
+```
+
+When `withDeleted` is true, the ternary returns `{ deletedAt }` and the spread adds the column. Otherwise it spreads an empty object and the table has no `deletedAt`.
+
+A table then only declares its own columns:
+
+```ts title="schema/posts.ts"
+import { boolean, pgTable, text } from 'drizzle-orm/pg-core'
+import { baseEntitySchema } from '../schema-helpers/base'
+
+export const posts = pgTable('posts', {
+	...baseEntitySchema({ withDeleted: true }),
+	content: text('content').notNull(),
+	published: boolean('published').notNull().default(false)
+})
+```

@@ -1,9 +1,20 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="close"] [data-part="cross"] {
-    --icon-turn: -90deg;
-    --icon-scale: 0.8;
-    animation-name: icon-turn;
-    animation-duration: var(--icon-duration-short);
-    animation-timing-function: var(--ease-icon);
+  &[data-icon="close"] [data-part] {
+    animation-name: icon-close-strike;
+  }
+
+  &[data-icon="close"] [data-part="up"] {
+    --icon-delay: 160ms;
+  }
+}
+
+@keyframes icon-close-strike {
+  from {
+    stroke-dasharray: 1 0.42;
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dasharray: 1 0.42;
+    stroke-dashoffset: -1.42;
   }
 }

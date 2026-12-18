@@ -1,0 +1,226 @@
+.pj-light {
+  clip-path: polygon(72% 0, 100% 0, 100% 100%, 56% 100%);
+}
+
+@supports (animation-timeline: view()) {
+  .pj-light {
+    animation-name: pj-light;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-range: entry 75% cover 62%;
+  }
+}
+
+@keyframes pj-light {
+  from {
+    clip-path: polygon(116% 0, 116% 0, 100% 100%, 100% 100%);
+  }
+}
+
+.pj-more {
+  margin-top: 32px;
+}
+
+.pj-more-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 8px 8px;
+  font: 400 9px/12px var(--font-jetbrains_mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #878787;
+}
+
+.pj-rows {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--color-border-subtle);
+  overflow: hidden;
+  max-height: calc(5 * 41px);
+  transition: max-height 320ms cubic-bezier(0.77, 0, 0.175, 1);
+  contain: layout paint;
+}
+
+.pj-rows .pj-row:nth-child(n + 6) {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.pj-rows[data-open] .pj-row:nth-child(n + 6) {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 300ms ease calc((var(--n) - 5) * 30ms),
+    transform 400ms var(--ease-out-quint) calc((var(--n) - 5) * 30ms),
+    background-color 150ms ease;
+}
+
+.pj-rows::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 72px;
+  background: linear-gradient(to top, var(--color-page-bg), transparent);
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.pj-rows[data-open] {
+  max-height: calc(12 * 41px);
+  transition-duration: 420ms;
+  transition-timing-function: var(--ease-out-quint);
+}
+
+.pj-rows[data-open]::after {
+  opacity: 0;
+}
+
+.pj-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 150px) minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  height: 41px;
+  padding: 0 6px 0 8px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: 13px;
+  transition: background-color 150ms ease;
+}
+
+.pj-row:focus-within {
+  background: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+
+.pj-row .n {
+  font: 400 10px/1 var(--font-jetbrains_mono);
+  color: #878787;
+}
+
+.pj-row .nm {
+  overflow: hidden;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pj-row .ds {
+  overflow: hidden;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pj-row .k {
+  padding: 0 4px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 3px;
+  font: 400 9px/14px var(--font-jetbrains_mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #878787;
+}
+
+.pj-row .lk {
+  display: flex;
+  gap: 2px;
+}
+
+.pj-row .lk a {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 4px;
+  color: #878787;
+  outline: none;
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    transform 160ms var(--ease-out-quint);
+}
+
+.pj-row .lk a:focus-visible {
+  color: var(--foreground);
+  background: var(--color-button-bg-hover);
+}
+
+.pj-row .lk a:active {
+  transform: scale(0.97);
+}
+
+.pj-row .lk svg {
+  width: 14px;
+  height: 14px;
+}
+
+.pj-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  outline: none;
+  transition: color 150ms ease;
+}
+
+.pj-toggle:focus-visible {
+  color: var(--foreground);
+}
+
+.pj-toggle svg {
+  width: 12px;
+  height: 12px;
+}
+
+.pj-plus {
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: transform 300ms var(--ease-out-quint);
+}
+
+.pj-toggle[aria-expanded="true"] .pj-plus {
+  transform: scaleY(0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pj-row:hover {
+    background: color-mix(in oklab, var(--foreground) 4%, transparent);
+  }
+
+  .pj-row .lk a:hover {
+    color: var(--foreground);
+    background: var(--color-button-bg-hover);
+  }
+
+  .pj-toggle:hover {
+    color: var(--foreground);
+  }
+}
+
+@media (max-width: 640px) {
+  .pj-row {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+  }
+
+  .pj-row .ds,
+  .pj-row .k {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pj-rows,
+  .pj-rows .pj-row:nth-child(n + 6),
+  .pj-rows[data-open] .pj-row:nth-child(n + 6) {
+    transition: none;
+  }
+}

@@ -56,6 +56,7 @@ dev-menu.config.ts
 /dist/
 .vinext/
 .cloudflare/
+/v2/remco-site/v2/dist/
 
 .dev.vars
 

@@ -3,17 +3,17 @@ import { noop } from "@/core/components/tools/shared/noop";
 
 const CORE_BASE_URL = "https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd";
 
-type TProgressHandler = (ratio: number) => void;
+type ProgressHandler = (ratio: number) => void;
 
 let loading: Promise<FFmpeg> | null = null;
-let progressHandler: TProgressHandler = noop;
+let progressHandler: ProgressHandler = noop;
 
 /**
  * @name setFFmpegProgressHandler
  * @description Points ffmpeg progress events (0..1) at the given handler. Pass `noop` to detach when a conversion finishes.
  * @example setFFmpegProgressHandler(handler)
  */
-export function setFFmpegProgressHandler(handler: TProgressHandler): void {
+export function setFFmpegProgressHandler(handler: ProgressHandler): void {
   progressHandler = handler;
 }
 

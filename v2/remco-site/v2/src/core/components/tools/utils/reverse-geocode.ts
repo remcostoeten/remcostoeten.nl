@@ -1,4 +1,4 @@
-export type TGeocodedAddress = {
+export type GeocodedAddress = {
   address?: string;
   street?: string;
   houseNumber?: string;
@@ -13,7 +13,7 @@ export type TGeocodedAddress = {
  * @description Resolves a latitude/longitude pair to a human readable address via Nominatim. Returns an empty object when the lookup fails, so callers can render partial results without special-casing errors.
  * @example reverseGeocode(lat, lng)
  */
-export async function reverseGeocode(lat: number, lng: number): Promise<TGeocodedAddress> {
+export async function reverseGeocode(lat: number, lng: number): Promise<GeocodedAddress> {
   try {
     const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`;
     const response = await fetch(url, {

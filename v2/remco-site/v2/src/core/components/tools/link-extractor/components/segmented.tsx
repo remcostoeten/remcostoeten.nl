@@ -1,8 +1,8 @@
 "use client";
 
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 
-type TSegmentedOption<TValue extends string> = {
+type SegmentedOption<TValue extends string> = {
   value: TValue;
   label: string;
   hint: string;
@@ -11,7 +11,7 @@ type TSegmentedOption<TValue extends string> = {
 type Props<TValue extends string> = {
   label: string;
   value: TValue;
-  options: readonly TSegmentedOption<TValue>[];
+  options: readonly SegmentedOption<TValue>[];
   onChange: (value: TValue) => void;
 };
 
@@ -35,7 +35,7 @@ export function Segmented<TValue extends string>({
           title={option.hint}
           onClick={() => onChange(option.value)}
           className={cn(
-            "h-7 rounded-[5px] px-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            "h-7 rounded-[5px] px-2 text-xs transition-colors focus-visible:outline-none focus-visible:bg-(--color-button-bg-hover) focus-visible:text-foreground",
             option.value === value
               ? "bg-(--color-button-bg-hover) text-foreground"
               : "text-muted-foreground hover:text-foreground",
@@ -48,14 +48,14 @@ export function Segmented<TValue extends string>({
   );
 }
 
-type TChipProps = {
+type ChipProps = {
   pressed: boolean;
   label: string;
   hint: string;
   onToggle: () => void;
 };
 
-export function ToggleChip({ pressed, label, hint, onToggle }: TChipProps) {
+export function ToggleChip({ pressed, label, hint, onToggle }: ChipProps) {
   return (
     <button
       type="button"
@@ -63,7 +63,7 @@ export function ToggleChip({ pressed, label, hint, onToggle }: TChipProps) {
       title={hint}
       onClick={onToggle}
       className={cn(
-        "inline-flex h-7 items-center rounded-md border px-2 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "inline-flex h-7 items-center rounded-md border px-2 text-xs transition-colors focus-visible:outline-none focus-visible:border-foreground/45",
         pressed
           ? "border-(--color-border-subtle) bg-(--color-button-bg-hover) text-foreground"
           : "border-(--color-border-subtle) text-muted-foreground hover:text-foreground",

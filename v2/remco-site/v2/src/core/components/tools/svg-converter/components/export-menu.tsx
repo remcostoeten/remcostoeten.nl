@@ -1,5 +1,5 @@
 import { Archive, Clipboard, Download, Package } from "lucide-react";
-import type { ExportScope, SvgItem } from "../types/svg-converter";
+import type { ExportScope, SvgItem } from "../types";
 
 type Props = {
   items: SvgItem[];
@@ -38,14 +38,14 @@ export function ExportMenu({
       className="border-t border-(--color-border-subtle) pt-3"
     >
       <div className="mb-2 flex items-center justify-between">
-        <h2 id="export-title" className="text-xs font-semibold uppercase tracking-wider">
+        <h2 id="export-title" className="text-sm font-medium">
           Export
         </h2>
         <select
           aria-label="Export scope"
           value={scope}
           onChange={(event) => onScope(event.target.value as ExportScope)}
-          className="h-8 border bg-background px-2 text-[11px]"
+          className="h-8 border border-(--color-border-subtle) bg-(--color-project-card-inner) px-2 text-[11px]"
         >
           <option value="selected">Selected SVGs</option>
           <option value="all">All valid SVGs</option>

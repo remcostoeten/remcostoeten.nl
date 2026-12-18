@@ -1,5 +1,5 @@
 import { sanitizeWorkspaces } from "./storage";
-import type { TSnapshot, TWorkspace } from "../types";
+import type { Snapshot, Workspace } from "../types";
 
 export function downloadFile(filename: string, content: string, mimeType: string): void {
   const blob = new Blob([content], { type: mimeType });
@@ -19,7 +19,7 @@ function csvEscape(value: string): string {
   return `"${value.replace(/"/g, '""')}"`;
 }
 
-export function snapshotToMarkdown(snapshot: TSnapshot): string {
+export function snapshotToMarkdown(snapshot: Snapshot): string {
   return [
     `# ${snapshot.label}`,
     "",
@@ -43,7 +43,7 @@ export function snapshotToMarkdown(snapshot: TSnapshot): string {
   ].join("\n");
 }
 
-export function snapshotsToCsv(snapshots: TSnapshot[]): string {
+export function snapshotsToCsv(snapshots: Snapshot[]): string {
   const header = "label,created,search,replace,replacements";
   const rows = snapshots.map((snapshot) =>
     [
@@ -57,7 +57,7 @@ export function snapshotsToCsv(snapshots: TSnapshot[]): string {
   return [header, ...rows].join("\n");
 }
 
-export function exportWorkspaces(workspaces: TWorkspace[]): void {
+export function exportWorkspaces(workspaces: Workspace[]): void {
   downloadFile(
     "find-replace-workspaces.json",
     JSON.stringify({ version: 1, workspaces }, null, 2),
@@ -65,7 +65,7 @@ export function exportWorkspaces(workspaces: TWorkspace[]): void {
   );
 }
 
-export function parseImportedWorkspaces(raw: string): TWorkspace[] {
+export function parseImportedWorkspaces(raw: string): Workspace[] {
   const parsed = JSON.parse(raw) as { workspaces?: unknown };
   return sanitizeWorkspaces(Array.isArray(parsed) ? parsed : parsed.workspaces);
 }

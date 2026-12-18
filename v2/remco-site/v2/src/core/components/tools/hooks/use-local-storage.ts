@@ -2,14 +2,14 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-type TSetValue<T> = (value: T | ((previous: T) => T)) => void;
+type SetValue<T> = (value: T | ((previous: T) => T)) => void;
 
 /**
  * @name useLocalStorage
  * @description SSR-safe persisted state. Reads from localStorage after mount and writes synchronously on every update. The third tuple member reports hydration so consumers can avoid flashing default state.
  * @example useLocalStorage(key, initialValue)
  */
-export function useLocalStorage<T>(key: string, initialValue: T): [T, TSetValue<T>, boolean] {
+export function useLocalStorage<T>(key: string, initialValue: T): [T, SetValue<T>, boolean] {
   const [value, setValue] = useState<T>(initialValue);
   const [hydrated, setHydrated] = useState(false);
 
@@ -23,7 +23,7 @@ export function useLocalStorage<T>(key: string, initialValue: T): [T, TSetValue<
     setHydrated(true);
   }, [key]);
 
-  const set = useCallback<TSetValue<T>>(
+  const set = useCallback<SetValue<T>>(
     (update) => {
       setValue((previous) => {
         const next = typeof update === "function" ? (update as (p: T) => T)(previous) : update;

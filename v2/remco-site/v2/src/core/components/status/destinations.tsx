@@ -7,7 +7,12 @@ const destinations = [
     label: "Blog",
     description: "Notes on React, TypeScript, Postgres and tooling.",
   },
-  { href: "/packages", label: "Packages", description: "npm packages and copyable UI components." },
+  { href: "/packages", label: "Packages", description: "npm packages for React and TypeScript." },
+  {
+    href: "/components",
+    label: "Components",
+    description: "Empty states and animated icons to copy.",
+  },
   {
     href: "/tools",
     label: "Tools",

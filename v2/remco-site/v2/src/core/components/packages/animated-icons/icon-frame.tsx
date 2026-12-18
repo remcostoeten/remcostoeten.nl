@@ -97,10 +97,30 @@ const hoverAttribute = "data-icon-hover";
 const iconGroup = createDelayGroup(200, 300);
 const pending = new WeakMap<Element, number>();
 const dismissers = new WeakMap<Element, () => void>();
+const leaving = new WeakSet<Element>();
 
 function triggerOf(node: EventTarget | null) {
   if (!(node instanceof Element)) return null;
   return node.closest("[data-icon-trigger]") ?? node.closest(".animated-icon");
+}
+
+function runningIcons(trigger: Element) {
+  return trigger
+    .getAnimations({ subtree: true })
+    .filter(
+      (animation) =>
+        animation instanceof CSSAnimation &&
+        animation.animationName.startsWith("icon-") &&
+        animation.effect?.getComputedTiming().endTime !== Infinity,
+    );
+}
+
+function finishThenRest(trigger: Element) {
+  if (!trigger.hasAttribute(hoverAttribute)) return;
+  leaving.add(trigger);
+  Promise.allSettled(runningIcons(trigger).map((animation) => animation.finished)).then(() => {
+    if (leaving.delete(trigger)) trigger.removeAttribute(hoverAttribute);
+  }, noop);
 }
 
 function dismisserOf(trigger: Element) {
@@ -108,13 +128,14 @@ function dismisserOf(trigger: Element) {
   if (existing !== undefined) return existing;
   function dismiss() {
     window.clearTimeout(pending.get(trigger));
-    trigger.removeAttribute(hoverAttribute);
+    finishThenRest(trigger);
   }
   dismissers.set(trigger, dismiss);
   return dismiss;
 }
 
 function reveal(trigger: Element) {
+  leaving.delete(trigger);
   iconGroup.show(dismisserOf(trigger));
   trigger.setAttribute(hoverAttribute, "");
 }
@@ -184,9 +205,10 @@ const installs = new WeakMap<Document, { count: number; remove: () => void }>();
  * @name installIconHover
  * @description Plays animated icons on hover or keyboard focus of a
  * [data-icon-trigger] ancestor, or of the icon itself. The first icon in a
- * chain waits a short delay and the next ones play immediately. Safe to call
- * from every component that renders icons: listeners are shared and removed
- * when the last caller cleans up.
+ * chain waits a short delay and the next ones play immediately. An animation
+ * that has started plays to its end after the pointer leaves. Safe to call from
+ * every component that renders icons: listeners are shared and removed when the
+ * last caller cleans up.
  *
  * @example
  * useEffect(() => installIconHover(), [])

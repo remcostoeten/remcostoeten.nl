@@ -2,14 +2,14 @@
 
 import { Download, Loader2, Wand2 } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { Segmented } from "../../link-extractor/components/segmented";
 import { FORMAT_OPTIONS, QUALITY_OPTIONS } from "../constants";
-import type { TGifToVideoStore } from "../hooks/use-gif-to-video-store";
+import type { GifToVideoStore } from "../hooks/use-gif-to-video-store";
 import { bytesToHuman } from "../../utils/format";
 
 type Props = {
-  store: TGifToVideoStore;
+  store: GifToVideoStore;
 };
 
 export function ConvertPanel({ store }: Props) {
@@ -18,10 +18,7 @@ export function ConvertPanel({ store }: Props) {
     file && output && file.size > 0 ? Math.round((1 - output.size / file.size) * 100) : null;
 
   return (
-    <section
-      aria-label="Convert"
-      className="flex flex-col gap-3 border border-(--color-border-subtle) bg-(--color-card-bg) p-3"
-    >
+    <section aria-label="Convert" className="flex flex-col gap-3 tool-panel p-3">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <div className="flex items-center gap-2">
           <span className="text-xs text-muted-foreground">Format</span>

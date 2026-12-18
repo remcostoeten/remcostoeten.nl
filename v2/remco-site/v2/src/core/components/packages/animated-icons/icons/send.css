@@ -1,0 +1,67 @@
+.animated-icon[data-icon="send"] [data-part="spine"] {
+  opacity: 0;
+}
+
+:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
+  &[data-icon="send"] [data-part] {
+    animation-duration: 1100ms;
+  }
+
+  &[data-icon="send"] [data-part="plane"] {
+    animation-name: icon-send-fly;
+  }
+
+  &[data-icon="send"] [data-part="wings"] {
+    animation-name: icon-send-roll;
+  }
+
+  &[data-icon="send"] [data-part="spine"] {
+    animation-name: icon-send-spine;
+    animation-timing-function: linear;
+  }
+}
+
+@keyframes icon-send-fly {
+  18% {
+    transform: translate(-1.2px, 1.2px);
+  }
+  58% {
+    transform: translate(1.6px, -1.6px);
+  }
+}
+
+@keyframes icon-send-roll {
+  0%,
+  10% {
+    transform: rotate(-45deg) scaleY(1) rotate(45deg);
+  }
+  48% {
+    transform: rotate(-45deg) scaleY(-1) rotate(45deg);
+  }
+  100% {
+    transform: rotate(-45deg) scaleY(1) rotate(45deg);
+  }
+}
+
+@keyframes icon-send-spine {
+  0%,
+  19% {
+    opacity: 0;
+  }
+  25%,
+  33% {
+    opacity: 1;
+  }
+  39%,
+  64% {
+    opacity: 0;
+  }
+  70%,
+  78% {
+    opacity: 1;
+  }
+  85%,
+  100% {
+    opacity: 0;
+  }
+}

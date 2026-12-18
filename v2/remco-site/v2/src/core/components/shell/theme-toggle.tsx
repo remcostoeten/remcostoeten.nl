@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { noop } from "@/core/components/tools/shared/noop";
 
 const listeners = new Set<() => void>();
 
@@ -24,12 +25,53 @@ function persistTheme(dark: boolean) {
   }
 }
 
-function toggleTheme() {
+const REVEAL_MS = 400;
+
+let latest: ViewTransition | null = null;
+let circle: Animation | null = null;
+
+function applyTheme() {
   const dark = !isDark();
   document.documentElement.classList.toggle("dark", dark);
   document.documentElement.style.colorScheme = dark ? "dark" : "light";
   persistTheme(dark);
   for (const listener of listeners) listener();
+}
+
+function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
+  const root = document.documentElement;
+  if (!document.startViewTransition) {
+    applyTheme();
+    return;
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.startViewTransition(applyTheme);
+    return;
+  }
+  const box = event.currentTarget.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  root.dataset.themeSwitch = "";
+  circle?.cancel();
+  const transition = document.startViewTransition(applyTheme);
+  latest = transition;
+  void transition.ready.then(() => {
+    circle = root.animate(
+      {
+        clipPath: [`circle(10px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`],
+      },
+      {
+        duration: REVEAL_MS,
+        easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+        pseudoElement: "::view-transition-new(root)",
+      },
+    );
+  }, noop);
+  void transition.finished.finally(() => {
+    if (latest !== transition) return;
+    delete root.dataset.themeSwitch;
+  });
 }
 
 export function ThemeToggle() {

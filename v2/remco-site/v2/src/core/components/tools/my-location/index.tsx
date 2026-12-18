@@ -16,21 +16,21 @@ import { Button } from "@/core/components/tools/ui/button";
 import { useCopyToClipboard } from "../hooks/use-copy-to-clipboard";
 import { SendToTool } from "../components/send-to-tool";
 import { geolocationErrorMessage, locate } from "../utils/geolocation";
-import type { TLocationPoint } from "../utils/location-handoff";
+import type { LocationPoint } from "../utils/location-handoff";
 import { appendSavedLocation, locationLabel } from "../utils/locations";
 import { reverseGeocode } from "../utils/reverse-geocode";
-import type { TGeocodedAddress } from "../utils/reverse-geocode";
+import type { GeocodedAddress } from "../utils/reverse-geocode";
 
-type TLocation = TGeocodedAddress & {
+type CurrentLocation = GeocodedAddress & {
   lat: number;
   lng: number;
   accuracy: number;
   timestamp: number;
 };
 
-type TStatus = "idle" | "locating" | "ready" | "error";
+type Status = "idle" | "locating" | "ready" | "error";
 
-type TField = {
+type Field = {
   key: string;
   label: string;
   value: string;
@@ -40,8 +40,8 @@ function formatCoordinate(value: number): string {
   return value.toFixed(6);
 }
 
-function toFields(location: TLocation): TField[] {
-  const candidates: TField[] = [
+function toFields(location: CurrentLocation): Field[] {
+  const candidates: Field[] = [
     {
       key: "latitude",
       label: "Latitude",
@@ -78,11 +78,11 @@ function toFields(location: TLocation): TField[] {
   return candidates.filter((field) => field.value !== "");
 }
 
-function toPlainText(fields: TField[]): string {
+function toPlainText(fields: Field[]): string {
   return fields.map((field) => `${field.label}: ${field.value}`).join("\n");
 }
 
-function toJson(location: TLocation): string {
+function toJson(location: CurrentLocation): string {
   return JSON.stringify(
     {
       latitude: location.lat,
@@ -107,9 +107,9 @@ function FieldRow({
   copiedKey,
   onCopy,
 }: {
-  field: TField;
+  field: Field;
   copiedKey: string | null;
-  onCopy: (field: TField) => void;
+  onCopy: (field: Field) => void;
 }) {
   const copied = copiedKey === field.key;
 
@@ -139,8 +139,8 @@ function FieldRow({
 }
 
 export default function MyLocationTool() {
-  const [status, setStatus] = useState<TStatus>("idle");
-  const [location, setLocation] = useState<TLocation | null>(null);
+  const [status, setStatus] = useState<Status>("idle");
+  const [location, setLocation] = useState<CurrentLocation | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [savedId, setSavedId] = useState<string | null>(null);
   const { copy, copiedKey } = useCopyToClipboard();
@@ -167,7 +167,7 @@ export default function MyLocationTool() {
   const fields = useMemo(() => (location ? toFields(location) : []), [location]);
 
   const handleCopyField = useCallback(
-    (field: TField) => {
+    (field: Field) => {
       copy(field.value, field.key, `${field.label} copied`);
     },
     [copy],
@@ -180,7 +180,7 @@ export default function MyLocationTool() {
     toast.success("Saved to your pins");
   }
 
-  function currentAsPoints(): TLocationPoint[] {
+  function currentAsPoints(): LocationPoint[] {
     if (!location) return [];
     return [
       {
@@ -279,7 +279,7 @@ export default function MyLocationTool() {
       )}
 
       {status === "idle" && (
-        <div className="border border-dashed border-(--color-border-subtle) p-6 text-center text-sm text-muted-foreground">
+        <div className="tool-panel p-6 text-center text-sm text-muted-foreground">
           Your browser will ask for permission. Coordinates are resolved to an address via
           OpenStreetMap, and only stored if you save them as a pin or send them to another tool.
         </div>
@@ -287,7 +287,7 @@ export default function MyLocationTool() {
 
       {location && (
         <div className="flex flex-col gap-3">
-          <div className="border border-(--color-border-subtle) bg-(--color-card-bg)">
+          <div className="tool-panel p-[4px]">
             {fields.map((field) => (
               <FieldRow
                 key={field.key}

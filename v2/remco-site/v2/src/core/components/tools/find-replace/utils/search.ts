@@ -1,18 +1,18 @@
 import { MATCH_LIMIT } from "../constants";
-import type { TFindOptions, TMatch, TReplaceResult, TSearchResult } from "../types";
+import type { FindOptions, Match, ReplaceResult, SearchResult } from "../types";
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-type TBuiltPattern = { ok: true; regex: RegExp } | { ok: false; error: string };
+type BuiltPattern = { ok: true; regex: RegExp } | { ok: false; error: string };
 
 /**
  * @name buildSearchRegex
  * @description Builds the effective search RegExp from the raw query and active options. Non-regex queries are escaped literally; whole-word wraps the source in word boundaries.
  * @example buildSearchRegex(search, options)
  */
-export function buildSearchRegex(search: string, options: TFindOptions): TBuiltPattern {
+export function buildSearchRegex(search: string, options: FindOptions): BuiltPattern {
   const source = options.regex ? search : escapeRegExp(search);
   const wrapped = options.wholeWord ? `\\b(?:${source})\\b` : source;
   const flags = [
@@ -31,13 +31,13 @@ export function buildSearchRegex(search: string, options: TFindOptions): TBuiltP
   }
 }
 
-export function findMatches(text: string, search: string, options: TFindOptions): TSearchResult {
+export function findMatches(text: string, search: string, options: FindOptions): SearchResult {
   if (search === "") return { ok: true, matches: [], truncated: false };
 
   const built = buildSearchRegex(search, options);
   if (!built.ok) return { ok: false, error: built.error };
 
-  const matches: TMatch[] = [];
+  const matches: Match[] = [];
   const { regex } = built;
   let truncated = false;
   let match = regex.exec(text);
@@ -92,7 +92,7 @@ function trimOutput(text: string): string {
     .replace(/^\n+|\n+$/g, "");
 }
 
-export type TReplaceMode =
+export type ReplaceMode =
   | "all"
   | "first"
   | "last"
@@ -115,16 +115,16 @@ function countMatches(regex: RegExp, text: string): number {
 
 /**
  * @name applyReplacement
- * @description Replaces occurrences of the search pattern in `text`. Supports `$1`-style group references in regex mode and case-preserving substitution.
+ * @description Replaces occurrences of the search pattern in `text`. Supports `$1`-style group references in regex mode and case-preserving substitution. With `options.extract` it returns only the replaced matches, one per line, or the raw matches when the replacement is empty.
  * @example applyReplacement(text, search, replaceValue, options, mode)
  */
 export function applyReplacement(
   text: string,
   search: string,
   replaceValue: string,
-  options: TFindOptions,
-  mode: TReplaceMode,
-): TReplaceResult {
+  options: FindOptions,
+  mode: ReplaceMode,
+): ReplaceResult {
   if (search === "") return { ok: true, text, count: 0 };
 
   const built = buildSearchRegex(search, options);
@@ -146,6 +146,7 @@ export function applyReplacement(
 
   let count = 0;
   let occurrence = -1;
+  const extracted: string[] = [];
 
   const result = text.replace(built.regex, (...args) => {
     const matched = args[0] as string;
@@ -165,10 +166,12 @@ export function applyReplacement(
     }
 
     count += 1;
+    if (options.extract) extracted.push(replaceValue === "" ? matched : substitution);
     return substitution;
   });
 
-  const finalText = options.trimWhitespace ? trimOutput(result) : result;
+  const output = options.extract ? extracted.join("\n") : result;
+  const finalText = options.trimWhitespace ? trimOutput(output) : output;
   return { ok: true, text: finalText, count };
 }
 

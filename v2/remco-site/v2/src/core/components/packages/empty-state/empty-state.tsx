@@ -54,7 +54,7 @@ export type EmptyStateProps = Omit<ComponentPropsWithoutRef<"section">, "title">
   pointer?: boolean | EmptyStatePointer;
   theme?: "system" | "light" | "dark";
   colors?: EmptyStateColors;
-  headingLevel?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+  headingLevel?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "div";
   children?: ReactNode;
 };
 
@@ -63,19 +63,19 @@ const root =
 const entrance =
   "group-data-animated/es:transition-[opacity,translate,filter] group-data-animated/es:duration-(--es-enter-duration,220ms) group-data-animated/es:ease-(--es-ease-out) starting:group-data-animated/es:opacity-0 starting:group-data-animated/es:translate-y-(--es-enter-distance,6px) starting:group-data-animated/es:blur-(--es-enter-blur,0px)";
 const follow =
-  "transition-transform duration-500 ease-(--es-ease-out) motion-safe:group-data-[pointer=tilt]/es:transform-[perspective(600px)_rotateX(calc(var(--es-py,0)*-10deg))_rotateY(calc(var(--es-px,0)*12deg))] motion-safe:group-data-[pointer=parallax]/es:transform-[translate3d(calc(var(--es-px,0)*10px),calc(var(--es-py,0)*8px),0)]";
+  "transition-transform duration-500 ease-(--es-ease-out) group-data-[pointer=tilt]/es:transform-[perspective(600px)_rotateX(calc(var(--es-py,0)*-10deg))_rotateY(calc(var(--es-px,0)*12deg))] group-data-[pointer=parallax]/es:transform-[translate3d(calc(var(--es-px,0)*10px),calc(var(--es-py,0)*8px),0)]";
 const sizes = {
   md: {
     root: "min-h-[300px] gap-10 px-6 py-12 max-[480px]:px-4 max-[480px]:py-10",
     main: "gap-5",
-    title: "text-base/[1.4] tracking-[-0.02em]",
+    title: "text-base/[1.4] tracking-[-0.01em]",
     description: "max-w-96 text-balance",
     guides: "text-xs/normal",
   },
   lg: {
     root: "gap-24 px-5 py-12 max-[480px]:gap-16 max-[480px]:px-4 max-[480px]:py-8",
     main: "gap-6",
-    title: "text-2xl/tight tracking-[-0.045em] max-[480px]:text-[22px]",
+    title: "text-2xl/tight tracking-[-0.03em] max-[480px]:text-[22px]",
     description: "max-w-100 text-pretty",
     guides: "text-sm/normal",
   },
@@ -241,7 +241,7 @@ export function EmptyState({
         <div
           className={`flex flex-col items-center gap-2 group-data-animated/es:delay-(--es-enter-stagger,40ms) ${entrance}`}
         >
-          <Heading id={titleId} className={`m-0 font-semibold text-balance ${scale.title}`}>
+          <Heading id={titleId} className={`m-0 font-medium text-balance ${scale.title}`}>
             {title}
           </Heading>
           {description && (

@@ -3,7 +3,7 @@ import { PageHeader } from "@/core/components/ui/page-header";
 import { SectionBand } from "@/core/components/ui/section-band";
 import { LegalLanguageSwitch } from "./legal-language";
 
-export type LegalBlock = {
+type LegalBlock = {
   heading?: string;
   paragraphs?: readonly string[];
   list?: readonly string[];

@@ -1,8 +1,8 @@
-import type { TConversion, TJsonValue } from "../types";
+import type { Conversion, JsonValue } from "../types";
 
-type TRecord = Record<string, TJsonValue>;
+type JsonRecord = Record<string, JsonValue>;
 
-function isRecord(value: TJsonValue): value is TRecord {
+function isRecord(value: JsonValue): value is JsonRecord {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
@@ -10,7 +10,7 @@ const IDENTIFIER = /^[A-Za-z_$][A-Za-z0-9_$]*$/;
 
 const YAML_PLAIN = /^[A-Za-z0-9_][A-Za-z0-9_ ./@-]*$/;
 
-function yamlScalar(value: TJsonValue): string {
+function yamlScalar(value: JsonValue): string {
   if (value === null) return "null";
   if (typeof value === "boolean" || typeof value === "number") {
     return String(value);
@@ -20,7 +20,7 @@ function yamlScalar(value: TJsonValue): string {
   return text;
 }
 
-function yamlLines(value: TJsonValue, depth: number): string[] {
+function yamlLines(value: JsonValue, depth: number): string[] {
   const pad = "  ".repeat(depth);
 
   if (Array.isArray(value)) {
@@ -61,11 +61,11 @@ function yamlLines(value: TJsonValue, depth: number): string[] {
  * @description Renders a JSON value as YAML. Block style, two-space indent.
  * @example toYaml(value)
  */
-export function toYaml(value: TJsonValue): TConversion {
+export function toYaml(value: JsonValue): Conversion {
   return { ok: true, text: yamlLines(value, 0).join("\n") };
 }
 
-function csvCell(value: TJsonValue): string {
+function csvCell(value: JsonValue): string {
   const text =
     value === null ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
   return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
@@ -76,7 +76,7 @@ function csvCell(value: TJsonValue): string {
  * @description Flattens an array of rows into CSV. Columns are the union of every row's keys, in first-seen order; nested values land in the cell as JSON.
  * @example toCsv(value)
  */
-export function toCsv(value: TJsonValue): TConversion {
+export function toCsv(value: JsonValue): Conversion {
   if (!Array.isArray(value)) {
     return {
       ok: false,
@@ -99,7 +99,7 @@ export function toCsv(value: TJsonValue): TConversion {
 
   const lines = [columns.map((column) => csvCell(column)).join(",")];
   for (const row of value) {
-    const record = isRecord(row) ? row : ({ [columns[0]]: row } as TRecord);
+    const record = isRecord(row) ? row : ({ [columns[0]]: row } as JsonRecord);
     lines.push(
       columns.map((column) => (column in record ? csvCell(record[column]) : "")).join(","),
     );
@@ -114,7 +114,7 @@ function unionOf(types: string[]): string {
   return unique.join(" | ");
 }
 
-function describe(value: TJsonValue, depth: number): string {
+function describe(value: JsonValue, depth: number): string {
   if (value === null) return "null";
   if (typeof value === "boolean") return "boolean";
   if (typeof value === "number") return "number";
@@ -134,7 +134,7 @@ function describe(value: TJsonValue, depth: number): string {
   return describeMerged([value], depth);
 }
 
-function describeMerged(records: TRecord[], depth: number): string {
+function describeMerged(records: JsonRecord[], depth: number): string {
   const pad = "\t".repeat(depth + 1);
   const closing = "\t".repeat(depth);
 
@@ -162,7 +162,7 @@ function describeMerged(records: TRecord[], depth: number): string {
  * @description Infers a TypeScript type from a JSON value. Object arrays are merged into a single shape, with keys missing from some elements marked optional.
  * @example toTypeScript(value, typeName)
  */
-export function toTypeScript(value: TJsonValue, typeName: string): TConversion {
+export function toTypeScript(value: JsonValue, typeName: string): Conversion {
   const name = IDENTIFIER.test(typeName) ? typeName : "TRoot";
   return { ok: true, text: `type ${name} = ${describe(value, 0)}` };
 }

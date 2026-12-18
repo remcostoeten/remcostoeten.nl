@@ -1,6 +1,6 @@
 import { LegalDocument, type LegalCopy } from "@/core/components/legal/legal-document";
 import { LegalVersions } from "@/core/components/legal/legal-language";
-import { pageSEO } from "@/core/lib/seo";
+import { pageSEO } from "@/core/seo/metadata";
 
 export const metadata = pageSEO({
   title: "Terms of service",

@@ -1,8 +1,17 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
   &[data-icon="plus"] [data-part="cross"] {
-    --icon-turn: -90deg;
-    --icon-scale: 0.7;
-    animation-name: icon-pop;
-    animation-duration: var(--icon-duration-short);
+    animation-name: icon-plus-turn;
+  }
+}
+
+@keyframes icon-plus-turn {
+  38% {
+    transform: rotate(36deg) scale(0.74);
+  }
+  76% {
+    transform: rotate(98deg) scale(1.06);
+  }
+  100% {
+    transform: rotate(90deg);
   }
 }

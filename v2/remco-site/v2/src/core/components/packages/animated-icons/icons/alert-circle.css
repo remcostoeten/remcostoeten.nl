@@ -1,37 +1,26 @@
+.animated-icon[data-icon="alert-circle"] [data-part="wave"] {
+  opacity: 0;
+}
+
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="alert-circle"] {
-    & [data-part="ring"] {
-      --icon-pulse: scale(0.93);
-      animation-name: icon-pulse;
-      animation-duration: var(--icon-duration-short);
-    }
-
-    & [data-part="bar"] {
-      transform-origin: 12px 12px;
-      animation-name: icon-alert-bar;
-      animation-duration: var(--icon-duration-short);
-    }
-
-    & [data-part="dot"] {
-      --icon-scale: 0.6;
-      --icon-overshoot: 0.6;
-      --icon-delay: 120ms;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation-name: icon-pop;
-      animation-duration: var(--icon-duration-short);
-    }
+  &[data-icon="alert-circle"] [data-part="wave"] {
+    --icon-stagger: 260ms;
+    animation-name: icon-alert-circle-wave;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
   }
 }
 
-@keyframes icon-alert-bar {
-  from {
-    transform: scaleY(0.5);
+@keyframes icon-alert-circle-wave {
+  0% {
+    r: 10px;
+    opacity: 0;
   }
-  58% {
-    transform: scaleY(1.14);
+  16% {
+    r: 10.8px;
+    opacity: 0.9;
   }
-  80% {
-    transform: scaleY(0.97);
+  100% {
+    r: 14px;
+    opacity: 0;
   }
 }

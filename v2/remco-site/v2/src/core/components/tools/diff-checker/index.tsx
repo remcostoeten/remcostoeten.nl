@@ -6,12 +6,13 @@ import { ArrowLeftRight, Eraser } from "lucide-react";
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
 import { useLocalStorage } from "../hooks/use-local-storage";
-import { DiffCheckerSkeleton } from "../components/tool-skeletons";
 import { DiffOutput } from "./components/diff-output";
+import { ResizeHandle, useResizableHeight } from "../components/resize-handle";
 import { TextPanel } from "./components/text-panel";
 import { readDiffHandoff } from "./utils/handoff";
 
 export default function DiffCheckerTool() {
+  const resize = useResizableHeight();
   const [left, setLeft, leftHydrated] = useLocalStorage("misc-tools:diff-checker:left", "");
   const [right, setRight, rightHydrated] = useLocalStorage("misc-tools:diff-checker:right", "");
   const [labels, setLabels] = useState({ left: "Original", right: "Changed" });
@@ -28,10 +29,6 @@ export default function DiffCheckerTool() {
     setLabels({ left: handoff.leftLabel, right: handoff.rightLabel });
     toast.success("Loaded comparison from Find & Replace");
   }, [leftHydrated, rightHydrated, setLeft, setRight]);
-
-  if (!leftHydrated || !rightHydrated) {
-    return <DiffCheckerSkeleton />;
-  }
 
   function swap() {
     setLeft(right);
@@ -50,11 +47,12 @@ export default function DiffCheckerTool() {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-wrap items-center justify-end gap-1">
+      <div className="flex flex-wrap items-center justify-end gap-0.5">
         <Button
           variant="ghost"
           size="sm"
-          className="h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
+          className="h-7 gap-1.5 px-2 font-mono text-[11px] font-normal text-muted-foreground hover:text-foreground"
+          data-tip="Swap the original and changed text"
           onClick={swap}
         >
           <ArrowLeftRight aria-hidden className="size-3.5" />
@@ -63,7 +61,9 @@ export default function DiffCheckerTool() {
         <Button
           variant="ghost"
           size="sm"
-          className="h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:text-red-400"
+          className="h-7 gap-1.5 px-2 font-mono text-[11px] font-normal text-muted-foreground hover:text-red-400"
+          data-tip="Clear both sides"
+          data-tip-align="end"
           onClick={clearAll}
         >
           <Eraser aria-hidden className="size-3.5" />
@@ -71,9 +71,12 @@ export default function DiffCheckerTool() {
         </Button>
       </div>
 
-      <div className="grid grid-cols-1 divide-y divide-(--color-border-subtle) border border-(--color-border-subtle) bg-(--color-card-bg) @3xl:grid-cols-2 @3xl:divide-x @3xl:divide-y-0">
-        <TextPanel label={labels.left} value={left} onChange={setLeft} />
-        <TextPanel label={labels.right} value={right} onChange={setRight} />
+      <div className="tool-panel flex flex-col p-[4px]">
+        <div className="grid grid-cols-1 divide-y divide-(--color-border-subtle) @3xl:grid-cols-2 @3xl:divide-x @3xl:divide-y-0">
+          <TextPanel label={labels.left} value={left} onChange={setLeft} resize={resize} measure />
+          <TextPanel label={labels.right} value={right} onChange={setRight} resize={resize} />
+        </div>
+        <ResizeHandle resize={resize} label="Resize both sides" />
       </div>
 
       <DiffOutput

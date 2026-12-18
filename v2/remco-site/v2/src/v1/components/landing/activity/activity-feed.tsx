@@ -630,7 +630,7 @@ export function ActivityFeed({
           headingLevel="h3"
           link={{
             label: "Empty state from my UI resources",
-            href: "/packages/empty-states?component=activity#component",
+            href: "/components/empty-states?component=activity#component",
           }}
         />
       </div>

@@ -3,8 +3,13 @@ title: 'Building a draft system for markdown files in Next.js'
 publishedAt: '2025-12-16'
 summary: "Running a blog through filesystem is great, although accidental commits of unfinished posts are bound to happen sooner or later. Here's how I implemented a draft system using MDX frontmatter"
 tags: ['Engineering', 'Next.js', 'Guide', 'Frontmatter']
+updatedAt: '2026-12-18'
 draft: false
 ---
+
+<Notice title="Update">
+This describes the previous version of this site, which had a GitHub login and an admin area. The current site has neither, so drafts are now skipped at build time: a post with `draft: true` or in the `drafts` folder never becomes a page. The links below point to the old code.
+</Notice>
 
 Once you start writing more often, unfinished posts start piling up in the repo. I wanted to keep those drafts around without risking that they would accidentally show up in the public blog, so I added a simple draft system around my filesystem-based blog.
 

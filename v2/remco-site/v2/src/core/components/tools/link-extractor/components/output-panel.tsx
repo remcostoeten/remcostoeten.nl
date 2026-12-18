@@ -4,13 +4,14 @@ import { useState } from "react";
 import { Check, Copy, Download } from "lucide-react";
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { useCopyToClipboard } from "../../hooks/use-copy-to-clipboard";
 import { INITIAL_VISIBLE_LINES, VISIBLE_LINES_STEP } from "../constants";
-import type { TLinkExtractorStore } from "../hooks/use-link-extractor-store";
-import type { TLine } from "../types";
+import type { LinkExtractorStore } from "../hooks/use-link-extractor-store";
+import type { Line } from "../types";
 import { toHref } from "../utils/links";
 import { OpenLinks } from "./open-links";
+import type { ResizableHeight } from "../../components/resize-handle";
 
 function downloadText(text: string) {
   const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
@@ -22,13 +23,13 @@ function downloadText(text: string) {
   URL.revokeObjectURL(url);
 }
 
-type TRowProps = {
-  line: TLine;
+type RowProps = {
+  line: Line;
   visited: boolean;
   onOpen: (url: string) => void;
 };
 
-function Row({ line, visited, onOpen }: TRowProps) {
+function Row({ line, visited, onOpen }: RowProps) {
   const url = line.url;
   if (url === null) {
     return <span className="whitespace-pre-wrap break-words">{line.text}</span>;
@@ -47,7 +48,7 @@ function Row({ line, visited, onOpen }: TRowProps) {
         rel="noopener noreferrer"
         onClick={() => onOpen(url)}
         className={cn(
-          "underline underline-offset-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "underline underline-offset-2 transition-colors focus-visible:outline-none focus-visible:text-foreground focus-visible:decoration-foreground",
           visited
             ? "text-muted-foreground decoration-(--color-border-subtle)"
             : "text-foreground decoration-(--color-border-subtle) hover:text-foreground",
@@ -61,10 +62,11 @@ function Row({ line, visited, onOpen }: TRowProps) {
 }
 
 type Props = {
-  store: TLinkExtractorStore;
+  store: LinkExtractorStore;
+  resize: ResizableHeight;
 };
 
-export function OutputPanel({ store }: Props) {
+export function OutputPanel({ store, resize }: Props) {
   const { result, outputText, urls, openedUrls, markOpened, pending } = store;
   const { copy, copiedKey } = useCopyToClipboard();
   const [visible, setVisible] = useState(INITIAL_VISIBLE_LINES);
@@ -79,10 +81,7 @@ export function OutputPanel({ store }: Props) {
   const hidden = result.lines.length - shown.length;
 
   return (
-    <section
-      aria-label="Output"
-      className="flex min-w-0 flex-col border border-(--color-border-subtle) bg-(--color-card-bg)"
-    >
+    <section aria-label="Output" className="flex min-w-0 flex-col tool-panel p-[4px]">
       <header className="flex flex-wrap items-center justify-between gap-2 border-b border-(--color-border-subtle) px-2 py-1.5">
         <p className="text-xs text-muted-foreground tabular-nums">
           {result.lines.length} line
@@ -127,8 +126,9 @@ export function OutputPanel({ store }: Props) {
       </div>
 
       <ol
+        style={resize.style}
         className={cn(
-          "h-[26rem] overflow-auto p-2 font-mono text-sm leading-relaxed transition-opacity",
+          "h-80 overflow-auto p-2 font-mono text-sm leading-relaxed transition-opacity",
           pending && "opacity-60",
         )}
       >

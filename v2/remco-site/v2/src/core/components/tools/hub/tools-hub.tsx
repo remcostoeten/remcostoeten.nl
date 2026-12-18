@@ -1,6 +1,8 @@
 "use client";
 
 import { useDeferredValue, useRef, useState } from "react";
+import { EmptyState } from "@/core/components/packages/empty-state/empty-state";
+import { SearchIllustration } from "@/core/components/packages/empty-state/illustrations";
 import { useShortcutMap } from "../shared/use-shortcut-map";
 import {
   getToolCountsByCategory,
@@ -9,10 +11,10 @@ import {
   TOOL_CATEGORY_LABELS,
   TOOLS,
 } from "../constants/tools";
-import type { TToolCategory } from "../types";
+import type { ToolCategory } from "@/types/semantics";
 import { ToolCard } from "./tool-card";
 
-type CategoryFilter = TToolCategory | "all";
+type CategoryFilter = ToolCategory | "all";
 
 type FilterOption = {
   value: CategoryFilter;
@@ -89,19 +91,30 @@ export function ToolsHub() {
           ))}
         </ul>
       ) : (
-        <div className="flex flex-col items-start gap-2 rounded-sm border border-dashed border-(--color-border-subtle) p-6">
-          <p className="text-sm text-muted-foreground">No tools match your search.</p>
-          <button
-            className="btn rounded-sm px-2.5 py-1.5"
-            onClick={() => {
-              setQuery("");
-              setCategory("all");
-            }}
-            type="button"
-          >
-            Clear search
-          </button>
-        </div>
+        <EmptyState
+          animated
+          className="border border-dashed border-(--color-border-subtle)"
+          style={{ fontFamily: "inherit" }}
+          headingLevel="h3"
+          illustration={<SearchIllustration loop />}
+          title="No tools match"
+          description={
+            query.trim()
+              ? `Nothing matches "${query.trim()}". Try another word or show every category.`
+              : "There are no tools in this category yet."
+          }
+          actions={[
+            {
+              id: "clear",
+              label: "Clear search",
+              variant: "secondary",
+              onClick: () => {
+                setQuery("");
+                setCategory("all");
+              },
+            },
+          ]}
+        />
       )}
     </div>
   );

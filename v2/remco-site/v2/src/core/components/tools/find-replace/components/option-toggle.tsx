@@ -1,38 +1,39 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 
 type Props = {
   pressed: boolean;
-  label: string;
   hint: string;
   onToggle: () => void;
   children: ReactNode;
+  align?: "start" | "end";
   disabled?: boolean;
 };
 
 export function OptionToggle({
   pressed,
-  label,
   hint,
   onToggle,
   children,
+  align,
   disabled = false,
 }: Props) {
   return (
     <button
       type="button"
       aria-pressed={pressed}
-      aria-label={label}
-      title={hint}
+      aria-label={hint}
+      data-tip={hint}
+      data-tip-align={align}
       disabled={disabled}
       onClick={onToggle}
       className={cn(
-        "inline-flex h-9 min-w-9 items-center justify-center rounded-md border px-2 font-mono text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40",
+        "inline-flex h-6 min-w-6 cursor-pointer items-center justify-center rounded-[3px] px-1 font-mono text-[11px] transition-colors duration-150 outline-none disabled:cursor-default disabled:opacity-35",
         pressed
-          ? "border-(--color-border-subtle) bg-(--color-button-bg-hover) text-foreground"
-          : "border-(--color-border-subtle) text-muted-foreground hover:text-foreground",
+          ? "bg-(--color-button-bg-hover) text-foreground"
+          : "text-muted-foreground hover:text-foreground focus-visible:text-foreground focus-visible:bg-(--color-button-bg-hover)",
       )}
     >
       {children}

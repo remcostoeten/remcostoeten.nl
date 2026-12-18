@@ -1,11 +1,11 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import type { TTrimRange } from "../types/media";
+import type { TrimRange } from "../types/media";
 
 const MIN_GAP_SECONDS = 0.1;
 
-function clampTrim(range: TTrimRange, duration: number): TTrimRange {
+function clampTrim(range: TrimRange, duration: number): TrimRange {
   const gap = Math.min(MIN_GAP_SECONDS, duration / 10);
   let start = Math.max(0, Math.min(range.start, duration));
   let end = Math.max(0, Math.min(range.end, duration));
@@ -21,7 +21,7 @@ function clampTrim(range: TTrimRange, duration: number): TTrimRange {
   return { start, end };
 }
 
-function rangesEqual(a: TTrimRange, b: TTrimRange): boolean {
+function rangesEqual(a: TrimRange, b: TrimRange): boolean {
   return Math.abs(a.start - b.start) < 0.001 && Math.abs(a.end - b.end) < 0.001;
 }
 
@@ -32,8 +32,8 @@ function rangesEqual(a: TTrimRange, b: TTrimRange): boolean {
  */
 export function useTrimState() {
   const [duration, setDuration] = useState(0);
-  const [trim, setTrim] = useState<TTrimRange>({ start: 0, end: 0 });
-  const [history, setHistory] = useState<TTrimRange[]>([]);
+  const [trim, setTrim] = useState<TrimRange>({ start: 0, end: 0 });
+  const [history, setHistory] = useState<TrimRange[]>([]);
 
   const clear = useCallback(() => {
     setDuration(0);
@@ -41,7 +41,7 @@ export function useTrimState() {
     setHistory([]);
   }, []);
 
-  const handleMetadata = useCallback((nextDuration: number, initial?: TTrimRange) => {
+  const handleMetadata = useCallback((nextDuration: number, initial?: TrimRange) => {
     if (!Number.isFinite(nextDuration) || nextDuration <= 0) return;
     const full = { start: 0, end: nextDuration };
     const start = initial ? clampTrim(initial, nextDuration) : full;
@@ -51,7 +51,7 @@ export function useTrimState() {
   }, []);
 
   const updateTrim = useCallback(
-    (next: TTrimRange) => {
+    (next: TrimRange) => {
       setTrim(clampTrim(next, duration));
     },
     [duration],
@@ -101,5 +101,3 @@ export function useTrimState() {
     resetTrim,
   };
 }
-
-export type TTrimState = ReturnType<typeof useTrimState>;

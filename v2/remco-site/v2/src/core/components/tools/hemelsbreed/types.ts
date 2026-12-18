@@ -1,4 +1,4 @@
-export type TRadiusCircle = {
+export type RadiusCircle = {
   id: string;
   label: string;
   lat: number;
@@ -8,26 +8,26 @@ export type TRadiusCircle = {
   visible: boolean;
 };
 
-export type TSavedMap = {
+export type SavedMap = {
   id: string;
   name: string;
-  circles: TRadiusCircle[];
+  circles: RadiusCircle[];
   updatedAt: number;
 };
 
-export type TPdokSuggestion = {
+export type PdokSuggestion = {
   id: string;
   label: string;
   type: string;
 };
 
-export type TPdokLocation = {
+export type PdokLocation = {
   label: string;
   lat: number;
   lng: number;
 };
 
-export type TSpot = {
+export type Spot = {
   id: string;
   name: string;
   lat: number;

@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "animated-icon-globe",
+	"type": "registry:component",
+	"title": "Globe Icon",
+	"description": "Animated globe icon. Meridian turns round the globe.",
+	"registryDependencies": [
+		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+	],
+	"files": [
+		{
+			"path": "registry/animated-icon-globe/icons/globe.tsx",
+			"type": "registry:component",
+			"target": "@components/animated-icons/icons/globe.tsx",
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./globe.css\";\n\nexport function AnimatedGlobeIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"globe\" {...props}>\n      <circle cx=\"12\" cy=\"12\" r=\"9.5\" />\n      <path d=\"M2.5 12h19\" />\n      <ellipse data-part=\"meridian\" cx=\"12\" cy=\"12\" rx=\"4\" ry=\"9.5\" />\n    </AnimatedIconFrame>\n  );\n}\n"
+		},
+		{
+			"path": "registry/animated-icon-globe/icons/globe.css",
+			"type": "registry:file",
+			"target": "@components/animated-icons/icons/globe.css",
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"globe\"] [data-part=\"meridian\"] {\n    animation-name: icon-globe-turn;\n    animation-duration: 1100ms;\n  }\n}\n\n@keyframes icon-globe-turn {\n  0% {\n    rx: 4px;\n    animation-timing-function: cubic-bezier(0.45, 0.2, 0.75, 1);\n  }\n  36% {\n    rx: 9.5px;\n    animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0);\n  }\n  74% {\n    rx: 0.01px;\n    animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1);\n  }\n  100% {\n    rx: 4px;\n  }\n}\n"
+		}
+	]
+}

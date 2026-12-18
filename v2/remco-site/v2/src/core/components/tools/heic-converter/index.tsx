@@ -1,36 +1,27 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  Check,
-  Download,
-  ImageIcon,
-  Images,
-  Loader2,
-  ShieldCheck,
-  Trash2,
-  Upload,
-  Wand2,
-} from "lucide-react";
+import { Check, Download, ImageIcon, Loader2, Trash2, Wand2 } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
+import { MediaDropzone } from "../components/media-dropzone";
 import { Segmented } from "../link-extractor/components/segmented";
 import { bytesToHuman } from "../utils/format";
 import { ACCEPTED_INPUT, DEFAULT_QUALITY, FORMAT_OPTIONS, MAX_FILES } from "./constants";
-import type { TConvertedImage, TImageFormat } from "./types";
+import type { ConvertedImage, ImageFormat } from "./types";
 import { outputMime, outputName, validateHeicFile } from "./utils";
 
-type TStatus = {
+type Status = {
   mode: "idle" | "processing" | "success" | "error";
   message: string;
 };
 
-const IDLE_STATUS: TStatus = {
+const IDLE_STATUS: Status = {
   mode: "idle",
   message: "Choose HEIC photos to get started.",
 };
 
-function download(result: TConvertedImage) {
+function download(result: ConvertedImage) {
   const anchor = document.createElement("a");
   anchor.href = result.url;
   anchor.download = result.name;
@@ -41,14 +32,13 @@ function download(result: TConvertedImage) {
 
 export default function HeicConverter() {
   const [files, setFiles] = useState<File[]>([]);
-  const [format, setFormat] = useState<TImageFormat>("jpeg");
+  const [format, setFormat] = useState<ImageFormat>("jpeg");
   const [quality, setQuality] = useState(DEFAULT_QUALITY);
-  const [results, setResults] = useState<TConvertedImage[]>([]);
-  const [status, setStatus] = useState<TStatus>(IDLE_STATUS);
+  const [results, setResults] = useState<ConvertedImage[]>([]);
+  const [status, setStatus] = useState<Status>(IDLE_STATUS);
   const [busy, setBusy] = useState(false);
-  const [dragging, setDragging] = useState(false);
   const [completed, setCompleted] = useState(0);
-  const resultsRef = useRef<TConvertedImage[]>([]);
+  const resultsRef = useRef<ConvertedImage[]>([]);
 
   useEffect(() => {
     resultsRef.current = results;
@@ -99,7 +89,7 @@ export default function HeicConverter() {
     });
   }
 
-  function changeFormat(next: TImageFormat) {
+  function changeFormat(next: ImageFormat) {
     if (busy || next === format) return;
     clearResults();
     setFormat(next);
@@ -119,7 +109,7 @@ export default function HeicConverter() {
 
     try {
       const { default: heic2any } = await import("heic2any");
-      const convertedResults: TConvertedImage[] = [];
+      const convertedResults: ConvertedImage[] = [];
 
       const sourceKeyMap = new Map<string, number>();
       for (const file of files) {
@@ -194,69 +184,26 @@ export default function HeicConverter() {
 
   return (
     <div className="flex flex-col gap-3">
-      <label
-        onDragOver={(event) => {
-          event.preventDefault();
-          if (!busy) setDragging(true);
-        }}
-        onDragLeave={() => setDragging(false)}
-        onDrop={(event) => {
-          event.preventDefault();
-          setDragging(false);
-          selectFiles(event.dataTransfer.files);
-        }}
-        className={cn(
-          "group grid min-h-44 cursor-pointer place-items-center border border-dashed border-(--color-border-subtle) bg-(--color-card-bg) px-5 py-8 text-center transition-colors focus-within:ring-2 focus-within:ring-ring hover:bg-muted/30",
-          dragging && "border-ring bg-muted/50",
-          busy && "cursor-not-allowed opacity-60",
-        )}
-      >
-        <input
-          type="file"
-          multiple
-          accept={ACCEPTED_INPUT}
-          disabled={busy}
-          aria-label="Select HEIC photos"
-          className="sr-only"
-          onChange={(event) => {
-            if (event.target.files) selectFiles(event.target.files);
-            event.target.value = "";
-          }}
-        />
-        <div className="flex max-w-md flex-col items-center gap-2">
-          <div className="relative grid size-11 place-items-center rounded-full border border-(--color-border-subtle) bg-background">
-            <Images
-              aria-hidden
-              className="size-5 text-muted-foreground transition-transform group-hover:-translate-y-0.5"
-            />
-            <Upload
-              aria-hidden
-              className="absolute -bottom-1 -right-1 size-4 rounded-full bg-foreground p-0.5 text-background"
-            />
-          </div>
-          <div>
-            <p className="text-sm font-medium text-foreground">
-              {files.length > 0
-                ? `${files.length} ${files.length === 1 ? "photo" : "photos"} selected`
-                : "Drop HEIC photos here"}
-            </p>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              {files.length > 0
-                ? "Click or drop to replace your selection"
-                : `or click to choose up to ${MAX_FILES} files`}
-            </p>
-          </div>
-          <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
-            <ShieldCheck aria-hidden className="size-3" />
-            Processed locally, no uploads
-          </span>
-        </div>
-      </label>
+      <MediaDropzone
+        selection={
+          files.length > 0
+            ? {
+                name: `${files.length} ${files.length === 1 ? "photo" : "photos"} selected`,
+                detail: bytesToHuman(files.reduce((total, file) => total + file.size, 0)),
+              }
+            : null
+        }
+        disabled={busy}
+        accept={ACCEPTED_INPUT}
+        multiple
+        emptyTitle="Drop HEIC photos"
+        emptyHint={`Up to ${MAX_FILES} photos from an iPhone or iPad. They are converted on your device and never uploaded.`}
+        chooseLabel="Choose photos"
+        inputLabel="Select HEIC photos"
+        onSelect={selectFiles}
+      />
 
-      <section
-        aria-label="Conversion settings"
-        className="border border-(--color-border-subtle) bg-(--color-card-bg)"
-      >
+      <section aria-label="Conversion settings" className="tool-panel p-[4px]">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3 p-3">
           <div className="flex items-center gap-2">
             <span className="text-xs text-muted-foreground">Format</span>

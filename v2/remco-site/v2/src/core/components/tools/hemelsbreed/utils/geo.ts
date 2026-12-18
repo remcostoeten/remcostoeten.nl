@@ -1,4 +1,4 @@
-import type { TRadiusCircle } from "../types";
+import type { RadiusCircle } from "../types";
 
 const EARTH_RADIUS_KM = 6371;
 
@@ -41,7 +41,7 @@ export function haversineKm(aLat: number, aLng: number, bLat: number, bLng: numb
  * @description Two circles overlap when the distance between their centres is less than the sum of their radii, i.e. their coverage areas share ground.
  * @example circlesOverlap(a, b)
  */
-export function circlesOverlap(a: TRadiusCircle, b: TRadiusCircle): boolean {
+export function circlesOverlap(a: RadiusCircle, b: RadiusCircle): boolean {
   const distance = haversineKm(a.lat, a.lng, b.lat, b.lng);
   return distance < a.radiusKm + b.radiusKm;
 }
@@ -51,7 +51,7 @@ export function circlesOverlap(a: TRadiusCircle, b: TRadiusCircle): boolean {
  * @description Whether a lat/lng point falls inside a circle's radius.
  * @example circleContains(circle, lat, lng)
  */
-export function circleContains(circle: TRadiusCircle, lat: number, lng: number): boolean {
+export function circleContains(circle: RadiusCircle, lat: number, lng: number): boolean {
   return haversineKm(circle.lat, circle.lng, lat, lng) <= circle.radiusKm;
 }
 

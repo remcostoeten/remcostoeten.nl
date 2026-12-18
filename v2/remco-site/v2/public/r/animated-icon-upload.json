@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "animated-icon-upload",
+	"type": "registry:component",
+	"title": "Upload Icon",
+	"description": "Animated upload icon. Pulls the tray back and shoots up.",
+	"registryDependencies": [
+		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+	],
+	"files": [
+		{
+			"path": "registry/animated-icon-upload/icons/upload.tsx",
+			"type": "registry:component",
+			"target": "@components/animated-icons/icons/upload.tsx",
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./upload.css\";\n\nexport function AnimatedUploadIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"upload\" {...props}>\n      <path d=\"M4 15v2.5A2.5 2.5 0 0 0 6.5 20M20 15v2.5a2.5 2.5 0 0 1-2.5 2.5\" />\n      <path data-part=\"string-left\" d=\"M6.5 20H12\" />\n      <path data-part=\"string-right\" d=\"M17.5 20H12\" />\n      <path data-part=\"arrow\" d=\"M12 14.5v-11M8 7.5l4-4l4 4\" />\n    </AnimatedIconFrame>\n  );\n}\n"
+		},
+		{
+			"path": "registry/animated-icon-upload/icons/upload.css",
+			"type": "registry:file",
+			"target": "@components/animated-icons/icons/upload.css",
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"upload\"] [data-part] {\n    animation-duration: 1100ms;\n  }\n\n  &[data-icon=\"upload\"] [data-part=\"arrow\"] {\n    animation-name: icon-upload-shoot;\n  }\n\n  &[data-icon=\"upload\"] [data-part=\"string-left\"] {\n    --icon-turn: 24deg;\n    transform-origin: 6.5px 20px;\n    animation-name: icon-upload-string;\n  }\n\n  &[data-icon=\"upload\"] [data-part=\"string-right\"] {\n    --icon-turn: -24deg;\n    transform-origin: 17.5px 20px;\n    animation-name: icon-upload-string;\n  }\n}\n\n@keyframes icon-upload-shoot {\n  24% {\n    transform: translateY(5.5px);\n  }\n  46%,\n  52% {\n    transform: translateY(7.95px);\n    animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);\n  }\n  70% {\n    transform: translateY(-2.5px);\n  }\n  100% {\n    transform: translateY(0);\n  }\n}\n\n@keyframes icon-upload-string {\n  0%,\n  24% {\n    transform: rotate(0deg) scaleX(1);\n  }\n  46%,\n  52% {\n    transform: rotate(var(--icon-turn)) scaleX(1.095);\n    animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1);\n  }\n  62% {\n    transform: rotate(calc(var(--icon-turn) * -0.5)) scaleX(1.02);\n  }\n  74% {\n    transform: rotate(calc(var(--icon-turn) * 0.3)) scaleX(1.01);\n  }\n  86% {\n    transform: rotate(calc(var(--icon-turn) * -0.12)) scaleX(1);\n  }\n}\n"
+		}
+	]
+}

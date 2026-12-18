@@ -3,7 +3,7 @@
 	"name": "animated-icon-heart",
 	"type": "registry:component",
 	"title": "Heart Icon",
-	"description": "Animated heart icon. Tilts and beats, fill springs in.",
+	"description": "Animated heart icon. Fills up and drains.",
 	"registryDependencies": [
 		"https://www.remcostoeten.nl/r/animated-icon-base.json"
 	],
@@ -12,13 +12,13 @@
 			"path": "registry/animated-icon-heart/icons/heart.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/heart.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./heart.css\";\n\nconst heartPath =\n  \"M19.463 3.994c-2.682-1.645-5.023-.982-6.429.074c-.576.433-.864.65-1.034.65s-.458-.217-1.034-.65C9.56 3.012 7.219 2.349 4.537 3.994C1.018 6.153.222 13.274 8.34 19.284C9.886 20.427 10.659 21 12 21s2.114-.572 3.66-1.717c8.118-6.008 7.322-13.13 3.803-15.289\";\n\ntype Props = AnimatedIconProps & {\n  filled?: boolean;\n};\n\nexport function AnimatedHeartIcon({ filled = false, ...props }: Props) {\n  return (\n    <AnimatedIconFrame name=\"heart\" data-filled={filled ? \"\" : undefined} {...props}>\n      <g data-part=\"heart\">\n        <path data-part=\"fill\" d={heartPath} />\n        <path d={heartPath} />\n      </g>\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { useId } from \"react\";\nimport { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./heart.css\";\n\nconst heartPath =\n  \"M19.463 3.994c-2.682-1.645-5.023-.982-6.429.074c-.576.433-.864.65-1.034.65s-.458-.217-1.034-.65C9.56 3.012 7.219 2.349 4.537 3.994C1.018 6.153.222 13.274 8.34 19.284C9.886 20.427 10.659 21 12 21s2.114-.572 3.66-1.717c8.118-6.008 7.322-13.13 3.803-15.289\";\n\ntype Props = AnimatedIconProps & {\n  filled?: boolean;\n};\n\nexport function AnimatedHeartIcon({ filled = false, ...props }: Props) {\n  const clip = useId();\n  return (\n    <AnimatedIconFrame name=\"heart\" data-filled={filled ? \"\" : undefined} {...props}>\n      <clipPath id={clip}>\n        <path d={heartPath} />\n      </clipPath>\n      <g clipPath={`url(#${clip})`}>\n        <g data-part=\"level\">\n          <path\n            data-part=\"wave\"\n            d=\"M-12 3q3-2.4 6 0t6 0t6 0t6 0t6 0t6 0t6 0t6 0V30H-12z\"\n            fill=\"currentColor\"\n            stroke=\"none\"\n          />\n        </g>\n      </g>\n      <path d={heartPath} />\n    </AnimatedIconFrame>\n  );\n}\n"
 		},
 		{
 			"path": "registry/animated-icon-heart/icons/heart.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/heart.css",
-			"content": ".animated-icon[data-icon=\"heart\"] [data-part=\"fill\"] {\n  fill: currentColor;\n  stroke: none;\n  opacity: 0;\n  transform: scale(0);\n  transition:\n    transform 180ms var(--ease-icon),\n    opacity 120ms linear;\n}\n\n.animated-icon[data-icon=\"heart\"][data-filled] [data-part=\"fill\"] {\n  opacity: 1;\n  transform: none;\n  transition:\n    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),\n    opacity 120ms linear;\n}\n\n.animated-icon[data-icon=\"heart\"] :is([data-part=\"heart\"], [data-part=\"fill\"]) {\n  transform-origin: 12px 13px;\n}\n\n:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"heart\"] [data-part=\"heart\"] {\n    animation-name: icon-heart-beat;\n    animation-duration: var(--icon-duration-long);\n  }\n}\n\n@keyframes icon-heart-beat {\n  18% {\n    transform: rotate(-8deg) scale(0.9);\n  }\n  46% {\n    transform: rotate(6deg) scale(1.16);\n  }\n  72% {\n    transform: rotate(-2deg) scale(0.98);\n  }\n}\n"
+			"content": ".animated-icon[data-icon=\"heart\"] [data-part=\"level\"] {\n  transform: translateY(20px);\n  transition: transform 520ms var(--ease-icon);\n}\n\n.animated-icon[data-icon=\"heart\"][data-filled] [data-part=\"level\"] {\n  transform: translateY(-2px);\n}\n\n:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"heart\"] [data-part=\"level\"] {\n    animation-name: icon-heart-fill;\n    animation-duration: 1100ms;\n  }\n\n  &[data-icon=\"heart\"][data-filled] [data-part=\"level\"] {\n    animation-name: icon-heart-slosh;\n  }\n\n  &[data-icon=\"heart\"] [data-part=\"wave\"] {\n    animation-name: icon-heart-wave;\n    animation-duration: 1100ms;\n    animation-timing-function: linear;\n  }\n}\n\n@keyframes icon-heart-fill {\n  0% {\n    transform: translateY(20px);\n  }\n  50% {\n    transform: translateY(6.5px);\n  }\n  100% {\n    transform: translateY(20px);\n  }\n}\n\n@keyframes icon-heart-slosh {\n  45% {\n    transform: translateY(6.5px);\n  }\n}\n\n@keyframes icon-heart-wave {\n  to {\n    transform: translateX(12px);\n  }\n}\n"
 		}
 	]
 }

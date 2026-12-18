@@ -5,25 +5,25 @@ import { useRouter } from "next/navigation";
 import { ChevronDown, Send } from "lucide-react";
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { getToolBySlug } from "../constants/tools";
 import {
   LOCATION_RECEIVERS,
   stageLocations,
-  type TLocationPoint,
-  type TLocationReceiver,
+  type LocationPoint,
+  type LocationReceiver,
 } from "../utils/location-handoff";
 
 type Props = {
-  from: TLocationReceiver | "my-location";
-  points: TLocationPoint[] | (() => TLocationPoint[]);
+  from: LocationReceiver | "my-location";
+  points: LocationPoint[] | (() => LocationPoint[]);
   label?: string;
   size?: "sm" | "default";
   disabled?: boolean;
   className?: string;
 };
 
-function nameOf(slug: TLocationReceiver): string {
+function nameOf(slug: LocationReceiver): string {
   return getToolBySlug(slug)?.name ?? slug;
 }
 
@@ -50,7 +50,7 @@ export function SendToTool({
     return () => window.removeEventListener("mousedown", onPointerDown);
   }, [open]);
 
-  function send(target: TLocationReceiver) {
+  function send(target: LocationReceiver) {
     const resolved = typeof points === "function" ? points() : points;
     if (resolved.length === 0) {
       toast.error("Nothing to send");

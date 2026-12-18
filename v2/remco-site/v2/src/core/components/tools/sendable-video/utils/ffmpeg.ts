@@ -1,8 +1,8 @@
 import { INPUT_NAME, OUTPUT_GIF, OUTPUT_MP4 } from "../constants";
-import type { TTrimRange } from "../../types/media";
-import type { TGifPreset } from "../types";
+import type { TrimRange } from "../../types/media";
+import type { GifPreset } from "../types";
 
-function seekArgs(range: TTrimRange | null): {
+function seekArgs(range: TrimRange | null): {
   before: string[];
   after: string[];
 } {
@@ -29,7 +29,7 @@ export function isRemuxCompatible(probe: string): boolean {
  * @description Lossless remux into MP4 with a faststart header, the quick path when the source codecs are already chat-app compatible.
  * @example remuxArgs(range)
  */
-export function remuxArgs(range: TTrimRange | null): string[] {
+export function remuxArgs(range: TrimRange | null): string[] {
   const seek = seekArgs(range);
   return [
     ...seek.before,
@@ -53,7 +53,7 @@ export function remuxArgs(range: TTrimRange | null): string[] {
  * @description Compatibility re-encode: H.264 baseline yuv420p capped at 1280px/30fps with AAC audio, the profile WhatsApp Web reliably accepts.
  * @example encodeArgs(range, muteAudio)
  */
-export function encodeArgs(range: TTrimRange | null, muteAudio: boolean): string[] {
+export function encodeArgs(range: TrimRange | null, muteAudio: boolean): string[] {
   const seek = seekArgs(range);
   return [
     ...seek.before,
@@ -88,7 +88,7 @@ export function encodeArgs(range: TTrimRange | null, muteAudio: boolean): string
  * @description Two-pass palette GIF encode (palettegen + paletteuse) at the preset's fps and max width.
  * @example gifArgs(range, preset)
  */
-export function gifArgs(range: TTrimRange | null, preset: TGifPreset): string[] {
+export function gifArgs(range: TrimRange | null, preset: GifPreset): string[] {
   const seek = seekArgs(range);
   return [
     ...seek.before,

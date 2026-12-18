@@ -3,28 +3,27 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PackageCode } from "@/core/components/packages/code/highlight";
 import {
-  developerPackages,
   getDeveloperPackage,
   getNpmPackage,
+  npmPackages,
   type DeveloperPackage,
-} from "@/core/components/packages/data";
-import { LazyDemo, type DemoName } from "@/core/components/packages/lazy-demo";
+} from "@/core/components/packages/data/packages";
+import { LazyDemo, type DemoName } from "@/core/components/packages/components/lazy-demo";
 import {
   ApiDetails,
   ApiList,
   InstallLine,
   PackageLinks,
-} from "@/core/components/packages/package-parts";
-import { packageJsonLd, packageMetadata } from "@/core/components/packages/package-seo";
+} from "@/core/components/packages/components/package-parts";
+import { packageJsonLd, packageMetadata } from "@/core/components/packages/utils/package-seo";
 import { PageHeader } from "@/core/components/ui/page-header";
-import { notFoundMetadata } from "@/core/lib/seo";
+import { notFoundMetadata } from "@/core/seo/metadata";
 import { SectionBand } from "@/core/components/ui/section-band";
+import { RevealSection } from "@/core/components/ui/reveal-section";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
-
-const ownRoutes = new Set(["empty-states", "animated-icons", "gpui-empty-states"]);
 
 const demos: Partial<Record<string, { name: DemoName; lead: string }>> = {
   "auth-drawer": {
@@ -38,14 +37,12 @@ const demos: Partial<Record<string, { name: DemoName; lead: string }>> = {
 };
 
 export function generateStaticParams() {
-  return developerPackages
-    .filter((pkg) => !ownRoutes.has(pkg.slug))
-    .map((pkg) => ({ slug: pkg.slug }));
+  return npmPackages.map((pkg) => ({ slug: pkg.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const pkg = getDeveloperPackage((await params).slug);
-  return pkg ? packageMetadata(pkg) : notFoundMetadata("Package not found");
+  return pkg?.npmUrl ? packageMetadata(pkg) : notFoundMetadata("Package not found");
 }
 
 function DemoSection({ pkg }: { pkg: DeveloperPackage }) {
@@ -54,7 +51,7 @@ function DemoSection({ pkg }: { pkg: DeveloperPackage }) {
   return (
     <>
       <SectionBand />
-      <section className="ps-sec pk" data-reveal id="demo">
+      <RevealSection className="ps-sec pk" id="demo">
         <header className="ps-head">
           <h2>Live demo</h2>
           <span className="ps-meta">runs on this page</span>
@@ -65,16 +62,16 @@ function DemoSection({ pkg }: { pkg: DeveloperPackage }) {
             <p className="font-mono text-[11px] text-muted-foreground">Loading demo…</p>
           </LazyDemo>
         </div>
-      </section>
+      </RevealSection>
     </>
   );
 }
 
 export default async function PackagePage({ params }: Props) {
   const pkg = getDeveloperPackage((await params).slug);
-  if (!pkg || ownRoutes.has(pkg.slug)) notFound();
+  if (!pkg?.npmUrl) notFound();
 
-  const npm = pkg.npmUrl ? await getNpmPackage(pkg.packageName) : null;
+  const npm = await getNpmPackage(pkg.packageName);
 
   return (
     <>
@@ -96,7 +93,7 @@ export default async function PackagePage({ params }: Props) {
       </div>
       <DemoSection pkg={pkg} />
       <SectionBand />
-      <section className="ps-sec pk" data-reveal id="quick-start">
+      <RevealSection className="ps-sec pk" id="quick-start">
         <header className="ps-head">
           <h2>Quick start</h2>
           <span className="ps-meta">{pkg.tagline}</span>
@@ -105,9 +102,9 @@ export default async function PackagePage({ params }: Props) {
           <InstallLine command={pkg.install} label={`Copy install command for ${pkg.name}`} />
           <PackageCode className="mt-4" code={pkg.quickStart} fileName={pkg.quickStartFile} />
         </div>
-      </section>
+      </RevealSection>
       <SectionBand />
-      <section className="ps-sec pk" data-reveal id="api">
+      <RevealSection className="ps-sec pk" id="api">
         <header className="ps-head">
           <h2>API</h2>
           <span className="ps-meta">start with one call</span>
@@ -135,7 +132,7 @@ export default async function PackagePage({ params }: Props) {
             .
           </p>
         </div>
-      </section>
+      </RevealSection>
     </>
   );
 }

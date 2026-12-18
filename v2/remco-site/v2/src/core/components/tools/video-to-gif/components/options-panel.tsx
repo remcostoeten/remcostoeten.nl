@@ -2,10 +2,10 @@
 
 import { Segmented } from "../../link-extractor/components/segmented";
 import { FPS_OPTIONS, QUALITY_OPTIONS, WIDTH_OPTIONS } from "../constants";
-import type { TVideoToGifStore } from "../hooks/use-video-to-gif-store";
+import type { VideoToGifStore } from "../hooks/use-video-to-gif-store";
 
 type Props = {
-  store: TVideoToGifStore;
+  store: VideoToGifStore;
 };
 
 export function OptionsPanel({ store }: Props) {
@@ -14,7 +14,7 @@ export function OptionsPanel({ store }: Props) {
   return (
     <section
       aria-label="GIF settings"
-      className="flex flex-wrap items-center gap-x-4 gap-y-2 border border-(--color-border-subtle) bg-(--color-card-bg) p-3"
+      className="flex flex-wrap items-center gap-x-4 gap-y-2 tool-panel p-3"
     >
       <div className="flex items-center gap-2">
         <span className="text-xs text-muted-foreground">Framerate</span>

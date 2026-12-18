@@ -1,10 +1,10 @@
-import type { TRadiusCircle } from "../types";
+import type { RadiusCircle } from "../types";
 
 const EARTH_RADIUS_KM = 6371;
 const MAX_ITERATIONS = 100;
 const CONVERGENCE_KM = 1e-6;
 
-export type TTrilaterationEstimate = {
+export type TrilaterationEstimate = {
   lat: number;
   lng: number;
   errorKm: number;
@@ -24,7 +24,7 @@ function toDeg(radians: number): number {
  * @description Least-squares multilateration. Projects circle centres onto a local plane around their centroid and runs Gauss-Newton to find the point whose distance to every centre best matches that circle's radius. Needs at least three visible circles for a unique solution; returns null otherwise. errorKm is the RMS mismatch, how far off the radii are at the best point.
  * @example trilaterate(circles)
  */
-export function trilaterate(circles: TRadiusCircle[]): TTrilaterationEstimate | null {
+export function trilaterate(circles: RadiusCircle[]): TrilaterationEstimate | null {
   const points = circles.filter((circle) => circle.visible);
   if (points.length < 3) return null;
 

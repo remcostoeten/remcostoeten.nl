@@ -1,49 +1,28 @@
 "use client";
 
-import { ClipboardPaste, Eraser } from "lucide-react";
-import { toast } from "@/core/components/tools/ui/toast";
+import { Eraser } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
-import type { TLinkExtractorStore } from "../hooks/use-link-extractor-store";
+import type { LinkExtractorStore } from "../hooks/use-link-extractor-store";
+import { PasteButton } from "../../components/clipboard-buttons";
+import type { ResizableHeight } from "../../components/resize-handle";
 
 type Props = {
-  store: TLinkExtractorStore;
+  store: LinkExtractorStore;
+  resize: ResizableHeight;
 };
 
-export function InputPanel({ store }: Props) {
+export function InputPanel({ store, resize }: Props) {
   const { input, setInput, clearInput, result } = store;
 
-  async function pasteFromClipboard() {
-    try {
-      const text = await navigator.clipboard.readText();
-      setInput(text);
-      toast.success("Pasted from clipboard");
-    } catch (error) {
-      console.warn("Clipboard read failed", error);
-      toast.error("Clipboard access was denied");
-    }
-  }
-
   return (
-    <section
-      aria-label="Input"
-      className="flex min-w-0 flex-col border border-(--color-border-subtle) bg-(--color-card-bg)"
-    >
+    <section aria-label="Input" className="flex min-w-0 flex-col tool-panel p-[4px]">
       <header className="flex h-9 items-center justify-between gap-2 border-b border-(--color-border-subtle) px-2">
         <p className="text-xs text-muted-foreground tabular-nums">
           {result.inputLines} line{result.inputLines === 1 ? "" : "s"} · {input.length} char
           {input.length === 1 ? "" : "s"}
         </p>
         <div className="flex items-center gap-0.5">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
-            aria-label="Paste from clipboard"
-            title="Paste from clipboard"
-            onClick={pasteFromClipboard}
-          >
-            <ClipboardPaste aria-hidden className="size-3.5" />
-          </Button>
+          <PasteButton onPaste={setInput} />
           <Button
             variant="ghost"
             size="sm"
@@ -65,7 +44,9 @@ export function InputPanel({ store }: Props) {
         autoComplete="off"
         aria-label="Text to extract from"
         placeholder="Paste text, HTML, markdown or a wall of links…"
-        className="h-[26rem] w-full resize-none border-0 bg-transparent p-2 font-mono text-sm leading-relaxed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        ref={resize.measureRef}
+        style={resize.style}
+        className="h-80 w-full resize-none border-0 bg-transparent p-2 font-mono text-sm leading-relaxed focus-visible:outline-none"
       />
 
       <footer className="flex h-9 items-center border-t border-(--color-border-subtle) px-2 text-xs text-muted-foreground">

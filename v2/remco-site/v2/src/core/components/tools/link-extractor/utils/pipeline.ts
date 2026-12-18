@@ -1,11 +1,11 @@
-import type { TExtractorOptions, TExtractorResult, TLine, TSortMode } from "../types";
+import type { ExtractorOptions, ExtractorResult, Line, SortMode } from "../types";
 import { extractUrls, findUrl } from "./links";
 
-type TMatcher = (line: string) => boolean;
+type Matcher = (line: string) => boolean;
 
 function createMatcher(
-  options: TExtractorOptions,
-): { ok: true; matches: TMatcher } | { ok: false; error: string } {
+  options: ExtractorOptions,
+): { ok: true; matches: Matcher } | { ok: false; error: string } {
   const { keyword, caseSensitive, useRegex } = options;
   if (keyword === "") return { ok: true, matches: () => false };
 
@@ -32,7 +32,7 @@ function createMatcher(
   }
 }
 
-function sortLines(lines: TLine[], sort: TSortMode): TLine[] {
+function sortLines(lines: Line[], sort: SortMode): Line[] {
   if (sort === "none") return lines;
   const sorted = [...lines];
   switch (sort) {
@@ -57,7 +57,7 @@ function sortLines(lines: TLine[], sort: TSortMode): TLine[] {
  * @description Runs the text through the whole extraction pipeline: link filter, keyword filter, link explosion, dedupe, whitespace trim and sort, in that order.
  * @example runPipeline(input, options)
  */
-export function runPipeline(input: string, options: TExtractorOptions): TExtractorResult {
+export function runPipeline(input: string, options: ExtractorOptions): ExtractorResult {
   const matcher = createMatcher(options);
   const rawLines = input === "" ? [] : input.split(/\r?\n/);
 
@@ -104,7 +104,7 @@ export function runPipeline(input: string, options: TExtractorOptions): TExtract
   }
 
   let linkCount = 0;
-  const lines: TLine[] = texts.map((text, index) => {
+  const lines: Line[] = texts.map((text, index) => {
     const url = findUrl(text);
     if (url !== null) linkCount += 1;
     return { key: `${index}:${text}`, text, url };

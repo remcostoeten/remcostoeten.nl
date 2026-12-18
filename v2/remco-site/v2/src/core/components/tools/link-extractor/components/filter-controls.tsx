@@ -3,12 +3,12 @@
 import { RotateCcw } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
 import { Input } from "@/core/components/tools/ui/input";
-import type { TLinkExtractorStore } from "../hooks/use-link-extractor-store";
-import type { TKeywordMode, TLinkFilter, TSortMode } from "../types";
+import type { LinkExtractorStore } from "../hooks/use-link-extractor-store";
+import type { KeywordMode, LinkFilter, SortMode } from "../types";
 import { Segmented, ToggleChip } from "./segmented";
 
 const KEYWORD_MODES: readonly {
-  value: TKeywordMode;
+  value: KeywordMode;
   label: string;
   hint: string;
 }[] = [
@@ -25,7 +25,7 @@ const KEYWORD_MODES: readonly {
 ];
 
 const LINK_FILTERS: readonly {
-  value: TLinkFilter;
+  value: LinkFilter;
   label: string;
   hint: string;
 }[] = [
@@ -42,7 +42,7 @@ const LINK_FILTERS: readonly {
   },
 ];
 
-const SORT_MODES: readonly { value: TSortMode; label: string; hint: string }[] = [
+const SORT_MODES: readonly { value: SortMode; label: string; hint: string }[] = [
   { value: "none", label: "Original", hint: "Keep the original order" },
   { value: "az", label: "A → Z", hint: "Sort ascending" },
   { value: "za", label: "Z → A", hint: "Sort descending" },
@@ -51,17 +51,14 @@ const SORT_MODES: readonly { value: TSortMode; label: string; hint: string }[] =
 ];
 
 type Props = {
-  store: TLinkExtractorStore;
+  store: LinkExtractorStore;
 };
 
 export function FilterControls({ store }: Props) {
   const { options, setOption, toggleOption, resetOptions, result } = store;
 
   return (
-    <section
-      aria-label="Filters"
-      className="flex flex-col gap-2 border border-(--color-border-subtle) bg-(--color-card-bg) p-3"
-    >
+    <section aria-label="Filters" className="flex flex-col gap-2 tool-panel p-3">
       <div className="flex flex-wrap items-center gap-2">
         <Input
           value={options.keyword}

@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { ClipboardPaste, FileUp, Trash2 } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
-import { extractSvgs } from "../utilities/extract-svgs";
+import { extractSvgs } from "../utils/extract-svgs";
 
 type Props = {
   value: string;
@@ -42,10 +42,10 @@ export function SvgInput({
     >
       <div className="mb-2 flex items-center justify-between gap-2">
         <div>
-          <h2 id="svg-input-title" className="text-xs font-semibold uppercase tracking-wider">
+          <h2 id="svg-input-title" className="text-sm font-medium">
             Source
           </h2>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="font-mono text-[11px] text-muted-foreground">
             {count} SVG{count === 1 ? "" : "s"} detected · processed locally
           </p>
         </div>
@@ -105,7 +105,7 @@ export function SvgInput({
           onChange={(event) => onChange(event.target.value)}
           spellCheck={false}
           placeholder={"Paste <svg> markup or drop .svg files here…"}
-          className="min-h-32 max-h-64 w-full resize-y border bg-background p-3 font-mono text-xs leading-5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring"
+          className="min-h-32 max-h-64 w-full resize-y border border-(--color-border-subtle) bg-(--color-project-card-inner) p-3 font-mono text-xs leading-5 outline-none transition-colors focus-visible:border-foreground/45"
         />
       </div>
       {message ? (
