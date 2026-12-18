@@ -14,13 +14,46 @@ import { useClippedHeight } from "./use-clipped-height";
 
 type Props = {
   code: string;
+  prompt: string;
   docs: ReadonlyMap<string, SymbolDoc>;
   language?: string;
   switched?: boolean;
   className?: string;
 };
 
+type CopyActionProps = {
+  idle: "Copy code" | "Copy prompt";
+  shortcut: string;
+  status: "Copied" | "Copy failed" | null;
+  className: string;
+  onCopy: () => void;
+};
+
 const headerHeight = 40;
+
+function CopyAction({ idle, shortcut, status, className, onCopy }: CopyActionProps) {
+  return (
+    <button
+      className={cn(
+        "flex min-w-0 items-center justify-between px-5 outline-none transition-colors duration-150 ease-out focus-visible:bg-foreground/5 focus-visible:text-foreground",
+        status ? "text-foreground" : "text-muted-foreground",
+        className,
+      )}
+      data-copy={idle === "Copy code" ? "code" : "prompt"}
+      onClick={(event) => {
+        event.stopPropagation();
+        onCopy();
+      }}
+      type="button"
+    >
+      <span className="flex items-center gap-2.5">
+        <CopyMark done={status === "Copied"} />
+        <CopyLabel idle={idle} status={status} />
+      </span>
+      <KeyCap lit={status === "Copied"}>{shortcut}</KeyCap>
+    </button>
+  );
+}
 
 function CodeLine({ line, docs }: { line: string; docs: ReadonlyMap<string, SymbolDoc> }) {
   const bareProp = line.match(/^\s+([a-z]\w*)$/)?.[1];
@@ -64,9 +97,10 @@ function isTyping(target: EventTarget | null) {
   return target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
 }
 
-export function CodePane({ code, docs, language, switched = false, className }: Props) {
+export function CodePane({ code, prompt, docs, language, switched = false, className }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const { status, copy } = useCopy(code);
+  const { status: promptStatus, copy: copyPrompt } = useCopy(prompt);
   const lineCount = code.split("\n").length;
   const { frameRef, contentRef, clipped, cut, height, expanded, toggle } = useClippedHeight();
   const canToggle = cut || (clipped && expanded);
@@ -76,10 +110,11 @@ export function CodePane({ code, docs, language, switched = false, className }: 
       if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
       if (isTyping(event.target) || ref.current?.closest("[inert]")) return;
       if (event.key.toLowerCase() === "c") void copy();
+      if (event.key.toLowerCase() === "p") void copyPrompt();
     }
     addEventListener("keydown", onKeyDown);
     return () => removeEventListener("keydown", onKeyDown);
-  }, [copy]);
+  }, [copy, copyPrompt]);
 
   useEffect(() => {
     if (!canToggle) return;
@@ -108,7 +143,7 @@ export function CodePane({ code, docs, language, switched = false, className }: 
         "pk-ink pk-copy group relative flex scroll-mt-10 min-w-0 flex-col border-(--color-border-subtle) bg-(--color-project-card-inner)",
         className,
       )}
-      data-copied={status === "Copied" ? "" : undefined}
+      data-copied={status === "Copied" || promptStatus === "Copied" ? "" : undefined}
       onClick={copyUnlessSelecting}
       ref={ref}
     >
@@ -152,24 +187,22 @@ export function CodePane({ code, docs, language, switched = false, className }: 
           <KeyCap>V</KeyCap>
         </button>
       ) : null}
-      <button
-        className={cn(
-          "flex h-11 shrink-0 items-center justify-between border-t border-(--color-border-subtle) px-5 font-mono text-[11px] outline-none transition-colors duration-150 ease-out group-hover:bg-foreground/3 group-hover:text-foreground focus-visible:bg-foreground/5 focus-visible:text-foreground",
-          status ? "text-foreground" : "text-muted-foreground",
-        )}
-        data-copy
-        onClick={(event) => {
-          event.stopPropagation();
-          void copy();
-        }}
-        type="button"
-      >
-        <span className="flex items-center gap-2.5">
-          <CopyMark done={status === "Copied"} />
-          <CopyLabel status={status} />
-        </span>
-        <KeyCap lit={status === "Copied"}>C</KeyCap>
-      </button>
+      <div className="grid h-11 shrink-0 grid-cols-2 border-t border-(--color-border-subtle) font-mono text-[11px]">
+        <CopyAction
+          className="group-hover:not-group-has-[[data-copy=prompt]:hover]:bg-foreground/3 group-hover:not-group-has-[[data-copy=prompt]:hover]:text-foreground"
+          idle="Copy code"
+          onCopy={() => void copy()}
+          shortcut="C"
+          status={status}
+        />
+        <CopyAction
+          className="border-l border-(--color-border-subtle) hover:bg-foreground/3 hover:text-foreground"
+          idle="Copy prompt"
+          onCopy={() => void copyPrompt()}
+          shortcut="P"
+          status={promptStatus}
+        />
+      </div>
     </div>
   );
 }

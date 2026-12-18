@@ -7,6 +7,7 @@ import type { WallDetailProps } from "../wall/wall";
 import type { DemoEntry, DemoValues } from "./entries";
 import type { Framework } from "./framework";
 import { useFramework } from "./framework-context";
+import { buildStatePrompt } from "./prompt";
 import { PropEditor } from "./prop-editor";
 import { buildRustUsage, rustCall, rustLink } from "./rust-usage";
 import { symbolDocs } from "./symbol-docs";
@@ -49,7 +50,7 @@ function usageCode(framework: Framework, entry: DemoEntry, values: DemoValues) {
   return [...importLines(entry), "", buildUsage(entry, values)].join("\n");
 }
 
-export function WallDetail({ entry, ...panel }: WallDetailProps<DemoEntry>) {
+export function WallDetail({ entry, install, ...panel }: WallDetailProps<DemoEntry>) {
   const { framework, switched } = useFramework();
   const isGpui = framework === "gpui";
   const previewRef = useRef<HTMLDivElement>(null);
@@ -81,6 +82,7 @@ export function WallDetail({ entry, ...panel }: WallDetailProps<DemoEntry>) {
     <DetailFrame
       {...panel}
       code={code}
+      prompt={buildStatePrompt(framework, entry, install, code)}
       docs={symbolDocs[framework]}
       editor={<PropEditor entry={entry} framework={framework} onChange={update} values={values} />}
       language={framework}

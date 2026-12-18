@@ -22,10 +22,12 @@ import {
 import { WallRow, type RowState } from "./wall-row";
 import { WallSearch } from "./wall-search";
 import { WallSteps } from "./wall-steps";
+import { FavoriteButton } from "./favorite-button";
 import { WallTile } from "./wall-tile";
 
 export type WallDetailProps<Entry extends WallEntry> = {
   entry: Entry;
+  install: string;
   side: "left" | "right";
   still: boolean;
   editing: boolean;
@@ -40,6 +42,13 @@ export type WallFinder = {
   noMatches: (query: string, clear: () => void) => React.ReactNode;
 };
 
+export type WallFavorites = {
+  ids: readonly string[];
+  notes: Readonly<Record<string, string>>;
+  toggle: (id: string) => void;
+  note: (id: string, message: string) => void;
+};
+
 type Props<Entry extends WallEntry> = {
   entries: readonly Entry[];
   featuredId: string;
@@ -51,6 +60,7 @@ type Props<Entry extends WallEntry> = {
   illustration: (entry: Entry) => React.ReactNode;
   canWarm?: (entry: Entry) => boolean;
   finder?: WallFinder;
+  favorites?: WallFavorites;
   Detail: React.ComponentType<WallDetailProps<Entry>>;
 };
 
@@ -78,6 +88,7 @@ export function Wall<Entry extends WallEntry>({
   illustration,
   canWarm,
   finder,
+  favorites,
   Detail,
 }: Props<Entry>) {
   const layout = dense ? denseLayout : roomyLayout;
@@ -224,6 +235,17 @@ export function Wall<Entry extends WallEntry>({
               <Fragment key={entry.id}>
                 <WallTile
                   dense={dense}
+                  favorite={
+                    favorites ? (
+                      <FavoriteButton
+                        active={favorites.ids.includes(entry.id)}
+                        name={entry.name}
+                        note={favorites.notes[entry.id] ?? ""}
+                        onNote={(message) => favorites.note(entry.id, message)}
+                        onToggle={() => favorites.toggle(entry.id)}
+                      />
+                    ) : null
+                  }
                   hidden={hidden}
                   hoverPlays={hoverPlays}
                   id={entry.id}
@@ -249,6 +271,7 @@ export function Wall<Entry extends WallEntry>({
                     <Detail
                       editing={editing}
                       entry={entry}
+                      install={install.command}
                       onClose={() => open(null)}
                       onEditingChange={setEditing}
                       side={panel?.side ?? previewSide(tiles.indexOf(entry.id), layout)}

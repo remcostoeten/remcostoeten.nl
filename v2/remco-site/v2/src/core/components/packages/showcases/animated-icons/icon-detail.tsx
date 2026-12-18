@@ -11,6 +11,7 @@ import { CopyMark } from "../wall/copy-mark";
 import { DetailFrame } from "../wall/detail-frame";
 import type { WallDetailProps } from "../wall/wall";
 import type { IconEntry } from "./entries";
+import { buildIconPrompt } from "./prompt";
 import { IconPropEditor } from "./icon-prop-editor";
 import {
   buildIconUsage,
@@ -57,6 +58,7 @@ export function IconDetail({ entry, ...panel }: WallDetailProps<IconEntry>) {
   const { trigger, on } = values;
   const edited = JSON.stringify(values) !== JSON.stringify(iconDefaults);
   const triggerProps = trigger === "hover" ? { "data-icon-trigger": "" } : {};
+  const code = buildIconUsage(entry, values);
   const strokeWidth = Number(values.stroke);
 
   function play() {
@@ -83,7 +85,8 @@ export function IconDetail({ entry, ...panel }: WallDetailProps<IconEntry>) {
   return (
     <DetailFrame
       {...panel}
-      code={buildIconUsage(entry, values)}
+      code={code}
+      prompt={buildIconPrompt(entry, values, code)}
       docs={iconDocs}
       editor={
         <IconPropEditor

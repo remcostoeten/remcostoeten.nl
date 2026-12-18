@@ -10,6 +10,7 @@ type Props = {
   hoverPlays: boolean;
   dense: boolean;
   children: React.ReactNode;
+  favorite?: React.ReactNode;
   order?: number;
   hidden: boolean;
   more: boolean;
@@ -25,6 +26,7 @@ export function WallTile({
   hoverPlays,
   dense,
   children,
+  favorite,
   order,
   hidden,
   more,
@@ -40,7 +42,7 @@ export function WallTile({
   return (
     <div
       className={cn(
-        "relative min-w-0 border-r border-b border-(--color-border-subtle)",
+        "group/tile relative min-w-0 border-r border-b border-(--color-border-subtle)",
         more && "transition-opacity duration-300 ease-out starting:opacity-0",
         peek && "overflow-hidden border-b-0 mask-b-from-10% mask-b-to-75%",
         peek && (dense ? "h-28" : "h-44"),
@@ -84,6 +86,7 @@ export function WallTile({
           </span>
         )}
       </button>
+      {favorite}
     </div>
   );
 }

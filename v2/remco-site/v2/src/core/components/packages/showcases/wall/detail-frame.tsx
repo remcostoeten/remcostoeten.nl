@@ -13,6 +13,7 @@ type Props = {
   onClose: () => void;
   onReset?: () => void;
   code: string;
+  prompt: string;
   docs: ReadonlyMap<string, SymbolDoc>;
   language?: string;
   switched?: boolean;
@@ -41,6 +42,7 @@ export function DetailFrame({
   onClose,
   onReset,
   code,
+  prompt,
   docs,
   language,
   switched,
@@ -122,6 +124,7 @@ export function DetailFrame({
               : "sm:border-l sm:starting:translate-x-full sm:in-data-[state=warm]:translate-x-full",
           )}
           code={code}
+          prompt={prompt}
           docs={docs}
           language={language}
           switched={switched}

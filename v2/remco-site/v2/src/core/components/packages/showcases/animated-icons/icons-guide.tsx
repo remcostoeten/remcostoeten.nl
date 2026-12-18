@@ -16,8 +16,11 @@ const hoverExample = `useEffect(() => installIconHover(), []);
   <AnimatedBellIcon />
 </button>`;
 
-const playExample = `const icon = ref.current;
-if (icon) playIcon(icon);`;
+const playExample = `const ref = useRef<SVGSVGElement>(null);
+
+<AnimatedBellIcon ref={ref} />
+
+if (ref.current) playIcon(ref.current);`;
 
 export function IconsGuide() {
   return (
@@ -60,11 +63,12 @@ export function IconsGuide() {
       <Step
         text={
           <>
-            Put <code>data-icon-trigger</code> on the button or link around an icon and call{" "}
-            <code>installIconHover</code> once. The icon then plays on hover and keyboard focus.
+            Call <code>installIconHover</code> from <code>icon-frame</code> once, for example in
+            your layout. Every icon then moves when you hover it. Add <code>data-icon-trigger</code>{" "}
+            to a button or link so its icon also moves when you hover or focus the button.
           </>
         }
-        title="Play on hover"
+        title="Animate on hover"
       >
         <div className="relative">
           <pre className={codeClass}>
@@ -84,17 +88,19 @@ export function IconsGuide() {
       <Step
         text={
           <>
-            Call <code>playIcon</code> with the SVG element, for example after a save. It starts the
-            animation from the beginning.
+            To move an icon when something happens in your app, such as a finished save, give it a
+            ref and pass the element to <code>playIcon</code>, also from <code>icon-frame</code>.
           </>
         }
-        title="Play from code"
+        title="Animate after an action"
       >
         <div className="relative">
           <pre className={codeClass}>
-            {"const icon = ref.current;\nif (icon) "}
+            {"const ref = useRef<SVGSVGElement>(null);\n\n<"}
+            <Strong>AnimatedBellIcon</Strong>
+            {" ref={ref} />\n\nif (ref.current) "}
             <Strong>playIcon</Strong>
-            {"(icon);"}
+            {"(ref.current);"}
           </pre>
           <div className="absolute right-0 bottom-0.5">
             <CopyButton label="Copy the playIcon example" text={playExample} />

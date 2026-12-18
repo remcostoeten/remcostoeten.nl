@@ -1,20 +1,20 @@
 import { cn } from "@/core/components/packages/cn";
 
 type Props = {
+  idle?: "Copy code" | "Copy prompt";
   status: "Copied" | "Copy failed" | null;
 };
 
 const stem = "Cop";
-const idle = "Copy code";
-const labels = [idle, "Copied", "Copy failed"] as const;
 
 /**
  * @name CopyLabel
  * @description Copy label that keeps the letters "Cop" in place and rolls the rest over to the copy status.
  * @example
- * <CopyLabel status={status} />
+ * <CopyLabel idle="Copy prompt" status={status} />
  */
-export function CopyLabel({ status }: Props) {
+export function CopyLabel({ idle = "Copy code", status }: Props) {
+  const labels = [idle, "Copied", "Copy failed"];
   const shown = status ?? idle;
   return (
     <span className="relative flex">
