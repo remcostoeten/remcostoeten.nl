@@ -37,7 +37,7 @@ test("components grid link commits the empty states page", async ({ page }) => {
 test("framework switch keeps the open tile and shows Rust", async ({ page }) => {
   await page.goto(`${path}?component=activity`);
   await expect(page.getByText("No activity yet", { exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Activity" })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Activity", exact: true })).toBeHidden();
 
   await page
     .getByRole("navigation", { name: "Framework" })
@@ -49,7 +49,7 @@ test("framework switch keeps the open tile and shows Rust", async ({ page }) => 
     page.getByRole("heading", { level: 1, name: "Empty states for GPUI" }),
   ).toBeVisible();
   await expect(page.getByText("No activity yet", { exact: true })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Activity" })).toBeHidden();
+  await expect(page.getByRole("button", { name: "Activity", exact: true })).toBeHidden();
   await expect(page.getByText(".illustration(Illustration::Activity)").first()).toBeVisible();
 });
 
@@ -64,7 +64,7 @@ test("search finds states by synonym and opens the best match", async ({ page })
   }).toPass();
   await expect(search).toHaveValue("");
   await search.fill("shopping basket");
-  await expect(page.getByRole("button", { name: "Cart" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Cart", exact: true })).toBeVisible();
   await expect(page.getByText("No photos yet", { exact: true })).toBeHidden();
 
   await search.press("Enter");
