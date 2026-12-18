@@ -6,7 +6,7 @@ import type { KeyboardEvent } from "react";
 import { Copy, Pencil, Pin, Plus, Trash2 } from "lucide-react";
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { MAX_WORKSPACES } from "../constants";
 import type { TFindReplaceStore } from "../hooks/use-find-replace-store";
 

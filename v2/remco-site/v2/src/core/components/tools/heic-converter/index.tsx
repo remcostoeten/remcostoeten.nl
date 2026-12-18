@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Download, ImageIcon, Loader2, Trash2, Wand2 } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { MediaDropzone } from "../components/media-dropzone";
 import { Segmented } from "../link-extractor/components/segmented";
 import { bytesToHuman } from "../utils/format";

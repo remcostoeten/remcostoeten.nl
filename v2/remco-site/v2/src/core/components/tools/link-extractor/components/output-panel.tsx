@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Check, Copy, Download } from "lucide-react";
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { useCopyToClipboard } from "../../hooks/use-copy-to-clipboard";
 import { INITIAL_VISIBLE_LINES, VISIBLE_LINES_STEP } from "../constants";
 import type { TLinkExtractorStore } from "../hooks/use-link-extractor-store";

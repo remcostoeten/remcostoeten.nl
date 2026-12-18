@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { Eraser, Upload } from "lucide-react";
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { plural } from "@/core/components/tools/shared/plural";
 import { CopyButton, PasteButton } from "../../components/clipboard-buttons";
 import type { TResizableHeight } from "../../components/resize-handle";

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Crosshair, Loader2, MapPin, Search } from "lucide-react";
 import { Input } from "@/core/components/tools/ui/input";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { parseLatLng } from "../utils/geo";
 import { isGoogleMapsShortLink, parseGoogleMapsUrl } from "../utils/google-maps";
 import { lookupLocation, suggestLocations } from "../utils/pdok";

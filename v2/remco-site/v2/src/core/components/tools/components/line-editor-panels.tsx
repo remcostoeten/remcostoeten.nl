@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { ArrowLeft, Eraser } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
 import { toast } from "@/core/components/tools/ui/toast";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { plural } from "@/core/components/tools/shared/plural";
 import { CopyButton, PasteButton } from "./clipboard-buttons";
 import { ResizeHandle, useResizableHeight } from "./resize-handle";

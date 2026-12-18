@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Check, ChevronDown, MapPin, Import } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import type { TLocationPoint } from "../../utils/location-handoff";
 import { loadSavedLocations, toLocationPoints } from "../../utils/locations";
 

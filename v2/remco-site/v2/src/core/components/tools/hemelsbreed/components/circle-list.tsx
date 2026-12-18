@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { ChevronDown, ChevronUp, Copy, Crosshair, Eye, EyeOff, Trash2 } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
 import { Input } from "@/core/components/tools/ui/input";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { bearing, compass, formatKm, haversineKm, PALETTE } from "../utils/geo";
 import type { TRadiusCircle } from "../types";
 

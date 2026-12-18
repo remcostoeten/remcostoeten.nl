@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 
 type TSegmentedOption<TValue extends string> = {
   value: TValue;

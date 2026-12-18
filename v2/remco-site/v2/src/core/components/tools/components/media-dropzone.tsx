@@ -5,7 +5,7 @@ import { EmptyState } from "@/core/components/packages/empty-state/empty-state";
 import { UploadIllustration } from "@/core/components/packages/empty-state/illustrations";
 import { installIconHover } from "@/core/components/packages/animated-icons/icon-frame";
 import { AnimatedUploadIcon } from "@/core/components/packages/animated-icons/icons/upload";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { bytesToHuman } from "../utils/format";
 
 export type MediaSelection = {

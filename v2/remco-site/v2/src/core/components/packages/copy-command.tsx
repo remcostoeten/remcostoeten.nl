@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 import { useCopy } from "./use-copy";
 
 type Props = {

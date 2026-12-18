@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 import { useCopy } from "@/core/components/packages/use-copy";
 import { CopyMark } from "./copy-mark";
 

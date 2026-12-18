@@ -3,7 +3,7 @@
 import { Fragment, useMemo, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, Columns2, Rows3 } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { plural } from "@/core/components/tools/shared/plural";
 import { SegmentedControl } from "../../components/segmented-control";
 import type { TDiffGranularity, TDiffLine } from "../types";

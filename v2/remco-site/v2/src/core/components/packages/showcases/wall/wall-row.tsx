@@ -1,4 +1,4 @@
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 
 export type RowState = "warm" | "open" | "closed";
 

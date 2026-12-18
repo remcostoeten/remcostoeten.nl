@@ -1,6 +1,6 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, Search, Trash2 } from "lucide-react";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import type { SvgItem, SvgState } from "../types/svg-converter";
 
 type Filter = "all" | SvgState;

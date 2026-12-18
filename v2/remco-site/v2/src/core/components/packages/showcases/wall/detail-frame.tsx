@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 import { CodePane } from "./code-pane";
 import type { SymbolDoc } from "./hover-card";
 import { KeyCap } from "./key-cap";

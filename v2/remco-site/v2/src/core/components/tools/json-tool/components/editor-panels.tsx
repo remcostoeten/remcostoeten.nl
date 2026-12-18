@@ -3,7 +3,7 @@
 import { Check, Copy, Download, Eraser, FlaskConical } from "lucide-react";
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { useCopyToClipboard } from "../../hooks/use-copy-to-clipboard";
 import { SAMPLE_INPUT } from "../constants";
 import type { TJsonToolStore } from "../hooks/use-json-tool-store";

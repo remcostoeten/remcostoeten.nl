@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 import {
   EmptyState,
   type EmptyStateEntrance,

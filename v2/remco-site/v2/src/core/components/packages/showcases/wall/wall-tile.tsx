@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 import { playWhileVisible } from "./tile-motion";
 
 type Props = {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 import { isTyping } from "./is-typing";
 import { KeyCap } from "./key-cap";
 

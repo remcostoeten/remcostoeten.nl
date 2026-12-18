@@ -27,6 +27,7 @@
     "@remcostoeten/notifier": "^3.0.0",
     "@shikijs/rehype": "^4.6.1",
     "clsx": "^2.1.1",
+    "cn": "0.5.2",
     "framer-motion": "^12",
     "heic2any": "^0.0.4",
     "leaflet": "^1.9.4",

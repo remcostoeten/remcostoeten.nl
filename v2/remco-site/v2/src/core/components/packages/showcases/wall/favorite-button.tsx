@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatedHeartIcon } from "@/core/components/packages/animated-icons/icons/heart";
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 import { KeyCap } from "./key-cap";
 
 type Props = {

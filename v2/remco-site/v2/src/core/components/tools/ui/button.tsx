@@ -1,6 +1,6 @@
 import { cloneElement, isValidElement } from "react";
 import type { ButtonHTMLAttributes, ReactElement, Ref } from "react";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "default" | "outline" | "secondary" | "ghost" | "link";

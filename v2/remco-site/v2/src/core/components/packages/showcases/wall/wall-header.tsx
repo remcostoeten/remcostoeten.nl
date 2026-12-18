@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 import { IntentLink } from "@/core/components/ui/intent-link";
 
 type Props = {

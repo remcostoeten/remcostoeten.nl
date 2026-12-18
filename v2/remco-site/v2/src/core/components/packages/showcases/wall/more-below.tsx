@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 
 export type WallDocs = {
   id: string;

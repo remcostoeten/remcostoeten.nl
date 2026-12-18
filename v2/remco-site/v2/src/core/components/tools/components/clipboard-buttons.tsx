@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { Check, ClipboardPaste, Copy } from "lucide-react";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { Button } from "@/core/components/tools/ui/button";
 import { toast } from "@/core/components/tools/ui/toast";
 

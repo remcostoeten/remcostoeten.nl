@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { useLocalStorage } from "../hooks/use-local-storage";
 import { SendToTool } from "../components/send-to-tool";
 import { geolocationErrorMessage, locate } from "../utils/geolocation";

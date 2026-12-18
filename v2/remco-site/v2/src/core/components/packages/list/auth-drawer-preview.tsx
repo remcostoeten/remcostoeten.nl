@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { ChevronDown, X } from "lucide-react";
 import { useInView } from "@/core/hooks/use-in-view";
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 
 const providers = ["GitHub", "Google"];
 

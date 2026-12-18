@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { ChevronDown, Send } from "lucide-react";
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { getToolBySlug } from "../constants/tools";
 import {
   LOCATION_RECEIVERS,

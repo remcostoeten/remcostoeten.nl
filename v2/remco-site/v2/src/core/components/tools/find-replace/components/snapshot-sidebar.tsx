@@ -17,7 +17,7 @@ import {
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
 import { Input } from "@/core/components/tools/ui/input";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import type { TFindReplaceStore } from "../hooks/use-find-replace-store";
 import type { TSnapshot } from "../types";
 import {

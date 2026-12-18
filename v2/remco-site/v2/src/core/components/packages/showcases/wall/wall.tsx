@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 import { playFilter, snapshotFilter, type FilterSnapshot } from "./filter-motion";
 import { InstallCommand } from "./install-command";
 import { isTyping } from "./is-typing";

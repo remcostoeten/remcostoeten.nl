@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
 import { Input } from "@/core/components/tools/ui/input";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import type { TSavedMap } from "../types";
 
 type Props = {

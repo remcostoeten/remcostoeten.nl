@@ -2,7 +2,7 @@
 
 import { Download, Loader2, Wand2 } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { Segmented } from "../../link-extractor/components/segmented";
 import { FORMAT_OPTIONS, QUALITY_OPTIONS } from "../constants";
 import type { TGifToVideoStore } from "../hooks/use-gif-to-video-store";

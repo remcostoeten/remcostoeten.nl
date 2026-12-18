@@ -1,7 +1,7 @@
 "use client";
 
 import { memo, useEffect, useRef } from "react";
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 import { HighlightedLine } from "@/core/components/packages/code/highlight";
 import { hangingIndent } from "@/core/components/packages/code/hanging-indent";
 import { useCopy } from "@/core/components/packages/use-copy";

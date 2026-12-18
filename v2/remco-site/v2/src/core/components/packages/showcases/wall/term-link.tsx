@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 import { closeDelay, HoverCard, openDelay, type SymbolDoc } from "./hover-card";
 
 type Props = {

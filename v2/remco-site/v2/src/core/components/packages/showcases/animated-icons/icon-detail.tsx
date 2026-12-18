@@ -5,7 +5,7 @@ import {
   type AnimatedIconProps,
   playIcon,
 } from "@/core/components/packages/animated-icons/icon-frame";
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 import { useCopy } from "@/core/components/packages/use-copy";
 import { CopyMark } from "../wall/copy-mark";
 import { DetailFrame } from "../wall/detail-frame";
