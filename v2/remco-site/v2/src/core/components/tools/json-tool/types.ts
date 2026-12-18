@@ -1,22 +1,22 @@
-export type TJsonValue =
+export type JsonValue =
   | null
   | boolean
   | number
   | string
-  | TJsonValue[]
-  | { [key: string]: TJsonValue };
+  | JsonValue[]
+  | { [key: string]: JsonValue };
 
-export type TOutputMode = "formatted" | "minified" | "typescript" | "yaml" | "csv";
+export type OutputMode = "formatted" | "minified" | "typescript" | "yaml" | "csv";
 
-export type TIndent = "2" | "4" | "tab";
+export type Indent = "2" | "4" | "tab";
 
-export type TParseResult =
-  | { ok: true; value: TJsonValue }
+export type ParseResult =
+  | { ok: true; value: JsonValue }
   | { ok: false; error: string; line: number | null; column: number | null };
 
-export type TConversion = { ok: true; text: string } | { ok: false; error: string };
+export type Conversion = { ok: true; text: string } | { ok: false; error: string };
 
-export type TJsonStats = {
+export type JsonStats = {
   bytes: number;
   nodes: number;
   depth: number;
@@ -24,15 +24,15 @@ export type TJsonStats = {
   objects: number;
 };
 
-export type TJsonToolOptions = {
-  mode: TOutputMode;
-  indent: TIndent;
+export type JsonToolOptions = {
+  mode: OutputMode;
+  indent: Indent;
   sortKeys: boolean;
   typeName: string;
 };
 
-export type TPersistedState = {
+export type PersistedState = {
   version: 1;
   input: string;
-  options: TJsonToolOptions;
+  options: JsonToolOptions;
 };

@@ -1,10 +1,10 @@
-import type { TJsonToolOptions } from "./types";
+import type { JsonToolOptions } from "./types";
 
 export const STORAGE_KEY = "tools:json-tool:v1";
 
 export const MAX_INPUT_CHARS = 5_000_000;
 
-export const DEFAULT_OPTIONS: TJsonToolOptions = {
+export const DEFAULT_OPTIONS: JsonToolOptions = {
   mode: "formatted",
   indent: "2",
   sortKeys: false,

@@ -3,7 +3,7 @@
 import { ArrowDownAZ, ArrowUpAZ, Copy, Eraser, Rows2, WrapText } from "lucide-react";
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
-import type { TFindReplaceStore } from "../hooks/use-find-replace-store";
+import type { FindReplaceStore } from "../hooks/use-find-replace-store";
 import {
   collapseBlankLines,
   dedupeLines,
@@ -13,7 +13,7 @@ import {
 } from "../utils/text-transforms";
 
 type Props = {
-  store: TFindReplaceStore;
+  store: FindReplaceStore;
 };
 
 export function TextTransforms({ store }: Props) {

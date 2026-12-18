@@ -4,7 +4,7 @@ import { forwardRef } from "react";
 import { ChevronDown, ChevronUp, ListFilter } from "lucide-react";
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
-import type { TFindReplaceStore } from "../hooks/use-find-replace-store";
+import type { FindReplaceStore } from "../hooks/use-find-replace-store";
 import { getLineAndColumn } from "../utils/search";
 import { PasteButton } from "../../components/clipboard-buttons";
 import { OptionToggle } from "./option-toggle";
@@ -16,7 +16,7 @@ const INPUT_CLASSES =
   "h-full min-w-0 grow bg-transparent font-mono text-xs text-foreground outline-none placeholder:text-muted-foreground";
 
 type Props = {
-  store: TFindReplaceStore;
+  store: FindReplaceStore;
   replaceInputRef: React.RefObject<HTMLInputElement | null>;
 };
 

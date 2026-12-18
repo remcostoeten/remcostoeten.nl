@@ -1,13 +1,13 @@
 const HANDOFF_KEY = "misc-tools:diff-handoff";
 
-type THandoff = {
+type Handoff = {
   left: string;
   right: string;
   leftLabel: string;
   rightLabel: string;
 };
 
-export function writeDiffHandoff(handoff: THandoff): void {
+export function writeDiffHandoff(handoff: Handoff): void {
   try {
     window.localStorage.setItem(HANDOFF_KEY, JSON.stringify(handoff));
   } catch (error) {
@@ -15,12 +15,12 @@ export function writeDiffHandoff(handoff: THandoff): void {
   }
 }
 
-export function readDiffHandoff(): THandoff | null {
+export function readDiffHandoff(): Handoff | null {
   try {
     const raw = window.localStorage.getItem(HANDOFF_KEY);
     if (raw === null) return null;
     window.localStorage.removeItem(HANDOFF_KEY);
-    return JSON.parse(raw) as THandoff;
+    return JSON.parse(raw) as Handoff;
   } catch (error) {
     console.warn(`Could not read localStorage key "${HANDOFF_KEY}"`, error);
     return null;

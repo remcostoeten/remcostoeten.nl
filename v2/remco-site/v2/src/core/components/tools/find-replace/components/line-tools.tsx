@@ -5,7 +5,7 @@ import { Braces, Database, ListOrdered, Merge, Split, TextCursorInput } from "lu
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
 import { Input } from "@/core/components/tools/ui/input";
-import type { TFindReplaceStore } from "../hooks/use-find-replace-store";
+import type { FindReplaceStore } from "../hooks/use-find-replace-store";
 import {
   addAffixes,
   joinLines,
@@ -19,7 +19,7 @@ const ACTION_CLASSES = "h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:tex
 const FIELD_CLASSES = "h-7 w-28 px-2 font-mono text-xs";
 
 type Props = {
-  store: TFindReplaceStore;
+  store: FindReplaceStore;
 };
 
 export function LineTools({ store }: Props) {

@@ -1,4 +1,4 @@
-import type { TExtractorOptions } from "./types";
+import type { ExtractorOptions } from "./types";
 
 export const STORAGE_KEY = "tools:link-extractor:v1";
 
@@ -12,7 +12,7 @@ export const OPEN_CONFIRM_THRESHOLD = 12;
 
 export const MAX_OPEN_AT_ONCE = 50;
 
-export const DEFAULT_OPTIONS: TExtractorOptions = {
+export const DEFAULT_OPTIONS: ExtractorOptions = {
   keyword: "",
   keywordMode: "remove",
   caseSensitive: false,

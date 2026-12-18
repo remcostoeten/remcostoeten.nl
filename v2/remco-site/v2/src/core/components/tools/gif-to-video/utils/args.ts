@@ -1,13 +1,13 @@
 import { INPUT_NAME, OUTPUT_NAMES } from "../constants";
-import type { TPersistedOptions, TVideoQuality } from "../types";
+import type { PersistedOptions, VideoQuality } from "../types";
 
-const X264_CRF: Record<TVideoQuality, string> = {
+const X264_CRF: Record<VideoQuality, string> = {
   small: "30",
   balanced: "26",
   high: "22",
 };
 
-const VP9_CRF: Record<TVideoQuality, string> = {
+const VP9_CRF: Record<VideoQuality, string> = {
   small: "40",
   balanced: "34",
   high: "28",
@@ -18,7 +18,7 @@ const VP9_CRF: Record<TVideoQuality, string> = {
  * @description GIF → video encode. H.264 needs even dimensions, hence the trunc scale; VP9 runs in realtime deadline because wasm VP9 is slow otherwise.
  * @example convertArgs(options)
  */
-export function convertArgs(options: TPersistedOptions): string[] {
+export function convertArgs(options: PersistedOptions): string[] {
   if (options.format === "mp4") {
     return [
       "-i",

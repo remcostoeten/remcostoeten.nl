@@ -5,11 +5,11 @@ import { Button } from "@/core/components/tools/ui/button";
 import { cn } from "@/core/utils/cn";
 import { Segmented, ToggleChip } from "../../link-extractor/components/segmented";
 import { GIF_FPS_OPTIONS } from "../constants";
-import type { TSendableVideoStore } from "../hooks/use-sendable-video-store";
+import type { SendableVideoStore } from "../hooks/use-sendable-video-store";
 import { bytesToHuman } from "../../utils/format";
 
 type Props = {
-  store: TSendableVideoStore;
+  store: SendableVideoStore;
 };
 
 export function ExportPanel({ store }: Props) {

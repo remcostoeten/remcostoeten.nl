@@ -25,9 +25,9 @@ import { WorkspaceBar } from "./components/workspace-bar";
 import { useFindReplaceStore } from "./hooks/use-find-replace-store";
 import { useGlobalPaste } from "./hooks/use-global-paste";
 
-type TToolTab = "lines" | "case" | "advanced";
+type ToolTab = "lines" | "case" | "advanced";
 
-const TOOL_TABS: readonly { value: TToolTab; label: string }[] = [
+const TOOL_TABS: readonly { value: ToolTab; label: string }[] = [
   { value: "lines", label: "Lines" },
   { value: "case", label: "Letter case" },
   { value: "advanced", label: "Advanced replace" },
@@ -52,7 +52,7 @@ export default function FindReplaceTool() {
   const findInputRef = useRef<HTMLInputElement>(null);
   const replaceInputRef = useRef<HTMLInputElement>(null);
   const [showSnapshots, setShowSnapshots] = useState(false);
-  const [toolTab, setToolTab] = useState<TToolTab>("lines");
+  const [toolTab, setToolTab] = useState<ToolTab>("lines");
 
   useGlobalPaste(
     useCallback(

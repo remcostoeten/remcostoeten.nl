@@ -1,14 +1,14 @@
 import type { ComponentType, SVGProps } from "react";
 import type { IsoDate, ToolCategory } from "@/types/semantics";
 
-type TToolIcon = ComponentType<SVGProps<SVGSVGElement> & { size?: number }>;
+type ToolIcon = ComponentType<SVGProps<SVGSVGElement> & { size?: number }>;
 
-export type TToolDefinition = {
+export type ToolDefinition = {
   slug: string;
   name: string;
   description: string;
   updatedAt: IsoDate;
   category: ToolCategory;
-  icon: TToolIcon;
+  icon: ToolIcon;
   keywords: readonly string[];
 };

@@ -4,12 +4,12 @@ import { useState } from "react";
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
 import { Input } from "@/core/components/tools/ui/input";
-import type { TFindReplaceStore } from "../hooks/use-find-replace-store";
-import type { TReplaceMode } from "../utils/search";
+import type { FindReplaceStore } from "../hooks/use-find-replace-store";
+import type { ReplaceMode } from "../utils/search";
 
-type TAdvancedMode = "nth" | "after" | "fromLast" | "allExcept";
+type AdvancedMode = "nth" | "after" | "fromLast" | "allExcept";
 
-const MODE_LABELS: Record<TAdvancedMode, string> = {
+const MODE_LABELS: Record<AdvancedMode, string> = {
   nth: "Replace match #",
   after: "Replace matches after #",
   fromLast: "Replace match # from the end",
@@ -17,11 +17,11 @@ const MODE_LABELS: Record<TAdvancedMode, string> = {
 };
 
 type Props = {
-  store: TFindReplaceStore;
+  store: FindReplaceStore;
 };
 
 export function AdvancedReplace({ store }: Props) {
-  const [mode, setMode] = useState<TAdvancedMode>("nth");
+  const [mode, setMode] = useState<AdvancedMode>("nth");
   const [number, setNumber] = useState("1");
   const [exclude, setExclude] = useState("");
 
@@ -31,7 +31,7 @@ export function AdvancedReplace({ store }: Props) {
       return;
     }
 
-    let replaceMode: TReplaceMode;
+    let replaceMode: ReplaceMode;
     let label: string;
     if (mode === "allExcept") {
       if (exclude.trim() === "") {
@@ -83,10 +83,10 @@ export function AdvancedReplace({ store }: Props) {
       <select
         id="advanced-mode"
         value={mode}
-        onChange={(event) => setMode(event.target.value as TAdvancedMode)}
+        onChange={(event) => setMode(event.target.value as AdvancedMode)}
         className="h-8 rounded-sm border border-(--color-border-subtle) bg-background px-1.5 text-xs text-foreground focus-visible:outline-none focus-visible:border-foreground/45"
       >
-        {(Object.keys(MODE_LABELS) as TAdvancedMode[]).map((key) => (
+        {(Object.keys(MODE_LABELS) as AdvancedMode[]).map((key) => (
           <option key={key} value={key}>
             {MODE_LABELS[key]}
           </option>

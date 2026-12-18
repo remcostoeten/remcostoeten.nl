@@ -7,16 +7,16 @@ import { cn } from "@/core/utils/cn";
 import { parseLatLng } from "../utils/geo";
 import { isGoogleMapsShortLink, parseGoogleMapsUrl } from "../utils/google-maps";
 import { lookupLocation, suggestLocations } from "../utils/pdok";
-import type { TPdokLocation, TPdokSuggestion } from "../types";
+import type { PdokLocation, PdokSuggestion } from "../types";
 import { PasteButton } from "../../components/clipboard-buttons";
 
 type Props = {
-  onPick: (location: TPdokLocation) => void;
+  onPick: (location: PdokLocation) => void;
 };
 
 export function LocationSearch({ onPick }: Props) {
   const [query, setQuery] = useState("");
-  const [suggestions, setSuggestions] = useState<TPdokSuggestion[]>([]);
+  const [suggestions, setSuggestions] = useState<PdokSuggestion[]>([]);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [active, setActive] = useState(0);
@@ -84,7 +84,7 @@ export function LocationSearch({ onPick }: Props) {
     setQuery("");
   }
 
-  async function pick(suggestion: TPdokSuggestion) {
+  async function pick(suggestion: PdokSuggestion) {
     setOpen(false);
     setQuery(suggestion.label);
     try {

@@ -1,4 +1,4 @@
-export type TFindOptions = {
+export type FindOptions = {
   caseSensitive: boolean;
   wholeWord: boolean;
   regex: boolean;
@@ -8,7 +8,7 @@ export type TFindOptions = {
   extract: boolean;
 };
 
-export type TSnapshot = {
+export type Snapshot = {
   id: string;
   label: string;
   createdAt: number;
@@ -17,11 +17,11 @@ export type TSnapshot = {
   output: string;
   search: string;
   replace: string;
-  options: TFindOptions;
+  options: FindOptions;
   replacementCount: number;
 };
 
-export type TWorkspace = {
+export type Workspace = {
   id: string;
   name: string;
   pinned: boolean;
@@ -31,25 +31,25 @@ export type TWorkspace = {
   output: string;
   search: string;
   replace: string;
-  options: TFindOptions;
-  snapshots: TSnapshot[];
+  options: FindOptions;
+  snapshots: Snapshot[];
 };
 
-export type TPersistedState = {
+export type PersistedState = {
   version: number;
   activeWorkspaceId: string;
-  workspaces: TWorkspace[];
+  workspaces: Workspace[];
 };
 
-export type TMatch = {
+export type Match = {
   start: number;
   end: number;
 };
 
-export type TSearchResult =
-  | { ok: true; matches: TMatch[]; truncated: boolean }
+export type SearchResult =
+  | { ok: true; matches: Match[]; truncated: boolean }
   | { ok: false; error: string };
 
-export type TReplaceResult =
+export type ReplaceResult =
   | { ok: true; text: string; count: number }
   | { ok: false; error: string };

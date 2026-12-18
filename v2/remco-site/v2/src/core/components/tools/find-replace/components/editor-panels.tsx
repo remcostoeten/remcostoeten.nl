@@ -11,7 +11,7 @@ import { CopyButton, PasteButton } from "../../components/clipboard-buttons";
 import { ResizeHandle, useResizableHeight } from "../../components/resize-handle";
 import { ACCEPT_ATTRIBUTE, HIGHLIGHT_CHAR_LIMIT } from "../constants";
 import { readTextFile, useFileDrop } from "../hooks/use-file-drop";
-import type { TFindReplaceStore } from "../hooks/use-find-replace-store";
+import type { FindReplaceStore } from "../hooks/use-find-replace-store";
 import { downloadText, printText } from "../utils/export";
 
 const EDITOR_TEXT_CLASSES =
@@ -64,7 +64,7 @@ async function copyToClipboard(text: string, subject: string) {
 }
 
 type Props = {
-  store: TFindReplaceStore;
+  store: FindReplaceStore;
 };
 
 export function EditorPanels({ store }: Props) {

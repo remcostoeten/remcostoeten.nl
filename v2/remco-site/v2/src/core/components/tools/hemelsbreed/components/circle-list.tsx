@@ -6,15 +6,15 @@ import { Button } from "@/core/components/tools/ui/button";
 import { Input } from "@/core/components/tools/ui/input";
 import { cn } from "@/core/utils/cn";
 import { bearing, compass, formatKm, haversineKm, PALETTE } from "../utils/geo";
-import type { TRadiusCircle } from "../types";
+import type { RadiusCircle } from "../types";
 
 type Props = {
-  circles: TRadiusCircle[];
+  circles: RadiusCircle[];
   selectedId: string | null;
   editable: boolean;
   onSelect: (id: string) => void;
   onHover: (id: string | null) => void;
-  onUpdate: (id: string, patch: Partial<TRadiusCircle>) => void;
+  onUpdate: (id: string, patch: Partial<RadiusCircle>) => void;
   onRemove: (id: string) => void;
   onDuplicate: (id: string) => void;
   onReorder: (id: string, direction: -1 | 1) => void;

@@ -6,14 +6,14 @@ import { LineEditorPanels } from "../components/line-editor-panels";
 import { CheckChip } from "../components/check-chip";
 import { SegmentedControl } from "../components/segmented-control";
 import { removeDuplicateLines } from "./utils/remove-duplicate-lines";
-import type { TDedupeOptions, TKeepOccurrence } from "./utils/remove-duplicate-lines";
+import type { DedupeOptions, KeepOccurrence } from "./utils/remove-duplicate-lines";
 
-const KEEP_OPTIONS: readonly { value: TKeepOccurrence; label: string; hint: string }[] = [
+const KEEP_OPTIONS: readonly { value: KeepOccurrence; label: string; hint: string }[] = [
   { value: "first", label: "Keep first", hint: "Keep the first occurrence of each line" },
   { value: "last", label: "Keep last", hint: "Keep the last occurrence of each line" },
 ];
 
-const DEFAULT_OPTIONS: TDedupeOptions = {
+const DEFAULT_OPTIONS: DedupeOptions = {
   ignoreCase: false,
   trimWhitespace: false,
   removeEmpty: false,
@@ -22,7 +22,7 @@ const DEFAULT_OPTIONS: TDedupeOptions = {
 
 export default function RemoveDuplicateLinesTool() {
   const [input, setInput] = useState("");
-  const [options, setOptions] = useState<TDedupeOptions>(DEFAULT_OPTIONS);
+  const [options, setOptions] = useState<DedupeOptions>(DEFAULT_OPTIONS);
   const result = useMemo(() => removeDuplicateLines(input, options), [input, options]);
 
   function toggle(key: "ignoreCase" | "trimWhitespace" | "removeEmpty") {

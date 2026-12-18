@@ -2,13 +2,13 @@
 
 import { Eraser } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
-import type { TLinkExtractorStore } from "../hooks/use-link-extractor-store";
+import type { LinkExtractorStore } from "../hooks/use-link-extractor-store";
 import { PasteButton } from "../../components/clipboard-buttons";
-import type { TResizableHeight } from "../../components/resize-handle";
+import type { ResizableHeight } from "../../components/resize-handle";
 
 type Props = {
-  store: TLinkExtractorStore;
-  resize: TResizableHeight;
+  store: LinkExtractorStore;
+  resize: ResizableHeight;
 };
 
 export function InputPanel({ store, resize }: Props) {

@@ -1,18 +1,18 @@
-import type { TToolSlug } from "./tools";
+import type { ToolSlug } from "./tools";
 
-type TToolFaq = {
+type ToolFaq = {
   question: string;
   answer: string;
 };
 
-export type TToolSeoContent = {
+export type ToolSeoContent = {
   metaTitle: string;
   metaDescription: string;
   intro: string;
   highlights: readonly string[];
   steps: readonly string[];
   formats: string;
-  faqs: readonly TToolFaq[];
+  faqs: readonly ToolFaq[];
 };
 
 const TOOL_SEO_CONTENT = {
@@ -524,13 +524,13 @@ const TOOL_SEO_CONTENT = {
       },
     ],
   },
-} as const satisfies Record<TToolSlug, TToolSeoContent>;
+} as const satisfies Record<ToolSlug, ToolSeoContent>;
 
 /**
  * @name getToolSeoContent
  * @description Returns the server-rendered guide content and meta copy for a tool slug.
  * @example getToolSeoContent('json-tool')?.metaTitle
  */
-export function getToolSeoContent(slug: TToolSlug): TToolSeoContent {
+export function getToolSeoContent(slug: ToolSlug): ToolSeoContent {
   return TOOL_SEO_CONTENT[slug];
 }

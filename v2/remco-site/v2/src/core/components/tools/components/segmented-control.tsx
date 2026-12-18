@@ -4,7 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { cn } from "@/core/utils/cn";
 
-type TSegment<T extends string> = {
+type Segment<T extends string> = {
   value: T;
   label: string;
   hint?: string;
@@ -13,16 +13,16 @@ type TSegment<T extends string> = {
 type Props<T extends string> = {
   label: string;
   value: T;
-  segments: readonly TSegment<T>[];
+  segments: readonly Segment<T>[];
   onChange: (value: T) => void;
   mode?: "radio" | "tab";
   idPrefix?: string;
   className?: string;
 };
 
-type TIndicator = { x: number; width: number; animate: boolean };
+type Indicator = { x: number; width: number; animate: boolean };
 
-function measureActive(group: HTMLElement, animate: boolean): TIndicator | null {
+function measureActive(group: HTMLElement, animate: boolean): Indicator | null {
   const active = group.querySelector<HTMLElement>('[data-active="true"]');
   if (!active) return null;
   return { x: active.offsetLeft, width: active.offsetWidth, animate };
@@ -43,7 +43,7 @@ export function SegmentedControl<T extends string>({
   const tabs = mode === "tab";
   const groupRef = useRef<HTMLDivElement>(null);
   const measuredRef = useRef(false);
-  const [indicator, setIndicator] = useState<TIndicator | null>(null);
+  const [indicator, setIndicator] = useState<Indicator | null>(null);
 
   useLayoutEffect(() => {
     const group = groupRef.current;

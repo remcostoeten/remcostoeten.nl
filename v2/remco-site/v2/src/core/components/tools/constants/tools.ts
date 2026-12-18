@@ -15,7 +15,7 @@ import {
   VideoToGifIcon,
 } from "../components/icons/animated-icons";
 import type { ToolCategory } from "@/types/semantics";
-import type { TToolDefinition } from "../types";
+import type { ToolDefinition } from "../types";
 
 export const TOOL_CATEGORY_LABELS: Record<ToolCategory, string> = {
   text: "Text",
@@ -315,9 +315,9 @@ export const TOOLS = [
       "ffmpeg",
     ],
   },
-] as const satisfies readonly TToolDefinition[];
+] as const satisfies readonly ToolDefinition[];
 
-export type TToolSlug = (typeof TOOLS)[number]["slug"];
+export type ToolSlug = (typeof TOOLS)[number]["slug"];
 
 const SEARCH_HAYSTACKS = new Map<string, string>(
   TOOLS.map((tool) => [
@@ -331,7 +331,7 @@ const SEARCH_HAYSTACKS = new Map<string, string>(
  * @description Filters the tool registry to tools whose name, description and keywords contain every search term.
  * @example searchTools("gif mp4")
  */
-export function searchTools(query: string): readonly TToolDefinition[] {
+export function searchTools(query: string): readonly ToolDefinition[] {
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (terms.length === 0) return TOOLS;
   return TOOLS.filter((tool) => {
@@ -345,7 +345,7 @@ export function searchTools(query: string): readonly TToolDefinition[] {
  * @description Looks up a tool definition by its URL slug.
  * @example getToolBySlug("json-tool")?.name
  */
-export function getToolBySlug(slug: string): TToolDefinition | undefined {
+export function getToolBySlug(slug: string): ToolDefinition | undefined {
   return TOOLS.find((tool) => tool.slug === slug);
 }
 
@@ -374,7 +374,7 @@ export function getToolCountsByCategory(): Record<ToolCategory, number> {
  */
 export function getToolsGroupedByCategory(): readonly {
   category: ToolCategory;
-  tools: readonly TToolDefinition[];
+  tools: readonly ToolDefinition[];
 }[] {
   return TOOL_CATEGORIES.map((category) => ({
     category,
@@ -387,6 +387,6 @@ export function getToolsGroupedByCategory(): readonly {
  * @description Narrows a route segment to a slug that exists in the tool registry.
  * @example if (!isToolSlug(slug)) notFound()
  */
-export function isToolSlug(slug: string): slug is TToolSlug {
+export function isToolSlug(slug: string): slug is ToolSlug {
   return TOOLS.some((tool) => tool.slug === slug);
 }

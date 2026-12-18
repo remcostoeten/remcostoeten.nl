@@ -4,16 +4,16 @@ import "./media-trim-panel.css";
 import { useRef, useState } from "react";
 import { Pause, Play, RotateCcw, Undo2 } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
-import type { TTrimRange } from "../types/media";
+import type { TrimRange } from "../types/media";
 import { formatRange, formatSeconds } from "../utils/format";
 
 type Props = {
   fileUrl: string;
-  trim: TTrimRange;
+  trim: TrimRange;
   duration: number;
   canUndo: boolean;
   onMetadata: (duration: number) => void;
-  onChange: (trim: TTrimRange) => void;
+  onChange: (trim: TrimRange) => void;
   onCommit: () => void;
   onUndo: () => void;
   onReset: () => void;

@@ -8,7 +8,7 @@ import { Button } from "@/core/components/tools/ui/button";
 import { cn } from "@/core/utils/cn";
 import { plural } from "@/core/components/tools/shared/plural";
 import { CopyButton, PasteButton } from "../../components/clipboard-buttons";
-import type { TResizableHeight } from "../../components/resize-handle";
+import type { ResizableHeight } from "../../components/resize-handle";
 import { ACCEPT_ATTRIBUTE } from "../../find-replace/constants";
 import { readTextFile, useFileDrop } from "../../find-replace/hooks/use-file-drop";
 
@@ -56,7 +56,7 @@ type Props = {
   label: string;
   value: string;
   onChange: (text: string) => void;
-  resize: TResizableHeight;
+  resize: ResizableHeight;
   measure?: boolean;
 };
 

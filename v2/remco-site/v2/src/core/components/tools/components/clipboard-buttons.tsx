@@ -58,7 +58,7 @@ function SwapIcon({
   );
 }
 
-type TBaseProps = {
+type BaseProps = {
   label?: string;
   tipAlign?: "start" | "end";
   disabled?: boolean;
@@ -66,7 +66,7 @@ type TBaseProps = {
   iconClassName?: string;
 };
 
-type TCopyProps = TBaseProps & {
+type CopyProps = BaseProps & {
   text: string | (() => string);
 };
 
@@ -82,7 +82,7 @@ export function CopyButton({
   disabled,
   className,
   iconClassName = "size-3.5",
-}: TCopyProps) {
+}: CopyProps) {
   const [confirmed, confirm] = useConfirm();
 
   async function copy() {
@@ -113,7 +113,7 @@ export function CopyButton({
   );
 }
 
-type TPasteProps = TBaseProps & {
+type PasteProps = BaseProps & {
   onPaste: (text: string) => void;
 };
 
@@ -129,7 +129,7 @@ export function PasteButton({
   disabled,
   className,
   iconClassName = "size-3.5",
-}: TPasteProps) {
+}: PasteProps) {
   const [confirmed, confirm] = useConfirm();
 
   async function paste() {

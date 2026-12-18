@@ -1,4 +1,4 @@
-import type { TToolSlug } from "../constants/tools";
+import type { ToolSlug } from "../constants/tools";
 
 const HANDOFF_KEY = "misc-tools:location-handoff";
 const MAX_AGE_MS = 5 * 60_000;
@@ -6,25 +6,25 @@ const MAX_AGE_MS = 5 * 60_000;
 export const LOCATION_RECEIVERS = [
   "hemelsbreed",
   "coordinate-marker",
-] as const satisfies readonly TToolSlug[];
+] as const satisfies readonly ToolSlug[];
 
-export type TLocationReceiver = (typeof LOCATION_RECEIVERS)[number];
+export type LocationReceiver = (typeof LOCATION_RECEIVERS)[number];
 
-export type TLocationPoint = {
+export type LocationPoint = {
   id: string;
   lat: number;
   lng: number;
   label: string;
 };
 
-type TLocationHandoff = {
-  target: TLocationReceiver;
-  points: TLocationPoint[];
+type LocationHandoff = {
+  target: LocationReceiver;
+  points: LocationPoint[];
   createdAt: number;
 };
 
-function isPoint(value: unknown): value is TLocationPoint {
-  const point = value as TLocationPoint | null;
+function isPoint(value: unknown): value is LocationPoint {
+  const point = value as LocationPoint | null;
   return (
     !!point &&
     typeof point.id === "string" &&
@@ -39,9 +39,9 @@ function isPoint(value: unknown): value is TLocationPoint {
  * @description Stages points for another tool to pick up. The receiver drains the payload on mount, so navigate to `/tools/<target>` right after calling this.
  * @example stageLocations(target, points)
  */
-export function stageLocations(target: TLocationReceiver, points: TLocationPoint[]) {
+export function stageLocations(target: LocationReceiver, points: LocationPoint[]) {
   if (typeof window === "undefined" || points.length === 0) return;
-  const handoff: TLocationHandoff = {
+  const handoff: LocationHandoff = {
     target,
     points,
     createdAt: Date.now(),
@@ -58,13 +58,13 @@ export function stageLocations(target: TLocationReceiver, points: TLocationPoint
  * @description Returns points staged for this tool and clears them, so a refresh does not re-import. Ignores payloads meant for another tool, or ones left to go stale.
  * @example consumeLocations(target)
  */
-export function consumeLocations(target: TLocationReceiver): TLocationPoint[] {
+export function consumeLocations(target: LocationReceiver): LocationPoint[] {
   if (typeof window === "undefined") return [];
   try {
     const raw = window.sessionStorage.getItem(HANDOFF_KEY);
     if (!raw) return [];
 
-    const handoff = JSON.parse(raw) as TLocationHandoff;
+    const handoff = JSON.parse(raw) as LocationHandoff;
     if (handoff?.target !== target) return [];
 
     window.sessionStorage.removeItem(HANDOFF_KEY);

@@ -6,14 +6,14 @@ import { Button } from "@/core/components/tools/ui/button";
 import { cn } from "@/core/utils/cn";
 import { plural } from "@/core/components/tools/shared/plural";
 import { SegmentedControl } from "../../components/segmented-control";
-import type { TDiffGranularity, TDiffLine } from "../types";
+import type { DiffGranularity, DiffLine } from "../types";
 import { diffLines, diffSegments, summarizeDiff } from "../utils/diff";
 
 const CONTEXT_LINES = 3;
 const COLLAPSE_THRESHOLD = 8;
 
 const GRANULARITIES: {
-  value: TDiffGranularity;
+  value: DiffGranularity;
   label: string;
   hint: string;
 }[] = [
@@ -26,20 +26,20 @@ const GRANULARITIES: {
   },
 ];
 
-type TDiffRow =
+type DiffRow =
   | {
       kind: "line";
-      left: TDiffLine | null;
-      right: TDiffLine | null;
+      left: DiffLine | null;
+      right: DiffLine | null;
       hunk: number;
     }
   | { kind: "collapsed"; count: number; groupIndex: number };
 
 function buildRows(
-  lines: TDiffLine[],
+  lines: DiffLine[],
   expandedGroups: Set<number>,
-): { rows: TDiffRow[]; hunkCount: number } {
-  const rows: TDiffRow[] = [];
+): { rows: DiffRow[]; hunkCount: number } {
+  const rows: DiffRow[] = [];
   let index = 0;
   let groupIndex = 0;
   let hunk = -1;
@@ -94,8 +94,8 @@ function buildRows(
     }
 
     hunk += 1;
-    const removed: TDiffLine[] = [];
-    const added: TDiffLine[] = [];
+    const removed: DiffLine[] = [];
+    const added: DiffLine[] = [];
     while (index < lines.length && lines[index].type === "removed") {
       removed.push(lines[index]);
       index += 1;
@@ -127,7 +127,7 @@ function InlineDiffText({
   a: string;
   b: string;
   side: "removed" | "added";
-  granularity: TDiffGranularity;
+  granularity: DiffGranularity;
 }) {
   const segments = useMemo(() => diffSegments(a, b, granularity), [a, b, granularity]);
   return (
@@ -154,9 +154,9 @@ function DiffCell({
   counterpart,
   granularity,
 }: {
-  line: TDiffLine | null;
-  counterpart: TDiffLine | null;
-  granularity: TDiffGranularity;
+  line: DiffLine | null;
+  counterpart: DiffLine | null;
+  granularity: DiffGranularity;
 }) {
   if (line === null) {
     return <div aria-hidden className="h-full min-h-5 bg-muted/30" />;
@@ -216,7 +216,7 @@ type Props = {
 
 export function DiffOutput({ leftText, rightText, leftLabel, rightLabel }: Props) {
   const [inline, setInline] = useState(false);
-  const [granularity, setGranularity] = useState<TDiffGranularity>("word");
+  const [granularity, setGranularity] = useState<DiffGranularity>("word");
   const [expandedGroups, setExpandedGroups] = useState<Set<number>>(new Set());
   const [activeHunk, setActiveHunk] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);

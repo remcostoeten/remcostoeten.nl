@@ -14,10 +14,10 @@ import {
 import { Button } from "@/core/components/tools/ui/button";
 import { Input } from "@/core/components/tools/ui/input";
 import { cn } from "@/core/utils/cn";
-import type { TSavedMap } from "../types";
+import type { SavedMap } from "../types";
 
 type Props = {
-  maps: TSavedMap[];
+  maps: SavedMap[];
   activeMapId: string | null;
   dirty: boolean;
   onSave: () => void;

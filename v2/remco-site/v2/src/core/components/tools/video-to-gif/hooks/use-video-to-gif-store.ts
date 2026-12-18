@@ -5,7 +5,7 @@ import { noop } from "@/core/components/tools/shared/noop";
 import { useLocalStorage } from "../../hooks/use-local-storage";
 import { useMediaSession } from "../../hooks/use-media-session";
 import { useTrimState } from "../../hooks/use-trim-state";
-import type { TMediaOutput, TMediaStatus, TTrimRange } from "../../types/media";
+import type { MediaOutput, MediaStatus, TrimRange } from "../../types/media";
 import {
   deleteQuiet,
   execWithLogs,
@@ -24,15 +24,15 @@ import {
   PREVIEW_SECONDS,
   STORAGE_KEY,
 } from "../constants";
-import type { TGifFps, TGifPreview, TGifQuality, TGifWidth, TPersistedOptions } from "../types";
+import type { GifFps, GifPreview, GifQuality, GifWidth, PersistedOptions } from "../types";
 import { convertArgs, previewArgs } from "../utils/args";
 
-const IDLE_STATUS: TMediaStatus = {
+const IDLE_STATUS: MediaStatus = {
   message: "Select a video to get started.",
   mode: "idle",
 };
 
-function toErrorStatus(error: unknown, fallback: string): TMediaStatus {
+function toErrorStatus(error: unknown, fallback: string): MediaStatus {
   const message = error instanceof Error ? error.message : fallback;
   if (message.toLowerCase().includes("memory")) {
     return {
@@ -48,16 +48,16 @@ export function useVideoToGifStore() {
   const [fileUrl, setFileUrl] = useState<string | null>(null);
   const trimState = useTrimState();
   const { trim, duration, hasTrim, clear: clearTrim } = trimState;
-  const [options, setOptions] = useLocalStorage<TPersistedOptions>(STORAGE_KEY, DEFAULT_OPTIONS);
-  const [status, setStatus] = useState<TMediaStatus>(IDLE_STATUS);
+  const [options, setOptions] = useLocalStorage<PersistedOptions>(STORAGE_KEY, DEFAULT_OPTIONS);
+  const [status, setStatus] = useState<MediaStatus>(IDLE_STATUS);
   const [progress, setProgress] = useState(0);
   const [busy, setBusy] = useState(false);
-  const [preview, setPreview] = useState<TGifPreview | null>(null);
-  const [output, setOutput] = useState<TMediaOutput | null>(null);
+  const [preview, setPreview] = useState<GifPreview | null>(null);
+  const [output, setOutput] = useState<MediaOutput | null>(null);
 
   const inputWrittenFor = useRef<File | null>(null);
   const urlsRef = useRef<string[]>([]);
-  const pendingTrimRef = useRef<TTrimRange | null>(null);
+  const pendingTrimRef = useRef<TrimRange | null>(null);
   const restoredRef = useRef(false);
 
   const { persistFile, persistTrim, persistOutput } = useMediaSession(STORAGE_KEY, (session) => {
@@ -168,7 +168,7 @@ export function useVideoToGifStore() {
   }, [file, duration, hasTrim, trim, persistTrim]);
 
   const updateTrim = useCallback(
-    (next: TTrimRange) => {
+    (next: TrimRange) => {
       trimState.updateTrim(next);
       clearPreview();
     },
@@ -186,19 +186,19 @@ export function useVideoToGifStore() {
   }, [clearPreview, trimState]);
 
   const changeOptions = useCallback(
-    (patch: Partial<TPersistedOptions>) => {
+    (patch: Partial<PersistedOptions>) => {
       setOptions((previous) => ({ ...previous, ...patch }));
       clearPreview();
     },
     [clearPreview, setOptions],
   );
 
-  const setFps = useCallback((fps: TGifFps) => changeOptions({ fps }), [changeOptions]);
+  const setFps = useCallback((fps: GifFps) => changeOptions({ fps }), [changeOptions]);
 
-  const setWidth = useCallback((width: TGifWidth) => changeOptions({ width }), [changeOptions]);
+  const setWidth = useCallback((width: GifWidth) => changeOptions({ width }), [changeOptions]);
 
   const setQuality = useCallback(
-    (quality: TGifQuality) => changeOptions({ quality }),
+    (quality: GifQuality) => changeOptions({ quality }),
     [changeOptions],
   );
 
@@ -346,4 +346,4 @@ export function useVideoToGifStore() {
   };
 }
 
-export type TVideoToGifStore = ReturnType<typeof useVideoToGifStore>;
+export type VideoToGifStore = ReturnType<typeof useVideoToGifStore>;

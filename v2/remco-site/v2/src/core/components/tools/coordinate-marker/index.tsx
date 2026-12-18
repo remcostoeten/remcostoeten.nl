@@ -16,7 +16,7 @@ import {
   newLocationId,
   saveLocations,
   toLocationPoints,
-  type TSavedLocation,
+  type SavedLocation,
 } from "../utils/locations";
 import { reverseGeocode } from "../utils/reverse-geocode";
 import { addDarkBaseTiles } from "../utils/map-tiles";
@@ -28,7 +28,7 @@ type SearchResult = {
   display_name: string;
 };
 
-type SavedPoint = TSavedLocation & {
+type SavedPoint = SavedLocation & {
   loading?: boolean;
 };
 

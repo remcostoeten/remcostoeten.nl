@@ -3,11 +3,11 @@
 import { Download, Eye, Loader2, Wand2 } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
 import { cn } from "@/core/utils/cn";
-import type { TVideoToGifStore } from "../hooks/use-video-to-gif-store";
+import type { VideoToGifStore } from "../hooks/use-video-to-gif-store";
 import { bytesToHuman } from "../../utils/format";
 
 type Props = {
-  store: TVideoToGifStore;
+  store: VideoToGifStore;
 };
 
 export function ConvertPanel({ store }: Props) {

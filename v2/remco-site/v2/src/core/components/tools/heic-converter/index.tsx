@@ -8,20 +8,20 @@ import { MediaDropzone } from "../components/media-dropzone";
 import { Segmented } from "../link-extractor/components/segmented";
 import { bytesToHuman } from "../utils/format";
 import { ACCEPTED_INPUT, DEFAULT_QUALITY, FORMAT_OPTIONS, MAX_FILES } from "./constants";
-import type { TConvertedImage, TImageFormat } from "./types";
+import type { ConvertedImage, ImageFormat } from "./types";
 import { outputMime, outputName, validateHeicFile } from "./utils";
 
-type TStatus = {
+type Status = {
   mode: "idle" | "processing" | "success" | "error";
   message: string;
 };
 
-const IDLE_STATUS: TStatus = {
+const IDLE_STATUS: Status = {
   mode: "idle",
   message: "Choose HEIC photos to get started.",
 };
 
-function download(result: TConvertedImage) {
+function download(result: ConvertedImage) {
   const anchor = document.createElement("a");
   anchor.href = result.url;
   anchor.download = result.name;
@@ -32,13 +32,13 @@ function download(result: TConvertedImage) {
 
 export default function HeicConverter() {
   const [files, setFiles] = useState<File[]>([]);
-  const [format, setFormat] = useState<TImageFormat>("jpeg");
+  const [format, setFormat] = useState<ImageFormat>("jpeg");
   const [quality, setQuality] = useState(DEFAULT_QUALITY);
-  const [results, setResults] = useState<TConvertedImage[]>([]);
-  const [status, setStatus] = useState<TStatus>(IDLE_STATUS);
+  const [results, setResults] = useState<ConvertedImage[]>([]);
+  const [status, setStatus] = useState<Status>(IDLE_STATUS);
   const [busy, setBusy] = useState(false);
   const [completed, setCompleted] = useState(0);
-  const resultsRef = useRef<TConvertedImage[]>([]);
+  const resultsRef = useRef<ConvertedImage[]>([]);
 
   useEffect(() => {
     resultsRef.current = results;
@@ -89,7 +89,7 @@ export default function HeicConverter() {
     });
   }
 
-  function changeFormat(next: TImageFormat) {
+  function changeFormat(next: ImageFormat) {
     if (busy || next === format) return;
     clearResults();
     setFormat(next);
@@ -109,7 +109,7 @@ export default function HeicConverter() {
 
     try {
       const { default: heic2any } = await import("heic2any");
-      const convertedResults: TConvertedImage[] = [];
+      const convertedResults: ConvertedImage[] = [];
 
       const sourceKeyMap = new Map<string, number>();
       for (const file of files) {

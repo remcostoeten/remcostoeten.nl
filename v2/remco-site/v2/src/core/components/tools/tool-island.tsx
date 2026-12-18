@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import CoordinateMarkerTool from "./coordinate-marker";
-import type { TToolSlug } from "./constants/tools";
+import type { ToolSlug } from "./constants/tools";
 import DiffCheckerTool from "./diff-checker";
 import FindReplaceTool from "./find-replace";
 import GifToVideo from "./gif-to-video";
@@ -18,7 +18,7 @@ import { ToolToaster } from "./ui/toast";
 import VideoToGif from "./video-to-gif";
 import "./components/tool-panel.css";
 
-const TOOLS: Record<TToolSlug, ComponentType> = {
+const TOOLS: Record<ToolSlug, ComponentType> = {
   "find-replace": FindReplaceTool,
   "diff-checker": DiffCheckerTool,
   "remove-duplicate-lines": RemoveDuplicateLinesTool,
@@ -36,7 +36,7 @@ const TOOLS: Record<TToolSlug, ComponentType> = {
 };
 
 type Props = {
-  slug: TToolSlug;
+  slug: ToolSlug;
 };
 
 export function ToolIsland({ slug }: Props) {

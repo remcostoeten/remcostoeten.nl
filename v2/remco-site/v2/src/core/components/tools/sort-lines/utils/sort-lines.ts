@@ -5,17 +5,17 @@ import {
   splitLines,
 } from "../../remove-duplicate-lines/utils/remove-duplicate-lines";
 
-export type TSortMode = "ascending" | "descending" | "natural" | "length" | "reverse" | "shuffle";
+export type SortMode = "ascending" | "descending" | "natural" | "length" | "reverse" | "shuffle";
 
-type TSortOptions = {
-  mode: TSortMode;
+type SortOptions = {
+  mode: SortMode;
   ignoreCase: boolean;
   removeEmpty: boolean;
   removeDuplicates: boolean;
   seed: number;
 };
 
-type TSortResult = {
+type SortResult = {
   output: string;
   duplicatesRemoved: number;
   emptyRemoved: number;
@@ -62,7 +62,7 @@ function createCollator(numeric: boolean, ignoreCase: boolean): Intl.Collator {
  */
 export function orderLines(
   lines: readonly string[],
-  mode: TSortMode,
+  mode: SortMode,
   ignoreCase: boolean,
   seed: number,
 ): string[] {
@@ -80,7 +80,7 @@ export function orderLines(
  * @description Sorts the lines of a block of text after optionally removing empty and duplicate lines, and reports how many were removed.
  * @example sortLines("b\na", { mode: "ascending", ignoreCase: false, removeEmpty: false, removeDuplicates: false, seed: 1 }).output // "a\nb"
  */
-export function sortLines(text: string, options: TSortOptions): TSortResult {
+export function sortLines(text: string, options: SortOptions): SortResult {
   const { lines, trailingNewline } = splitLines(text);
   const nonEmpty = options.removeEmpty ? lines.filter((line) => !isEmptyLine(line)) : lines;
   const deduped = options.removeDuplicates

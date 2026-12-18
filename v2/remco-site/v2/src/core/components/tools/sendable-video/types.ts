@@ -1,28 +1,28 @@
-export type TGifFps = "10" | "12" | "16";
+export type GifFps = "10" | "12" | "16";
 
-export type TGifPreset = {
+export type GifPreset = {
   fps: number;
   maxWidth: number;
 };
 
-type TStatusMode = "idle" | "processing" | "success" | "error";
+type StatusMode = "idle" | "processing" | "success" | "error";
 
-export type TStatus = {
+export type Status = {
   message: string;
-  mode: TStatusMode;
+  mode: StatusMode;
 };
 
-type TOutputKind = "mp4" | "gif";
+type OutputKind = "mp4" | "gif";
 
-export type TOutputFile = {
+export type OutputFile = {
   url: string;
   name: string;
   size: number;
-  kind: TOutputKind;
+  kind: OutputKind;
 };
 
-export type TPersistedOptions = {
+export type PersistedOptions = {
   version: 1;
   muteAudio: boolean;
-  gifFps: TGifFps;
+  gifFps: GifFps;
 };

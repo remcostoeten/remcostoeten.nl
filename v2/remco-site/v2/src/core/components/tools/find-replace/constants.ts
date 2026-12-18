@@ -1,9 +1,9 @@
-import type { TFindOptions } from "./types";
+import type { FindOptions } from "./types";
 
 export const STORAGE_KEY = "misc-tools:find-replace:v1";
 export const STORAGE_VERSION = 1;
 
-export const DEFAULT_OPTIONS: TFindOptions = {
+export const DEFAULT_OPTIONS: FindOptions = {
   caseSensitive: false,
   wholeWord: false,
   regex: false,

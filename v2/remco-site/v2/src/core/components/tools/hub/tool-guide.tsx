@@ -1,8 +1,8 @@
-import type { TToolSeoContent } from "../constants/tool-seo";
+import type { ToolSeoContent } from "../constants/tool-seo";
 
 type Props = {
   name: string;
-  content: TToolSeoContent;
+  content: ToolSeoContent;
 };
 
 export function ToolGuide({ name, content }: Props) {

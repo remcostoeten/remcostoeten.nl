@@ -6,7 +6,7 @@ import { Button } from "@/core/components/tools/ui/button";
 import { cn } from "@/core/utils/cn";
 import { useCopyToClipboard } from "../../hooks/use-copy-to-clipboard";
 import { SAMPLE_INPUT } from "../constants";
-import type { TJsonToolStore } from "../hooks/use-json-tool-store";
+import type { JsonToolStore } from "../hooks/use-json-tool-store";
 import { PasteButton } from "../../components/clipboard-buttons";
 import { ResizeHandle, useResizableHeight } from "../../components/resize-handle";
 
@@ -35,7 +35,7 @@ function formatBytes(bytes: number): string {
 }
 
 type Props = {
-  store: TJsonToolStore;
+  store: JsonToolStore;
 };
 
 export function EditorPanels({ store }: Props) {

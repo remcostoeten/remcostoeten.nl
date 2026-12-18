@@ -2,12 +2,12 @@
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { DEFAULT_OPTIONS, MAX_INPUT_CHARS } from "../constants";
-import type { TExtractorOptions, TPersistedState } from "../types";
+import type { ExtractorOptions, PersistedState } from "../types";
 import { runPipeline } from "../utils/pipeline";
 import { createInitialState, loadPersistedState, savePersistedState } from "../utils/storage";
 
 export function useLinkExtractorStore() {
-  const [state, setState] = useState<TPersistedState>(createInitialState);
+  const [state, setState] = useState<PersistedState>(createInitialState);
   const [hydrated, setHydrated] = useState(false);
   const [openedUrls, setOpenedUrls] = useState<ReadonlySet<string>>(() => new Set());
   const saveTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -52,7 +52,7 @@ export function useLinkExtractorStore() {
   }, []);
 
   const setOption = useCallback(
-    <TKey extends keyof TExtractorOptions>(key: TKey, value: TExtractorOptions[TKey]) => {
+    <TKey extends keyof ExtractorOptions>(key: TKey, value: ExtractorOptions[TKey]) => {
       setState((previous) => ({
         ...previous,
         options: { ...previous.options, [key]: value },
@@ -64,8 +64,8 @@ export function useLinkExtractorStore() {
   const toggleOption = useCallback(
     (
       key: {
-        [TKey in keyof TExtractorOptions]: TExtractorOptions[TKey] extends boolean ? TKey : never;
-      }[keyof TExtractorOptions],
+        [TKey in keyof ExtractorOptions]: ExtractorOptions[TKey] extends boolean ? TKey : never;
+      }[keyof ExtractorOptions],
     ) => {
       setState((previous) => ({
         ...previous,
@@ -119,4 +119,4 @@ export function useLinkExtractorStore() {
   };
 }
 
-export type TLinkExtractorStore = ReturnType<typeof useLinkExtractorStore>;
+export type LinkExtractorStore = ReturnType<typeof useLinkExtractorStore>;

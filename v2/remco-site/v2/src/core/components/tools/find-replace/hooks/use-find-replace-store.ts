@@ -15,9 +15,9 @@ import {
   MAX_UNDO_STEPS,
   MAX_WORKSPACES,
 } from "../constants";
-import type { TFindOptions, TPersistedState, TSnapshot, TWorkspace } from "../types";
+import type { FindOptions, PersistedState, Snapshot, Workspace } from "../types";
 import { applyReplacement, findMatches } from "../utils/search";
-import type { TReplaceMode } from "../utils/search";
+import type { ReplaceMode } from "../utils/search";
 import {
   createId,
   createInitialState,
@@ -26,17 +26,17 @@ import {
   savePersistedState,
 } from "../utils/storage";
 
-type TState = {
+type State = {
   hydrated: boolean;
   activeWorkspaceId: string;
-  workspaces: TWorkspace[];
+  workspaces: Workspace[];
   undoStack: string[];
   redoStack: string[];
 };
 
-type TAction =
-  | { type: "hydrate"; state: TPersistedState }
-  | { type: "patch-workspace"; patch: Partial<TWorkspace> }
+type Action =
+  | { type: "hydrate"; state: PersistedState }
+  | { type: "patch-workspace"; patch: Partial<Workspace> }
   | { type: "set-input"; text: string; pushUndo: boolean }
   | { type: "undo" }
   | { type: "redo" }
@@ -46,21 +46,21 @@ type TAction =
   | { type: "delete-workspace"; id: string }
   | { type: "switch-workspace"; id: string }
   | { type: "toggle-pin-workspace"; id: string }
-  | { type: "import-workspaces"; workspaces: TWorkspace[] }
-  | { type: "add-snapshot"; snapshot: TSnapshot }
-  | { type: "patch-snapshot"; id: string; patch: Partial<TSnapshot> }
+  | { type: "import-workspaces"; workspaces: Workspace[] }
+  | { type: "add-snapshot"; snapshot: Snapshot }
+  | { type: "patch-snapshot"; id: string; patch: Partial<Snapshot> }
   | { type: "delete-snapshot"; id: string }
   | { type: "duplicate-snapshot"; id: string }
   | { type: "restore-snapshot"; id: string };
 
-function getActive(state: TState): TWorkspace {
+function getActive(state: State): Workspace {
   return (
     state.workspaces.find((workspace) => workspace.id === state.activeWorkspaceId) ??
     state.workspaces[0]
   );
 }
 
-function patchActive(state: TState, patch: Partial<TWorkspace>): TState {
+function patchActive(state: State, patch: Partial<Workspace>): State {
   return {
     ...state,
     workspaces: state.workspaces.map((workspace) =>
@@ -71,7 +71,7 @@ function patchActive(state: TState, patch: Partial<TWorkspace>): TState {
   };
 }
 
-function pushUndoState(state: TState, previousInput: string): TState {
+function pushUndoState(state: State, previousInput: string): State {
   return {
     ...state,
     undoStack: [...state.undoStack, previousInput].slice(-MAX_UNDO_STEPS),
@@ -79,18 +79,18 @@ function pushUndoState(state: TState, previousInput: string): TState {
   };
 }
 
-function capSnapshots(snapshots: TSnapshot[]): TSnapshot[] {
+function capSnapshots(snapshots: Snapshot[]): Snapshot[] {
   if (snapshots.length <= MAX_SNAPSHOTS) return snapshots;
   const removable = snapshots.findIndex((snapshot) => !snapshot.pinned);
   if (removable === -1) return snapshots.slice(0, MAX_SNAPSHOTS);
   return snapshots.filter((_, index) => index !== removable);
 }
 
-function nextWorkspaceName(workspaces: TWorkspace[]): string {
+function nextWorkspaceName(workspaces: Workspace[]): string {
   return `Workspace ${workspaces.length + 1}`;
 }
 
-function reducer(state: TState, action: TAction): TState {
+function reducer(state: State, action: Action): State {
   const active = getActive(state);
 
   switch (action.type) {
@@ -163,7 +163,7 @@ function reducer(state: TState, action: TAction): TState {
       if (state.workspaces.length >= MAX_WORKSPACES) return state;
       const source = state.workspaces.find((workspace) => workspace.id === action.id);
       if (!source) return state;
-      const copy: TWorkspace = {
+      const copy: Workspace = {
         ...source,
         id: createId(),
         name: `${source.name} copy`,
@@ -259,7 +259,7 @@ function reducer(state: TState, action: TAction): TState {
     case "duplicate-snapshot": {
       const source = active.snapshots.find((snapshot) => snapshot.id === action.id);
       if (!source) return state;
-      const copy: TSnapshot = {
+      const copy: Snapshot = {
         ...source,
         id: createId(),
         label: `${source.label} copy`,
@@ -289,7 +289,7 @@ function reducer(state: TState, action: TAction): TState {
   }
 }
 
-function createEmptyState(): TState {
+function createEmptyState(): State {
   const initial = createInitialState();
   return {
     hydrated: false,
@@ -312,7 +312,7 @@ export function useFindReplaceStore() {
   useEffect(() => {
     if (!state.hydrated) return;
     if (saveTimeout.current) clearTimeout(saveTimeout.current);
-    const snapshot: TPersistedState = {
+    const snapshot: PersistedState = {
       version: 1,
       activeWorkspaceId: state.activeWorkspaceId,
       workspaces: state.workspaces,
@@ -371,7 +371,7 @@ export function useFindReplaceStore() {
   }, []);
 
   const toggleOption = useCallback(
-    (key: keyof TFindOptions) => {
+    (key: keyof FindOptions) => {
       dispatch({
         type: "patch-workspace",
         patch: {
@@ -399,7 +399,7 @@ export function useFindReplaceStore() {
   }, []);
 
   const makeSnapshot = useCallback(
-    (label: string, output: string, replacementCount: number): TSnapshot => ({
+    (label: string, output: string, replacementCount: number): Snapshot => ({
       id: createId(),
       label,
       createdAt: Date.now(),
@@ -463,7 +463,7 @@ export function useFindReplaceStore() {
   }, [workspace, matches.length, currentMatchIndex]);
 
   const replaceAdvanced = useCallback(
-    (mode: TReplaceMode, label: string) => {
+    (mode: ReplaceMode, label: string) => {
       const result = applyReplacement(
         workspace.input,
         workspace.search,
@@ -568,7 +568,7 @@ export function useFindReplaceStore() {
       [],
     ),
     importWorkspaces: useCallback(
-      (workspaces: TWorkspace[]) => dispatch({ type: "import-workspaces", workspaces }),
+      (workspaces: Workspace[]) => dispatch({ type: "import-workspaces", workspaces }),
       [],
     ),
     renameSnapshot: useCallback(
@@ -588,4 +588,4 @@ export function useFindReplaceStore() {
   };
 }
 
-export type TFindReplaceStore = ReturnType<typeof useFindReplaceStore>;
+export type FindReplaceStore = ReturnType<typeof useFindReplaceStore>;

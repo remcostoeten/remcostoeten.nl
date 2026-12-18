@@ -1,6 +1,6 @@
-import type { TToolSlug } from "./tools";
+import type { ToolSlug } from "./tools";
 
-export const RELATED_TOOLS: Record<TToolSlug, readonly TToolSlug[]> = {
+export const RELATED_TOOLS: Record<ToolSlug, readonly ToolSlug[]> = {
   "find-replace": ["diff-checker", "remove-duplicate-lines", "sort-lines"],
   "diff-checker": ["find-replace", "json-tool", "remove-duplicate-lines"],
   "remove-duplicate-lines": ["sort-lines", "find-replace", "diff-checker"],

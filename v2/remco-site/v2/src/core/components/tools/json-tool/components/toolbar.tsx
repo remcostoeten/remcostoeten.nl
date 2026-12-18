@@ -7,10 +7,10 @@ import { Button } from "@/core/components/tools/ui/button";
 import { Input } from "@/core/components/tools/ui/input";
 import { writeDiffHandoff } from "../../diff-checker/utils/handoff";
 import { Segmented, ToggleChip } from "../../link-extractor/components/segmented";
-import type { TJsonToolStore } from "../hooks/use-json-tool-store";
-import type { TIndent, TOutputMode } from "../types";
+import type { JsonToolStore } from "../hooks/use-json-tool-store";
+import type { Indent, OutputMode } from "../types";
 
-const MODES: readonly { value: TOutputMode; label: string; hint: string }[] = [
+const MODES: readonly { value: OutputMode; label: string; hint: string }[] = [
   { value: "formatted", label: "Formatted", hint: "Pretty-printed JSON" },
   { value: "minified", label: "Minified", hint: "JSON on a single line" },
   {
@@ -26,14 +26,14 @@ const MODES: readonly { value: TOutputMode; label: string; hint: string }[] = [
   },
 ];
 
-const INDENTS: readonly { value: TIndent; label: string; hint: string }[] = [
+const INDENTS: readonly { value: Indent; label: string; hint: string }[] = [
   { value: "2", label: "2", hint: "Indent with two spaces" },
   { value: "4", label: "4", hint: "Indent with four spaces" },
   { value: "tab", label: "Tab", hint: "Indent with tabs" },
 ];
 
 type Props = {
-  store: TJsonToolStore;
+  store: JsonToolStore;
 };
 
 export function Toolbar({ store }: Props) {

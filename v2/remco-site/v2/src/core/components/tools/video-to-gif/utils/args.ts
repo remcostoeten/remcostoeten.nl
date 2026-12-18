@@ -1,6 +1,6 @@
-import type { TTrimRange } from "../../types/media";
+import type { TrimRange } from "../../types/media";
 import { INPUT_NAME } from "../constants";
-import type { TPersistedOptions } from "../types";
+import type { PersistedOptions } from "../types";
 
 const QUALITY_FILTERS = {
   small: {
@@ -17,14 +17,14 @@ const QUALITY_FILTERS = {
   },
 } as const;
 
-function gifFilter(options: TPersistedOptions): string {
+function gifFilter(options: PersistedOptions): string {
   const quality = QUALITY_FILTERS[options.quality];
   const scale =
     options.width === "original" ? "" : `,scale='min(${options.width},iw)':-1:flags=lanczos`;
   return `fps=${options.fps}${scale},split[s0][s1];[s0]${quality.palettegen}[p];[s1][p]${quality.paletteuse}`;
 }
 
-function seekArgs(range: TTrimRange | null): {
+function seekArgs(range: TrimRange | null): {
   before: string[];
   after: string[];
 } {
@@ -41,8 +41,8 @@ function seekArgs(range: TTrimRange | null): {
  * @example convertArgs(options, range, outputName)
  */
 export function convertArgs(
-  options: TPersistedOptions,
-  range: TTrimRange | null,
+  options: PersistedOptions,
+  range: TrimRange | null,
   outputName: string,
 ): string[] {
   const seek = seekArgs(range);
@@ -65,8 +65,8 @@ export function convertArgs(
  * @example previewArgs(options, range, seconds, outputName)
  */
 export function previewArgs(
-  options: TPersistedOptions,
-  range: TTrimRange | null,
+  options: PersistedOptions,
+  range: TrimRange | null,
   seconds: number,
   outputName: string,
 ): string[] {

@@ -1,4 +1,4 @@
-type TGoogleMapsPoint = {
+type GoogleMapsPoint = {
   lat: number;
   lng: number;
   label: string | null;
@@ -51,7 +51,7 @@ function placeLabel(pathname: string): string | null {
  * @description Extract the pinned coordinate from a full Google Maps URL. Prefers the place pin (!3d…!4d…) over the viewport centre (@lat,lng), and also reads q=/ll=/query= params and /search/lat,lng paths.
  * @example parseGoogleMapsUrl(input)
  */
-export function parseGoogleMapsUrl(input: string): TGoogleMapsPoint | null {
+export function parseGoogleMapsUrl(input: string): GoogleMapsPoint | null {
   const url = toUrl(input);
   if (!url) return null;
   const isMapsHost = GOOGLE_HOST.test(url.hostname) || url.hostname === "maps.google.com";

@@ -1,16 +1,16 @@
-type TMediaStatusMode = "idle" | "processing" | "success" | "error";
+type MediaStatusMode = "idle" | "processing" | "success" | "error";
 
-export type TMediaStatus = {
+export type MediaStatus = {
   message: string;
-  mode: TMediaStatusMode;
+  mode: MediaStatusMode;
 };
 
-export type TTrimRange = {
+export type TrimRange = {
   start: number;
   end: number;
 };
 
-export type TMediaOutput = {
+export type MediaOutput = {
   url: string;
   name: string;
   size: number;

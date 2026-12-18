@@ -2,7 +2,7 @@
 
 import { cn } from "@/core/utils/cn";
 
-type TSegmentedOption<TValue extends string> = {
+type SegmentedOption<TValue extends string> = {
   value: TValue;
   label: string;
   hint: string;
@@ -11,7 +11,7 @@ type TSegmentedOption<TValue extends string> = {
 type Props<TValue extends string> = {
   label: string;
   value: TValue;
-  options: readonly TSegmentedOption<TValue>[];
+  options: readonly SegmentedOption<TValue>[];
   onChange: (value: TValue) => void;
 };
 
@@ -48,14 +48,14 @@ export function Segmented<TValue extends string>({
   );
 }
 
-type TChipProps = {
+type ChipProps = {
   pressed: boolean;
   label: string;
   hint: string;
   onToggle: () => void;
 };
 
-export function ToggleChip({ pressed, label, hint, onToggle }: TChipProps) {
+export function ToggleChip({ pressed, label, hint, onToggle }: ChipProps) {
   return (
     <button
       type="button"

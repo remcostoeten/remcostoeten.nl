@@ -2,10 +2,10 @@
 
 import { Segmented } from "../../link-extractor/components/segmented";
 import { FPS_OPTIONS, QUALITY_OPTIONS, WIDTH_OPTIONS } from "../constants";
-import type { TVideoToGifStore } from "../hooks/use-video-to-gif-store";
+import type { VideoToGifStore } from "../hooks/use-video-to-gif-store";
 
 type Props = {
-  store: TVideoToGifStore;
+  store: VideoToGifStore;
 };
 
 export function OptionsPanel({ store }: Props) {

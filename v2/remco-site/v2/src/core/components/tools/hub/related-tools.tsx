@@ -1,10 +1,10 @@
 import { IntentLink } from "@/core/components/ui/intent-link";
 import { RELATED_TOOLS } from "../constants/related-tools";
 import { getToolBySlug } from "../constants/tools";
-import type { TToolSlug } from "../constants/tools";
+import type { ToolSlug } from "../constants/tools";
 
 type Props = {
-  slug: TToolSlug;
+  slug: ToolSlug;
 };
 
 export function RelatedTools({ slug }: Props) {

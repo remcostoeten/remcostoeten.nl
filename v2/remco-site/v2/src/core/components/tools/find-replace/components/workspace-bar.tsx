@@ -8,10 +8,10 @@ import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
 import { cn } from "@/core/utils/cn";
 import { MAX_WORKSPACES } from "../constants";
-import type { TFindReplaceStore } from "../hooks/use-find-replace-store";
+import type { FindReplaceStore } from "../hooks/use-find-replace-store";
 
 type Props = {
-  store: TFindReplaceStore;
+  store: FindReplaceStore;
 };
 
 export function WorkspaceBar({ store }: Props) {

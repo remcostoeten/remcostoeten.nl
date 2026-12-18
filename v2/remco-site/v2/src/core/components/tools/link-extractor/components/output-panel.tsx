@@ -7,11 +7,11 @@ import { Button } from "@/core/components/tools/ui/button";
 import { cn } from "@/core/utils/cn";
 import { useCopyToClipboard } from "../../hooks/use-copy-to-clipboard";
 import { INITIAL_VISIBLE_LINES, VISIBLE_LINES_STEP } from "../constants";
-import type { TLinkExtractorStore } from "../hooks/use-link-extractor-store";
-import type { TLine } from "../types";
+import type { LinkExtractorStore } from "../hooks/use-link-extractor-store";
+import type { Line } from "../types";
 import { toHref } from "../utils/links";
 import { OpenLinks } from "./open-links";
-import type { TResizableHeight } from "../../components/resize-handle";
+import type { ResizableHeight } from "../../components/resize-handle";
 
 function downloadText(text: string) {
   const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
@@ -23,13 +23,13 @@ function downloadText(text: string) {
   URL.revokeObjectURL(url);
 }
 
-type TRowProps = {
-  line: TLine;
+type RowProps = {
+  line: Line;
   visited: boolean;
   onOpen: (url: string) => void;
 };
 
-function Row({ line, visited, onOpen }: TRowProps) {
+function Row({ line, visited, onOpen }: RowProps) {
   const url = line.url;
   if (url === null) {
     return <span className="whitespace-pre-wrap break-words">{line.text}</span>;
@@ -62,8 +62,8 @@ function Row({ line, visited, onOpen }: TRowProps) {
 }
 
 type Props = {
-  store: TLinkExtractorStore;
-  resize: TResizableHeight;
+  store: LinkExtractorStore;
+  resize: ResizableHeight;
 };
 
 export function OutputPanel({ store, resize }: Props) {

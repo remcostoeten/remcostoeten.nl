@@ -8,9 +8,9 @@ const MIN_HEIGHT = 120;
 const MAX_HEIGHT = 960;
 const KEY_STEP = 32;
 
-type TDrag = { startY: number; startHeight: number };
+type Drag = { startY: number; startHeight: number };
 
-export type TResizableHeight = {
+export type ResizableHeight = {
   height: number | null;
   style: CSSProperties | undefined;
   measureRef: (element: HTMLElement | null) => void;
@@ -27,7 +27,7 @@ function clamp(value: number): number {
  * @description Holds a user-chosen height for editor areas. Until the user drags, `style` is undefined so the CSS default height applies. Attach `measureRef` to one of the areas so a drag starts from its rendered height.
  * @example const resize = useResizableHeight(); <div ref={resize.measureRef} style={resize.style} />
  */
-export function useResizableHeight(): TResizableHeight {
+export function useResizableHeight(): ResizableHeight {
   const [height, setRawHeight] = useState<number | null>(null);
   const elementRef = useRef<HTMLElement | null>(null);
 
@@ -47,7 +47,7 @@ export function useResizableHeight(): TResizableHeight {
 }
 
 type Props = {
-  resize: TResizableHeight;
+  resize: ResizableHeight;
   label?: string;
   className?: string;
 };
@@ -58,7 +58,7 @@ type Props = {
  * @example <ResizeHandle resize={resize} label="Resize editors" />
  */
 export function ResizeHandle({ resize, label = "Resize editor height", className }: Props) {
-  const dragRef = useRef<TDrag | null>(null);
+  const dragRef = useRef<Drag | null>(null);
   const [dragging, setDragging] = useState(false);
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {

@@ -1,6 +1,6 @@
-type TListKind = "js" | "sql";
+type ListKind = "js" | "sql";
 
-export type TCaseKind =
+export type CaseKind =
   | "lower"
   | "upper"
   | "title"
@@ -84,7 +84,7 @@ export function splitToLines(text: string, separator: string): string {
  * @description Turns the non-empty lines into a JavaScript array or a SQL `IN` list with quoted values.
  * @example toListLiteral("a\nb", "sql")
  */
-export function toListLiteral(text: string, kind: TListKind): string {
+export function toListLiteral(text: string, kind: ListKind): string {
   const items = contentLines(text);
   if (kind === "js") return `[${items.map((item) => JSON.stringify(item)).join(", ")}]`;
   return `(${items.map((item) => `'${item.replace(/'/g, "''")}'`).join(", ")})`;
@@ -102,7 +102,7 @@ function capitalize(word: string): string {
   return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
 }
 
-function convertLine(line: string, kind: TCaseKind): string {
+function convertLine(line: string, kind: CaseKind): string {
   if (kind === "lower") return line.toLowerCase();
   if (kind === "upper") return line.toUpperCase();
   if (kind === "title") return line.replace(/\p{L}[\p{L}\p{N}']*/gu, capitalize);
@@ -131,6 +131,6 @@ function convertLine(line: string, kind: TCaseKind): string {
  * @description Converts every line to a letter case: lower, upper, Title, Sentence, camelCase, PascalCase, snake_case, kebab-case or CONSTANT_CASE.
  * @example convertCase("user id", "camel")
  */
-export function convertCase(text: string, kind: TCaseKind): string {
+export function convertCase(text: string, kind: CaseKind): string {
   return mapLines(text, (line) => convertLine(line, kind));
 }

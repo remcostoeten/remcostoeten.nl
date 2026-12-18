@@ -22,7 +22,7 @@ import { cn } from "@/core/utils/cn";
 import { useLocalStorage } from "../hooks/use-local-storage";
 import { SendToTool } from "../components/send-to-tool";
 import { geolocationErrorMessage, locate } from "../utils/geolocation";
-import { consumeLocations, type TLocationPoint } from "../utils/location-handoff";
+import { consumeLocations, type LocationPoint } from "../utils/location-handoff";
 import { appendSavedLocation, locationLabel } from "../utils/locations";
 import { reverseGeocode } from "../utils/reverse-geocode";
 import { CircleList } from "./components/circle-list";
@@ -32,13 +32,13 @@ import { MapsBar } from "./components/maps-bar";
 import { circlesOverlap, formatKm, nextColor } from "./utils/geo";
 import { googleMapsSearchUrl } from "./utils/google-maps";
 import { trilaterate } from "./utils/trilateration";
-import type { TPdokLocation, TRadiusCircle, TSavedMap, TSpot } from "./types";
+import type { PdokLocation, RadiusCircle, SavedMap, Spot } from "./types";
 
 const STORAGE_KEY = "misc-tools:hemelsbreed:circles";
 const MAPS_KEY = "misc-tools:hemelsbreed:maps";
 const ACTIVE_KEY = "misc-tools:hemelsbreed:active";
 const DEFAULT_RADIUS_KM = 10;
-const NO_SPOTS: TSpot[] = [];
+const NO_SPOTS: Spot[] = [];
 
 const MapCanvas = nextDynamic(
   () => import("./components/map-canvas").then((mod) => mod.MapCanvas),
@@ -52,7 +52,7 @@ const MapCanvas = nextDynamic(
   },
 );
 
-type TFocus = { lat: number; lng: number; radiusKm: number; nonce: number };
+type Focus = { lat: number; lng: number; radiusKm: number; nonce: number };
 
 function newId(): string {
   if (typeof crypto !== "undefined" && crypto.randomUUID) {
@@ -61,7 +61,7 @@ function newId(): string {
   return `c-${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
 }
 
-function countOverlaps(circles: TRadiusCircle[]): number {
+function countOverlaps(circles: RadiusCircle[]): number {
   const visible = circles.filter((circle) => circle.visible);
   let pairs = 0;
   for (let i = 0; i < visible.length; i++) {
@@ -73,12 +73,12 @@ function countOverlaps(circles: TRadiusCircle[]): number {
 }
 
 export default function HemelsbreedTool() {
-  const [circles, setCircles, hydrated] = useLocalStorage<TRadiusCircle[]>(STORAGE_KEY, []);
-  const [maps, setMaps] = useLocalStorage<TSavedMap[]>(MAPS_KEY, []);
+  const [circles, setCircles, hydrated] = useLocalStorage<RadiusCircle[]>(STORAGE_KEY, []);
+  const [maps, setMaps] = useLocalStorage<SavedMap[]>(MAPS_KEY, []);
   const [activeMapId, setActiveMapId] = useLocalStorage<string | null>(ACTIVE_KEY, null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [focus, setFocus] = useState<TFocus | null>(null);
+  const [focus, setFocus] = useState<Focus | null>(null);
   const [measuring, setMeasuring] = useState(false);
   const [editing, setEditing] = useState(false);
   const [expanded, setExpanded] = useState(false);
@@ -151,7 +151,7 @@ export default function HemelsbreedTool() {
     return id;
   }
 
-  function onPickLocation(location: TPdokLocation) {
+  function onPickLocation(location: PdokLocation) {
     addCircle(location.lat, location.lng, location.label);
     toast.success(`Added ${location.label}`);
   }
@@ -168,7 +168,7 @@ export default function HemelsbreedTool() {
     );
   }
 
-  function importPoints(points: TLocationPoint[]) {
+  function importPoints(points: LocationPoint[]) {
     if (points.length === 0) return;
     setCircles((current) => {
       const used = current.map((circle) => circle.color);
@@ -226,7 +226,7 @@ export default function HemelsbreedTool() {
     }
   }
 
-  function circlesAsPoints(): TLocationPoint[] {
+  function circlesAsPoints(): LocationPoint[] {
     return circles.map((circle) => ({
       id: circle.id,
       lat: circle.lat,
@@ -235,7 +235,7 @@ export default function HemelsbreedTool() {
     }));
   }
 
-  function updateCircle(id: string, patch: Partial<TRadiusCircle>) {
+  function updateCircle(id: string, patch: Partial<RadiusCircle>) {
     setCircles((current) =>
       current.map((circle) => (circle.id === id ? { ...circle, ...patch } : circle)),
     );
@@ -245,7 +245,7 @@ export default function HemelsbreedTool() {
     setCircles((current) => {
       const source = current.find((circle) => circle.id === id);
       if (!source) return current;
-      const copy: TRadiusCircle = {
+      const copy: RadiusCircle = {
         ...source,
         id: newId(),
         label: `${source.label} copy`,

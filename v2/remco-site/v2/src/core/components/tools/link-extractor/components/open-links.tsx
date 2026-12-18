@@ -7,11 +7,11 @@ import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
 import { Input } from "@/core/components/tools/ui/input";
 import { MAX_OPEN_AT_ONCE, OPEN_CONFIRM_THRESHOLD } from "../constants";
-import type { TLinkExtractorStore } from "../hooks/use-link-extractor-store";
+import type { LinkExtractorStore } from "../hooks/use-link-extractor-store";
 import { openUrls } from "../utils/open";
 
 type Props = {
-  store: TLinkExtractorStore;
+  store: LinkExtractorStore;
 };
 
 export function OpenLinks({ store }: Props) {

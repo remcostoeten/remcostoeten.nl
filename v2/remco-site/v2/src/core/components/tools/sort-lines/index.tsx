@@ -8,9 +8,9 @@ import { LineEditorPanels } from "../components/line-editor-panels";
 import { CheckChip } from "../components/check-chip";
 import { SegmentedControl } from "../components/segmented-control";
 import { sortLines } from "./utils/sort-lines";
-import type { TSortMode } from "./utils/sort-lines";
+import type { SortMode } from "./utils/sort-lines";
 
-const SORT_MODES: readonly { value: TSortMode; label: string; hint: string }[] = [
+const SORT_MODES: readonly { value: SortMode; label: string; hint: string }[] = [
   { value: "ascending", label: "A→Z", hint: "Sort alphabetically from A to Z" },
   { value: "descending", label: "Z→A", hint: "Sort alphabetically from Z to A" },
   {
@@ -23,12 +23,12 @@ const SORT_MODES: readonly { value: TSortMode; label: string; hint: string }[] =
   { value: "shuffle", label: "Shuffle", hint: "Put the lines in a random order" },
 ];
 
-type TToggleKey = "ignoreCase" | "removeEmpty" | "removeDuplicates";
+type ToggleKey = "ignoreCase" | "removeEmpty" | "removeDuplicates";
 
 export default function SortLinesTool() {
   const [input, setInput] = useState("");
-  const [mode, setMode] = useState<TSortMode>("ascending");
-  const [flags, setFlags] = useState<Record<TToggleKey, boolean>>({
+  const [mode, setMode] = useState<SortMode>("ascending");
+  const [flags, setFlags] = useState<Record<ToggleKey, boolean>>({
     ignoreCase: false,
     removeEmpty: false,
     removeDuplicates: false,
@@ -40,7 +40,7 @@ export default function SortLinesTool() {
     [input, mode, seed, flags],
   );
 
-  function toggle(key: TToggleKey) {
+  function toggle(key: ToggleKey) {
     setFlags((current) => ({ ...current, [key]: !current[key] }));
   }
 

@@ -5,11 +5,11 @@ import { Button } from "@/core/components/tools/ui/button";
 import { cn } from "@/core/utils/cn";
 import { Segmented } from "../../link-extractor/components/segmented";
 import { FORMAT_OPTIONS, QUALITY_OPTIONS } from "../constants";
-import type { TGifToVideoStore } from "../hooks/use-gif-to-video-store";
+import type { GifToVideoStore } from "../hooks/use-gif-to-video-store";
 import { bytesToHuman } from "../../utils/format";
 
 type Props = {
-  store: TGifToVideoStore;
+  store: GifToVideoStore;
 };
 
 export function ConvertPanel({ store }: Props) {

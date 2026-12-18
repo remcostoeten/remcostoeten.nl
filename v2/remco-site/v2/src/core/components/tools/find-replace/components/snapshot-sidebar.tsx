@@ -18,8 +18,8 @@ import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
 import { Input } from "@/core/components/tools/ui/input";
 import { cn } from "@/core/utils/cn";
-import type { TFindReplaceStore } from "../hooks/use-find-replace-store";
-import type { TSnapshot } from "../types";
+import type { FindReplaceStore } from "../hooks/use-find-replace-store";
+import type { Snapshot } from "../types";
 import {
   downloadFile,
   downloadText,
@@ -29,7 +29,7 @@ import {
   snapshotToMarkdown,
 } from "../utils/export";
 
-type TSortOrder = "newest" | "oldest" | "label";
+type SortOrder = "newest" | "oldest" | "label";
 
 function formatTime(timestamp: number): string {
   return new Date(timestamp).toLocaleString(undefined, {
@@ -54,8 +54,8 @@ function SnapshotItem({
   store,
   onCompare,
 }: {
-  snapshot: TSnapshot;
-  store: TFindReplaceStore;
+  snapshot: Snapshot;
+  store: FindReplaceStore;
   onCompare: (snapshotId: string) => void;
 }) {
   const [renaming, setRenaming] = useState(false);
@@ -218,14 +218,14 @@ function SnapshotItem({
 }
 
 type Props = {
-  store: TFindReplaceStore;
+  store: FindReplaceStore;
   onCompare: (snapshotId: string) => void;
 };
 
 export function SnapshotSidebar({ store, onCompare }: Props) {
   const { workspace } = store;
   const [query, setQuery] = useState("");
-  const [sortOrder, setSortOrder] = useState<TSortOrder>("newest");
+  const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
   const [pinnedOnly, setPinnedOnly] = useState(false);
   const importInputRef = useRef<HTMLInputElement>(null);
 
@@ -304,7 +304,7 @@ export function SnapshotSidebar({ store, onCompare }: Props) {
           <select
             id="snapshot-sort"
             value={sortOrder}
-            onChange={(event) => setSortOrder(event.target.value as TSortOrder)}
+            onChange={(event) => setSortOrder(event.target.value as SortOrder)}
             className="h-7 grow rounded-sm border border-(--color-border-subtle) bg-background px-1.5 text-xs text-foreground focus-visible:outline-none focus-visible:border-foreground/45"
           >
             <option value="newest">Newest first</option>

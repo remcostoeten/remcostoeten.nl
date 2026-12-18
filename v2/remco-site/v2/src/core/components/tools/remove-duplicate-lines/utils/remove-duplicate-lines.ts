@@ -1,18 +1,18 @@
-export type TKeepOccurrence = "first" | "last";
+export type KeepOccurrence = "first" | "last";
 
-export type TDedupeOptions = {
+export type DedupeOptions = {
   ignoreCase: boolean;
   trimWhitespace: boolean;
   removeEmpty: boolean;
-  keep: TKeepOccurrence;
+  keep: KeepOccurrence;
 };
 
-type TSplitText = {
+type SplitText = {
   lines: string[];
   trailingNewline: boolean;
 };
 
-type TDedupeResult = {
+type DedupeResult = {
   lines: string[];
   duplicatesRemoved: number;
   emptyRemoved: number;
@@ -23,7 +23,7 @@ type TDedupeResult = {
  * @description Splits text into lines on LF or CRLF and treats one final line break as a terminator instead of an extra empty line.
  * @example splitLines("b\na\n") // { lines: ["b", "a"], trailingNewline: true }
  */
-export function splitLines(text: string): TSplitText {
+export function splitLines(text: string): SplitText {
   if (text === "") return { lines: [], trailingNewline: false };
   const lines = text.split(/\r?\n/);
   const trailingNewline = lines.length > 1 && lines[lines.length - 1] === "";
@@ -61,7 +61,7 @@ function comparisonKey(line: string, ignoreCase: boolean, trimWhitespace: boolea
  * @description Removes duplicate lines, keeping the first or last occurrence in its original position. Lines are compared after the optional case folding and trimming, but kept unchanged.
  * @example dedupeLines(["a", "A", "b"], { ignoreCase: true, trimWhitespace: false, removeEmpty: false, keep: "first" }).lines // ["a", "b"]
  */
-export function dedupeLines(lines: readonly string[], options: TDedupeOptions): TDedupeResult {
+export function dedupeLines(lines: readonly string[], options: DedupeOptions): DedupeResult {
   const candidates = options.removeEmpty ? lines.filter((line) => !isEmptyLine(line)) : lines;
   const emptyRemoved = lines.length - candidates.length;
   const keys = candidates.map((line) =>
@@ -88,8 +88,8 @@ export function dedupeLines(lines: readonly string[], options: TDedupeOptions): 
  */
 export function removeDuplicateLines(
   text: string,
-  options: TDedupeOptions,
-): TDedupeResult & { output: string } {
+  options: DedupeOptions,
+): DedupeResult & { output: string } {
   const { lines, trailingNewline } = splitLines(text);
   const result = dedupeLines(lines, options);
   return { ...result, output: joinLines(result.lines, trailingNewline) };

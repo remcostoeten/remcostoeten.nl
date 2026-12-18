@@ -2,11 +2,11 @@
 
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
-import type { TFindReplaceStore } from "../hooks/use-find-replace-store";
+import type { FindReplaceStore } from "../hooks/use-find-replace-store";
 import { convertCase } from "../utils/line-tools";
-import type { TCaseKind } from "../utils/line-tools";
+import type { CaseKind } from "../utils/line-tools";
 
-const CASES: { kind: TCaseKind; label: string }[] = [
+const CASES: { kind: CaseKind; label: string }[] = [
   { kind: "lower", label: "lower case" },
   { kind: "upper", label: "UPPER CASE" },
   { kind: "title", label: "Title Case" },
@@ -19,13 +19,13 @@ const CASES: { kind: TCaseKind; label: string }[] = [
 ];
 
 type Props = {
-  store: TFindReplaceStore;
+  store: FindReplaceStore;
 };
 
 export function CaseTools({ store }: Props) {
   const { workspace, commitInput } = store;
 
-  function apply(kind: TCaseKind, label: string) {
+  function apply(kind: CaseKind, label: string) {
     if (workspace.input === "") {
       toast.info("Add some text first");
       return;
