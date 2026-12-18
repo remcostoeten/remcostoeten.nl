@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getPost } from "@/core/components/blog/data/posts";
 import { site } from "@/core/configs/site-config";
 import { PageHeader } from "@/core/components/ui/page-header";
 import { SectionBand } from "@/core/components/ui/section-band";
@@ -53,6 +54,26 @@ const profiles = [
   { label: "X", href: site.links.x },
 ] as const;
 
+const ROW_STAGGER = ["pl-0", "sm:pl-4", "sm:pl-8", "sm:pl-12"] as const;
+
+const ARROW_POST = "stop-using-arrow-functions";
+
+type SpecProps = {
+  label: string;
+  children: React.ReactNode;
+};
+
+function Spec({ label, children }: SpecProps) {
+  return (
+    <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 border-b border-dashed border-(--color-border-subtle) py-2 last:border-b-0">
+      <dt className="font-mono text-[10px] leading-5 tracking-[0.06em] text-muted-foreground uppercase">
+        {label}
+      </dt>
+      <dd className="text-[13px] leading-5 text-foreground">{children}</dd>
+    </div>
+  );
+}
+
 type ProjectLinkProps = {
   href: Href;
   children: React.ReactNode;
@@ -68,6 +89,8 @@ function ProjectLink({ href, children }: ProjectLinkProps) {
 }
 
 export default function AboutPage() {
+  const arrowPost = getPost(ARROW_POST);
+
   return (
     <>
       <PageHeader
@@ -94,22 +117,54 @@ export default function AboutPage() {
             ))}
           </span>
         </header>
-        <div className="ps-body flex flex-col gap-6 sm:flex-row sm:items-start">
-          <Image
-            alt="Portrait of Remco Stoeten"
-            className="size-20 shrink-0 rounded-full border border-(--color-border-subtle)"
-            height={224}
-            sizes="80px"
-            src="/about/remco-stoeten.webp"
-            width={224}
-          />
+        <div className="ps-body grid gap-8">
+          <div className="grid gap-6 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-start">
+            <figure className="relative w-36">
+              <span aria-hidden="true" className="ps-marks" />
+              <Image
+                alt="Portrait of Remco Stoeten"
+                className="aspect-square w-full rounded-[3px] object-cover grayscale transition-[filter] duration-500 hover:grayscale-0"
+                height={224}
+                sizes="144px"
+                src="/about/remco-stoeten.webp"
+                width={224}
+              />
+              <figcaption className="mt-2 flex justify-between font-mono text-[9px] text-muted-foreground">
+                <span>FIG. 01</span>
+                <span>1:1</span>
+              </figcaption>
+            </figure>
+            <dl>
+              <Spec label="Name">Remco Stoeten</Spec>
+              <Spec label="Role">{site.jobTitle}</Spec>
+              <Spec label="Based">
+                Netherlands{" "}
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  52.84° N, 5.71° E
+                </span>
+              </Spec>
+              <Spec label="Trained as">Graphic designer, then ten years of front-end</Spec>
+              <Spec label="Shipped for">
+                E-commerce, SaaS, government, e-learning, film and TV, automotive
+              </Spec>
+              <Spec label="Codebases">
+                Greenfield and legacy, so I&apos;ve seen my share of both
+              </Spec>
+              <Spec label="Day job">NextGen Automotive Group</Spec>
+              <Spec label="Arrow functions">
+                Against. See{" "}
+                {arrowPost ? (
+                  <Link
+                    className="underline decoration-foreground/25 underline-offset-3 transition-colors hover:decoration-foreground"
+                    href={`/blog/${arrowPost.slug}`}
+                  >
+                    the post
+                  </Link>
+                ) : null}
+              </Spec>
+            </dl>
+          </div>
           <div className="ps-prose">
-            <p>
-              I&apos;m a Dutch software engineer who started in graphic design and ended up ten
-              years deep in front-end. I&apos;ve shipped for e-commerce, SaaS, government,
-              e-learning, film and TV, and automotive. Greenfield and legacy, so I&apos;ve seen my
-              share of both.
-            </p>
             <p>
               Most of my work is React, TypeScript, and Next.js. I care about interfaces that feel
               instant and type systems that actually pull their weight. I hold unreasonably strong
@@ -159,22 +214,32 @@ export default function AboutPage() {
         <header className="ps-head">
           <h2>Tools I use</h2>
         </header>
-        <div className="ps-body grid gap-4">
-          {skillGroups.map((group) => (
-            <div
-              className="grid gap-2 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-baseline sm:gap-3"
-              key={group.label}
-            >
-              <h3 className="font-mono text-[11px] text-muted-foreground">{group.label}</h3>
-              <ul aria-label={`${group.label} skills`} className="flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <li className="tag" key={skill}>
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+        <div className="ps-body">
+          <div className="grid gap-3 rounded-[8px] border border-(--color-border-subtle) bg-(--color-card-bg) p-4">
+            {skillGroups.map((group, index) => (
+              <div
+                className={`grid gap-2 sm:grid-cols-[7rem_minmax(0,1fr)] sm:items-center sm:gap-3 ${ROW_STAGGER[index] ?? ""}`}
+                key={group.label}
+              >
+                <h3 className="font-mono text-[10px] tracking-[0.06em] text-muted-foreground uppercase">
+                  {group.label}
+                </h3>
+                <ul aria-label={`${group.label} skills`} className="flex flex-wrap gap-1.5">
+                  {group.skills.map((skill) => (
+                    <li
+                      className="cursor-default rounded-[5px] border border-b-[3px] border-(--color-border-subtle) border-b-black/50 bg-(--color-page-bg) px-2.5 pt-1 pb-0.5 font-mono text-[12px] text-foreground/85 transition-[translate,border-bottom-width,background-color,color] duration-100 select-none hover:bg-(--color-project-card-inner) hover:text-foreground active:translate-y-[2px] active:border-b"
+                      key={skill}
+                    >
+                      {skill}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 font-mono text-[10px] text-muted-foreground">
+            Rows staggered like a keyboard. Go on, press one.
+          </p>
         </div>
       </section>
       <SectionBand />

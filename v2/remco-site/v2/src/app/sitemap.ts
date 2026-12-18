@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getPosts, getTopics } from "@/core/components/blog/posts";
+import { getPosts, getTopics } from "@/core/components/blog/data/posts";
 import { developerPackages, packagePath } from "@/core/components/packages/data";
 import { getAvailableTools } from "@/core/components/tools/constants/tools";
 import { site } from "@/core/configs/site-config";
@@ -15,7 +15,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/"),
     entry("/about"),
     entry("/blog", posts[0]?.publishedAt),
-    entry("/blog/topics"),
     ...getTopics().map((topic) => entry(`/blog/topics/${topic.slug}`)),
     ...posts.map((post) => entry(`/blog/${post.slug}`, post.updatedAt ?? post.publishedAt)),
     entry("/packages"),

@@ -1,6 +1,6 @@
-import { CopyButton } from "@/core/components/home/resources/copy-button";
-import { GithubGlyph } from "@/core/components/home/projects/glyphs";
-import "@/core/components/home/resources/resources.css";
+import { CopyButton } from "@/core/components/home/resources/components/copy-button";
+import { GithubGlyph } from "@/core/components/home/projects/components/glyphs";
+import "@/core/components/home/resources/styles/resources.css";
 import { ExternalLink } from "@/core/components/ui/external-link";
 import type { Href } from "@/types/semantics";
 import { HighlightedCommand, HighlightedLine } from "./code/highlight";

@@ -4,6 +4,8 @@ export type Hex = `#${string}`;
 
 export type IsoDate = `${number}-${number}-${number}`;
 
+export type IsoDateTime = `${IsoDate}T${string}`;
+
 export type BlogTopic = "Engineering" | "Guides" | "Personal";
 
 export type BlogPost = {
@@ -33,4 +35,28 @@ export type LemmerWeather = {
   snowDepth: number;
   visibility: number;
   frozen: boolean;
+};
+
+export type ContributionCalendar = {
+  start: IsoDate;
+  days: readonly number[];
+};
+
+export type PublicCommit = {
+  repo: string;
+  message: string;
+  date: IsoDate;
+  committedAt: IsoDateTime;
+  url: Href;
+};
+
+export type TrackDetails = {
+  album: string;
+  albumType: string;
+  year: string;
+  trackNumber: number;
+  totalTracks: number;
+  durationMs: number;
+  popularity: number;
+  playedAt: IsoDateTime | null;
 };

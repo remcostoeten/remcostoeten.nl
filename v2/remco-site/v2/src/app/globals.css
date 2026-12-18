@@ -18,6 +18,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
   --color-ring: var(--ring);
+  --color-brand-400: hsl(167.8 53.25% 65%);
 }
 
 :root {

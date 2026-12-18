@@ -46,7 +46,7 @@ const sources: readonly Source[] = [
   { slug: "kuizer", repo: "kuizer" },
 ];
 
-const output = new URL("../src/core/components/home/projects/project-stats.json", import.meta.url);
+const output = new URL("../src/core/components/home/projects/data/project-stats.json", import.meta.url);
 const today = new Date().toISOString().slice(0, 10);
 
 // Installers and Linux archives, without the .app.tar.gz files that only the updater fetches.

@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
     qualities: [60, 75],
     remotePatterns: [
       { protocol: "https", hostname: "lastfm-img.freetls.fastly.net", pathname: "/i/u/**" },
+      { protocol: "https", hostname: "i.scdn.co", pathname: "/image/**" },
     ],
   },
   headers() {
@@ -62,11 +63,17 @@ const nextConfig: NextConfig = {
         destination: `/components/${slug}`,
         permanent: true,
       })),
-      { source: "/topics", destination: "/blog/topics", permanent: true },
+      { source: "/topics", destination: "/blog", permanent: true },
       { source: "/topics/:topic", destination: "/blog/topics/:topic", permanent: true },
-      { source: "/categories", destination: "/blog/topics", permanent: true },
+      { source: "/categories", destination: "/blog", permanent: true },
       { source: "/categories/:topic", destination: "/blog/topics/:topic", permanent: true },
-      { source: "/blog/categories", destination: "/blog/topics", permanent: true },
+      { source: "/blog/categories", destination: "/blog", permanent: true },
+      { source: "/blog/topics", destination: "/blog", permanent: true },
+      {
+        source: "/blog/scalable-drizzle-orm-setup",
+        destination: "/blog/semantic-types-are-awesome",
+        permanent: true,
+      },
       { source: "/blog/categories/:topic", destination: "/blog/topics/:topic", permanent: true },
       { source: "/og", destination: "/opengraph-image", permanent: true },
       { source: "/tools/:slug/og", destination: "/opengraph-image", permanent: true },

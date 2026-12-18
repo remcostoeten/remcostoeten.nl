@@ -1,5 +1,5 @@
-import { PostList } from "@/core/components/blog/post-list";
-import { getPosts } from "@/core/components/blog/posts";
+import { PostList } from "@/core/components/blog/components/post-list";
+import { getPosts } from "@/core/components/blog/data/posts";
 import { PageHeader } from "@/core/components/ui/page-header";
 import { SectionBand } from "@/core/components/ui/section-band";
 import { notFoundMetadata } from "@/core/lib/seo";

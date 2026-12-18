@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { EmptyStateStage } from "@/core/components/home/resources/empty-state-stage";
-import { IconStage } from "@/core/components/home/resources/icon-stage";
+import { EmptyStateStage } from "@/core/components/home/resources/components/empty-state-stage";
+import { IconStage } from "@/core/components/home/resources/components/icon-stage";
 import { HighlightedLine } from "../code/highlight";
 import { packagePath, type DeveloperPackage } from "../data";
 import { LazyDemo } from "../lazy-demo";

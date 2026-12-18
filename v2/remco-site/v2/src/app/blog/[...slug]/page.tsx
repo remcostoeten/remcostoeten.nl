@@ -2,15 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { IntentLink } from "@/core/components/ui/intent-link";
 import { notFound } from "next/navigation";
-import { PostBody } from "@/core/components/blog/post-body";
+import { PostBody } from "@/core/components/blog/components/post-body";
 import {
   formatPostDate,
   getAdjacentPosts,
   getPost,
   getPosts,
   topicSlug,
-} from "@/core/components/blog/posts";
-import { blogPostingJsonLd } from "@/core/components/blog/structured-data";
+} from "@/core/components/blog/data/posts";
+import { blogPostingJsonLd } from "@/core/components/blog/utils/structured-data";
 import { PageHeader } from "@/core/components/ui/page-header";
 import { SectionBand } from "@/core/components/ui/section-band";
 import { notFoundMetadata, pageSEO } from "@/core/lib/seo";
@@ -51,12 +51,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Neighbour({ post, label, align }: NeighbourProps) {
   return (
     <IntentLink
-      className={`ps-card block outline-none focus-visible:border-foreground/40 ${align === "end" ? "sm:text-right" : ""}`}
+      className={`ps-card group block outline-none focus-visible:border-foreground/40 ${align === "end" ? "sm:text-right" : ""}`}
       href={`/blog/${post.slug}`}
     >
-      <span className="ps-card-in block h-full px-4 py-3">
-        <span className="block font-mono text-[11px] text-muted-foreground">{label}</span>
-        <span className="mt-1 block text-sm text-foreground">{post.title}</span>
+      <span className="ps-card-in flex h-full flex-col gap-3 px-4 py-3">
+        <span
+          className={`flex items-center gap-2 font-mono text-[11px] text-muted-foreground ${align === "end" ? "sm:flex-row-reverse" : ""}`}
+        >
+          <span
+            aria-hidden="true"
+            className={`transition-transform duration-200 ${align === "end" ? "group-hover:translate-x-1" : "group-hover:-translate-x-1"}`}
+          >
+            {align === "end" ? "→" : "←"}
+          </span>
+          {label}
+        </span>
+        <span className="font-reckless text-[17px] leading-6 font-light text-foreground">
+          {post.title}
+        </span>
+        <span className="mt-auto font-mono text-[11px] text-muted-foreground">
+          {post.readMinutes} min read
+        </span>
       </span>
     </IntentLink>
   );
@@ -92,22 +107,15 @@ export default async function BlogPostPage({ params }: Props) {
       />
       <SectionBand />
       <article className="ps-sec" data-shown="">
-        <div className="ps-body">
+        <div className="ps-body pt-0">
           <PostBody slug={post.slug} />
-          {post.tags.length > 0 || post.updatedAt ? (
-            <footer className="mt-10 flex flex-wrap items-center gap-2 border-t border-(--color-border-subtle) pt-5">
-              {post.tags.map((tag) => (
-                <span className="tag" key={tag}>
-                  {tag}
-                </span>
-              ))}
-              {post.updatedAt ? (
-                <span className="ml-auto font-mono text-[11px] text-muted-foreground">
-                  Updated <time dateTime={post.updatedAt}>{formatPostDate(post.updatedAt)}</time>
-                </span>
-              ) : null}
-            </footer>
-          ) : null}
+          <footer className="mt-10 flex flex-wrap items-center gap-2 border-t border-(--color-border-subtle) pt-5">
+            {post.tags.map((tag) => (
+              <span className="tag" key={tag}>
+                {tag}
+              </span>
+            ))}
+          </footer>
         </div>
       </article>
       {older || newer ? (

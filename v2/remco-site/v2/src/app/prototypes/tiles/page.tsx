@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { MoreProjects } from "@/core/components/home/projects/more-projects";
-import { projects } from "@/core/components/home/projects/projects-data";
-import { ProjectTiles } from "@/core/components/home/projects/tiles/project-tiles";
-import { Resources } from "@/core/components/home/resources/resources";
+import { MoreProjects } from "@/core/components/home/projects/components/more-projects";
+import { projects } from "@/core/components/home/projects/data/projects-data";
+import { ProjectTiles } from "@/core/components/home/projects/tiles/components/project-tiles";
+import { Resources } from "@/core/components/home/resources/components/resources";
 import { SectionBand } from "@/core/components/ui/section-band";
-import "@/core/components/home/projects/projects.css";
+import "@/core/components/home/projects/styles/projects.css";
 
 export const metadata: Metadata = {
   title: "Project tiles prototype",
