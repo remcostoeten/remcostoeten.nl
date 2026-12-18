@@ -5,7 +5,7 @@ import { noop } from "@/core/components/tools/shared/noop";
 import { useLocalStorage } from "../../hooks/use-local-storage";
 import { useMediaSession } from "../../hooks/use-media-session";
 import { useTrimState } from "../../hooks/use-trim-state";
-import type { TTrimRange } from "../../types/media";
+import type { TrimRange } from "../../types/media";
 import {
   DEFAULT_OPTIONS,
   GIF_PRESETS,
@@ -15,7 +15,7 @@ import {
   OUTPUT_MP4,
   STORAGE_KEY,
 } from "../constants";
-import type { TGifFps, TOutputFile, TPersistedOptions, TStatus } from "../types";
+import type { GifFps, OutputFile, PersistedOptions, Status } from "../types";
 import {
   deleteQuiet,
   execWithLogs,
@@ -28,12 +28,12 @@ import {
 import { stem } from "../../utils/format";
 import { encodeArgs, gifArgs, isRemuxCompatible, remuxArgs } from "../utils/ffmpeg";
 
-const IDLE_STATUS: TStatus = {
+const IDLE_STATUS: Status = {
   message: "Select a video to get started.",
   mode: "idle",
 };
 
-function toErrorStatus(error: unknown, fallback: string): TStatus {
+function toErrorStatus(error: unknown, fallback: string): Status {
   const message = error instanceof Error ? error.message : fallback;
   if (message.toLowerCase().includes("memory")) {
     return {
@@ -49,17 +49,17 @@ export function useSendableVideoStore() {
   const [fileUrl, setFileUrl] = useState<string | null>(null);
   const trimState = useTrimState();
   const { trim, hasTrim, clear: clearTrim } = trimState;
-  const [options, setOptions] = useLocalStorage<TPersistedOptions>(STORAGE_KEY, DEFAULT_OPTIONS);
-  const [status, setStatus] = useState<TStatus>(IDLE_STATUS);
+  const [options, setOptions] = useLocalStorage<PersistedOptions>(STORAGE_KEY, DEFAULT_OPTIONS);
+  const [status, setStatus] = useState<Status>(IDLE_STATUS);
   const [progress, setProgress] = useState(0);
   const [busy, setBusy] = useState(false);
-  const [output, setOutput] = useState<TOutputFile | null>(null);
+  const [output, setOutput] = useState<OutputFile | null>(null);
 
   const urlsRef = useRef<{ file: string | null; output: string | null }>({
     file: null,
     output: null,
   });
-  const pendingTrimRef = useRef<TTrimRange | null>(null);
+  const pendingTrimRef = useRef<TrimRange | null>(null);
   const restoredRef = useRef(false);
 
   const { persistFile, persistTrim, persistOutput } = useMediaSession(STORAGE_KEY, (session) => {
@@ -173,7 +173,7 @@ export function useSendableVideoStore() {
   );
 
   const setGifFps = useCallback(
-    (gifFps: TGifFps) => {
+    (gifFps: GifFps) => {
       setOptions((previous) => ({ ...previous, gifFps }));
     },
     [setOptions],
@@ -334,4 +334,4 @@ export function useSendableVideoStore() {
   };
 }
 
-export type TSendableVideoStore = ReturnType<typeof useSendableVideoStore>;
+export type SendableVideoStore = ReturnType<typeof useSendableVideoStore>;

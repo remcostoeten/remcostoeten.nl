@@ -1,0 +1,748 @@
+.ob {
+  --ob-bg: var(--color-page-bg);
+  --ink: color-mix(in oklab, var(--foreground) 64%, var(--ob-bg));
+  --ob-hot: oklch(0.72 0.17 52);
+  --deep: color-mix(in oklab, #000 45%, var(--ob-bg));
+  --line: var(--foreground);
+  overflow: visible;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root:not(.dark) .ob {
+  --ob-hot: oklch(0.64 0.19 45);
+  --deep: color-mix(in oklab, var(--foreground) 66%, var(--ob-bg));
+}
+
+.m-cream {
+  --t: color-mix(in oklab, var(--foreground) 17%, var(--ob-bg));
+  --l: color-mix(in oklab, var(--foreground) 8%, var(--ob-bg));
+  --r: color-mix(in oklab, var(--foreground) 4%, var(--ob-bg));
+}
+
+.m-ink {
+  --t: color-mix(in oklab, var(--foreground) 11%, var(--ob-bg));
+  --l: color-mix(in oklab, var(--foreground) 5%, var(--ob-bg));
+  --r: color-mix(in oklab, var(--foreground) 2%, var(--ob-bg));
+}
+
+.m-yellow {
+  --t: color-mix(in oklab, var(--foreground) 13%, var(--ob-bg));
+  --l: color-mix(in oklab, var(--foreground) 6%, var(--ob-bg));
+  --r: color-mix(in oklab, var(--foreground) 2%, var(--ob-bg));
+}
+
+.m-blue {
+  --t: color-mix(in oklab, var(--foreground) 9%, var(--ob-bg));
+  --l: color-mix(in oklab, var(--foreground) 5%, var(--ob-bg));
+  --r: color-mix(in oklab, var(--foreground) 2%, var(--ob-bg));
+}
+
+.m-mint {
+  --t: color-mix(in oklab, var(--foreground) 21%, var(--ob-bg));
+  --l: color-mix(in oklab, var(--foreground) 11%, var(--ob-bg));
+  --r: color-mix(in oklab, var(--foreground) 6%, var(--ob-bg));
+}
+
+.m-pink {
+  --t: color-mix(in oklab, var(--foreground) 27%, var(--ob-bg));
+  --l: color-mix(in oklab, var(--foreground) 15%, var(--ob-bg));
+  --r: color-mix(in oklab, var(--foreground) 8%, var(--ob-bg));
+}
+
+.m-steel {
+  --t: color-mix(in oklab, var(--foreground) 30%, var(--ob-bg));
+  --l: color-mix(in oklab, var(--foreground) 15%, var(--ob-bg));
+  --r: color-mix(in oklab, var(--foreground) 7%, var(--ob-bg));
+}
+
+.m-red {
+  --t: color-mix(in oklab, var(--ob-hot) 74%, var(--ob-bg));
+  --l: color-mix(in oklab, var(--ob-hot) 42%, var(--ob-bg));
+  --r: color-mix(in oklab, var(--ob-hot) 22%, var(--ob-bg));
+  --line: var(--ob-hot);
+  stroke: var(--ob-hot);
+}
+
+.ob-top {
+  fill: var(--t);
+}
+
+.ob-left {
+  fill: var(--l);
+}
+
+.ob-right {
+  fill: var(--r);
+}
+
+.ob-bare {
+  stroke: none;
+}
+
+.ob-line {
+  stroke: var(--line);
+}
+
+.ob-fine {
+  stroke: color-mix(in oklab, var(--line) 30%, transparent);
+  stroke-width: 0.8;
+}
+
+.ob-grid {
+  stroke: color-mix(in oklab, var(--line) 15%, transparent);
+  stroke-width: 0.7;
+  stroke-dasharray: 2 4;
+}
+
+.ob-knurl {
+  stroke: color-mix(in oklab, var(--line) 46%, transparent);
+  stroke-width: 0.7;
+}
+
+.ob-vent {
+  stroke: color-mix(in oklab, var(--line) 30%, transparent);
+  stroke-width: 1.4;
+}
+
+.ob-hair {
+  stroke: color-mix(in oklab, var(--line) 20%, transparent);
+  stroke-width: 0.6;
+}
+
+.ob-text {
+  stroke: color-mix(in oklab, var(--line) 38%, transparent);
+  stroke-width: 2;
+}
+
+.ob-bold {
+  stroke: var(--line);
+  stroke-width: 4;
+}
+
+.ob-ring {
+  stroke: color-mix(in oklab, var(--foreground) 82%, var(--ob-bg));
+  stroke-width: 1.5;
+}
+
+.ob-ring-dark {
+  stroke: color-mix(in oklab, var(--foreground) 26%, var(--ob-bg));
+  stroke-width: 0.6;
+}
+
+.ob-slot {
+  stroke: color-mix(in oklab, var(--foreground) 45%, var(--ob-bg));
+  stroke-width: 3;
+}
+
+.ob-accent {
+  stroke: var(--ob-hot);
+  stroke-width: 1.9;
+}
+
+.ob-thin {
+  stroke-width: 1.6;
+}
+
+.ob-mid {
+  stroke-width: 1.6;
+}
+
+.ob-accent-fill,
+.ob-node-hot {
+  fill: var(--ob-hot);
+  stroke: none;
+}
+
+.ob-led {
+  fill: var(--ob-hot);
+  stroke: none;
+}
+
+.ob-accent-soft {
+  fill: color-mix(in oklab, var(--ob-hot) 28%, transparent);
+  stroke: none;
+}
+
+.ob-print,
+.ob-hole,
+.ob-hole-dark,
+.ob-dark,
+.ob-glass {
+  fill: var(--deep);
+  stroke: none;
+}
+
+.ob-hole {
+  fill: color-mix(in oklab, var(--line) 45%, transparent);
+}
+
+.ob-print {
+  fill: color-mix(in oklab, var(--foreground) 62%, var(--ob-bg));
+}
+
+.ob-edge {
+  stroke: var(--ink);
+}
+
+.ob-glint {
+  stroke: color-mix(in oklab, #fff 88%, var(--ob-bg));
+  stroke-width: 1.4;
+}
+
+.ob-cable {
+  stroke: color-mix(in oklab, var(--foreground) 42%, var(--ob-bg));
+  stroke-width: 2.6;
+}
+
+.ob-node,
+.ob-pin-eye {
+  fill: var(--ob-bg);
+}
+
+.ob-handle {
+  fill: var(--foreground);
+  stroke: none;
+}
+
+.ob-word {
+  stroke: var(--ob-hot);
+  stroke-width: 2;
+}
+
+.ob-shadow {
+  fill: color-mix(in oklab, var(--foreground) 6%, transparent);
+  stroke: none;
+  filter: blur(7px);
+}
+
+.ob-prong {
+  stroke-width: 1.6;
+}
+
+.ob-pen {
+  animation: ob-pen 10s infinite;
+}
+
+.ob-turn {
+  animation: ob-turn 10s infinite;
+}
+
+.ob-task {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ob-task 10s infinite;
+}
+
+.ob-tick,
+.ob-done,
+.ob-today {
+  stroke-dasharray: 1;
+  animation: ob-tick 10s infinite;
+}
+
+.ob-done {
+  animation-name: ob-done;
+}
+
+.ob-today {
+  animation-name: ob-today;
+}
+
+.ob-head {
+  fill: color-mix(in oklab, var(--foreground) 72%, var(--ob-bg));
+  stroke: none;
+  font: 500 6.4px var(--font-mono, monospace);
+}
+
+.ob-sign {
+  fill: var(--foreground);
+  stroke: none;
+  font: 600 8px var(--font-mono, monospace);
+}
+
+.ob-ground {
+  fill: color-mix(in oklab, var(--foreground) 60%, var(--ob-bg));
+  stroke: none;
+  font: 400 15px var(--font-serif, serif);
+  letter-spacing: -0.01em;
+  transition: fill 200ms ease;
+}
+
+.ob-carve-shade {
+  fill: color-mix(in oklab, #000 75%, var(--ob-bg));
+}
+
+.ob-carve-lip {
+  fill: color-mix(in oklab, var(--foreground) 94%, var(--ob-bg));
+}
+
+:root:not(.dark) .ob-ground {
+  fill: color-mix(in oklab, var(--foreground) 46%, var(--ob-bg));
+}
+
+:root:not(.dark) .ob-carve-shade {
+  fill: color-mix(in oklab, var(--foreground) 78%, var(--ob-bg));
+}
+
+:root:not(.dark) .ob-carve-lip {
+  fill: #fff;
+}
+
+.ob-ground-kind {
+  fill: color-mix(in oklab, var(--foreground) 56%, var(--ob-bg));
+  font: 400 6.6px var(--font-mono, monospace);
+  letter-spacing: 0;
+}
+
+.group\/object:hover .ob-ground-word {
+  fill: var(--ob-hot);
+}
+
+.ob-write {
+  stroke-dasharray: 1;
+  animation: ob-write 10s linear infinite;
+}
+
+.ob-drawer-a,
+.ob-drawer-b,
+.ob-drawer-c,
+.ob-record {
+  animation: ob-drawer-a 7s infinite;
+}
+
+.ob-drawer-b {
+  animation-name: ob-drawer-b;
+}
+
+.ob-drawer-c {
+  animation-name: ob-drawer-c;
+}
+
+.ob-record {
+  animation-name: ob-record;
+}
+
+.ob-label {
+  fill: color-mix(in oklab, #fff 84%, var(--ob-bg));
+  stroke: none;
+  font: 500 5.6px var(--font-mono, monospace);
+}
+
+.ob-query {
+  font-size: 4.8px;
+  animation: ob-query-0 21s both infinite;
+}
+
+.ob-name {
+  animation: ob-name 21s both infinite;
+}
+
+.ob-caret {
+  stroke: var(--ob-hot);
+  stroke-width: 1.4;
+  animation: ob-caret-0 21s both infinite;
+}
+
+.ob-result {
+  stroke: color-mix(in oklab, #fff 62%, transparent);
+  stroke-width: 1.5;
+  animation: ob-result 7s both infinite;
+}
+
+.ob-result-hot {
+  stroke: var(--ob-hot);
+}
+
+.ob-label-hot {
+  fill: oklch(0.78 0.16 55);
+}
+
+.ob-pull {
+  stroke: color-mix(in oklab, var(--foreground) 80%, var(--ob-bg));
+  stroke-width: 2.2;
+}
+
+:root:not(.dark) .ob-pull {
+  stroke: var(--ob-bg);
+}
+
+.ob-blink {
+  animation: ob-blink 1.1s steps(1) infinite;
+}
+
+.ob-hairline {
+  stroke-width: 0.8;
+}
+
+.ob-wall {
+  fill: color-mix(in oklab, var(--foreground) 4%, transparent);
+  stroke: color-mix(in oklab, var(--foreground) 24%, transparent);
+  stroke-width: 0.8;
+}
+
+.ob-floor {
+  stroke: color-mix(in oklab, var(--foreground) 13%, transparent);
+  stroke-width: 0.6;
+}
+
+.ob-run {
+  stroke: var(--ob-hot);
+  stroke-width: 1.8;
+  stroke-dasharray: 7 46;
+  animation: ob-run 1.5s linear infinite;
+}
+
+.ob-packet {
+  stroke: var(--ob-hot);
+  stroke-width: 2.6;
+  stroke-dasharray: 2 18;
+  animation: ob-packet 0.9s linear infinite;
+}
+
+.ob-steam {
+  stroke: color-mix(in oklab, var(--foreground) 34%, transparent);
+  stroke-width: 1.4;
+  stroke-dasharray: 0.5 0.5;
+  animation: ob-spin 3.6s linear infinite;
+}
+
+.ob-route {
+  stroke: color-mix(in oklab, var(--ob-hot) 60%, transparent);
+  stroke-width: 1;
+  stroke-dasharray: 2.5 3.5;
+  animation: ob-route 1.2s linear infinite;
+}
+
+@keyframes ob-write {
+  0%,
+  11% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  25% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  25.1%,
+  32.9% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  33% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes ob-turn {
+  0%,
+  3% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  11%,
+  25% {
+    transform: rotate(180deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  33%,
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ob-task {
+  0%,
+  13% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  24%,
+  40% {
+    transform: translate(-72.74px, -42px);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  43% {
+    transform: translate(-83px, -40px) rotate(-5deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  48% {
+    transform: translate(-46px, -18px) rotate(4deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  51%,
+  72% {
+    transform: translate(-36.37px, -21px);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  75% {
+    transform: translate(-47px, -19px) rotate(-5deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  80% {
+    transform: translate(-10px, 3px) rotate(4deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  83%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ob-tick {
+  0%,
+  12% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  15%,
+  71% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  71.1% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  74%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes ob-done {
+  0%,
+  12% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  15%,
+  83% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  83.1% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  87%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes ob-today {
+  0%,
+  12% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  15%,
+  87% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  87.1% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  93%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes ob-drawer-a {
+  0%,
+  17%,
+  89%,
+  100% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 1.25, 0.4, 1);
+  }
+  27%,
+  83% {
+    transform: translate(-45.03px, 26px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5);
+  }
+}
+
+@keyframes ob-drawer-b {
+  0%,
+  44%,
+  76%,
+  100% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 1.25, 0.4, 1);
+  }
+  54%,
+  70% {
+    transform: translate(-36.37px, 21px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5);
+  }
+}
+
+@keyframes ob-drawer-c {
+  0%,
+  50%,
+  70%,
+  100% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.2, 1.25, 0.4, 1);
+  }
+  58%,
+  64% {
+    transform: translate(-17.32px, 10px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5);
+  }
+}
+
+@keyframes ob-record {
+  0%,
+  26.9%,
+  83.1%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+  27% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.2, 1.4, 0.4, 1);
+  }
+  36%,
+  77% {
+    transform: translateY(-24px);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.5);
+  }
+  83% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes ob-name {
+  0%,
+  30.6% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  32.2% {
+    transform: translateY(-9px);
+    animation-timing-function: steps(1);
+  }
+  32.3%,
+  97.2% {
+    transform: translateY(9px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  98.8%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ob-result {
+  0%,
+  37% {
+    opacity: 0;
+    transform: translate(-5px, -2.9px);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  41%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  91%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes ob-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0.2;
+  }
+  60% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes ob-run {
+  to {
+    stroke-dashoffset: -53;
+  }
+}
+
+@keyframes ob-packet {
+  to {
+    stroke-dashoffset: 20;
+  }
+}
+
+@keyframes ob-spin {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+@keyframes ob-route {
+  to {
+    stroke-dashoffset: -6;
+  }
+}
+
+.odo {
+  display: inline-block;
+  height: 1lh;
+  overflow: hidden;
+}
+
+.odo-strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(calc(-1lh * (10 + var(--n))));
+  animation: odo-roll calc(900ms + var(--i) * 180ms) cubic-bezier(0.23, 1, 0.32, 1) 120ms both;
+}
+
+.ps-sec:not([data-shown]) :is(.odo-strip, .ob *) {
+  animation-play-state: paused;
+}
+
+.group\/object:is(:not([data-run]), [inert]) .ob * {
+  animation-play-state: paused;
+}
+
+@keyframes odo-roll {
+  from {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .odo-strip {
+    animation: none;
+  }
+}

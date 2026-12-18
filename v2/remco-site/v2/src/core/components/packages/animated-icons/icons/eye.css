@@ -1,0 +1,34 @@
+.animated-icon[data-icon="eye"] [data-part="slash"] {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 320ms var(--ease-icon),
+    opacity 0ms linear 320ms;
+}
+
+.animated-icon[data-icon="eye"][data-off] [data-part="slash"] {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition-delay: 0ms;
+}
+
+:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
+  &[data-icon="eye"] [data-part="iris"] {
+    animation-name: icon-eye-look;
+    animation-duration: var(--icon-duration-long);
+  }
+}
+
+@keyframes icon-eye-look {
+  26%,
+  36% {
+    cx: 7.6px;
+    rx: 2.2px;
+  }
+  64%,
+  74% {
+    cx: 16.4px;
+    rx: 2.2px;
+  }
+}

@@ -4,7 +4,7 @@ const GEOLOCATION_ERRORS: Record<number, string> = {
   3: "Timed out while locating you. Try again.",
 };
 
-export type TFix = {
+type Fix = {
   lat: number;
   lng: number;
   accuracy: number;
@@ -21,7 +21,7 @@ export function geolocationErrorMessage(cause: unknown): string {
  * @description Browser geolocation as a promise, with the high-accuracy options every tool wants.
  * @example locate()
  */
-export function locate(): Promise<TFix> {
+export function locate(): Promise<Fix> {
   return new Promise((resolve, reject) => {
     if (typeof navigator === "undefined" || !navigator.geolocation) {
       reject(new Error("Your browser does not support geolocation."));

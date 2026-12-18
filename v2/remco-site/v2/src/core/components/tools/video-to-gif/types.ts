@@ -1,17 +1,17 @@
-export type TGifFps = "10" | "15" | "20" | "24";
+export type GifFps = "10" | "15" | "20" | "24";
 
-export type TGifWidth = "320" | "480" | "640" | "original";
+export type GifWidth = "320" | "480" | "640" | "original";
 
-export type TGifQuality = "small" | "balanced" | "high";
+export type GifQuality = "small" | "balanced" | "high";
 
-export type TPersistedOptions = {
+export type PersistedOptions = {
   version: 1;
-  fps: TGifFps;
-  width: TGifWidth;
-  quality: TGifQuality;
+  fps: GifFps;
+  width: GifWidth;
+  quality: GifQuality;
 };
 
-export type TGifPreview = {
+export type GifPreview = {
   url: string;
   size: number;
   seconds: number;

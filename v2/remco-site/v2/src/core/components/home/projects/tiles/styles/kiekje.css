@@ -1,0 +1,1029 @@
+.ob-kiekje-flip .ob-left {
+  fill: color-mix(in oklab, var(--l) 60%, var(--r));
+}
+
+.ob-label.ob-kiekje-code {
+  font-size: 4.8px;
+  white-space: pre;
+}
+
+.ob-kiekje-caption {
+  fill: color-mix(in oklab, var(--foreground) 66%, var(--ob-bg));
+  stroke: none;
+  font: 500 4.6px var(--font-mono, monospace);
+}
+
+.ob-kiekje-number {
+  fill: var(--ob-bg);
+  stroke: none;
+  font: 700 6.2px var(--font-mono, monospace);
+}
+
+.ob-kiekje-pane {
+  fill: color-mix(in oklab, #fff 5%, transparent);
+  stroke: color-mix(in oklab, #fff 30%, transparent);
+  stroke-width: 0.7;
+}
+
+.ob-kiekje-field {
+  fill: color-mix(in oklab, #fff 8%, transparent);
+  stroke: color-mix(in oklab, #fff 46%, transparent);
+  stroke-width: 0.8;
+}
+
+.ob-kiekje-rule {
+  stroke: color-mix(in oklab, #fff 18%, transparent);
+  stroke-width: 0.6;
+  stroke-dasharray: 1.5 2.5;
+}
+
+.ob-kiekje-ink {
+  stroke: color-mix(in oklab, #fff 58%, transparent);
+  stroke-width: 1.5;
+}
+
+.ob-kiekje-bar {
+  fill: color-mix(in oklab, #fff 34%, transparent);
+  stroke: color-mix(in oklab, #fff 60%, transparent);
+  stroke-width: 0.6;
+}
+
+.ob-kiekje-bar-hot {
+  fill: color-mix(in oklab, var(--ob-hot) 60%, transparent);
+  stroke: var(--ob-hot);
+}
+
+.ob-kiekje-dim {
+  fill: color-mix(in oklab, #000 56%, transparent);
+  stroke: none;
+}
+
+.ob-kiekje-edge {
+  stroke: var(--ob-hot);
+  stroke-width: 1.3;
+  stroke-dasharray: 1;
+}
+
+.ob-kiekje-grip {
+  fill: #fff;
+  stroke: var(--ob-hot);
+  stroke-width: 0.6;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ob-kiekje-tools {
+  fill: color-mix(in oklab, #000 78%, var(--foreground));
+  stroke: color-mix(in oklab, #fff 50%, transparent);
+  stroke-width: 0.6;
+}
+
+.ob-kiekje-tool,
+.ob-kiekje-tool-on {
+  stroke: color-mix(in oklab, #fff 66%, transparent);
+  stroke-width: 0.8;
+}
+
+.ob-kiekje-tool-on {
+  stroke: #000;
+}
+
+.ob-kiekje-tool-back {
+  fill: var(--ob-hot);
+  stroke: none;
+}
+
+.ob-kiekje-mark {
+  stroke: var(--ob-hot);
+  stroke-width: 2.2;
+}
+
+.ob-kiekje-draw {
+  stroke-dasharray: 1;
+}
+
+.ob-kiekje-block {
+  fill: color-mix(in oklab, #fff 30%, #222);
+  stroke: none;
+}
+
+.ob-kiekje-block-1 {
+  fill: color-mix(in oklab, #fff 52%, #222);
+}
+
+.ob-kiekje-block-2 {
+  fill: color-mix(in oklab, var(--ob-hot) 62%, #222);
+}
+
+.ob-kiekje-block-3 {
+  fill: color-mix(in oklab, #fff 16%, #222);
+}
+
+.ob-kiekje-flash {
+  fill: #fff;
+  stroke: none;
+  opacity: 0;
+  animation: ob-kiekje-flash 7s infinite;
+}
+
+.ob-kiekje-cursor {
+  fill: #fff;
+  stroke: #111;
+  stroke-width: 0.8;
+  animation: ob-kiekje-cursor 21s infinite;
+}
+
+.ob-kiekje-bulb {
+  fill: color-mix(in oklab, var(--foreground) 30%, var(--ob-bg));
+  animation: ob-kiekje-bulb 7s infinite;
+}
+
+.ob-kiekje-burst {
+  stroke: var(--ob-hot);
+  stroke-width: 1.6;
+  opacity: 0;
+  animation: ob-kiekje-burst 7s infinite;
+}
+
+.ob-kiekje-glow {
+  stroke: none;
+  opacity: 0;
+  animation: ob-kiekje-glow 7s infinite;
+}
+
+.ob-kiekje-iris {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ob-kiekje-iris 7s infinite;
+}
+
+.ob-kiekje-camera {
+  transform-origin: -90px -15px;
+  animation: ob-kiekje-camera 7s infinite;
+}
+
+.ob-kiekje-press {
+  animation: ob-kiekje-press 7s infinite;
+}
+
+.ob-kiekje-live {
+  animation: ob-kiekje-live 7s infinite;
+}
+
+.ob-kiekje-pile {
+  animation: ob-kiekje-pile 7s infinite;
+}
+
+.ob-kiekje-pulse {
+  stroke: var(--ob-hot);
+  stroke-width: 2.6;
+  stroke-dasharray: 0.14 2;
+  opacity: 0;
+  animation: ob-kiekje-pulse-out 7s linear infinite;
+}
+
+.ob-kiekje-pulse-in {
+  animation-name: ob-kiekje-pulse-in;
+}
+
+.ob-kiekje-print {
+  animation: ob-kiekje-print 21s infinite;
+}
+
+.ob-kiekje-kept {
+  animation: ob-kiekje-kept 21s infinite;
+}
+
+.ob-kiekje-space {
+  animation: ob-kiekje-space 21s infinite;
+}
+
+.ob-kiekje-space .ob-kiekje-overlay {
+  animation: ob-kiekje-overlay 21s var(--ob-kiekje-delay) infinite;
+}
+
+.ob-kiekje-space .ob-kiekje-dim {
+  animation: ob-kiekje-dim 21s var(--ob-kiekje-delay) infinite;
+}
+
+.ob-kiekje-space .ob-kiekje-edge {
+  animation: ob-kiekje-edge 21s var(--ob-kiekje-delay) infinite;
+}
+
+.ob-kiekje-space .ob-kiekje-edge-right {
+  animation: ob-kiekje-edge-right 21s var(--ob-kiekje-delay) infinite;
+}
+
+.ob-kiekje-space .ob-kiekje-edge-low {
+  animation: ob-kiekje-edge-low 21s var(--ob-kiekje-delay) infinite;
+}
+
+.ob-kiekje-space .ob-kiekje-grip {
+  animation: ob-kiekje-grip 21s var(--ob-kiekje-delay) infinite;
+}
+
+.ob-kiekje-space .ob-kiekje-toolbar {
+  animation: ob-kiekje-toolbar 21s var(--ob-kiekje-delay) infinite;
+}
+
+.ob-kiekje-space .ob-kiekje-draw {
+  animation: ob-kiekje-draw 21s var(--ob-kiekje-delay) infinite;
+}
+
+.ob-kiekje-space .ob-kiekje-step {
+  animation: ob-kiekje-step 21s var(--ob-kiekje-delay) infinite;
+}
+
+.ob-kiekje-space .ob-kiekje-pixels {
+  animation: ob-kiekje-pixels 21s var(--ob-kiekje-delay) infinite;
+}
+
+.ob-kiekje-space .ob-kiekje-log {
+  animation: ob-kiekje-log 21s var(--ob-kiekje-delay) infinite;
+}
+
+.ob-kiekje-space .ob-kiekje-typed {
+  animation: ob-kiekje-typed 21s var(--ob-kiekje-delay) infinite;
+}
+
+.ob-kiekje-space .ob-kiekje-type-caret {
+  animation: ob-kiekje-type-caret 21s var(--ob-kiekje-delay) infinite;
+}
+
+.ob-kiekje-space .ob-kiekje-dance {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ob-kiekje-dance-0 21s var(--ob-kiekje-delay) infinite;
+}
+
+.ob-kiekje-space .ob-kiekje-draw-late {
+  animation-name: ob-kiekje-draw-late;
+}
+
+.ob-kiekje-space .ob-kiekje-step-1 {
+  animation-name: ob-kiekje-step-late;
+}
+
+.ob-kiekje-space .ob-kiekje-dance-1 {
+  animation-name: ob-kiekje-dance-1;
+}
+
+.ob-kiekje-space .ob-kiekje-dance-2 {
+  animation-name: ob-kiekje-dance-2;
+}
+
+@keyframes ob-kiekje-cursor {
+  0%,
+  11.33%,
+  100% {
+    transform: translate(63px, 40px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  16%,
+  20.33% {
+    transform: translate(50px, 12px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  23.67% {
+    transform: translate(100px, 43px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  25.67% {
+    transform: translate(61.4px, 21px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  29.33%,
+  30% {
+    transform: translate(87.6px, 22px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  32.33% {
+    transform: translate(80px, 54px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  33.33%,
+  44.67% {
+    transform: translate(80px, 54px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  49.33%,
+  53.67% {
+    transform: translate(34px, 13px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  57% {
+    transform: translate(84px, 44px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  59% {
+    transform: translate(41px, 28.4px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  62.67%,
+  63.33% {
+    transform: translate(77px, 35.6px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  65.67% {
+    transform: translate(86px, 35px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  66.67%,
+  78% {
+    transform: translate(86px, 35px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  82.67%,
+  87% {
+    transform: translate(7px, 16px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  90.33% {
+    transform: translate(57px, 47px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  92.33% {
+    transform: translate(52px, 43px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  96%,
+  96.67% {
+    transform: translate(45.6px, 30.4px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  99% {
+    transform: translate(63px, 40px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+}
+
+@keyframes ob-kiekje-space {
+  0%,
+  5.67% {
+    transform: none;
+    visibility: visible;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  9% {
+    transform: translateX(-110px);
+    visibility: hidden;
+    animation-timing-function: steps(1);
+  }
+  72% {
+    transform: translateX(110px);
+    visibility: visible;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  75.67%,
+  100% {
+    transform: none;
+    visibility: visible;
+  }
+}
+
+@keyframes ob-kiekje-overlay {
+  0%,
+  4% {
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+  5%,
+  85.33% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  86.67%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ob-kiekje-dim {
+  0%,
+  5.33% {
+    clip-path: polygon(
+      evenodd,
+      0 0,
+      216px 0,
+      216px 124px,
+      0 124px,
+      0 0,
+      108px 62px,
+      158px 62px,
+      158px 93px,
+      108px 93px,
+      108px 62px
+    );
+    animation-timing-function: steps(1);
+  }
+  5.37%,
+  87% {
+    clip-path: polygon(
+      evenodd,
+      0 0,
+      216px 0,
+      216px 124px,
+      0 124px,
+      0 0,
+      108px 62px,
+      108px 62px,
+      108px 62px,
+      108px 62px,
+      108px 62px
+    );
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  90.33%,
+  100% {
+    clip-path: polygon(
+      evenodd,
+      0 0,
+      216px 0,
+      216px 124px,
+      0 124px,
+      0 0,
+      108px 62px,
+      158px 62px,
+      158px 93px,
+      108px 93px,
+      108px 62px
+    );
+  }
+}
+
+@keyframes ob-kiekje-edge {
+  0%,
+  5.33% {
+    stroke-dashoffset: 0;
+    animation-timing-function: steps(1);
+  }
+  5.37%,
+  87% {
+    stroke-dashoffset: 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  90.33%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ob-kiekje-edge-right {
+  0%,
+  5.33% {
+    transform: none;
+    animation-timing-function: steps(1);
+  }
+  5.37%,
+  87% {
+    transform: translateX(-50px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  90.33%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ob-kiekje-edge-low {
+  0%,
+  5.33% {
+    transform: none;
+    animation-timing-function: steps(1);
+  }
+  5.37%,
+  87% {
+    transform: translateY(-31px);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  90.33%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ob-kiekje-grip {
+  0%,
+  5.33% {
+    transform: none;
+    animation-timing-function: steps(1);
+  }
+  5.37%,
+  90.33% {
+    transform: scale(0);
+    animation-timing-function: cubic-bezier(0.2, 1.9, 0.4, 1);
+  }
+  91.33%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ob-kiekje-toolbar {
+  0%,
+  5.33% {
+    opacity: 1;
+    animation-timing-function: steps(1);
+  }
+  5.37%,
+  90.67% {
+    opacity: 0;
+    animation-timing-function: ease-out;
+  }
+  91.67%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ob-kiekje-draw {
+  0%,
+  5.33% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    animation-timing-function: steps(1);
+  }
+  5.37% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+    animation-timing-function: steps(1);
+  }
+  92.33% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  96%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes ob-kiekje-draw-late {
+  0%,
+  5.33% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+    animation-timing-function: steps(1);
+  }
+  5.37% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+    animation-timing-function: steps(1);
+  }
+  95.67% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  97%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes ob-kiekje-step {
+  0%,
+  5.33% {
+    transform: none;
+    animation-timing-function: steps(1);
+  }
+  5.37%,
+  92.33% {
+    transform: scale(0);
+    animation-timing-function: cubic-bezier(0.2, 1.9, 0.4, 1);
+  }
+  93.67%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ob-kiekje-step-late {
+  0%,
+  5.33% {
+    transform: none;
+    animation-timing-function: steps(1);
+  }
+  5.37%,
+  96% {
+    transform: scale(0);
+    animation-timing-function: cubic-bezier(0.2, 1.9, 0.4, 1);
+  }
+  97.33%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ob-kiekje-pixels {
+  0%,
+  5.33% {
+    clip-path: inset(0);
+    animation-timing-function: steps(1);
+  }
+  5.37%,
+  92.33% {
+    clip-path: inset(0 100% 100% 0);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  96%,
+  100% {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes ob-kiekje-log {
+  0%,
+  10% {
+    transform: none;
+    animation-timing-function: steps(1);
+  }
+  10.03%,
+  74% {
+    transform: translateY(54px);
+    animation-timing-function: steps(6);
+  }
+  85%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ob-kiekje-typed {
+  0%,
+  10% {
+    clip-path: inset(-2px 0);
+    animation-timing-function: steps(1);
+  }
+  10.03%,
+  75.33% {
+    clip-path: inset(-2px 100% -2px 0);
+    animation-timing-function: steps(12);
+  }
+  84.67%,
+  100% {
+    clip-path: inset(-2px 0);
+  }
+}
+
+@keyframes ob-kiekje-type-caret {
+  0%,
+  10% {
+    transform: none;
+    animation-timing-function: steps(1);
+  }
+  10.03%,
+  75.33% {
+    transform: translateX(-34.6px);
+    animation-timing-function: steps(12);
+  }
+  84.67%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ob-kiekje-dance-0 {
+  0%,
+  10% {
+    transform: none;
+    animation-timing-function: steps(1);
+  }
+  10.03%,
+  72% {
+    transform: scaleY(0.3);
+    animation-timing-function: ease-in-out;
+  }
+  74.67% {
+    transform: scaleY(1.15);
+    animation-timing-function: ease-in-out;
+  }
+  77.33% {
+    transform: scaleY(0.5);
+    animation-timing-function: ease-in-out;
+  }
+  80% {
+    transform: scaleY(1.2);
+    animation-timing-function: ease-in-out;
+  }
+  82.67% {
+    transform: scaleY(0.6);
+    animation-timing-function: ease-in-out;
+  }
+  85%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ob-kiekje-dance-1 {
+  0%,
+  10% {
+    transform: none;
+    animation-timing-function: steps(1);
+  }
+  10.03%,
+  72% {
+    transform: scaleY(1.2);
+    animation-timing-function: ease-in-out;
+  }
+  74.67% {
+    transform: scaleY(0.45);
+    animation-timing-function: ease-in-out;
+  }
+  77.33% {
+    transform: scaleY(1.1);
+    animation-timing-function: ease-in-out;
+  }
+  80% {
+    transform: scaleY(0.4);
+    animation-timing-function: ease-in-out;
+  }
+  82.67% {
+    transform: scaleY(1.25);
+    animation-timing-function: ease-in-out;
+  }
+  85%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ob-kiekje-dance-2 {
+  0%,
+  10% {
+    transform: none;
+    animation-timing-function: steps(1);
+  }
+  10.03%,
+  72% {
+    transform: scaleY(0.6);
+    animation-timing-function: ease-in-out;
+  }
+  74.67% {
+    transform: scaleY(1.2);
+    animation-timing-function: ease-in-out;
+  }
+  77.33% {
+    transform: scaleY(0.35);
+    animation-timing-function: ease-in-out;
+  }
+  80% {
+    transform: scaleY(0.9);
+    animation-timing-function: ease-in-out;
+  }
+  82.67% {
+    transform: scaleY(0.5);
+    animation-timing-function: ease-in-out;
+  }
+  85%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ob-kiekje-print {
+  0%,
+  5.33% {
+    transform: translate(-45.9px, -26.5px);
+    visibility: hidden;
+    animation-timing-function: steps(1);
+  }
+  5.37% {
+    transform: translate(-45.9px, -26.5px);
+    visibility: visible;
+    animation-timing-function: cubic-bezier(0.3, 0, 0.5, 1);
+  }
+  8% {
+    transform: translate(-29.44px, -17px);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.4, 1);
+  }
+  11.33% {
+    transform: translate(-8.66px, -5px);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.7, 0.6);
+  }
+  12.33% {
+    transform: translate(-3.46px, -6px);
+    animation-timing-function: ease-in;
+  }
+  13.33% {
+    transform: none;
+    visibility: visible;
+    animation-timing-function: steps(1);
+  }
+  13.37%,
+  100% {
+    transform: translate(-45.9px, -26.5px);
+    visibility: hidden;
+  }
+}
+
+@keyframes ob-kiekje-kept {
+  0%,
+  13.3% {
+    visibility: hidden;
+    animation-timing-function: steps(1);
+  }
+  13.33%,
+  46.67% {
+    visibility: visible;
+    animation-timing-function: steps(1);
+  }
+  46.7%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes ob-kiekje-pile {
+  0%,
+  40% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  42% {
+    transform: translateY(1.8px);
+    animation-timing-function: ease-in-out;
+  }
+  45% {
+    transform: translateY(-0.6px);
+    animation-timing-function: ease-in-out;
+  }
+  47%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ob-kiekje-pulse-out {
+  0%,
+  46% {
+    opacity: 0;
+    stroke-dashoffset: -0.86;
+  }
+  46.1% {
+    opacity: 1;
+    stroke-dashoffset: -0.86;
+  }
+  55% {
+    opacity: 1;
+    stroke-dashoffset: 0.14;
+  }
+  55.1%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0.14;
+  }
+}
+
+@keyframes ob-kiekje-pulse-in {
+  0%,
+  8% {
+    opacity: 0;
+    stroke-dashoffset: 0.14;
+  }
+  8.1% {
+    opacity: 1;
+    stroke-dashoffset: 0.14;
+  }
+  17% {
+    opacity: 1;
+    stroke-dashoffset: -0.86;
+  }
+  17.1%,
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -0.86;
+  }
+}
+
+@keyframes ob-kiekje-live {
+  0%,
+  18%,
+  55%,
+  100% {
+    opacity: 0.25;
+    animation-timing-function: steps(1);
+  }
+  24%,
+  32%,
+  40%,
+  48% {
+    opacity: 1;
+    animation-timing-function: steps(1);
+  }
+  28%,
+  36%,
+  44%,
+  52% {
+    opacity: 0.25;
+    animation-timing-function: steps(1);
+  }
+}
+
+@keyframes ob-kiekje-flash {
+  0%,
+  54%,
+  62%,
+  100% {
+    opacity: 0;
+  }
+  55.5% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes ob-kiekje-camera {
+  0%,
+  44% {
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+  47% {
+    transform: scale(1.03, 0.95);
+    animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1);
+  }
+  51% {
+    transform: translateY(-7px) rotate(-2deg);
+    animation-timing-function: ease-in;
+  }
+  55% {
+    transform: scale(1.02, 0.97);
+    animation-timing-function: ease-out;
+  }
+  59%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ob-kiekje-press {
+  0%,
+  42%,
+  52%,
+  100% {
+    transform: none;
+  }
+  46% {
+    transform: translateY(3.4px);
+  }
+}
+
+@keyframes ob-kiekje-burst {
+  0%,
+  46% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-12deg);
+    animation-timing-function: cubic-bezier(0.1, 0.9, 0.2, 1);
+  }
+  49% {
+    opacity: 1;
+    transform: none;
+  }
+  57%,
+  100% {
+    opacity: 0;
+    transform: scale(1.15) rotate(8deg);
+  }
+}
+
+@keyframes ob-kiekje-glow {
+  0%,
+  46%,
+  62%,
+  100% {
+    opacity: 0;
+  }
+  48.5% {
+    opacity: 1;
+  }
+}
+
+@keyframes ob-kiekje-bulb {
+  0%,
+  46%,
+  58%,
+  100% {
+    fill: color-mix(in oklab, var(--foreground) 30%, var(--ob-bg));
+  }
+  48%,
+  51% {
+    fill: oklch(0.98 0.03 80);
+  }
+}
+
+@keyframes ob-kiekje-iris {
+  0%,
+  42%,
+  54%,
+  100% {
+    transform: none;
+  }
+  46%,
+  49% {
+    transform: scale(0.3);
+  }
+}

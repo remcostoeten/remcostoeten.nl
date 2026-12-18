@@ -4,9 +4,9 @@ import { useCallback, useState } from "react";
 import type { DragEvent } from "react";
 import { ACCEPTED_FILE_EXTENSIONS, MAX_FILE_SIZE } from "../constants";
 
-type TFileReadResult = { ok: true; name: string; content: string } | { ok: false; error: string };
+type FileReadResult = { ok: true; name: string; content: string } | { ok: false; error: string };
 
-export async function readTextFile(file: File): Promise<TFileReadResult> {
+export async function readTextFile(file: File): Promise<FileReadResult> {
   if (file.size > MAX_FILE_SIZE) {
     return {
       ok: false,
@@ -29,7 +29,7 @@ export async function readTextFile(file: File): Promise<TFileReadResult> {
   }
 }
 
-export function useFileDrop(onFile: (result: TFileReadResult) => void) {
+export function useFileDrop(onFile: (result: FileReadResult) => void) {
   const [dragging, setDragging] = useState(false);
 
   const onDragOver = useCallback((event: DragEvent) => {

@@ -9,7 +9,7 @@ slug: 'gpui-empty-states-react-to-rust'
 draft: true
 ---
 
-I have a set of [React empty states](/packages/empty-states) with isometric illustrations that loop. Then I started building a desktop app with [GPUI](https://www.gpui.rs), the Rust UI framework behind Zed, and wanted the same empty states there. GPUI has no empty state element and very few ready-made components, so I ported mine. The result is [gpui-empty-states](/packages/gpui-empty-states), on [crates.io](https://crates.io/crates/gpui-empty-states) and [GitHub](https://github.com/remcostoeten/gpui-empty-states).
+I have a set of [React empty states](/components/empty-states) with isometric illustrations that loop. Then I started building a desktop app with [GPUI](https://www.gpui.rs), the Rust UI framework behind Zed, and wanted the same empty states there. GPUI has no empty state element and very few ready-made components, so I ported mine. The result is [gpui-empty-states](/components/gpui-empty-states), on [crates.io](https://crates.io/crates/gpui-empty-states) and [GitHub](https://github.com/remcostoeten/gpui-empty-states).
 
 This post covers the three things that were not obvious.
 
@@ -59,4 +59,4 @@ Two things did not make it across. GPUI cannot animate a stroke, so marching das
 
 ## GPUI in the browser
 
-GPUI has a web platform. The editor that ships in the crate compiles to `wasm32-unknown-unknown` and draws on a canvas with WebGPU, or WebGL2 as a fallback. You can run it on the [package page](/packages/gpui-empty-states#browser). The one surprise: a browser build has no system fonts, so the app has to load its own before the first window opens.
+GPUI has a web platform. The editor that ships in the crate compiles to `wasm32-unknown-unknown` and draws on a canvas with WebGPU, or WebGL2 as a fallback. You can run it on the [package page](/components/gpui-empty-states#browser). The one surprise: a browser build has no system fonts, so the app has to load its own before the first window opens.

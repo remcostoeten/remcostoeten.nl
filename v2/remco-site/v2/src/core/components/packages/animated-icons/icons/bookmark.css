@@ -1,0 +1,36 @@
+.animated-icon[data-icon="bookmark"] [data-part="ink"] {
+  transform: translateY(-20px);
+  transition: transform 480ms var(--ease-icon);
+}
+
+.animated-icon[data-icon="bookmark"][data-saved] [data-part="ink"] {
+  transform: none;
+}
+
+:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
+  &[data-icon="bookmark"] [data-part="notch"] {
+    animation-name: icon-bookmark-tug;
+  }
+
+  &[data-icon="bookmark"] [data-part="edge"] {
+    animation-name: icon-bookmark-edge;
+  }
+}
+
+@keyframes icon-bookmark-tug {
+  42% {
+    transform: translateY(-3.5px);
+  }
+  80% {
+    transform: translateY(0.5px);
+  }
+}
+
+@keyframes icon-bookmark-edge {
+  42% {
+    stroke-dasharray: 11.5 30;
+  }
+  80% {
+    stroke-dasharray: 15.5 30;
+  }
+}

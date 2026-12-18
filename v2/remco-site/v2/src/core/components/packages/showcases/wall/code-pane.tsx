@@ -1,0 +1,208 @@
+"use client";
+
+import { memo, useEffect, useRef } from "react";
+import { cn } from "@/core/utils/cn";
+import { HighlightedLine } from "@/core/components/packages/code/highlight";
+import { hangingIndent } from "@/core/components/packages/code/hanging-indent";
+import { useCopy } from "@/core/components/packages/hooks/use-copy";
+import { CodeHover } from "./code-hover";
+import { CopyLabel } from "./copy-label";
+import { CopyMark } from "./copy-mark";
+import type { SymbolDoc } from "./hover-card";
+import { KeyCap } from "./key-cap";
+import { useClippedHeight } from "./use-clipped-height";
+
+type Props = {
+  code: string;
+  prompt: string;
+  docs: ReadonlyMap<string, SymbolDoc>;
+  language?: string;
+  switched?: boolean;
+  className?: string;
+};
+
+type CopyActionProps = {
+  idle: "Copy code" | "Copy prompt";
+  shortcut: string;
+  status: "Copied" | "Copy failed" | null;
+  className: string;
+  onCopy: () => void;
+};
+
+const headerHeight = 40;
+
+function CopyAction({ idle, shortcut, status, className, onCopy }: CopyActionProps) {
+  return (
+    <button
+      className={cn(
+        "flex min-w-0 items-center justify-between px-5 outline-none transition-colors duration-150 ease-out focus-visible:bg-foreground/5 focus-visible:text-foreground",
+        status ? "text-foreground" : "text-muted-foreground",
+        className,
+      )}
+      data-copy={idle === "Copy code" ? "code" : "prompt"}
+      onClick={(event) => {
+        event.stopPropagation();
+        onCopy();
+      }}
+      type="button"
+    >
+      <span className="flex items-center gap-2.5">
+        <CopyMark done={status === "Copied"} />
+        <CopyLabel idle={idle} status={status} />
+      </span>
+      <KeyCap lit={status === "Copied"}>{shortcut}</KeyCap>
+    </button>
+  );
+}
+
+function CodeLine({ line, docs }: { line: string; docs: ReadonlyMap<string, SymbolDoc> }) {
+  const bareProp = line.match(/^\s+([a-z]\w*)$/)?.[1];
+  if (!bareProp) return <HighlightedLine line={line} symbols={docs} />;
+  return (
+    <>
+      {line.slice(0, -bareProp.length)}
+      <span
+        className="rounded-[2px] text-[hsl(var(--sh-function))] transition-colors duration-100 ease-out data-active:bg-foreground/12"
+        data-symbol={docs.has(bareProp) ? bareProp : undefined}
+      >
+        {bareProp}
+      </span>
+    </>
+  );
+}
+
+const CodeLines = memo(function CodeLines({
+  code,
+  docs,
+}: {
+  code: string;
+  docs: ReadonlyMap<string, SymbolDoc>;
+}) {
+  return (
+    <code>
+      {code.split("\n").map((line, index) => (
+        <span
+          className="block min-h-5.5 whitespace-pre-wrap text-balance [overflow-wrap:anywhere]"
+          key={`${index}-${line}`}
+          style={hangingIndent(line)}
+        >
+          <CodeLine docs={docs} line={line} />
+        </span>
+      ))}
+    </code>
+  );
+});
+
+function isTyping(target: EventTarget | null) {
+  return target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
+}
+
+export function CodePane({ code, prompt, docs, language, switched = false, className }: Props) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { status, copy } = useCopy(code);
+  const { status: promptStatus, copy: copyPrompt } = useCopy(prompt);
+  const lineCount = code.split("\n").length;
+  const { frameRef, contentRef, clipped, cut, height, expanded, toggle } = useClippedHeight();
+  const canToggle = cut || (clipped && expanded);
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+      if (isTyping(event.target) || ref.current?.closest("[inert]")) return;
+      if (event.key.toLowerCase() === "c") void copy();
+      if (event.key.toLowerCase() === "p") void copyPrompt();
+    }
+    addEventListener("keydown", onKeyDown);
+    return () => removeEventListener("keydown", onKeyDown);
+  }, [copy, copyPrompt]);
+
+  useEffect(() => {
+    if (!canToggle) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+      if (isTyping(event.target) || ref.current?.closest("[inert]")) return;
+      if (event.key.toLowerCase() === "v") toggleCode();
+    }
+    addEventListener("keydown", onKeyDown);
+    return () => removeEventListener("keydown", onKeyDown);
+  }, [canToggle, expanded]);
+
+  function toggleCode() {
+    const pane = ref.current;
+    if (expanded && pane && pane.getBoundingClientRect().top < headerHeight) pane.scrollIntoView();
+    toggle();
+  }
+
+  function copyUnlessSelecting() {
+    if (getSelection()?.isCollapsed ?? true) void copy();
+  }
+
+  return (
+    <div
+      className={cn(
+        "pk-ink pk-copy group relative flex scroll-mt-10 min-w-0 flex-col border-(--color-border-subtle) bg-(--color-project-card-inner)",
+        className,
+      )}
+      data-copied={status === "Copied" || promptStatus === "Copied" ? "" : undefined}
+      onClick={copyUnlessSelecting}
+      ref={ref}
+    >
+      <div
+        className={cn(
+          "shrink-0 grow",
+          clipped && "overflow-clip",
+          cut && "mask-b-from-[calc(100%-9rem)] mask-b-to-[calc(100%-2.5rem)]",
+        )}
+        data-cut={cut ? "" : undefined}
+        ref={frameRef}
+        style={{ height }}
+      >
+        <div ref={contentRef}>
+          <CodeHover
+            key={language}
+            className={cn(
+              "flex-1 outline-none pt-4 pr-4 pb-5 pl-5 font-mono text-[11.5px] leading-5.5 text-[hsl(var(--sh-faint))] [font-variant-ligatures:none] transition-opacity duration-200 ease-out",
+              switched && "starting:opacity-0",
+            )}
+            docs={docs}
+          >
+            <CodeLines code={code} docs={docs} />
+          </CodeHover>
+        </div>
+      </div>
+      {canToggle ? (
+        <button
+          aria-expanded={expanded}
+          className={cn(
+            "relative flex h-11 w-full shrink-0 cursor-pointer items-center justify-between px-5 font-mono text-[11px] text-muted-foreground outline-none transition-colors duration-150 ease-out hover:text-foreground focus-visible:text-foreground",
+            cut && "-mt-11",
+          )}
+          onClick={(event) => {
+            event.stopPropagation();
+            toggleCode();
+          }}
+          type="button"
+        >
+          {expanded ? "Show less" : `View all ${lineCount} lines`}
+          <KeyCap>V</KeyCap>
+        </button>
+      ) : null}
+      <div className="grid h-11 shrink-0 grid-cols-2 border-t border-(--color-border-subtle) font-mono text-[11px]">
+        <CopyAction
+          className="group-hover:not-group-has-[[data-copy=prompt]:hover]:bg-foreground/3 group-hover:not-group-has-[[data-copy=prompt]:hover]:text-foreground"
+          idle="Copy code"
+          onCopy={() => void copy()}
+          shortcut="C"
+          status={status}
+        />
+        <CopyAction
+          className="border-l border-(--color-border-subtle) hover:bg-foreground/3 hover:text-foreground"
+          idle="Copy prompt"
+          onCopy={() => void copyPrompt()}
+          shortcut="P"
+          status={promptStatus}
+        />
+      </div>
+    </div>
+  );
+}

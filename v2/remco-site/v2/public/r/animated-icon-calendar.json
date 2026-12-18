@@ -3,7 +3,7 @@
 	"name": "animated-icon-calendar",
 	"type": "registry:component",
 	"title": "Calendar Icon",
-	"description": "Animated calendar icon. Rings hop, days pop in.",
+	"description": "Animated calendar icon. Rings hop, days pop.",
 	"registryDependencies": [
 		"https://www.remcostoeten.nl/r/animated-icon-base.json"
 	],

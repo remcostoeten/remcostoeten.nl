@@ -17,9 +17,9 @@ import {
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
 import { Input } from "@/core/components/tools/ui/input";
-import { cn } from "@/core/components/tools/shared/cn";
-import type { TFindReplaceStore } from "../hooks/use-find-replace-store";
-import type { TSnapshot } from "../types";
+import { cn } from "@/core/utils/cn";
+import type { FindReplaceStore } from "../hooks/use-find-replace-store";
+import type { Snapshot } from "../types";
 import {
   downloadFile,
   downloadText,
@@ -29,7 +29,7 @@ import {
   snapshotToMarkdown,
 } from "../utils/export";
 
-type TSortOrder = "newest" | "oldest" | "label";
+type SortOrder = "newest" | "oldest" | "label";
 
 function formatTime(timestamp: number): string {
   return new Date(timestamp).toLocaleString(undefined, {
@@ -54,8 +54,8 @@ function SnapshotItem({
   store,
   onCompare,
 }: {
-  snapshot: TSnapshot;
-  store: TFindReplaceStore;
+  snapshot: Snapshot;
+  store: FindReplaceStore;
   onCompare: (snapshotId: string) => void;
 }) {
   const [renaming, setRenaming] = useState(false);
@@ -86,7 +86,7 @@ function SnapshotItem({
               onChange={(event) => setDraftLabel(event.target.value)}
               onBlur={commitRename}
               onKeyDown={handleRenameKeys}
-              className="h-6 w-full rounded-sm border border-(--color-border-subtle) bg-background px-1.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-6 w-full rounded-sm border border-(--color-border-subtle) bg-background px-1.5 text-xs focus-visible:outline-none focus-visible:border-foreground/45"
             />
           ) : (
             <p className="truncate text-xs font-medium text-foreground">
@@ -121,9 +121,8 @@ function SnapshotItem({
         <Button
           variant="ghost"
           size="sm"
-          className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
-          aria-label="Restore snapshot"
-          title="Restore snapshot into the editor"
+          className="size-6 p-0 text-muted-foreground hover:text-foreground"
+          tip="Restore snapshot"
           onClick={() => {
             store.restoreSnapshot(snapshot.id);
             toast.success(`Restored “${snapshot.label}”`);
@@ -134,9 +133,8 @@ function SnapshotItem({
         <Button
           variant="ghost"
           size="sm"
-          className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
-          aria-label="Compare snapshot with current output"
-          title="Compare in Diff Checker"
+          className="size-6 p-0 text-muted-foreground hover:text-foreground"
+          tip="Compare snapshot with current output"
           onClick={() => onCompare(snapshot.id)}
         >
           <FileDiff aria-hidden className="size-3" />
@@ -144,9 +142,8 @@ function SnapshotItem({
         <Button
           variant="ghost"
           size="sm"
-          className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
-          aria-label="Rename snapshot"
-          title="Rename"
+          className="size-6 p-0 text-muted-foreground hover:text-foreground"
+          tip="Rename snapshot"
           onClick={() => {
             setDraftLabel(snapshot.label);
             setRenaming(true);
@@ -157,9 +154,8 @@ function SnapshotItem({
         <Button
           variant="ghost"
           size="sm"
-          className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
-          aria-label="Duplicate snapshot"
-          title="Duplicate"
+          className="size-6 p-0 text-muted-foreground hover:text-foreground"
+          tip="Duplicate snapshot"
           onClick={() => store.duplicateSnapshot(snapshot.id)}
         >
           <Copy aria-hidden className="size-3" />
@@ -167,10 +163,9 @@ function SnapshotItem({
         <Button
           variant="ghost"
           size="sm"
-          className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground"
-          aria-label={snapshot.pinned ? "Unpin snapshot" : "Pin snapshot"}
+          className="size-6 p-0 text-muted-foreground hover:text-foreground"
           aria-pressed={snapshot.pinned}
-          title={snapshot.pinned ? "Unpin" : "Pin"}
+          tip={snapshot.pinned ? "Unpin snapshot" : "Pin snapshot"}
           onClick={() => store.togglePinSnapshot(snapshot.id, !snapshot.pinned)}
         >
           <Pin aria-hidden className={cn("size-3", snapshot.pinned && "fill-current")} />
@@ -179,7 +174,7 @@ function SnapshotItem({
           variant="ghost"
           size="sm"
           className="h-6 px-1.5 text-[11px] text-muted-foreground hover:text-foreground"
-          title="Copy the snapshot's original text"
+          data-tip="Copy the snapshot's original text"
           onClick={() => void copyText(snapshot.input, "Snapshot original")}
         >
           In
@@ -188,7 +183,7 @@ function SnapshotItem({
           variant="ghost"
           size="sm"
           className="h-6 px-1.5 text-[11px] text-muted-foreground hover:text-foreground"
-          title="Copy the snapshot's output text"
+          data-tip="Copy the snapshot's output text"
           onClick={() => void copyText(snapshot.output, "Snapshot output")}
         >
           Out
@@ -197,7 +192,7 @@ function SnapshotItem({
           variant="ghost"
           size="sm"
           className="h-6 px-1.5 text-[11px] text-muted-foreground hover:text-foreground"
-          title="Export snapshot as Markdown"
+          data-tip="Export snapshot as Markdown"
           onClick={() => {
             downloadText(`snapshot-${snapshot.id.slice(0, 8)}.md`, snapshotToMarkdown(snapshot));
             toast.success("Snapshot exported");
@@ -208,9 +203,8 @@ function SnapshotItem({
         <Button
           variant="ghost"
           size="sm"
-          className="h-6 w-6 p-0 text-muted-foreground hover:text-red-400"
-          aria-label="Delete snapshot"
-          title="Delete"
+          className="size-6 p-0 text-muted-foreground hover:text-red-400"
+          tip="Delete snapshot"
           onClick={() => {
             store.deleteSnapshot(snapshot.id);
             toast.success("Snapshot deleted");
@@ -224,14 +218,14 @@ function SnapshotItem({
 }
 
 type Props = {
-  store: TFindReplaceStore;
+  store: FindReplaceStore;
   onCompare: (snapshotId: string) => void;
 };
 
 export function SnapshotSidebar({ store, onCompare }: Props) {
   const { workspace } = store;
   const [query, setQuery] = useState("");
-  const [sortOrder, setSortOrder] = useState<TSortOrder>("newest");
+  const [sortOrder, setSortOrder] = useState<SortOrder>("newest");
   const [pinnedOnly, setPinnedOnly] = useState(false);
   const importInputRef = useRef<HTMLInputElement>(null);
 
@@ -269,10 +263,7 @@ export function SnapshotSidebar({ store, onCompare }: Props) {
   }
 
   return (
-    <aside
-      aria-label="Snapshots and history"
-      className="flex flex-col gap-3 border border-(--color-border-subtle) bg-(--color-card-bg) p-3"
-    >
+    <aside aria-label="Snapshots and history" className="flex flex-col gap-3 tool-panel p-3">
       <div className="flex items-center justify-between gap-2">
         <h3 className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
           <FileClock aria-hidden className="size-3.5" />
@@ -282,7 +273,7 @@ export function SnapshotSidebar({ store, onCompare }: Props) {
           variant="outline"
           size="sm"
           className="h-7 gap-1 px-2 text-xs"
-          title="Create a snapshot of the current state (Ctrl+Shift+S)"
+          data-tip="Create a snapshot of the current state (Ctrl+Shift+S)"
           onClick={() => {
             store.createSnapshot();
             toast.success("Snapshot created");
@@ -313,8 +304,8 @@ export function SnapshotSidebar({ store, onCompare }: Props) {
           <select
             id="snapshot-sort"
             value={sortOrder}
-            onChange={(event) => setSortOrder(event.target.value as TSortOrder)}
-            className="h-7 grow rounded-sm border border-(--color-border-subtle) bg-background px-1.5 text-xs text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            onChange={(event) => setSortOrder(event.target.value as SortOrder)}
+            className="h-7 grow rounded-sm border border-(--color-border-subtle) bg-background px-1.5 text-xs text-foreground focus-visible:outline-none focus-visible:border-foreground/45"
           >
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>
@@ -325,7 +316,7 @@ export function SnapshotSidebar({ store, onCompare }: Props) {
             aria-pressed={pinnedOnly}
             onClick={() => setPinnedOnly((value) => !value)}
             className={cn(
-              "flex h-7 items-center gap-1 rounded-sm border px-2 text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "flex h-7 items-center gap-1 rounded-sm border px-2 text-[11px] transition-colors focus-visible:outline-none focus-visible:border-foreground/45",
               pinnedOnly
                 ? "border-(--color-border-subtle) bg-(--color-button-bg-hover) text-foreground"
                 : "border-(--color-border-subtle) text-muted-foreground hover:text-foreground",
@@ -361,7 +352,7 @@ export function SnapshotSidebar({ store, onCompare }: Props) {
           variant="ghost"
           size="sm"
           className="h-7 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground"
-          title="Export snapshot metadata as CSV"
+          data-tip="Export snapshot metadata as CSV"
           disabled={workspace.snapshots.length === 0}
           onClick={() => {
             downloadFile(
@@ -379,7 +370,7 @@ export function SnapshotSidebar({ store, onCompare }: Props) {
           variant="ghost"
           size="sm"
           className="h-7 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground"
-          title="Export the active workspace as JSON"
+          data-tip="Export the active workspace as JSON"
           onClick={() => {
             exportWorkspaces([workspace]);
             toast.success("Workspace exported");
@@ -392,7 +383,7 @@ export function SnapshotSidebar({ store, onCompare }: Props) {
           variant="ghost"
           size="sm"
           className="h-7 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground"
-          title="Export all workspaces as JSON"
+          data-tip="Export all workspaces as JSON"
           onClick={() => {
             exportWorkspaces(store.workspaces);
             toast.success("All workspaces exported");
@@ -405,7 +396,7 @@ export function SnapshotSidebar({ store, onCompare }: Props) {
           variant="ghost"
           size="sm"
           className="h-7 gap-1 px-2 text-[11px] text-muted-foreground hover:text-foreground"
-          title="Import workspaces from a JSON export"
+          data-tip="Import workspaces from a JSON export"
           onClick={() => importInputRef.current?.click()}
         >
           <Import aria-hidden className="size-3" />

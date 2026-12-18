@@ -1,0 +1,116 @@
+"use client";
+
+import Image from "next/image";
+import { type FocusEvent, useRef, useState } from "react";
+import { cn } from "@/core/utils/cn";
+import { useInView } from "@/core/hooks/use-in-view";
+import type { SoundtrackEntry } from "@/types/semantics";
+import { trackHref } from "../utils/soundtrack";
+import { CommitLines, DetailLines, Disc, Pager, Progress, Swap } from "./soundtrack-parts";
+
+type Props = {
+  entries: readonly SoundtrackEntry[];
+};
+
+const easeOut = "cubic-bezier(0.23, 1, 0.32, 1)";
+
+export function Soundtrack({ entries }: Props) {
+  const ref = useRef<HTMLElement>(null);
+  const textRef = useRef<HTMLSpanElement>(null);
+  const recordRef = useRef<HTMLSpanElement>(null);
+  const [index, setIndex] = useState(0);
+  const [held, setHeld] = useState(false);
+  const [peeking, setPeeking] = useState(false);
+  const visible = useInView(ref, { threshold: 0.2 });
+  const running = visible && !held;
+  const entry = entries[index];
+  const { track } = entry;
+  const peek = peeking && track.details !== undefined;
+
+  function step(direction: number) {
+    setIndex((current) => (current + direction + entries.length) % entries.length);
+    textRef.current?.animate(
+      [
+        { opacity: 0, transform: `translateY(${direction * 6}px)` },
+        { opacity: 1, transform: "none" },
+      ],
+      { duration: 260, easing: easeOut },
+    );
+    recordRef.current?.animate([{ transform: "translateX(-28px)" }, { transform: "none" }], {
+      duration: 420,
+      easing: easeOut,
+    });
+  }
+
+  function onBlur(event: FocusEvent<HTMLElement>) {
+    if (event.relatedTarget instanceof Node && ref.current?.contains(event.relatedTarget)) return;
+    setHeld(false);
+  }
+
+  return (
+    <article
+      ref={ref}
+      className="group ps-card mt-3"
+      onBlur={onBlur}
+      onFocus={() => setHeld(true)}
+      onPointerEnter={() => setHeld(true)}
+      onPointerLeave={() => setHeld(false)}
+    >
+      <i className="ps-marks" aria-hidden="true" />
+      <div className="ps-card-in relative isolate overflow-hidden">
+        <Image
+          alt=""
+          aria-hidden="true"
+          className="-z-10 scale-150 object-cover opacity-35 blur-3xl saturate-150"
+          fill
+          key={index}
+          sizes="160px"
+          src={track.image}
+          style={{ animation: "ac-fade 700ms ease-out both" }}
+        />
+        <div className="flex items-center gap-5 p-4">
+          <a
+            aria-label={`${track.name} by ${track.artist}`}
+            className="relative block h-20 w-32 shrink-0 outline-none"
+            href={trackHref(track)}
+            onBlur={() => setPeeking(false)}
+            onFocus={() => setPeeking(true)}
+            onPointerEnter={() => setPeeking(true)}
+            onPointerLeave={() => setPeeking(false)}
+            rel="noopener"
+            target="_blank"
+          >
+            <span ref={recordRef} className="absolute top-0 left-9">
+              <span
+                className={cn(
+                  "block transition-transform duration-300 ease-out",
+                  peek && "translate-x-4",
+                )}
+              >
+                <Disc image={track.image} size={80} spinning={visible} />
+              </span>
+            </span>
+            <Image
+              alt=""
+              className="relative size-20 rounded-[3px] object-cover shadow-[4px_0_16px_#000a]"
+              height={80}
+              sizes="80px"
+              src={track.image}
+              width={80}
+            />
+          </a>
+          <Swap
+            alt={<DetailLines entry={entry} />}
+            main={<CommitLines entry={entry} side={index} />}
+            peek={peek}
+            ref={textRef}
+          />
+          <div className="hidden sm:block">
+            <Pager count={entries.length} index={index} onStep={step} />
+          </div>
+        </div>
+        <Progress index={index} running={running} onEnd={() => step(1)} />
+      </div>
+    </article>
+  );
+}

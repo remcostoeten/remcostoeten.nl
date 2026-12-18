@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { noop } from "@/core/components/tools/shared/noop";
 import { useLocalStorage } from "../../hooks/use-local-storage";
 import { useMediaSession } from "../../hooks/use-media-session";
-import type { TMediaOutput, TMediaStatus } from "../../types/media";
+import type { MediaOutput, MediaStatus } from "../../types/media";
 import {
   deleteQuiet,
   execWithLogs,
@@ -22,15 +22,15 @@ import {
   OUTPUT_NAMES,
   STORAGE_KEY,
 } from "../constants";
-import type { TPersistedOptions, TVideoFormat, TVideoQuality } from "../types";
+import type { PersistedOptions, VideoFormat, VideoQuality } from "../types";
 import { convertArgs } from "../utils/args";
 
-const IDLE_STATUS: TMediaStatus = {
+const IDLE_STATUS: MediaStatus = {
   message: "Select a GIF to get started.",
   mode: "idle",
 };
 
-function toErrorStatus(error: unknown, fallback: string): TMediaStatus {
+function toErrorStatus(error: unknown, fallback: string): MediaStatus {
   const message = error instanceof Error ? error.message : fallback;
   if (message.toLowerCase().includes("memory")) {
     return {
@@ -44,11 +44,11 @@ function toErrorStatus(error: unknown, fallback: string): TMediaStatus {
 export function useGifToVideoStore() {
   const [file, setFile] = useState<File | null>(null);
   const [fileUrl, setFileUrl] = useState<string | null>(null);
-  const [options, setOptions] = useLocalStorage<TPersistedOptions>(STORAGE_KEY, DEFAULT_OPTIONS);
-  const [status, setStatus] = useState<TMediaStatus>(IDLE_STATUS);
+  const [options, setOptions] = useLocalStorage<PersistedOptions>(STORAGE_KEY, DEFAULT_OPTIONS);
+  const [status, setStatus] = useState<MediaStatus>(IDLE_STATUS);
   const [progress, setProgress] = useState(0);
   const [busy, setBusy] = useState(false);
-  const [output, setOutput] = useState<TMediaOutput | null>(null);
+  const [output, setOutput] = useState<MediaOutput | null>(null);
 
   const urlsRef = useRef<string[]>([]);
   const restoredRef = useRef(false);
@@ -133,14 +133,14 @@ export function useGifToVideoStore() {
   );
 
   const setFormat = useCallback(
-    (format: TVideoFormat) => {
+    (format: VideoFormat) => {
       setOptions((previous) => ({ ...previous, format }));
     },
     [setOptions],
   );
 
   const setQuality = useCallback(
-    (quality: TVideoQuality) => {
+    (quality: VideoQuality) => {
       setOptions((previous) => ({ ...previous, quality }));
     },
     [setOptions],
@@ -222,4 +222,4 @@ export function useGifToVideoStore() {
   };
 }
 
-export type TGifToVideoStore = ReturnType<typeof useGifToVideoStore>;
+export type GifToVideoStore = ReturnType<typeof useGifToVideoStore>;

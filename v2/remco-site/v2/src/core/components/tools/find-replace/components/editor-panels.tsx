@@ -2,44 +2,41 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent, ReactNode } from "react";
-import {
-  ArrowLeftRight,
-  ClipboardPaste,
-  Copy,
-  Download,
-  Eraser,
-  Printer,
-  Upload,
-} from "lucide-react";
+import { ArrowLeftRight, Download, Eraser, Printer, Upload } from "lucide-react";
 import { toast } from "@/core/components/tools/ui/toast";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
+import { plural } from "@/core/components/tools/shared/plural";
+import { CopyButton, PasteButton } from "../../components/clipboard-buttons";
+import { ResizeHandle, useResizableHeight } from "../../components/resize-handle";
 import { ACCEPT_ATTRIBUTE, HIGHLIGHT_CHAR_LIMIT } from "../constants";
 import { readTextFile, useFileDrop } from "../hooks/use-file-drop";
-import type { TFindReplaceStore } from "../hooks/use-find-replace-store";
+import type { FindReplaceStore } from "../hooks/use-find-replace-store";
 import { downloadText, printText } from "../utils/export";
 
 const EDITOR_TEXT_CLASSES =
-  "w-full h-full resize-none border-0 bg-transparent p-3 font-mono text-sm leading-relaxed whitespace-pre-wrap break-words focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset";
+  "w-full h-full resize-none border-0 bg-transparent p-3 font-mono text-sm leading-relaxed whitespace-pre-wrap break-words focus-visible:outline-none";
 
 function PanelAction({
   label,
   onClick,
   disabled,
+  last,
   children,
 }: {
   label: string;
   onClick: () => void;
   disabled?: boolean;
+  last?: boolean;
   children: ReactNode;
 }) {
   return (
     <Button
       variant="ghost"
       size="sm"
-      className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
-      aria-label={label}
-      title={label}
+      className="size-7 p-0 text-muted-foreground hover:text-foreground"
+      tip={label}
+      tipAlign={last ? "end" : undefined}
       disabled={disabled}
       onClick={onClick}
     >
@@ -67,7 +64,7 @@ async function copyToClipboard(text: string, subject: string) {
 }
 
 type Props = {
-  store: TFindReplaceStore;
+  store: FindReplaceStore;
 };
 
 export function EditorPanels({ store }: Props) {
@@ -88,6 +85,20 @@ export function EditorPanels({ store }: Props) {
   const splitRef = useRef<HTMLDivElement>(null);
   const [splitPercent, setSplitPercent] = useState(50);
 
+  const resize = useResizableHeight();
+  const hasInput = workspace.input !== "";
+  const [settled, setSettled] = useState(false);
+  const [previousHasInput, setPreviousHasInput] = useState(hasInput);
+  const [enterOutput, setEnterOutput] = useState(false);
+
+  if (previousHasInput !== hasInput) {
+    setPreviousHasInput(hasInput);
+    setEnterOutput(hasInput && settled);
+  }
+
+  useEffect(() => {
+    if (store.hydrated) setSettled(true);
+  }, [store.hydrated]);
   const highlightingEnabled = workspace.input.length <= HIGHLIGHT_CHAR_LIMIT && matches.length > 0;
 
   const handleFileResult = useCallback(
@@ -119,7 +130,7 @@ export function EditorPanels({ store }: Props) {
           ref={isCurrent ? currentMarkRef : undefined}
           className={cn(
             "rounded-[2px] bg-brand-400/25 text-transparent",
-            isCurrent && "bg-brand-400/60 outline outline-1 outline-brand-400",
+            isCurrent && "bg-brand-400/70",
           )}
         >
           {workspace.input.slice(match.start, match.end) || "​"}
@@ -149,20 +160,6 @@ export function EditorPanels({ store }: Props) {
     overlayRef.current.scrollTop = inputRef.current.scrollTop;
     overlayRef.current.scrollLeft = inputRef.current.scrollLeft;
   }, []);
-
-  async function pasteFromClipboard() {
-    try {
-      const text = await navigator.clipboard.readText();
-      if (text === "") {
-        toast.info("Clipboard is empty");
-        return;
-      }
-      commitInput(text);
-      toast.success("Pasted from clipboard");
-    } catch {
-      toast.error("Clipboard access was denied");
-    }
-  }
 
   function handleOutputCopyShortcut(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (!(event.key === "c" && (event.ctrlKey || event.metaKey))) return;
@@ -206,183 +203,191 @@ export function EditorPanels({ store }: Props) {
   }
 
   return (
-    <div
-      ref={splitRef}
-      className="flex flex-col @3xl:flex-row @3xl:items-stretch border border-(--color-border-subtle) bg-(--color-card-bg)"
-    >
-      <section
-        aria-label="Original input"
-        className="relative flex min-w-0 flex-col"
-        style={{ flexBasis: `${splitPercent}%` }}
-        {...dropProps}
-      >
-        <header className="flex items-center justify-between border-b border-(--color-border-subtle) px-3 py-1.5">
-          <h3 className="text-xs font-medium text-muted-foreground">Input</h3>
-          <div className="flex items-center gap-0.5">
-            <PanelAction label="Paste from clipboard" onClick={() => void pasteFromClipboard()}>
-              <ClipboardPaste aria-hidden className="size-3.5" />
-            </PanelAction>
-            <PanelAction label="Upload a text file" onClick={() => fileInputRef.current?.click()}>
-              <Upload aria-hidden className="size-3.5" />
-            </PanelAction>
-            <PanelAction
-              label="Copy input"
-              disabled={workspace.input === ""}
-              onClick={() => void copyToClipboard(workspace.input, "Input")}
-            >
-              <Copy aria-hidden className="size-3.5" />
-            </PanelAction>
-            <PanelAction
-              label="Clear input"
-              disabled={workspace.input === ""}
-              onClick={() => {
-                commitInput("");
-                toast.success("Input cleared");
-              }}
-            >
-              <Eraser aria-hidden className="size-3.5" />
-            </PanelAction>
-          </div>
-        </header>
-
-        <div className="relative h-72 @3xl:h-96 grow">
-          {highlightingEnabled && (
-            <div
-              ref={overlayRef}
-              aria-hidden
-              className="pointer-events-none absolute inset-0 overflow-hidden p-3 font-mono text-sm leading-relaxed whitespace-pre-wrap break-words text-transparent"
-            >
-              {segments}
-              {"\n"}
+    <div className="tool-panel flex flex-col p-[4px]">
+      <div ref={splitRef} className="flex flex-col @3xl:flex-row @3xl:items-stretch">
+        <section
+          aria-label="Original input"
+          className="relative flex min-w-0 flex-col"
+          style={{ flexBasis: hasInput ? `${splitPercent}%` : "100%" }}
+          {...dropProps}
+        >
+          <header className="flex items-center justify-between border-b border-(--color-border-subtle) px-3 py-1">
+            <h3 className="font-mono text-[11px] text-muted-foreground">Input</h3>
+            <div className="flex items-center gap-0.5">
+              <PasteButton onPaste={commitInput} />
+              <PanelAction label="Upload a text file" onClick={() => fileInputRef.current?.click()}>
+                <Upload aria-hidden className="size-3.5" />
+              </PanelAction>
+              <CopyButton
+                text={workspace.input}
+                label="Copy input"
+                disabled={workspace.input === ""}
+              />
+              <PanelAction
+                last
+                label="Clear input"
+                disabled={workspace.input === ""}
+                onClick={() => {
+                  commitInput("");
+                  toast.success("Input cleared");
+                }}
+              >
+                <Eraser aria-hidden className="size-3.5" />
+              </PanelAction>
             </div>
-          )}
-          <textarea
-            ref={inputRef}
-            value={workspace.input}
-            onChange={(event) => setInput(event.target.value)}
-            onScroll={syncOverlayScroll}
-            aria-label="Original text"
-            placeholder="Paste text here, press Ctrl+V anywhere on the page, drop a file, or use the paste button above…"
-            spellCheck={false}
-            className={cn(EDITOR_TEXT_CLASSES, "absolute inset-0")}
-          />
-          {dragging && (
-            <div className="absolute inset-0 z-10 flex items-center justify-center border-2 border-dashed border-brand-400 bg-background/80">
-              <p className="text-sm text-foreground">Drop file to load it</p>
-            </div>
-          )}
-        </div>
+          </header>
 
-        <footer className="flex items-center justify-between border-t border-(--color-border-subtle) px-3 py-1 text-xs tabular-nums text-muted-foreground">
-          <span>
-            {workspace.input.length.toLocaleString()} chars ·{" "}
-            {countLines(workspace.input).toLocaleString()} lines
-          </span>
-          <span>
-            {matches.length > 0 &&
-              `${matches.length.toLocaleString()} match${matches.length === 1 ? "" : "es"}`}
-          </span>
-        </footer>
-
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept={ACCEPT_ATTRIBUTE}
-          className="sr-only"
-          aria-label="Upload a text file"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) void readTextFile(file).then(handleFileResult);
-            event.target.value = "";
-          }}
-        />
-      </section>
-
-      <div
-        role="separator"
-        aria-orientation="vertical"
-        aria-label="Resize editor panels"
-        aria-valuenow={Math.round(splitPercent)}
-        aria-valuemin={20}
-        aria-valuemax={80}
-        tabIndex={0}
-        onPointerDown={startDividerDrag}
-        onKeyDown={handleDividerKeys}
-        className="hidden @3xl:block w-1 shrink-0 cursor-col-resize bg-border/50 transition-colors hover:bg-brand-400/60 focus-visible:bg-brand-400 focus-visible:outline-none"
-      />
-
-      <section
-        aria-label="Output"
-        className="flex min-w-0 flex-col border-t border-(--color-border-subtle) @3xl:border-t-0"
-        style={{ flexBasis: `${100 - splitPercent}%` }}
-      >
-        <header className="flex items-center justify-between border-b border-(--color-border-subtle) px-3 py-1.5">
-          <h3 className="text-xs font-medium text-muted-foreground">
-            Output
-            {store.previewCount !== null && (
-              <span className="ml-2 font-normal">
-                live preview · {store.previewCount} replacement
-                {store.previewCount === 1 ? "" : "s"}
-              </span>
+          <div
+            ref={resize.measureRef}
+            style={resize.style}
+            className="relative h-56 grow @3xl:h-72"
+          >
+            {highlightingEnabled && (
+              <div
+                ref={overlayRef}
+                aria-hidden
+                className="pointer-events-none absolute inset-0 overflow-hidden p-3 font-mono text-sm leading-relaxed whitespace-pre-wrap break-words text-transparent"
+              >
+                {segments}
+                {"\n"}
+              </div>
             )}
-          </h3>
-          <div className="flex items-center gap-0.5">
-            <PanelAction
-              label="Copy output"
-              disabled={displayedOutput === ""}
-              onClick={() => void copyToClipboard(displayedOutput, "Output")}
-            >
-              <Copy aria-hidden className="size-3.5" />
-            </PanelAction>
-            <PanelAction
-              label="Download output as .txt"
-              disabled={displayedOutput === ""}
-              onClick={() => {
-                downloadText("output.txt", displayedOutput);
-                toast.success("Download started");
-              }}
-            >
-              <Download aria-hidden className="size-3.5" />
-            </PanelAction>
-            <PanelAction
-              label="Print output"
-              disabled={displayedOutput === ""}
-              onClick={() => printText("Output", displayedOutput)}
-            >
-              <Printer aria-hidden className="size-3.5" />
-            </PanelAction>
-            <PanelAction
-              label="Use output as new input (swap panels)"
-              disabled={displayedOutput === ""}
-              onClick={() => {
-                swapPanels();
-                toast.success("Panels swapped");
-              }}
-            >
-              <ArrowLeftRight aria-hidden className="size-3.5" />
-            </PanelAction>
+            <textarea
+              ref={inputRef}
+              value={workspace.input}
+              onChange={(event) => setInput(event.target.value)}
+              onScroll={syncOverlayScroll}
+              aria-label="Original text"
+              placeholder="Paste text here, press Ctrl+V anywhere on the page, drop a file, or use the paste button above…"
+              spellCheck={false}
+              className={cn(EDITOR_TEXT_CLASSES, "absolute inset-0")}
+            />
+            {dragging && (
+              <div className="absolute inset-0 z-10 flex items-center justify-center border-2 border-dashed border-brand-400 bg-background/80">
+                <p className="text-sm text-foreground">Drop file to load it</p>
+              </div>
+            )}
           </div>
-        </header>
 
-        <div className="relative h-72 @3xl:h-96 grow">
-          <textarea
-            readOnly
-            value={displayedOutput}
-            onKeyDown={handleOutputCopyShortcut}
-            aria-label="Transformed output. Press Ctrl+C to copy everything."
-            placeholder="The result appears here as you type a search…"
-            spellCheck={false}
-            className={cn(EDITOR_TEXT_CLASSES, "absolute inset-0 text-muted-foreground")}
+          <footer className="flex items-center justify-between border-t border-(--color-border-subtle) px-3 py-1.5 font-mono text-[11px] tabular-nums text-muted-foreground">
+            <span>
+              {plural(workspace.input.length, "char")} ·{" "}
+              {plural(countLines(workspace.input), "line")}
+            </span>
+            <span>
+              {matches.length > 0 &&
+                `${matches.length.toLocaleString()} match${matches.length === 1 ? "" : "es"}`}
+            </span>
+          </footer>
+
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept={ACCEPT_ATTRIBUTE}
+            className="sr-only"
+            aria-label="Upload a text file"
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (file) void readTextFile(file).then(handleFileResult);
+              event.target.value = "";
+            }}
           />
-        </div>
+        </section>
 
-        <footer className="flex items-center justify-between border-t border-(--color-border-subtle) px-3 py-1 text-xs tabular-nums text-muted-foreground">
-          <span>
-            {displayedOutput.length.toLocaleString()} chars ·{" "}
-            {countLines(displayedOutput).toLocaleString()} lines
-          </span>
-        </footer>
-      </section>
+        {hasInput && (
+          <>
+            <div
+              role="separator"
+              aria-orientation="vertical"
+              aria-label="Resize editor panels"
+              aria-valuenow={Math.round(splitPercent)}
+              aria-valuemin={20}
+              aria-valuemax={80}
+              tabIndex={0}
+              onPointerDown={startDividerDrag}
+              onKeyDown={handleDividerKeys}
+              className="hidden @3xl:block w-1 shrink-0 cursor-col-resize bg-border/50 transition-colors hover:bg-brand-400/60 focus-visible:bg-brand-400 focus-visible:outline-none"
+            />
+
+            <section
+              aria-label="Output"
+              className={cn(
+                "flex min-w-0 flex-col border-t border-(--color-border-subtle) @3xl:border-t-0",
+                enterOutput && "fr-output-enter",
+              )}
+              style={{ flexBasis: `${100 - splitPercent}%` }}
+            >
+              <header className="flex items-center justify-between border-b border-(--color-border-subtle) px-3 py-1">
+                <h3 className="font-mono text-[11px] text-muted-foreground">
+                  Output
+                  {store.previewCount !== null && (
+                    <span className="ml-2">
+                      {workspace.options.extract ? "extracted" : "live preview"} ·{" "}
+                      {store.previewCount} {workspace.options.extract ? "match" : "replacement"}
+                      {store.previewCount === 1 ? "" : workspace.options.extract ? "es" : "s"}
+                    </span>
+                  )}
+                </h3>
+                <div className="flex items-center gap-0.5">
+                  <CopyButton
+                    text={displayedOutput}
+                    label="Copy output"
+                    disabled={displayedOutput === ""}
+                  />
+                  <PanelAction
+                    label="Download as .txt"
+                    disabled={displayedOutput === ""}
+                    onClick={() => {
+                      downloadText("output.txt", displayedOutput);
+                      toast.success("Download started");
+                    }}
+                  >
+                    <Download aria-hidden className="size-3.5" />
+                  </PanelAction>
+                  <PanelAction
+                    label="Print output"
+                    disabled={displayedOutput === ""}
+                    onClick={() => printText("Output", displayedOutput)}
+                  >
+                    <Printer aria-hidden className="size-3.5" />
+                  </PanelAction>
+                  <PanelAction
+                    last
+                    label="Use output as input"
+                    disabled={displayedOutput === ""}
+                    onClick={() => {
+                      swapPanels();
+                      toast.success("Panels swapped");
+                    }}
+                  >
+                    <ArrowLeftRight aria-hidden className="size-3.5" />
+                  </PanelAction>
+                </div>
+              </header>
+
+              <div style={resize.style} className="relative h-56 grow @3xl:h-72">
+                <textarea
+                  readOnly
+                  value={displayedOutput}
+                  onKeyDown={handleOutputCopyShortcut}
+                  aria-label="Transformed output. Press Ctrl+C to copy everything."
+                  placeholder="The result appears here as you type a search…"
+                  spellCheck={false}
+                  className={cn(EDITOR_TEXT_CLASSES, "absolute inset-0 text-muted-foreground")}
+                />
+              </div>
+
+              <footer className="flex items-center justify-between border-t border-(--color-border-subtle) px-3 py-1.5 font-mono text-[11px] tabular-nums text-muted-foreground">
+                <span>
+                  {plural(displayedOutput.length, "char")} ·{" "}
+                  {plural(countLines(displayedOutput), "line")}
+                </span>
+              </footer>
+            </section>
+          </>
+        )}
+      </div>
+      <ResizeHandle resize={resize} label="Resize the editors" />
     </div>
   );
 }

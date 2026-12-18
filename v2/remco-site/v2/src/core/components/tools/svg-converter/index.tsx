@@ -8,13 +8,13 @@ import { SvgInput } from "./components/svg-input";
 import { SvgList } from "./components/svg-list";
 import { useClipboard } from "./hooks/use-clipboard";
 import { useSvgCollection } from "./hooks/use-svg-collection";
-import { generateCombined } from "./utilities/convert-collection";
-import { generateComponent } from "./utilities/convert-svg";
-import { createRegistry } from "./utilities/create-registry";
-import { createIconPackage, createIndividualZip } from "./utilities/create-package";
-import { downloadBlob, downloadText } from "./utilities/download-file";
-import type { ExportScope } from "./types/svg-converter";
-import { DEFAULT_SETTINGS } from "./types/svg-converter";
+import { generateCombined } from "./utils/convert-collection";
+import { generateComponent } from "./utils/convert-svg";
+import { createRegistry } from "./utils/create-registry";
+import { createIconPackage, createIndividualZip } from "./utils/create-package";
+import { downloadBlob, downloadText } from "./utils/download-file";
+import type { ExportScope } from "./types";
+import { DEFAULT_SETTINGS } from "./data/default-settings";
 
 export default function SvgConverter() {
   const collection = useSvgCollection();
@@ -51,7 +51,7 @@ export default function SvgConverter() {
   return (
     <div
       ref={rootRef}
-      className="relative left-1/2 w-[calc(100vw-2rem)] max-w-[1560px] -translate-x-1/2 border-y border-(--color-border-subtle) bg-background p-3 @3xl:p-4"
+      className="ps-card"
       onKeyDown={(event) => {
         if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
           event.preventDefault();
@@ -72,98 +72,97 @@ export default function SvgConverter() {
         }
       }}
     >
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-2 border-b border-(--color-border-subtle) pb-3">
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-            Local transformation bench
-          </p>
-          <h2 className="text-base font-semibold">SVG → React TSX</h2>
-        </div>
-        <p role="status" aria-live="polite" className="text-xs text-muted-foreground">
+      <span aria-hidden="true" className="ps-marks" />
+      <div className="ps-card-in p-3 @3xl:p-4">
+        <p
+          role="status"
+          aria-live="polite"
+          className="mb-4 font-mono text-[11px] text-muted-foreground"
+        >
           {clipboard.message || "Nothing is uploaded. Source and exports stay in this browser."}
         </p>
-      </div>
-      <div className="grid grid-cols-1 gap-4 @6xl:grid-cols-[minmax(300px,0.85fr)_minmax(340px,1fr)_minmax(420px,1.25fr)] @6xl:divide-x @6xl:divide-(--color-border-subtle)">
-        <div className="min-w-0 @6xl:pr-4">
-          <SvgInput
-            value={collection.input}
-            message={collection.inputMessage}
-            count={collection.items.length}
-            onChange={collection.setInput}
-            onImmediate={collection.processImmediately}
-            onClear={collection.clear}
-            onPaste={paste}
-          />
-          <SvgList
-            items={collection.items}
-            selected={collection.selected}
-            focusedId={collection.focusedId}
-            onSelected={collection.setSelected}
-            onFocus={collection.setFocusedId}
-            onRemove={collection.remove}
-            onReorder={collection.reorder}
-          />
-        </div>
-        <div className="min-w-0 @6xl:px-4">
-          <SvgDetail
-            item={collection.focused}
-            selectedCount={collection.selected.size}
-            onRename={(value) =>
-              collection.focused && collection.rename(collection.focused.id, value)
-            }
-            onFilename={(value) =>
-              collection.focused && collection.updateFilename(collection.focused.id, value)
-            }
-            onChange={(patch) =>
-              collection.focused && collection.updateSettings([collection.focused.id], patch)
-            }
-            onApplySelected={() => applyCurrent(collection.selected)}
-            onApplyAll={() => applyCurrent(collection.items.map((item) => item.id))}
-          />
-          <ExportMenu
-            items={scopedItems}
-            scope={scope}
-            registry={registry}
-            onScope={setScope}
-            onRegistry={setRegistry}
-            onCopyCombined={copyCombined}
-            onCopyRegistry={copyRegistry}
-            onDownloadCombined={() =>
-              downloadText(generateCombined(exportItems, registry), "icons.tsx")
-            }
-            onDownloadIndividuals={() =>
-              downloadBlob(
-                createIndividualZip(exportItems, generateComponent),
-                "generated-icons.zip",
-              )
-            }
-            onDownloadPackage={() =>
-              downloadBlob(createIconPackage(exportItems), "generated-icons.zip")
-            }
-          />
-        </div>
-        <div className="min-w-0 @6xl:pl-4">
-          <CodeOutput
-            item={collection.focused}
-            items={exportItems}
-            individual={individual}
-            registry={registry}
-            onCopy={clipboard.copy}
-            onDownload={downloadText}
-            onFormat={() =>
-              collection.focused &&
-              collection.updateSettings([collection.focused.id], {
-                format: true,
-              })
-            }
-            onReset={() =>
-              collection.focused &&
-              collection.updateSettings([collection.focused.id], {
-                ...DEFAULT_SETTINGS,
-                primaryColor: collection.focused.colors[0]?.value,
-              })
-            }
-          />
+        <div className="grid grid-cols-1 gap-4 @6xl:grid-cols-[minmax(300px,0.85fr)_minmax(340px,1fr)_minmax(420px,1.25fr)] @6xl:divide-x @6xl:divide-(--color-border-subtle)">
+          <div className="min-w-0 @6xl:pr-4">
+            <SvgInput
+              value={collection.input}
+              message={collection.inputMessage}
+              count={collection.items.length}
+              onChange={collection.setInput}
+              onImmediate={collection.processImmediately}
+              onClear={collection.clear}
+              onPaste={paste}
+            />
+            <SvgList
+              items={collection.items}
+              selected={collection.selected}
+              focusedId={collection.focusedId}
+              onSelected={collection.setSelected}
+              onFocus={collection.setFocusedId}
+              onRemove={collection.remove}
+              onReorder={collection.reorder}
+            />
+          </div>
+          <div className="min-w-0 @6xl:px-4">
+            <SvgDetail
+              item={collection.focused}
+              selectedCount={collection.selected.size}
+              onRename={(value) =>
+                collection.focused && collection.rename(collection.focused.id, value)
+              }
+              onFilename={(value) =>
+                collection.focused && collection.updateFilename(collection.focused.id, value)
+              }
+              onChange={(patch) =>
+                collection.focused && collection.updateSettings([collection.focused.id], patch)
+              }
+              onApplySelected={() => applyCurrent(collection.selected)}
+              onApplyAll={() => applyCurrent(collection.items.map((item) => item.id))}
+            />
+            <ExportMenu
+              items={scopedItems}
+              scope={scope}
+              registry={registry}
+              onScope={setScope}
+              onRegistry={setRegistry}
+              onCopyCombined={copyCombined}
+              onCopyRegistry={copyRegistry}
+              onDownloadCombined={() =>
+                downloadText(generateCombined(exportItems, registry), "icons.tsx")
+              }
+              onDownloadIndividuals={() =>
+                downloadBlob(
+                  createIndividualZip(exportItems, generateComponent),
+                  "generated-icons.zip",
+                )
+              }
+              onDownloadPackage={() =>
+                downloadBlob(createIconPackage(exportItems), "generated-icons.zip")
+              }
+            />
+          </div>
+          <div className="min-w-0 @6xl:pl-4">
+            <CodeOutput
+              item={collection.focused}
+              items={exportItems}
+              individual={individual}
+              registry={registry}
+              onCopy={clipboard.copy}
+              onDownload={downloadText}
+              onFormat={() =>
+                collection.focused &&
+                collection.updateSettings([collection.focused.id], {
+                  format: true,
+                })
+              }
+              onReset={() =>
+                collection.focused &&
+                collection.updateSettings([collection.focused.id], {
+                  ...DEFAULT_SETTINGS,
+                  primaryColor: collection.focused.colors[0]?.value,
+                })
+              }
+            />
+          </div>
         </div>
       </div>
     </div>

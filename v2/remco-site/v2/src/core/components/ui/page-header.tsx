@@ -19,6 +19,9 @@ type Props = {
  * @example <PageHeader title="Blog" lead="Notes on building software." trail={[{ href: "/blog", label: "Blog" }]} />
  */
 export function PageHeader({ title, lead, meta, trail = [] }: Props) {
+  const repeatsTitle = trail.at(-1)?.label === title;
+  const crumbs = repeatsTitle ? trail.slice(0, -1) : trail;
+
   return (
     <header className="ps-sec" data-shown="">
       <nav aria-label="Breadcrumb" className="px-6 pt-6">
@@ -28,10 +31,10 @@ export function PageHeader({ title, lead, meta, trail = [] }: Props) {
               Home
             </Link>
           </li>
-          {trail.map((crumb, index) => (
+          {crumbs.map((crumb, index) => (
             <li className="flex items-center gap-1.5" key={crumb.href}>
               <span aria-hidden="true">/</span>
-              {index === trail.length - 1 ? (
+              {!repeatsTitle && index === crumbs.length - 1 ? (
                 <span aria-current="page" className="text-foreground">
                   {crumb.label}
                 </span>

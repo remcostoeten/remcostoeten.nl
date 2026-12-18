@@ -1,9 +1,9 @@
 import { IntentLink } from "@/core/components/ui/intent-link";
-import type { TToolDefinition } from "../types";
+import type { ToolDefinition } from "../types";
 import { ToolCategoryBadge } from "./tool-category-badge";
 
 type Props = {
-  tool: TToolDefinition;
+  tool: ToolDefinition;
 };
 
 export function ToolCard({ tool }: Props) {

@@ -4,16 +4,16 @@ import "./media-trim-panel.css";
 import { useRef, useState } from "react";
 import { Pause, Play, RotateCcw, Undo2 } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
-import type { TTrimRange } from "../types/media";
+import type { TrimRange } from "../types/media";
 import { formatRange, formatSeconds } from "../utils/format";
 
 type Props = {
   fileUrl: string;
-  trim: TTrimRange;
+  trim: TrimRange;
   duration: number;
   canUndo: boolean;
   onMetadata: (duration: number) => void;
-  onChange: (trim: TTrimRange) => void;
+  onChange: (trim: TrimRange) => void;
   onCommit: () => void;
   onUndo: () => void;
   onReset: () => void;
@@ -61,10 +61,7 @@ export function MediaTrimPanel({
   }
 
   return (
-    <section
-      aria-label="Trim"
-      className="flex flex-col gap-3 border border-(--color-border-subtle) bg-(--color-card-bg) p-3"
-    >
+    <section aria-label="Trim" className="flex flex-col gap-3 tool-panel p-3">
       <header className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-col">
           <p className="text-sm text-foreground">Trim your clip (optional)</p>

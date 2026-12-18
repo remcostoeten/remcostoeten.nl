@@ -1,8 +1,8 @@
 import { TOOL_CATEGORY_LABELS } from "../constants/tools";
-import type { TToolCategory } from "../types";
+import type { ToolCategory } from "@/types/semantics";
 
 type Props = {
-  category: TToolCategory;
+  category: ToolCategory;
 };
 
 export function ToolCategoryBadge({ category }: Props) {

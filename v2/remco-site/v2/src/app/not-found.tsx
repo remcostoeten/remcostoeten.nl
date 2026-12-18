@@ -1,7 +1,7 @@
 import { Destinations } from "@/core/components/status/destinations";
 import { PageHeader } from "@/core/components/ui/page-header";
 import { SectionBand } from "@/core/components/ui/section-band";
-import { notFoundMetadata } from "@/core/lib/seo";
+import { notFoundMetadata } from "@/core/seo/metadata";
 
 export const metadata = notFoundMetadata();
 

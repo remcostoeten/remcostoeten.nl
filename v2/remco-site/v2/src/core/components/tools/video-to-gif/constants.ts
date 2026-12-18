@@ -1,4 +1,4 @@
-import type { TGifFps, TGifQuality, TGifWidth, TPersistedOptions } from "./types";
+import type { GifFps, GifQuality, GifWidth, PersistedOptions } from "./types";
 
 export const STORAGE_KEY = "tools:video-to-gif:v1";
 
@@ -23,7 +23,7 @@ export const FPS_OPTIONS = [
     label: "24 fps",
     hint: "Near-source smoothness, largest file",
   },
-] as const satisfies readonly { value: TGifFps; label: string; hint: string }[];
+] as const satisfies readonly { value: GifFps; label: string; hint: string }[];
 
 export const WIDTH_OPTIONS = [
   { value: "320", label: "320px", hint: "Tiny, chat-thumbnail size" },
@@ -31,7 +31,7 @@ export const WIDTH_OPTIONS = [
   { value: "640", label: "640px", hint: "Large, readable detail" },
   { value: "original", label: "Original", hint: "Keep the source resolution" },
 ] as const satisfies readonly {
-  value: TGifWidth;
+  value: GifWidth;
   label: string;
   hint: string;
 }[];
@@ -41,12 +41,12 @@ export const QUALITY_OPTIONS = [
   { value: "balanced", label: "Balanced", hint: "256 colors, smooth dither" },
   { value: "high", label: "High", hint: "Motion-optimized palette" },
 ] as const satisfies readonly {
-  value: TGifQuality;
+  value: GifQuality;
   label: string;
   hint: string;
 }[];
 
-export const DEFAULT_OPTIONS: TPersistedOptions = {
+export const DEFAULT_OPTIONS: PersistedOptions = {
   version: 1,
   fps: "15",
   width: "480",

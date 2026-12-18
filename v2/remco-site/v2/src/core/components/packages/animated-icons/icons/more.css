@@ -1,6 +1,33 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="more"] [data-part="dots"] > path {
-    --icon-y: -2px;
-    animation-name: icon-nudge;
+  &[data-icon="more"] [data-part="jumper"] {
+    transform-origin: 12.004px 12.5px;
+    animation-name: icon-more-jump;
+    animation-duration: var(--icon-duration-long);
+  }
+
+  &[data-icon="more"] [data-part="queue"] > path {
+    animation-name: icon-more-shuffle;
+    animation-duration: var(--icon-duration-long);
+  }
+}
+
+@keyframes icon-more-jump {
+  68%,
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+@keyframes icon-more-shuffle {
+  0%,
+  12% {
+    transform: translateX(0);
+  }
+  62% {
+    transform: translateX(-6.9px);
+  }
+  82%,
+  100% {
+    transform: translateX(-6px);
   }
 }

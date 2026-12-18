@@ -99,6 +99,16 @@ export function BracesIcon(props: Props) {
   );
 }
 
+export function SvgToReactIcon(props: Props) {
+  return (
+    <svg {...iconProps(props)}>
+      <path className="tag-left" d="m8 7-5 5 5 5" />
+      <path className="tag-slash" d="m14 4-4 16" />
+      <path className="tag-right" d="m16 7 5 5-5 5" />
+    </svg>
+  );
+}
+
 export function LinkExtractIcon(props: Props) {
   return (
     <svg {...iconProps(props)}>
@@ -174,6 +184,30 @@ export function RadiusIcon(props: Props) {
     <svg {...iconProps(props)}>
       <circle className="radius-circle" pathLength={100} cx="12" cy="12" r="8" />
       <path className="radius-line" d="M12 12h7.2" />
+    </svg>
+  );
+}
+
+export function RemoveDuplicateLinesIcon(props: Props) {
+  return (
+    <svg {...iconProps(props)}>
+      <path d="M4 6h16" />
+      <path className="dedupe-copy" d="M4 12h16" />
+      <path className="dedupe-rest" d="M4 18h10" />
+    </svg>
+  );
+}
+
+export function SortLinesIcon(props: Props) {
+  return (
+    <svg {...iconProps(props)}>
+      <g className="sort-arrow">
+        <path d="M6 4v16" />
+        <path d="m3 17 3 3 3-3" />
+      </g>
+      <path className="sort-bar-long" d="M12 6h9" />
+      <path d="M12 12h6" />
+      <path className="sort-bar-short" d="M12 18h3" />
     </svg>
   );
 }

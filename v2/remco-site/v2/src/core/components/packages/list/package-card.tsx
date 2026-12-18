@@ -1,12 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { EmptyStateStage } from "@/core/components/home/resources/empty-state-stage";
-import { IconStage } from "@/core/components/home/resources/icon-stage";
+import { EmptyStateStage } from "@/core/components/home/resources/components/empty-state-stage";
+import { IconStage } from "@/core/components/home/resources/components/icon-stage";
 import { HighlightedLine } from "../code/highlight";
-import type { DeveloperPackage } from "../data";
-import { LazyDemo } from "../lazy-demo";
-import { InstallLine, PackageLinks } from "../package-parts";
+import { packagePath, type DeveloperPackage } from "../data/packages";
+import { LazyDemo } from "../components/lazy-demo";
+import { InstallLine, PackageLinks } from "../components/package-parts";
+import { GpuiStage } from "./gpui-stage";
 
 type Props = {
   pkg: DeveloperPackage;
@@ -36,7 +36,10 @@ function CodeStage({ pkg }: { pkg: DeveloperPackage }) {
 function CardStage({ pkg }: { pkg: DeveloperPackage }): ReactNode {
   if (pkg.slug === "analytics")
     return (
-      <LazyDemo className="pk-stage" name="spoar-preview">
+      <LazyDemo
+        className="pointer-events-none z-2 pk-stage [&_button]:pointer-events-auto"
+        name="spoar-preview"
+      >
         {null}
       </LazyDemo>
     );
@@ -47,20 +50,19 @@ function CardStage({ pkg }: { pkg: DeveloperPackage }): ReactNode {
       </LazyDemo>
     );
   if (pkg.slug === "empty-states") return <EmptyStateStage />;
-  if (pkg.slug === "animated-icons") return <IconStage />;
-  if (pkg.slug === "gpui-empty-states")
+  if (pkg.slug === "animated-icons")
     return (
-      <div className="pk-stage">
-        <Image
-          alt="The 14 isometric GPUI empty state illustrations"
-          className="size-full object-cover"
-          height={707}
-          sizes="(max-width: 760px) 100vw, 344px"
-          src="/gpui-empty-states/gpui-empty-states-illustrations.webp"
-          width={1100}
-        />
-      </div>
+      <Link
+        aria-hidden="true"
+        className="relative z-2 block"
+        href={packagePath(pkg)}
+        prefetch={false}
+        tabIndex={-1}
+      >
+        <IconStage />
+      </Link>
     );
+  if (pkg.slug === "gpui-empty-states") return <GpuiStage />;
   return <CodeStage pkg={pkg} />;
 }
 
@@ -73,8 +75,8 @@ export function PackageCard({ pkg, version, downloads }: Props) {
         <div className="pk-body">
           <h3 className="pk-title">
             <Link
-              className="outline-none transition-colors hover:text-foreground focus-visible:underline"
-              href={`/packages/${pkg.slug}`}
+              className="outline-none transition-colors after:absolute after:inset-0 after:z-1 hover:text-foreground focus-visible:underline"
+              href={packagePath(pkg)}
               prefetch
             >
               {pkg.name}
@@ -82,14 +84,14 @@ export function PackageCard({ pkg, version, downloads }: Props) {
             {version ? <span className="pk-badge">v{version}</span> : null}
           </h3>
           <p className="pk-desc">{pkg.tagline}</p>
-          <div className="mt-3">
+          <div className="relative z-1 mt-3">
             <InstallLine command={pkg.install} label={`Copy install command for ${pkg.name}`} />
           </div>
           <div className="pk-foot">
-            <div className="flex flex-wrap gap-2 text-xs">
+            <div className="flex flex-wrap gap-2 text-xs [&_a]:relative [&_a]:z-1">
               <Link
                 className="btn gap-1.5 rounded-sm px-2 py-1 text-foreground active:scale-[0.97]"
-                href={`/packages/${pkg.slug}`}
+                href={packagePath(pkg)}
                 prefetch
               >
                 Details

@@ -1,40 +1,56 @@
 .animated-icon[data-icon="star"] [data-part="fill"] {
   fill: currentColor;
   stroke: none;
-  opacity: 0;
-  transform: scale(0);
-  transition:
-    transform 180ms var(--ease-icon),
-    opacity 120ms linear;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 420ms var(--ease-icon);
 }
 
 .animated-icon[data-icon="star"][data-filled] [data-part="fill"] {
-  opacity: 1;
-  transform: none;
-  transition:
-    transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1),
-    opacity 120ms linear;
+  clip-path: inset(0);
 }
 
-.animated-icon[data-icon="star"] :is([data-part="star"], [data-part="fill"]) {
-  transform-origin: 12px 12.4px;
+.animated-icon[data-icon="star"] [data-part="trail"] > path {
+  opacity: 0;
 }
 
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
   &[data-icon="star"] [data-part="star"] {
-    animation-name: icon-star-rock;
+    animation-name: icon-star-shoot;
     animation-duration: var(--icon-duration-long);
+  }
+
+  &[data-icon="star"] [data-part="trail"] > path {
+    --icon-stagger: 40ms;
+    stroke-dasharray: 0.01 20;
+    animation-name: icon-star-trail;
+    animation-duration: 900ms;
   }
 }
 
-@keyframes icon-star-rock {
-  18% {
-    transform: rotate(-14deg) scale(0.9);
+@keyframes icon-star-shoot {
+  16% {
+    transform: translate(-1px, 1px);
   }
   46% {
-    transform: rotate(9deg) scale(1.12);
+    transform: translate(2.75px, -2.75px);
   }
-  72% {
-    transform: rotate(-3deg) scale(0.98);
+  84% {
+    transform: translate(-0.4px, 0.4px);
+  }
+}
+
+@keyframes icon-star-trail {
+  0%,
+  14% {
+    opacity: 1;
+    stroke-dasharray: 0.01 20;
+  }
+  48% {
+    stroke-dasharray: 7.4 20;
+  }
+  80%,
+  100% {
+    opacity: 1;
+    stroke-dasharray: 0.01 20;
   }
 }

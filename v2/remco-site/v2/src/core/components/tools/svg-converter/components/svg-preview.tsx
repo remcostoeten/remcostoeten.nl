@@ -1,8 +1,8 @@
 import { createElement, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { convertAttribute } from "../utilities/convert-attributes";
-import { normalizeColor } from "../utilities/detect-colors";
-import type { SvgItem } from "../types/svg-converter";
+import { convertAttribute } from "../utils/convert-attributes";
+import { normalizeColor } from "../utils/detect-colors";
+import type { SvgItem } from "../types";
 
 function reactName(name: string): string {
   return convertAttribute(name, "").split("=")[0];
@@ -76,10 +76,10 @@ export function SvgPreview({ item }: Props) {
     >
       <div className="mb-3 flex items-center justify-between">
         <div>
-          <h2 id="preview-title" className="text-xs font-semibold uppercase tracking-wider">
+          <h2 id="preview-title" className="text-sm font-medium">
             Preview
           </h2>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="font-mono text-[11px] text-muted-foreground">
             {item.width ?? "auto"} × {item.height ?? "auto"} · {item.viewBox ?? "No viewBox"}
           </p>
         </div>

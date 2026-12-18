@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "animated-icon-theme",
+	"type": "registry:component",
+	"title": "Theme Icon",
+	"description": "Animated theme icon. Sun swallows its rays and turns into a moon.",
+	"registryDependencies": [
+		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+	],
+	"files": [
+		{
+			"path": "registry/animated-icon-theme/icons/theme.tsx",
+			"type": "registry:component",
+			"target": "@components/animated-icons/icons/theme.tsx",
+			"content": "import { useId } from \"react\";\nimport { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./theme.css\";\n\ntype Props = AnimatedIconProps & {\n  dark?: boolean;\n};\n\nexport function AnimatedThemeIcon({ dark = false, ...props }: Props) {\n  const sky = useId();\n  const lit = useId();\n  const face = useId();\n  return (\n    <AnimatedIconFrame name=\"theme\" data-dark={dark ? \"\" : undefined} {...props}>\n      <mask id={sky} maskUnits=\"userSpaceOnUse\" x=\"-2\" y=\"-2\" width=\"28\" height=\"28\">\n        <rect x=\"-2\" y=\"-2\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"none\" />\n        <circle data-part=\"disc\" cx=\"12\" cy=\"12\" r=\"4\" fill=\"#000\" stroke=\"none\" />\n        <circle data-part=\"shadow\" cx=\"25\" cy=\"-1\" r=\"7\" fill=\"#000\" stroke=\"none\" />\n      </mask>\n      <mask id={lit} maskUnits=\"userSpaceOnUse\" x=\"-2\" y=\"-2\" width=\"28\" height=\"28\">\n        <rect x=\"-2\" y=\"-2\" width=\"28\" height=\"28\" fill=\"#fff\" stroke=\"none\" />\n        <circle data-part=\"shadow\" cx=\"25\" cy=\"-1\" r=\"7\" fill=\"#000\" stroke=\"none\" />\n      </mask>\n      <clipPath id={face}>\n        <circle data-part=\"rim\" cx=\"12\" cy=\"12\" r=\"4.75\" />\n      </clipPath>\n      <path\n        mask={`url(#${sky})`}\n        d=\"M12 5.25V3.6M12 20.4v-1.65M5.25 12H3.6M20.4 12h-1.65M7.23 7.23L6.06 6.06M17.94 17.94l-1.17-1.17M7.23 16.77l-1.17 1.17M17.94 6.06l-1.17 1.17\"\n      />\n      <g mask={`url(#${lit})`}>\n        <circle data-part=\"disc\" cx=\"12\" cy=\"12\" r=\"4\" />\n      </g>\n      <g clipPath={`url(#${face})`}>\n        <circle data-part=\"shadow\" cx=\"25\" cy=\"-1\" r=\"7\" />\n      </g>\n    </AnimatedIconFrame>\n  );\n}\n"
+		},
+		{
+			"path": "registry/animated-icon-theme/icons/theme.css",
+			"type": "registry:file",
+			"target": "@components/animated-icons/icons/theme.css",
+			"content": ".animated-icon[data-icon=\"theme\"] {\n  & :is([data-part=\"disc\"], [data-part=\"rim\"]) {\n    transition: r 480ms var(--ease-icon);\n  }\n\n  & [data-part=\"shadow\"] {\n    transition:\n      cx 480ms var(--ease-icon),\n      cy 480ms var(--ease-icon);\n  }\n\n  & [data-part=\"disc\"] {\n    --icon-moon: 9.25px;\n  }\n\n  & [data-part=\"rim\"] {\n    --icon-moon: 10px;\n  }\n\n  &[data-dark] :is([data-part=\"disc\"], [data-part=\"rim\"]) {\n    r: var(--icon-moon);\n  }\n\n  &[data-dark] [data-part=\"shadow\"] {\n    cx: 16.5px;\n    cy: 7.5px;\n  }\n}\n\n:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"theme\"] [data-part] {\n    animation-duration: 1100ms;\n  }\n\n  &[data-icon=\"theme\"] :is([data-part=\"disc\"], [data-part=\"rim\"]) {\n    animation-name: icon-theme-disc;\n  }\n\n  &[data-icon=\"theme\"] [data-part=\"shadow\"] {\n    animation-name: icon-theme-shadow;\n  }\n\n  &[data-icon=\"theme\"][data-dark] :is([data-part=\"disc\"], [data-part=\"rim\"]) {\n    animation-name: none;\n  }\n\n  &[data-icon=\"theme\"][data-dark] [data-part=\"shadow\"] {\n    animation-name: icon-theme-wax;\n  }\n}\n\n@keyframes icon-theme-disc {\n  32%,\n  66% {\n    r: var(--icon-moon);\n  }\n}\n\n@keyframes icon-theme-shadow {\n  0%,\n  14% {\n    cx: 25px;\n    cy: -1px;\n  }\n  46%,\n  54% {\n    cx: 16.5px;\n    cy: 7.5px;\n  }\n  86% {\n    cx: 25px;\n    cy: -1px;\n  }\n}\n\n@keyframes icon-theme-wax {\n  45% {\n    cx: 20.5px;\n    cy: 3.5px;\n  }\n  80% {\n    cx: 16px;\n    cy: 8px;\n  }\n}\n"
+		}
+	]
+}

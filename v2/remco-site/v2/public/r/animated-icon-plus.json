@@ -3,7 +3,7 @@
 	"name": "animated-icon-plus",
 	"type": "registry:component",
 	"title": "Plus Icon",
-	"description": "Animated plus icon. Cross turns into place.",
+	"description": "Animated plus icon. Cross makes a quarter turn.",
 	"registryDependencies": [
 		"https://www.remcostoeten.nl/r/animated-icon-base.json"
 	],
@@ -18,7 +18,7 @@
 			"path": "registry/animated-icon-plus/icons/plus.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/plus.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"plus\"] [data-part=\"cross\"] {\n    --icon-turn: -90deg;\n    --icon-scale: 0.7;\n    animation-name: icon-pop;\n    animation-duration: var(--icon-duration-short);\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"plus\"] [data-part=\"cross\"] {\n    animation-name: icon-plus-turn;\n  }\n}\n\n@keyframes icon-plus-turn {\n  38% {\n    transform: rotate(36deg) scale(0.74);\n  }\n  76% {\n    transform: rotate(98deg) scale(1.06);\n  }\n  100% {\n    transform: rotate(90deg);\n  }\n}\n"
 		}
 	]
 }

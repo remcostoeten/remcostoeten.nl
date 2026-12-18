@@ -4,75 +4,65 @@ import { useEffect, useRef } from "react";
 import { useReducedMotion } from "@/core/hooks/use-reduced-motion";
 
 const MARK_STEP = 128;
-const RAIL_EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
+const TICK_STEP = 8;
+const EQ_STRIDE = 16;
+const EQ_MS = 2600;
+const EQ_STEPS = 65;
+const EQ_ATTACK = 0.14;
+const EQ_REACH = 10;
+const EQ_OPACITY = 0.3;
 const RAILS_QUERY = "(min-width: 776px)";
 
 function pad(value: number, length = 2) {
   return String(Math.max(0, Math.round(value))).padStart(length, "0");
 }
 
-function blip(rail: HTMLElement, top: number, width: number, delay: number) {
+function writeLabel(label: HTMLElement | null, text: string) {
+  if (label && label.textContent !== text) label.textContent = text;
+}
+
+function tickLength(top: number) {
+  if (top % MARK_STEP === 0) return 12;
+  if (top % 32 === 0) return 8;
+  return 4;
+}
+
+function smoothstep(value: number) {
+  const x = Math.min(1, Math.max(0, value));
+  return x * x * (3 - 2 * x);
+}
+
+function equalizerLevel(band: number, progress: number) {
+  const time = progress * EQ_MS;
+  const noise =
+    Math.sin(time / 260 + band * 0.35) +
+    Math.sin(time / 410 - band * 0.6) +
+    Math.sin(time / 330 + band * 0.2);
+  const envelope = smoothstep(progress / EQ_ATTACK) * smoothstep((1 - progress) / (1 - EQ_ATTACK));
+  return smoothstep(0.5 + noise / 5) * envelope;
+}
+
+function playBar(rail: HTMLElement, top: number, band: number) {
+  const length = tickLength(top);
+  const reach = top % MARK_STEP === 0 ? 2 : EQ_REACH;
   const line = document.createElement("i");
   line.className = "ps-blip";
   line.style.top = `${top}px`;
-  line.style.width = `${width}px`;
+  line.style.width = `${length}px`;
   rail.appendChild(line);
-  line
-    .animate(
-      [
-        { transform: "scaleX(0)", opacity: 1 },
-        { transform: "scaleX(1)", opacity: 1, offset: 0.35 },
-        { transform: "scaleX(1)", opacity: 0 },
-      ],
-      { duration: 1400, delay, easing: RAIL_EASE, fill: "backwards" },
-    )
-    .finished.then(
-      () => line.remove(),
-      () => line.remove(),
-    );
-  const mark = [...rail.querySelectorAll<HTMLElement>("span")].find(
-    (node) => Math.abs(Number.parseFloat(node.style.top) - top) < 1,
-  );
-  if (!mark) return;
-  setTimeout(() => mark.setAttribute("data-hot", ""), delay);
-  setTimeout(() => mark.removeAttribute("data-hot"), delay + 900);
-}
-
-function observeReveals(root: HTMLElement) {
-  const reveal = new IntersectionObserver(
-    (entries) => {
-      let order = 0;
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const node = entry.target;
-        if (node instanceof HTMLElement)
-          node.style.setProperty("--reveal-delay", `${order++ * 60}ms`);
-        node.setAttribute("data-shown", "");
-        reveal.unobserve(node);
-      }
-    },
-    { threshold: 0.15 },
-  );
-
-  function scan(scope: Element) {
-    if (scope.matches("[data-reveal]:not([data-shown])")) reveal.observe(scope);
-    for (const node of scope.querySelectorAll("[data-reveal]:not([data-shown])")) {
-      reveal.observe(node);
-    }
-  }
-
-  scan(root);
-  const mutations = new MutationObserver((records) => {
-    for (const record of records) {
-      for (const node of record.addedNodes) if (node instanceof Element) scan(node);
-    }
+  const frames = Array.from({ length: EQ_STEPS + 1 }, (_, step) => {
+    const level = equalizerLevel(band, step / EQ_STEPS);
+    return {
+      transform: `scaleX(${(1 + (reach * level) / length).toFixed(3)})`,
+      opacity: level * EQ_OPACITY,
+    };
   });
-  mutations.observe(root, { childList: true, subtree: true });
-
-  return () => {
-    reveal.disconnect();
-    mutations.disconnect();
-  };
+  const animation = line.animate(frames, { duration: EQ_MS });
+  animation.finished.then(
+    () => line.remove(),
+    () => line.remove(),
+  );
+  return animation;
 }
 
 export function ShellChrome() {
@@ -93,20 +83,23 @@ export function ShellChrome() {
 
     function layoutRails() {
       if (!column || !left || !right) return;
+      column.style.setProperty("--edge-travel", `${document.documentElement.scrollHeight - 180}px`);
       const next = Math.max(0, Math.floor((column.offsetHeight - 33) / MARK_STEP));
       if (next === marks) return;
-      marks = next;
       let markup = "";
-      for (let i = 1; i <= marks; i++) {
+      for (let i = Math.max(marks, 0) + 1; i <= next; i++) {
         markup += `<span style="top:${i * MARK_STEP}px">${pad(i * MARK_STEP, 4)}</span>`;
       }
-      left.innerHTML = markup;
-      right.innerHTML = markup;
+      for (const rail of [left, right]) {
+        const kept = marks < 0 ? 0 : next;
+        for (const mark of [...rail.querySelectorAll(":scope > span")].slice(kept)) mark.remove();
+        rail.insertAdjacentHTML("beforeend", markup);
+      }
+      marks = next;
     }
 
     const resize = new ResizeObserver(layoutRails);
     resize.observe(column);
-    const stopReveals = observeReveals(column);
 
     let pointer: { x: number; y: number } | null = null;
     let pointerFrame = 0;
@@ -124,10 +117,8 @@ export function ShellChrome() {
       const x = pointer.x - rect.left;
       cursor.setAttribute("data-on", "");
       cursor.style.transform = `translateY(${Math.round(y)}px)`;
-      if (cursorYRef.current) cursorYRef.current.textContent = `y ${pad(y, 4)}`;
-      if (cursorXRef.current) {
-        cursorXRef.current.textContent = x < 0 || x > rect.width ? "x out" : `x ${pad(x, 3)}`;
-      }
+      writeLabel(cursorYRef.current, `y ${pad(y, 4)}`);
+      writeLabel(cursorXRef.current, x < 0 || x > rect.width ? "x out" : `x ${pad(x, 3)}`);
     }
 
     function onPointerMove(event: PointerEvent) {
@@ -151,7 +142,6 @@ export function ShellChrome() {
 
     return () => {
       resize.disconnect();
-      stopReveals();
       cancelAnimationFrame(pointerFrame);
       removeEventListener("pointermove", onPointerMove);
       removeEventListener("scroll", onScroll);
@@ -164,40 +154,17 @@ export function ShellChrome() {
     const right = railRightRef.current;
     const column = left?.parentElement;
     if (reduced || !column || !left || !right) return;
-    const rails = [left, right];
-    const wide = matchMedia(RAILS_QUERY);
-    let timer = 0;
-
-    function pulse() {
-      if (!column) return;
-      const box = column.getBoundingClientRect();
-      const from = Math.max(0, -box.top + 60);
-      const to = Math.min(column.offsetHeight, innerHeight - box.top - 60);
-      if (to > from) {
-        const kind = Math.random();
-        const top = Math.round((from + Math.random() * (to - from)) / 8) * 8;
-        const side = rails[Math.random() < 0.5 ? 0 : 1];
-        if (kind < 0.5) blip(side, top, top % MARK_STEP === 0 ? 48 : 12 + Math.random() * 28, 0);
-        else if (kind < 0.8) for (const rail of rails) blip(rail, top, 32, 0);
-        else for (let i = 0; i < 4; i++) blip(side, top + i * 8, 10 + Math.random() * 30, i * 70);
-      }
-      timer = window.setTimeout(pulse, 1400 + Math.random() * 2600);
+    if (document.hidden || !matchMedia(RAILS_QUERY).matches) return;
+    const box = column.getBoundingClientRect();
+    const from = Math.max(EQ_STRIDE, Math.ceil(-box.top / EQ_STRIDE) * EQ_STRIDE);
+    const to = Math.min(column.offsetHeight, innerHeight - box.top);
+    const bars: Animation[] = [];
+    for (let top = from; top < to; top += EQ_STRIDE) {
+      const band = top / TICK_STEP;
+      bars.push(playBar(left, top, band), playBar(right, top, band + 50));
     }
-
-    function sync() {
-      clearTimeout(timer);
-      timer = 0;
-      if (!document.hidden && wide.matches) timer = window.setTimeout(pulse, 1200);
-    }
-
-    sync();
-    document.addEventListener("visibilitychange", sync);
-    wide.addEventListener("change", sync);
-
     return () => {
-      clearTimeout(timer);
-      document.removeEventListener("visibilitychange", sync);
-      wide.removeEventListener("change", sync);
+      for (const bar of bars) bar.cancel();
     };
   }, [reduced]);
 

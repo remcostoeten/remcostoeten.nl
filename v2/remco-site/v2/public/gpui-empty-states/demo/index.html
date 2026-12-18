@@ -1,46 +1,409 @@
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="robots" content="noindex" />
-		<link
-			rel="canonical"
-			href="https://www.remcostoeten.nl/packages/gpui-empty-states"
-		/>
-		<title>gpui-empty-states running in the browser</title>
-		<style>
-			html,
-			body {
-				margin: 0;
-				height: 100%;
-				overflow: hidden;
-				background: #0a0a0a;
-				color: #8a8a8a;
-				font: 13px ui-sans-serif, system-ui, sans-serif;
-			}
-			p {
-				position: absolute;
-				inset: 0;
-				display: grid;
-				place-items: center;
-				margin: 0;
-				padding: 24px;
-				text-align: center;
-			}
-		</style>
-	</head>
-	<body>
-		<p id="status">Loading the GPUI build</p>
-		<script type="module">
-			import init from './editor.js'
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#111010" />
+    <link rel="preload" href="./figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <link
+      rel="preload"
+      href="./jetbrains-mono-400-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>gpui-empty-states running in the browser</title>
+    <style>
+      @font-face {
+        font-family: "Figtree";
+        src: url("./figtree.woff2") format("woff2");
+        font-weight: 300 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("./jetbrains-mono-400-500.woff2") format("woff2");
+        font-weight: 400 500;
+        font-display: swap;
+      }
+      html {
+        --page: #111010;
+        --line: #2b2b2b;
+        --text: #fafafa;
+        --muted: #a1a1a1;
+        --rust: #ff9a5c;
+        --top: 100px;
+        overflow: hidden;
+        background: #0a0a0a;
+        color-scheme: dark;
+      }
+      body {
+        position: fixed;
+        inset: var(--top) 0 0;
+        margin: 0;
+        color: var(--muted);
+        font:
+          400 11px/1.5 "JetBrains Mono",
+          ui-monospace,
+          monospace;
+      }
+      header {
+        position: fixed;
+        inset: 0 0 auto;
+        border-bottom: 1px solid var(--line);
+        background: var(--page);
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        height: 40px;
+        padding: 0 16px;
+      }
+      a {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 100%;
+        padding: 0 12px;
+        color: var(--muted);
+        text-decoration: none;
+        white-space: nowrap;
+        outline: none;
+        transition: color 150ms ease-out;
+      }
+      a:hover,
+      a:focus-visible {
+        color: var(--text);
+      }
+      a svg {
+        width: 12px;
+        height: 12px;
+        transition: translate 300ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+      #back:is(:hover, :focus-visible) svg {
+        translate: -3px 0;
+      }
+      #back {
+        margin-left: -12px;
+      }
+      .home {
+        margin-left: auto;
+        margin-right: -12px;
+      }
+      [role="note"] {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 8px 8px;
+        padding: 10px 44px 10px 12px;
+        border: 1px solid color-mix(in oklab, var(--rust) 26%, var(--line));
+        border-radius: 6px;
+        background:
+          radial-gradient(
+            420px 120px at 0 50%,
+            color-mix(in oklab, var(--rust) 16%, transparent),
+            transparent
+          ),
+          color-mix(in oklab, var(--rust) 5%, var(--page));
+        transition:
+          opacity 150ms ease-out,
+          scale 150ms ease-out;
+      }
+      [role="note"].closing {
+        opacity: 0;
+        scale: 0.985;
+      }
+      [role="note"][hidden] {
+        display: none;
+      }
+      .gear {
+        flex: none;
+        width: 28px;
+        height: 28px;
+        color: var(--rust);
+      }
+      .gear g {
+        transform-origin: center;
+        animation: turn 24s linear infinite;
+      }
+      @keyframes turn {
+        to {
+          rotate: 360deg;
+        }
+      }
+      [role="note"] p {
+        margin: 0;
+        color: var(--muted);
+        font:
+          400 13px/1.5 "Figtree",
+          ui-sans-serif,
+          system-ui,
+          sans-serif;
+        text-wrap: pretty;
+      }
+      [role="note"] strong {
+        margin-right: 4px;
+        color: var(--text);
+        font-weight: 600;
+      }
+      .links {
+        display: flex;
+        flex: none;
+        gap: 6px;
+        margin-left: auto;
+      }
+      .links a {
+        gap: 6px;
+        height: 26px;
+        padding: 0 9px;
+        border: 1px solid color-mix(in oklab, var(--rust) 26%, var(--line));
+        border-radius: 4px;
+        color: var(--text);
+        transition:
+          background-color 150ms ease-out,
+          border-color 150ms ease-out;
+      }
+      .links a:hover,
+      .links a:focus-visible {
+        border-color: color-mix(in oklab, var(--rust) 50%, var(--line));
+        background: color-mix(in oklab, var(--rust) 14%, transparent);
+      }
+      .links svg {
+        color: var(--rust);
+      }
+      .links a:is(:hover, :focus-visible) svg {
+        translate: 1px -1px;
+      }
+      button {
+        position: absolute;
+        top: 50%;
+        right: 8px;
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        border: 0;
+        border-radius: 4px;
+        background: none;
+        color: var(--muted);
+        cursor: pointer;
+        outline: none;
+        translate: 0 -50%;
+        transition:
+          color 150ms ease-out,
+          background-color 150ms ease-out;
+      }
+      button:hover,
+      button:focus-visible {
+        background: color-mix(in oklab, var(--rust) 14%, transparent);
+        color: var(--text);
+      }
+      button svg {
+        width: 12px;
+        height: 12px;
+      }
+      #status {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        margin: 0;
+        padding: 24px;
+        text-align: center;
+      }
+      @media (max-width: 760px) {
+        [role="note"] {
+          flex-wrap: wrap;
+          row-gap: 8px;
+        }
+        [role="note"] p {
+          flex: 1;
+          min-width: 0;
+        }
+        .links {
+          width: 100%;
+          margin-left: 40px;
+        }
+        button {
+          top: 8px;
+          translate: none;
+        }
+      }
+      @media (max-width: 480px) {
+        [role="note"] p {
+          font-size: 12px;
+          text-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav aria-label="Site">
+        <a id="back" href="/components/gpui-empty-states">
+          <svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            viewBox="0 0 12 12"
+          >
+            <path d="M10.5 6h-9M5 2.5 1.5 6 5 9.5" />
+          </svg>
+          <span>GPUI empty states</span>
+        </a>
+        <a class="home" href="/">remcostoeten.nl</a>
+      </nav>
+      <div id="alert" role="note">
+        <svg
+          class="gear"
+          aria-hidden="true"
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          viewBox="0 0 28 28"
+        >
+          <g>
+            <circle
+              cx="14"
+              cy="14"
+              r="11.5"
+              stroke-width="2.5"
+              stroke-dasharray="2.2 2.316"
+              stroke-linecap="butt"
+            />
+            <circle cx="14" cy="14" r="9.75" stroke-width="1.5" />
+          </g>
+          <path d="M11 18.5v-9h3.75a2.5 2.5 0 0 1 0 5H11m3.75 0 2.75 4" stroke-width="1.75" />
+        </svg>
+        <p>
+          <strong>Fully Rust, running in your browser through WebAssembly.</strong>
+          Zero TypeScript or CSS written.
+        </p>
+        <div class="links">
+          <a href="https://crates.io/crates/gpui-empty-states" target="_blank" rel="noopener">
+            Crate
+            <svg
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 12 12"
+            >
+              <path d="M3 9 9 3M4.5 3H9v4.5" />
+            </svg>
+          </a>
+          <a
+            href="https://github.com/remcostoeten/gpui-empty-states"
+            target="_blank"
+            rel="noopener"
+          >
+            Source code
+            <svg
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              viewBox="0 0 12 12"
+            >
+              <path d="M3 9 9 3M4.5 3H9v4.5" />
+            </svg>
+          </a>
+        </div>
+        <button id="dismiss" type="button" aria-label="Close this message">
+          <svg
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-width="1.25"
+            viewBox="0 0 12 12"
+          >
+            <path d="m2 2 8 8M10 2l-8 8" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <p id="status">Loading the editor</p>
+    <script>
+      const header = document.querySelector("header");
+      const note = document.getElementById("alert");
+      const noteKey = "gpui-editor-note";
 
-			const status = document.getElementById('status')
-			init()
-				.then(() => status.remove())
-				.catch(error => {
-					status.textContent = `The GPUI build could not start: ${error}`
-				})
-		</script>
-	</body>
+      function fitEditor() {
+        document.documentElement.style.setProperty("--top", `${header.offsetHeight}px`);
+      }
+
+      try {
+        note.hidden = localStorage.getItem(noteKey) === "closed";
+      } catch {}
+      fitEditor();
+      new ResizeObserver(fitEditor).observe(header);
+      document.fonts.ready.then(fitEditor);
+
+      document.getElementById("dismiss").addEventListener("click", () => {
+        try {
+          localStorage.setItem(noteKey, "closed");
+        } catch {}
+        note.classList.add("closing");
+        setTimeout(() => {
+          note.hidden = true;
+        }, 150);
+      });
+
+      const back = document.getElementById("back");
+      const previous = document.referrer && new URL(document.referrer);
+      if (
+        previous &&
+        previous.origin === location.origin &&
+        previous.pathname !== location.pathname
+      ) {
+        back.href = previous.href;
+        back.querySelector("span").textContent = "Back";
+        back.addEventListener("click", (event) => {
+          if (history.length < 2 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+          event.preventDefault();
+          history.back();
+        });
+      }
+    </script>
+    <script>
+      const sizes = Object.getOwnPropertyDescriptor(
+        ResizeObserverEntry.prototype,
+        "devicePixelContentBoxSize",
+      );
+
+      function devicePixelSize() {
+        const [real] = sizes.get.call(this);
+        const [css] = this.contentBoxSize;
+        const inlineSize = Math.round(css.inlineSize * devicePixelRatio);
+        const blockSize = Math.round(css.blockSize * devicePixelRatio);
+        return Math.abs(real.inlineSize - inlineSize) > 2 ? [{ inlineSize, blockSize }] : [real];
+      }
+
+      // Emulated screens report this box in CSS pixels, which makes the editor draw too large.
+      if (sizes)
+        Object.defineProperty(ResizeObserverEntry.prototype, "devicePixelContentBoxSize", {
+          ...sizes,
+          get: devicePixelSize,
+        });
+    </script>
+    <script type="module">
+      import init from "./editor.js";
+
+      const status = document.getElementById("status");
+      init()
+        .then(() => status.remove())
+        .catch((error) => {
+          status.textContent = `The editor could not start: ${error}`;
+        });
+    </script>
+  </body>
 </html>

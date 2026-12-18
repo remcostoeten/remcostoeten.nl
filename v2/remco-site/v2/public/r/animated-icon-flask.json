@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema/registry-item.json",
+	"name": "animated-icon-flask",
+	"type": "registry:component",
+	"title": "Flask Icon",
+	"description": "Animated flask icon. Bubbles rise out of the neck.",
+	"registryDependencies": [
+		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+	],
+	"files": [
+		{
+			"path": "registry/animated-icon-flask/icons/flask.tsx",
+			"type": "registry:component",
+			"target": "@components/animated-icons/icons/flask.tsx",
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./flask.css\";\n\nexport function AnimatedFlaskIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"flask\" {...props}>\n      <path data-part=\"bubbles\" pathLength={3} strokeDasharray=\"0 1\" d=\"M12 15V3\" />\n      <path d=\"M9 3h6\" />\n      <path d=\"M10 3v6.2l-5.2 8.6a1.8 1.8 0 0 0 1.55 2.7h11.3a1.8 1.8 0 0 0 1.55-2.7L14 9.2V3\" />\n      <path d=\"M6.5 15h11\" />\n    </AnimatedIconFrame>\n  );\n}\n"
+		},
+		{
+			"path": "registry/animated-icon-flask/icons/flask.css",
+			"type": "registry:file",
+			"target": "@components/animated-icons/icons/flask.css",
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"flask\"] [data-part=\"bubbles\"] {\n    animation-name: icon-flask-rise;\n    animation-duration: 1300ms;\n    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);\n  }\n}\n\n@keyframes icon-flask-rise {\n  to {\n    stroke-dashoffset: -2;\n  }\n}\n"
+		}
+	]
+}

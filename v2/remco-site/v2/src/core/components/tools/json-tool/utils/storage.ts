@@ -1,16 +1,16 @@
 import { DEFAULT_OPTIONS, MAX_INPUT_CHARS, STORAGE_KEY } from "../constants";
-import type { TPersistedState } from "../types";
+import type { PersistedState } from "../types";
 
-export function createInitialState(): TPersistedState {
+export function createInitialState(): PersistedState {
   return { version: 1, input: "", options: { ...DEFAULT_OPTIONS } };
 }
 
-export function loadPersistedState(): TPersistedState {
+export function loadPersistedState(): PersistedState {
   const initial = createInitialState();
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw === null) return initial;
-    const parsed = JSON.parse(raw) as Partial<TPersistedState>;
+    const parsed = JSON.parse(raw) as Partial<PersistedState>;
     if (parsed.version !== 1) return initial;
     return {
       version: 1,
@@ -23,7 +23,7 @@ export function loadPersistedState(): TPersistedState {
   }
 }
 
-export function savePersistedState(state: TPersistedState) {
+export function savePersistedState(state: PersistedState) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (error) {

@@ -1,0 +1,36 @@
+:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
+  &[data-icon="voice"] [data-bar] {
+    --icon-stagger: 90ms;
+    animation-name: icon-voice-low;
+    animation-duration: 800ms;
+  }
+
+  &[data-icon="voice"] [data-bar="mid"] {
+    animation-name: icon-voice-mid;
+  }
+
+  &[data-icon="voice"] [data-bar="high"] {
+    animation-name: icon-voice-high;
+  }
+}
+
+@keyframes icon-voice-low {
+  42% {
+    stroke-dasharray: 0.56 2;
+    stroke-dashoffset: -0.22;
+  }
+}
+
+@keyframes icon-voice-mid {
+  42% {
+    stroke-dasharray: 0.26 2;
+    stroke-dashoffset: -0.37;
+  }
+}
+
+@keyframes icon-voice-high {
+  42% {
+    stroke-dasharray: 0.48 2;
+    stroke-dashoffset: -0.26;
+  }
+}

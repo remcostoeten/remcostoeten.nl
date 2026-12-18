@@ -3,7 +3,7 @@
 import { confirmStep } from "@/core/components/tools/shared/confirm-step";
 import { useCallback, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { FileClock, FileDiff, Keyboard, Redo2, RotateCcw, Undo2, Wand2 } from "lucide-react";
+import { FileClock, FileDiff, Keyboard, Redo2, RotateCcw, Undo2 } from "lucide-react";
 import { toast } from "@/core/components/tools/ui/toast";
 import { useShortcutMap } from "@/core/components/tools/shared/use-shortcut-map";
 import { Button } from "@/core/components/tools/ui/button";
@@ -13,19 +13,32 @@ import {
   CollapsibleTrigger,
 } from "@/core/components/tools/ui/collapsible";
 import { writeDiffHandoff } from "../diff-checker/utils/handoff";
+import { SegmentedControl } from "../components/segmented-control";
 import { AdvancedReplace } from "./components/advanced-replace";
+import { CaseTools } from "./components/case-tools";
 import { EditorPanels } from "./components/editor-panels";
 import { FindControls } from "./components/find-controls";
+import { LineTools } from "./components/line-tools";
 import { SnapshotSidebar } from "./components/snapshot-sidebar";
 import { TextTransforms } from "./components/text-transforms";
 import { WorkspaceBar } from "./components/workspace-bar";
 import { useFindReplaceStore } from "./hooks/use-find-replace-store";
 import { useGlobalPaste } from "./hooks/use-global-paste";
 
+type ToolTab = "lines" | "case" | "advanced";
+
+const TOOL_TABS: readonly { value: ToolTab; label: string }[] = [
+  { value: "lines", label: "Lines" },
+  { value: "case", label: "Letter case" },
+  { value: "advanced", label: "Advanced replace" },
+];
+
 const SHORTCUTS: { keys: string; action: string }[] = [
   { keys: "Ctrl+F", action: "Focus the find field" },
   { keys: "Ctrl+H", action: "Focus the replace field" },
   { keys: "Ctrl+Shift+H", action: "Replace all" },
+  { keys: "Enter / Shift+Enter", action: "Next / previous match in the find field" },
+  { keys: "Ctrl+G / Ctrl+Shift+G", action: "Next / previous match anywhere" },
   { keys: "F3 / Shift+F3", action: "Next / previous match" },
   { keys: "Ctrl+Shift+S", action: "Create a snapshot" },
   { keys: "Ctrl+Z / Ctrl+Y", action: "Undo / redo (outside text fields)" },
@@ -39,6 +52,7 @@ export default function FindReplaceTool() {
   const findInputRef = useRef<HTMLInputElement>(null);
   const replaceInputRef = useRef<HTMLInputElement>(null);
   const [showSnapshots, setShowSnapshots] = useState(false);
+  const [toolTab, setToolTab] = useState<ToolTab>("lines");
 
   useGlobalPaste(
     useCallback(
@@ -85,6 +99,16 @@ export default function FindReplaceTool() {
         keys: "mod+shift+s",
         handler: takeSnapshot,
         options: { description: "Create snapshot" },
+      },
+      nextMatchMod: {
+        keys: "mod+g",
+        handler: store.nextMatch,
+        options: { description: "Go to next match" },
+      },
+      previousMatchMod: {
+        keys: "mod+shift+g",
+        handler: store.previousMatch,
+        options: { description: "Go to previous match" },
       },
       nextMatch: {
         keys: "f3",
@@ -162,9 +186,8 @@ export default function FindReplaceTool() {
           <Button
             variant="ghost"
             size="sm"
-            className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
-            aria-label="Undo (Ctrl+Z)"
-            title="Undo (Ctrl+Z)"
+            className="size-7 p-0 text-muted-foreground hover:text-foreground"
+            tip="Undo (Ctrl+Z)"
             disabled={!store.canUndo}
             onClick={store.undo}
           >
@@ -173,9 +196,8 @@ export default function FindReplaceTool() {
           <Button
             variant="ghost"
             size="sm"
-            className="h-7 w-7 p-0 text-muted-foreground hover:text-foreground"
-            aria-label="Redo (Ctrl+Y)"
-            title="Redo (Ctrl+Y)"
+            className="size-7 p-0 text-muted-foreground hover:text-foreground"
+            tip="Redo (Ctrl+Y)"
             disabled={!store.canRedo}
             onClick={store.redo}
           >
@@ -184,9 +206,8 @@ export default function FindReplaceTool() {
           <Button
             variant="ghost"
             size="sm"
-            className="h-7 w-7 p-0 text-muted-foreground hover:text-red-400"
-            aria-label="Reset workspace"
-            title="Reset workspace"
+            className="size-7 p-0 text-muted-foreground hover:text-red-400"
+            tip="Reset workspace"
             onClick={resetWorkspace}
           >
             <RotateCcw aria-hidden className="size-3.5" />
@@ -194,19 +215,19 @@ export default function FindReplaceTool() {
           <Button
             variant="ghost"
             size="sm"
-            className="h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
-            title="Open input and output in the Diff Checker tool"
+            className="h-7 gap-1.5 px-2 font-mono text-[11px] font-normal text-muted-foreground hover:text-foreground"
+            data-tip="Open input and output in Diff Checker"
+            data-tip-align="end"
             onClick={compareInDiffChecker}
           >
             <FileDiff aria-hidden className="size-3.5" />
-            Compare in Diff Checker
+            Compare
           </Button>
           <Button
             variant="ghost"
             size="sm"
-            className="h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
+            className="h-7 gap-1.5 px-2 font-mono text-[11px] font-normal text-muted-foreground hover:text-foreground aria-pressed:bg-(--color-button-bg-hover) aria-pressed:text-foreground"
             aria-pressed={showSnapshots}
-            title="Toggle history & snapshots"
             onClick={() => setShowSnapshots((value) => !value)}
           >
             <FileClock aria-hidden className="size-3.5" />
@@ -230,31 +251,38 @@ export default function FindReplaceTool() {
         {showSnapshots && <SnapshotSidebar store={store} onCompare={compareSnapshot} />}
       </div>
 
-      <Collapsible>
-        <CollapsibleTrigger asChild>
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
-          >
-            <Wand2 aria-hidden className="size-3.5" />
-            More text tools
-          </Button>
-        </CollapsibleTrigger>
-        <CollapsibleContent>
-          <div className="mt-2 flex flex-col gap-2">
-            <TextTransforms store={store} />
-            <AdvancedReplace store={store} />
-          </div>
-        </CollapsibleContent>
-      </Collapsible>
+      <section aria-label="More text tools" className="flex flex-col gap-2">
+        <SegmentedControl
+          label="Text tools"
+          mode="tab"
+          idPrefix="text-tools"
+          className="self-start"
+          value={toolTab}
+          segments={TOOL_TABS}
+          onChange={setToolTab}
+        />
+        <div
+          role="tabpanel"
+          id={`text-tools-${toolTab}`}
+          aria-labelledby={`text-tools-tab-${toolTab}`}
+        >
+          {toolTab === "lines" && (
+            <div className="flex flex-col gap-2">
+              <TextTransforms store={store} />
+              <LineTools store={store} />
+            </div>
+          )}
+          {toolTab === "case" && <CaseTools store={store} />}
+          {toolTab === "advanced" && <AdvancedReplace store={store} />}
+        </div>
+      </section>
 
       <Collapsible>
         <CollapsibleTrigger asChild>
           <Button
             variant="ghost"
             size="sm"
-            className="h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground"
+            className="h-7 gap-1.5 px-2 font-mono text-[11px] font-normal text-muted-foreground hover:text-foreground"
           >
             <Keyboard aria-hidden className="size-3.5" />
             Keyboard shortcuts

@@ -1,4 +1,4 @@
-import type { TJsonStats, TJsonValue, TParseResult } from "../types";
+import type { JsonStats, JsonValue, ParseResult } from "../types";
 
 function locate(text: string, message: string): { line: number | null; column: number | null } {
   const explicit = /line (\d+) column (\d+)/i.exec(message);
@@ -15,28 +15,28 @@ function locate(text: string, message: string): { line: number | null; column: n
   return { line: lines.length, column: lines[lines.length - 1].length + 1 };
 }
 
-export function parseJson(text: string): TParseResult {
+export function parseJson(text: string): ParseResult {
   try {
-    return { ok: true, value: JSON.parse(text) as TJsonValue };
+    return { ok: true, value: JSON.parse(text) as JsonValue };
   } catch (error) {
     const message = error instanceof Error ? error.message : "Could not parse this JSON";
     return { ok: false, error: message, ...locate(text, message) };
   }
 }
 
-export function sortKeysDeep(value: TJsonValue): TJsonValue {
+export function sortKeysDeep(value: JsonValue): JsonValue {
   if (Array.isArray(value)) return value.map(sortKeysDeep);
   if (value === null || typeof value !== "object") return value;
 
-  const sorted: Record<string, TJsonValue> = {};
+  const sorted: Record<string, JsonValue> = {};
   for (const key of Object.keys(value).sort()) {
     sorted[key] = sortKeysDeep(value[key]);
   }
   return sorted;
 }
 
-export function measure(value: TJsonValue, bytes: number): TJsonStats {
-  const stats: TJsonStats = {
+export function measure(value: JsonValue, bytes: number): JsonStats {
+  const stats: JsonStats = {
     bytes,
     nodes: 0,
     depth: 0,
@@ -44,7 +44,7 @@ export function measure(value: TJsonValue, bytes: number): TJsonStats {
     objects: 0,
   };
 
-  function walk(node: TJsonValue, depth: number) {
+  function walk(node: JsonValue, depth: number) {
     stats.nodes += 1;
     if (depth > stats.depth) stats.depth = depth;
 

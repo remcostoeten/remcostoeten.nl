@@ -1,37 +1,51 @@
-"use client";
-
-import { lazy, use } from "react";
 import type { ComponentType } from "react";
-import { browser } from "react-dom";
-import type { TToolSlug } from "./constants/tools";
+import CoordinateMarkerTool from "./coordinate-marker";
+import type { ToolSlug } from "./constants/tools";
+import DiffCheckerTool from "./diff-checker";
+import FindReplaceTool from "./find-replace";
+import GifToVideo from "./gif-to-video";
+import HeicConverter from "./heic-converter";
+import HemelsbreedTool from "./hemelsbreed";
+import JsonTool from "./json-tool";
+import LinkExtractorTool from "./link-extractor";
+import MyLocationTool from "./my-location";
+import RemoveDuplicateLinesTool from "./remove-duplicate-lines";
+import SendableVideo from "./sendable-video";
+import SortLinesTool from "./sort-lines";
+import SvgConverter from "./svg-converter";
+import { TipWarmth } from "./components/tip-warmth";
 import { ToolToaster } from "./ui/toast";
+import VideoToGif from "./video-to-gif";
+import "./components/tool-panel.css";
 
-const TOOLS: Record<TToolSlug, ComponentType> = {
-  "find-replace": lazy(() => import("./find-replace")),
-  "diff-checker": lazy(() => import("./diff-checker")),
-  "json-tool": lazy(() => import("./json-tool")),
-  "svg-converter": lazy(() => import("./svg-converter")),
-  "link-extractor": lazy(() => import("./link-extractor")),
-  "coordinate-marker": lazy(() => import("./coordinate-marker")),
-  "my-location": lazy(() => import("./my-location")),
-  hemelsbreed: lazy(() => import("./hemelsbreed")),
-  "heic-converter": lazy(() => import("./heic-converter")),
-  "sendable-video": lazy(() => import("./sendable-video")),
-  "gif-to-video": lazy(() => import("./gif-to-video")),
-  "video-to-gif": lazy(() => import("./video-to-gif")),
+const TOOLS: Record<ToolSlug, ComponentType> = {
+  "find-replace": FindReplaceTool,
+  "diff-checker": DiffCheckerTool,
+  "remove-duplicate-lines": RemoveDuplicateLinesTool,
+  "sort-lines": SortLinesTool,
+  "json-tool": JsonTool,
+  "svg-converter": SvgConverter,
+  "link-extractor": LinkExtractorTool,
+  "coordinate-marker": CoordinateMarkerTool,
+  "my-location": MyLocationTool,
+  hemelsbreed: HemelsbreedTool,
+  "heic-converter": HeicConverter,
+  "sendable-video": SendableVideo,
+  "gif-to-video": GifToVideo,
+  "video-to-gif": VideoToGif,
 };
 
 type Props = {
-  slug: TToolSlug;
+  slug: ToolSlug;
 };
 
 export function ToolIsland({ slug }: Props) {
-  use(browser("Tools read browser storage and device APIs, so they render only in the browser."));
   const Tool = TOOLS[slug];
   return (
     <>
       <Tool />
       <ToolToaster />
+      <TipWarmth />
     </>
   );
 }

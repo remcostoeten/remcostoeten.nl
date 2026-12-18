@@ -3,7 +3,7 @@
 	"name": "animated-icon-clock",
 	"type": "registry:component",
 	"title": "Clock Icon",
-	"description": "Animated clock icon. Hands sweep.",
+	"description": "Animated clock icon. Hands run a full round.",
 	"registryDependencies": [
 		"https://www.remcostoeten.nl/r/animated-icon-base.json"
 	],
@@ -18,7 +18,7 @@
 			"path": "registry/animated-icon-clock/icons/clock.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/clock.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"clock\"] {\n    & [data-part^=\"hand\"] {\n      animation-name: icon-turn;\n      animation-duration: var(--icon-duration-long);\n      animation-timing-function: var(--ease-icon);\n    }\n\n    & [data-part=\"hand-long\"] {\n      --icon-turn: -360deg;\n    }\n\n    & [data-part=\"hand-short\"] {\n      --icon-turn: -90deg;\n    }\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"clock\"] {\n    & [data-part^=\"hand\"] {\n      animation-name: icon-turn;\n      animation-duration: var(--icon-duration-long);\n      animation-timing-function: var(--ease-icon);\n    }\n\n    & [data-part=\"hand-long\"] {\n      --icon-turn: 720deg;\n    }\n\n    & [data-part=\"hand-short\"] {\n      --icon-turn: 360deg;\n    }\n  }\n}\n"
 		}
 	]
 }

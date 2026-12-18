@@ -3,32 +3,33 @@
 import { useEffect, useRef } from "react";
 import "leaflet/dist/leaflet.css";
 import type * as L from "leaflet";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { bearing, circleContains, compass, formatKm, haversineKm } from "../utils/geo";
-import type { TTrilaterationEstimate } from "../utils/trilateration";
-import type { TRadiusCircle, TSpot } from "../types";
+import type { TrilaterationEstimate } from "../utils/trilateration";
+import type { RadiusCircle, Spot } from "../types";
+import { addDarkBaseTiles } from "../../utils/map-tiles";
 
-type TFocus = { lat: number; lng: number; radiusKm: number; nonce: number };
+type Focus = { lat: number; lng: number; radiusKm: number; nonce: number };
 
 type Props = {
-  circles: TRadiusCircle[];
+  circles: RadiusCircle[];
   selectedId: string | null;
   hoveredId: string | null;
-  focus: TFocus | null;
+  focus: Focus | null;
   measuring: boolean;
   editable: boolean;
   expanded: boolean;
-  estimate: TTrilaterationEstimate | null;
-  spots: TSpot[];
+  estimate: TrilaterationEstimate | null;
+  spots: Spot[];
   onAddAt: (lat: number, lng: number) => void;
   onSelect: (id: string) => void;
   onDeselect: () => void;
   onMove: (id: string, lat: number, lng: number) => void;
 };
 
-type TLayers = { circle: L.Circle; marker: L.Marker };
+type Layers = { circle: L.Circle; marker: L.Marker };
 
-type TMeasure = {
+type Measure = {
   points: L.LatLng[];
   line: L.Polyline | null;
   label: L.Marker | null;
@@ -80,7 +81,7 @@ export function MapCanvas({
   const heatRef = useRef<HTMLCanvasElement>(null);
   const mapRef = useRef<L.Map | null>(null);
   const leafletRef = useRef<typeof L | null>(null);
-  const layersRef = useRef<Map<string, TLayers>>(new Map());
+  const layersRef = useRef<Map<string, Layers>>(new Map());
   const estimateRef = useRef<{ marker: L.Marker; ring: L.Circle } | null>(null);
   const spotsRef = useRef<L.LayerGroup | null>(null);
   const readyRef = useRef(false);
@@ -93,7 +94,7 @@ export function MapCanvas({
   measuringRef.current = measuring;
   const editableRef = useRef(editable);
   editableRef.current = editable;
-  const measureRef = useRef<TMeasure>({
+  const measureRef = useRef<Measure>({
     points: [],
     line: null,
     label: null,
@@ -122,12 +123,7 @@ export function MapCanvas({
         zoom: 8,
         zoomControl: true,
       });
-      leaflet
-        .tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-          attribution: "&copy; OpenStreetMap &copy; CARTO",
-          maxZoom: 19,
-        })
-        .addTo(map);
+      addDarkBaseTiles(leaflet, map);
 
       map.on("click", (event: L.LeafletMouseEvent) => {
         if (measuringRef.current) {
@@ -465,16 +461,22 @@ export function MapCanvas({
   }
 
   return (
-    <div
-      ref={containerRef}
-      className={cn(
-        "relative w-full overflow-hidden rounded-none border border-(--color-border-subtle) bg-muted/40 transition-[height] duration-200",
-        expanded ? "h-[560px] @3xl:h-[80vh]" : "h-[420px] @3xl:h-[560px]",
-      )}
-      role="application"
-      aria-label="Interactive radius map of the Netherlands"
-    >
-      <canvas ref={heatRef} aria-hidden className="pointer-events-none absolute inset-0 z-[350]" />
+    <div className="ps-card">
+      <div
+        ref={containerRef}
+        className={cn(
+          "relative w-full overflow-hidden rounded-[3px] border border-(--color-border-subtle) bg-muted/40 transition-[height] duration-200",
+          expanded ? "h-[560px] @3xl:h-[80vh]" : "h-[420px] @3xl:h-[560px]",
+        )}
+        role="application"
+        aria-label="Interactive radius map of the Netherlands"
+      >
+        <canvas
+          ref={heatRef}
+          aria-hidden
+          className="pointer-events-none absolute inset-0 z-[350]"
+        />
+      </div>
     </div>
   );
 }

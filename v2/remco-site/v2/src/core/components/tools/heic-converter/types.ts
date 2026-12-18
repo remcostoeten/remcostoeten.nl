@@ -1,6 +1,6 @@
-export type TImageFormat = "jpeg" | "png";
+export type ImageFormat = "jpeg" | "png";
 
-export type TConvertedImage = {
+export type ConvertedImage = {
   id: string;
   name: string;
   url: string;

@@ -18,6 +18,31 @@
 					"path": "registry/empty-state/illustrations.tsx",
 					"type": "registry:component",
 					"target": "@components/empty-state/illustrations.tsx"
+				},
+				{
+					"path": "registry/empty-state/motion-illustrations.tsx",
+					"type": "registry:component",
+					"target": "@components/empty-state/motion-illustrations.tsx"
+				},
+				{
+					"path": "registry/empty-state/illustration-motion.ts",
+					"type": "registry:component",
+					"target": "@components/empty-state/illustration-motion.ts"
+				},
+				{
+					"path": "registry/empty-state/scene-illustrations.tsx",
+					"type": "registry:component",
+					"target": "@components/empty-state/scene-illustrations.tsx"
+				},
+				{
+					"path": "registry/empty-state/scene-motion.ts",
+					"type": "registry:component",
+					"target": "@components/empty-state/scene-motion.ts"
+				},
+				{
+					"path": "registry/empty-state/trading-illustrations.tsx",
+					"type": "registry:component",
+					"target": "@components/empty-state/trading-illustrations.tsx"
 				}
 			]
 		},
@@ -64,7 +89,7 @@
 			"name": "animated-icon-alert-circle",
 			"type": "registry:component",
 			"title": "Error Icon",
-			"description": "Animated error icon. Ring presses, bar slams, dot pops.",
+			"description": "Animated error icon. Ring sends out two waves.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -82,10 +107,31 @@
 			]
 		},
 		{
+			"name": "animated-icon-aperture",
+			"type": "registry:component",
+			"title": "Aperture Icon",
+			"description": "Animated aperture icon. Six blades close and open.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-aperture/icons/aperture.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/aperture.tsx"
+				},
+				{
+					"path": "registry/animated-icon-aperture/icons/aperture.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/aperture.css"
+				}
+			]
+		},
+		{
 			"name": "animated-icon-archive",
 			"type": "registry:component",
 			"title": "Archive Icon",
-			"description": "Animated archive icon. Trays settle into the box.",
+			"description": "Animated archive icon. Lid opens on its back hinge.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -187,10 +233,31 @@
 			]
 		},
 		{
+			"name": "animated-icon-bookmark",
+			"type": "registry:component",
+			"title": "Bookmark Icon",
+			"description": "Animated bookmark icon. Ribbon pulls up a little and drops.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-bookmark/icons/bookmark.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/bookmark.tsx"
+				},
+				{
+					"path": "registry/animated-icon-bookmark/icons/bookmark.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/bookmark.css"
+				}
+			]
+		},
+		{
 			"name": "animated-icon-calendar",
 			"type": "registry:component",
 			"title": "Calendar Icon",
-			"description": "Animated calendar icon. Rings hop, days pop in.",
+			"description": "Animated calendar icon. Rings hop, days pop.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -211,7 +278,7 @@
 			"name": "animated-icon-check",
 			"type": "registry:component",
 			"title": "Check Icon",
-			"description": "Animated check icon. Tick nods.",
+			"description": "Animated check icon. Gap runs from tail to tip.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -232,7 +299,7 @@
 			"name": "animated-icon-check-circle",
 			"type": "registry:component",
 			"title": "Check circle Icon",
-			"description": "Animated check circle icon. Mark redraws from 60%.",
+			"description": "Animated check circle icon. Ring redraws clockwise, tick follows.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -253,7 +320,7 @@
 			"name": "animated-icon-clock",
 			"type": "registry:component",
 			"title": "Clock Icon",
-			"description": "Animated clock icon. Hands sweep.",
+			"description": "Animated clock icon. Hands run a full round.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -274,7 +341,7 @@
 			"name": "animated-icon-close",
 			"type": "registry:component",
 			"title": "Close Icon",
-			"description": "Animated close icon. Cross turns a quarter.",
+			"description": "Animated close icon. Each stroke is struck again.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -288,6 +355,48 @@
 					"path": "registry/animated-icon-close/icons/close.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/close.css"
+				}
+			]
+		},
+		{
+			"name": "animated-icon-coffee",
+			"type": "registry:component",
+			"title": "Coffee Icon",
+			"description": "Animated coffee icon. Steam rises and fades.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-coffee/icons/coffee.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/coffee.tsx"
+				},
+				{
+					"path": "registry/animated-icon-coffee/icons/coffee.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/coffee.css"
+				}
+			]
+		},
+		{
+			"name": "animated-icon-command",
+			"type": "registry:component",
+			"title": "Command Icon",
+			"description": "Animated command icon. Two gaps run through the loops.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-command/icons/command.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/command.tsx"
+				},
+				{
+					"path": "registry/animated-icon-command/icons/command.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/command.css"
 				}
 			]
 		},
@@ -313,10 +422,31 @@
 			]
 		},
 		{
+			"name": "animated-icon-compass",
+			"type": "registry:component",
+			"title": "Compass Icon",
+			"description": "Animated compass icon. Needle spins round and settles.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-compass/icons/compass.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/compass.tsx"
+				},
+				{
+					"path": "registry/animated-icon-compass/icons/compass.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/compass.css"
+				}
+			]
+		},
+		{
 			"name": "animated-icon-contrast",
 			"type": "registry:component",
 			"title": "Contrast Icon",
-			"description": "Animated contrast icon. Dark half turns over.",
+			"description": "Animated contrast icon. Goes through the phases of the moon.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -337,7 +467,7 @@
 			"name": "animated-icon-copy",
 			"type": "registry:component",
 			"title": "Copy Icon",
-			"description": "Animated copy icon. Sheets fan apart.",
+			"description": "Animated copy icon. Sheets close into one, a copy slides off.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -355,10 +485,52 @@
 			]
 		},
 		{
+			"name": "animated-icon-cradle",
+			"type": "registry:component",
+			"title": "Cradle Icon",
+			"description": "Animated cradle icon. One ball swings out, the far one answers.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-cradle/icons/cradle.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/cradle.tsx"
+				},
+				{
+					"path": "registry/animated-icon-cradle/icons/cradle.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/cradle.css"
+				}
+			]
+		},
+		{
+			"name": "animated-icon-credit-card",
+			"type": "registry:component",
+			"title": "Credit card Icon",
+			"description": "Animated credit card icon. Short line runs out like a card number.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-credit-card/icons/credit-card.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/credit-card.tsx"
+				},
+				{
+					"path": "registry/animated-icon-credit-card/icons/credit-card.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/credit-card.css"
+				}
+			]
+		},
+		{
 			"name": "animated-icon-dashboard",
 			"type": "registry:component",
 			"title": "Dashboard Icon",
-			"description": "Animated dashboard icon. Tiles lift in turn.",
+			"description": "Animated dashboard icon. Tiles trade heights.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -372,6 +544,27 @@
 					"path": "registry/animated-icon-dashboard/icons/dashboard.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/dashboard.css"
+				}
+			]
+		},
+		{
+			"name": "animated-icon-database",
+			"type": "registry:component",
+			"title": "Database Icon",
+			"description": "Animated database icon. Every row sinks one level.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-database/icons/database.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/database.tsx"
+				},
+				{
+					"path": "registry/animated-icon-database/icons/database.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/database.css"
 				}
 			]
 		},
@@ -439,6 +632,27 @@
 			]
 		},
 		{
+			"name": "animated-icon-eye",
+			"type": "registry:component",
+			"title": "Eye Icon",
+			"description": "Animated eye icon. Looks left, then right.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-eye/icons/eye.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/eye.tsx"
+				},
+				{
+					"path": "registry/animated-icon-eye/icons/eye.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/eye.css"
+				}
+			]
+		},
+		{
 			"name": "animated-icon-filter",
 			"type": "registry:component",
 			"title": "Filter Icon",
@@ -456,6 +670,27 @@
 					"path": "registry/animated-icon-filter/icons/filter.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/filter.css"
+				}
+			]
+		},
+		{
+			"name": "animated-icon-fingerprint",
+			"type": "registry:component",
+			"title": "Fingerprint Icon",
+			"description": "Animated fingerprint icon. Ridges are read from the core outwards.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-fingerprint/icons/fingerprint.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/fingerprint.tsx"
+				},
+				{
+					"path": "registry/animated-icon-fingerprint/icons/fingerprint.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/fingerprint.css"
 				}
 			]
 		},
@@ -481,10 +716,73 @@
 			]
 		},
 		{
+			"name": "animated-icon-flask",
+			"type": "registry:component",
+			"title": "Flask Icon",
+			"description": "Animated flask icon. Bubbles rise out of the neck.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-flask/icons/flask.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/flask.tsx"
+				},
+				{
+					"path": "registry/animated-icon-flask/icons/flask.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/flask.css"
+				}
+			]
+		},
+		{
+			"name": "animated-icon-git-branch",
+			"type": "registry:component",
+			"title": "Git branch Icon",
+			"description": "Animated git branch icon. Commit travels up the branch.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-git-branch/icons/git-branch.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/git-branch.tsx"
+				},
+				{
+					"path": "registry/animated-icon-git-branch/icons/git-branch.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/git-branch.css"
+				}
+			]
+		},
+		{
+			"name": "animated-icon-globe",
+			"type": "registry:component",
+			"title": "Globe Icon",
+			"description": "Animated globe icon. Meridian turns round the globe.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-globe/icons/globe.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/globe.tsx"
+				},
+				{
+					"path": "registry/animated-icon-globe/icons/globe.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/globe.css"
+				}
+			]
+		},
+		{
 			"name": "animated-icon-heart",
 			"type": "registry:component",
 			"title": "Heart Icon",
-			"description": "Animated heart icon. Tilts and beats, fill springs in.",
+			"description": "Animated heart icon. Fills up and drains.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -498,6 +796,69 @@
 					"path": "registry/animated-icon-heart/icons/heart.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/heart.css"
+				}
+			]
+		},
+		{
+			"name": "animated-icon-home",
+			"type": "registry:component",
+			"title": "Home Icon",
+			"description": "Animated home icon. Folds flat and pops up.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-home/icons/home.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/home.tsx"
+				},
+				{
+					"path": "registry/animated-icon-home/icons/home.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/home.css"
+				}
+			]
+		},
+		{
+			"name": "animated-icon-hourglass",
+			"type": "registry:component",
+			"title": "Hourglass Icon",
+			"description": "Animated hourglass icon. Flips over and runs out.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-hourglass/icons/hourglass.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/hourglass.tsx"
+				},
+				{
+					"path": "registry/animated-icon-hourglass/icons/hourglass.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/hourglass.css"
+				}
+			]
+		},
+		{
+			"name": "animated-icon-image",
+			"type": "registry:component",
+			"title": "Image Icon",
+			"description": "Animated image icon. Sun sets and rises again.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-image/icons/image.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/image.tsx"
+				},
+				{
+					"path": "registry/animated-icon-image/icons/image.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/image.css"
 				}
 			]
 		},
@@ -547,7 +908,7 @@
 			"name": "animated-icon-key",
 			"type": "registry:component",
 			"title": "Key Icon",
-			"description": "Animated key icon. Turns in the lock.",
+			"description": "Animated key icon. Turns on its shaft.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -568,7 +929,7 @@
 			"name": "animated-icon-layers",
 			"type": "registry:component",
 			"title": "Layers Icon",
-			"description": "Animated layers icon. Layers lift in turn.",
+			"description": "Animated layers icon. Gap runs along each layer.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -589,7 +950,7 @@
 			"name": "animated-icon-link",
 			"type": "registry:component",
 			"title": "Link Icon",
-			"description": "Animated link icon. Links pull apart and snap back.",
+			"description": "Animated link icon. Openings run round both links.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -610,7 +971,7 @@
 			"name": "animated-icon-list",
 			"type": "registry:component",
 			"title": "List Icon",
-			"description": "Animated list icon. Rows step right in turn.",
+			"description": "Animated list icon. Lines are written again, one by one.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -652,7 +1013,7 @@
 			"name": "animated-icon-lock",
 			"type": "registry:component",
 			"title": "Lock Icon",
-			"description": "Animated lock icon. Shackle lifts, keyhole blinks.",
+			"description": "Animated lock icon. Keyhole turns, shackle swings open.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -715,7 +1076,7 @@
 			"name": "animated-icon-more",
 			"type": "registry:component",
 			"title": "More Icon",
-			"description": "Animated more icon. Dots wave.",
+			"description": "Animated more icon. First dot jumps to the back.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -733,10 +1094,31 @@
 			]
 		},
 		{
+			"name": "animated-icon-planet",
+			"type": "registry:component",
+			"title": "Planet Icon",
+			"description": "Animated planet icon. Moon runs round the ring and behind the planet.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-planet/icons/planet.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/planet.tsx"
+				},
+				{
+					"path": "registry/animated-icon-planet/icons/planet.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/planet.css"
+				}
+			]
+		},
+		{
 			"name": "animated-icon-plus",
 			"type": "registry:component",
 			"title": "Plus Icon",
-			"description": "Animated plus icon. Cross turns into place.",
+			"description": "Animated plus icon. Cross makes a quarter turn.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -817,10 +1199,31 @@
 			]
 		},
 		{
+			"name": "animated-icon-route",
+			"type": "registry:component",
+			"title": "Route Icon",
+			"description": "Animated route icon. Dots travel from start to finish.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-route/icons/route.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/route.tsx"
+				},
+				{
+					"path": "registry/animated-icon-route/icons/route.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/route.css"
+				}
+			]
+		},
+		{
 			"name": "animated-icon-search",
 			"type": "registry:component",
 			"title": "Search Icon",
-			"description": "Animated search icon. Lens scans, handle redraws.",
+			"description": "Animated search icon. Reflection runs round the glass.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -834,6 +1237,27 @@
 					"path": "registry/animated-icon-search/icons/search.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/search.css"
+				}
+			]
+		},
+		{
+			"name": "animated-icon-send",
+			"type": "registry:component",
+			"title": "Send Icon",
+			"description": "Animated send icon. Plane does a barrel roll.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-send/icons/send.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/send.tsx"
+				},
+				{
+					"path": "registry/animated-icon-send/icons/send.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/send.css"
 				}
 			]
 		},
@@ -862,7 +1286,7 @@
 			"name": "animated-icon-shield",
 			"type": "registry:component",
 			"title": "Shield Icon",
-			"description": "Animated shield icon. Shield gives, mark redraws.",
+			"description": "Animated shield icon. Gap runs along the pulse line.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -904,7 +1328,7 @@
 			"name": "animated-icon-star",
 			"type": "registry:component",
 			"title": "Star Icon",
-			"description": "Animated star icon. Rocks and swells, fill springs in.",
+			"description": "Animated star icon. Shoots off with a trail.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -943,10 +1367,73 @@
 			]
 		},
 		{
+			"name": "animated-icon-terminal",
+			"type": "registry:component",
+			"title": "Terminal Icon",
+			"description": "Animated terminal icon. Scrolls up and types the next line.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-terminal/icons/terminal.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/terminal.tsx"
+				},
+				{
+					"path": "registry/animated-icon-terminal/icons/terminal.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/terminal.css"
+				}
+			]
+		},
+		{
+			"name": "animated-icon-theme",
+			"type": "registry:component",
+			"title": "Theme Icon",
+			"description": "Animated theme icon. Sun swallows its rays and turns into a moon.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-theme/icons/theme.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/theme.tsx"
+				},
+				{
+					"path": "registry/animated-icon-theme/icons/theme.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/theme.css"
+				}
+			]
+		},
+		{
+			"name": "animated-icon-toggle",
+			"type": "registry:component",
+			"title": "Toggle Icon",
+			"description": "Animated toggle icon. Knob reaches for the other side.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-toggle/icons/toggle.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/toggle.tsx"
+				},
+				{
+					"path": "registry/animated-icon-toggle/icons/toggle.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/toggle.css"
+				}
+			]
+		},
+		{
 			"name": "animated-icon-trash",
 			"type": "registry:component",
 			"title": "Trash Icon",
-			"description": "Animated trash icon. Lid lifts, slots redraw.",
+			"description": "Animated trash icon. Lid lifts, slots shorten.",
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-base.json"
 			],
@@ -960,6 +1447,27 @@
 					"path": "registry/animated-icon-trash/icons/trash.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/trash.css"
+				}
+			]
+		},
+		{
+			"name": "animated-icon-upload",
+			"type": "registry:component",
+			"title": "Upload Icon",
+			"description": "Animated upload icon. Pulls the tray back and shoots up.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-upload/icons/upload.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/upload.tsx"
+				},
+				{
+					"path": "registry/animated-icon-upload/icons/upload.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/upload.css"
 				}
 			]
 		},
@@ -985,6 +1493,69 @@
 			]
 		},
 		{
+			"name": "animated-icon-voice",
+			"type": "registry:component",
+			"title": "Voice Icon",
+			"description": "Animated voice icon. A wave runs through the bars.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-voice/icons/voice.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/voice.tsx"
+				},
+				{
+					"path": "registry/animated-icon-voice/icons/voice.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/voice.css"
+				}
+			]
+		},
+		{
+			"name": "animated-icon-volume",
+			"type": "registry:component",
+			"title": "Volume Icon",
+			"description": "Animated volume icon. Each wave moves out one place.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-volume/icons/volume.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/volume.tsx"
+				},
+				{
+					"path": "registry/animated-icon-volume/icons/volume.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/volume.css"
+				}
+			]
+		},
+		{
+			"name": "animated-icon-waves",
+			"type": "registry:component",
+			"title": "Waves Icon",
+			"description": "Animated waves icon. Every line rolls on one wave.",
+			"registryDependencies": [
+				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+			],
+			"files": [
+				{
+					"path": "registry/animated-icon-waves/icons/waves.tsx",
+					"type": "registry:component",
+					"target": "@components/animated-icons/icons/waves.tsx"
+				},
+				{
+					"path": "registry/animated-icon-waves/icons/waves.css",
+					"type": "registry:file",
+					"target": "@components/animated-icons/icons/waves.css"
+				}
+			]
+		},
+		{
 			"name": "animated-icons",
 			"type": "registry:component",
 			"title": "Animated Icons",
@@ -992,26 +1563,42 @@
 			"registryDependencies": [
 				"https://www.remcostoeten.nl/r/animated-icon-alert.json",
 				"https://www.remcostoeten.nl/r/animated-icon-alert-circle.json",
+				"https://www.remcostoeten.nl/r/animated-icon-aperture.json",
 				"https://www.remcostoeten.nl/r/animated-icon-archive.json",
 				"https://www.remcostoeten.nl/r/animated-icon-arrow-right.json",
 				"https://www.remcostoeten.nl/r/animated-icon-attachment.json",
 				"https://www.remcostoeten.nl/r/animated-icon-bell.json",
 				"https://www.remcostoeten.nl/r/animated-icon-board.json",
+				"https://www.remcostoeten.nl/r/animated-icon-bookmark.json",
 				"https://www.remcostoeten.nl/r/animated-icon-calendar.json",
 				"https://www.remcostoeten.nl/r/animated-icon-check.json",
 				"https://www.remcostoeten.nl/r/animated-icon-check-circle.json",
 				"https://www.remcostoeten.nl/r/animated-icon-clock.json",
 				"https://www.remcostoeten.nl/r/animated-icon-close.json",
+				"https://www.remcostoeten.nl/r/animated-icon-coffee.json",
+				"https://www.remcostoeten.nl/r/animated-icon-command.json",
 				"https://www.remcostoeten.nl/r/animated-icon-comment.json",
+				"https://www.remcostoeten.nl/r/animated-icon-compass.json",
 				"https://www.remcostoeten.nl/r/animated-icon-contrast.json",
 				"https://www.remcostoeten.nl/r/animated-icon-copy.json",
+				"https://www.remcostoeten.nl/r/animated-icon-cradle.json",
+				"https://www.remcostoeten.nl/r/animated-icon-credit-card.json",
 				"https://www.remcostoeten.nl/r/animated-icon-dashboard.json",
+				"https://www.remcostoeten.nl/r/animated-icon-database.json",
 				"https://www.remcostoeten.nl/r/animated-icon-detail-panel.json",
 				"https://www.remcostoeten.nl/r/animated-icon-download.json",
 				"https://www.remcostoeten.nl/r/animated-icon-edit.json",
+				"https://www.remcostoeten.nl/r/animated-icon-eye.json",
 				"https://www.remcostoeten.nl/r/animated-icon-filter.json",
+				"https://www.remcostoeten.nl/r/animated-icon-fingerprint.json",
 				"https://www.remcostoeten.nl/r/animated-icon-flag.json",
+				"https://www.remcostoeten.nl/r/animated-icon-flask.json",
+				"https://www.remcostoeten.nl/r/animated-icon-git-branch.json",
+				"https://www.remcostoeten.nl/r/animated-icon-globe.json",
 				"https://www.remcostoeten.nl/r/animated-icon-heart.json",
+				"https://www.remcostoeten.nl/r/animated-icon-home.json",
+				"https://www.remcostoeten.nl/r/animated-icon-hourglass.json",
+				"https://www.remcostoeten.nl/r/animated-icon-image.json",
 				"https://www.remcostoeten.nl/r/animated-icon-inbox.json",
 				"https://www.remcostoeten.nl/r/animated-icon-info.json",
 				"https://www.remcostoeten.nl/r/animated-icon-key.json",
@@ -1023,18 +1610,28 @@
 				"https://www.remcostoeten.nl/r/animated-icon-mail.json",
 				"https://www.remcostoeten.nl/r/animated-icon-monitor.json",
 				"https://www.remcostoeten.nl/r/animated-icon-more.json",
+				"https://www.remcostoeten.nl/r/animated-icon-planet.json",
 				"https://www.remcostoeten.nl/r/animated-icon-plus.json",
 				"https://www.remcostoeten.nl/r/animated-icon-project.json",
 				"https://www.remcostoeten.nl/r/animated-icon-refresh.json",
 				"https://www.remcostoeten.nl/r/animated-icon-roadmap.json",
+				"https://www.remcostoeten.nl/r/animated-icon-route.json",
 				"https://www.remcostoeten.nl/r/animated-icon-search.json",
+				"https://www.remcostoeten.nl/r/animated-icon-send.json",
 				"https://www.remcostoeten.nl/r/animated-icon-settings.json",
 				"https://www.remcostoeten.nl/r/animated-icon-shield.json",
 				"https://www.remcostoeten.nl/r/animated-icon-sidebar.json",
 				"https://www.remcostoeten.nl/r/animated-icon-star.json",
 				"https://www.remcostoeten.nl/r/animated-icon-tag.json",
+				"https://www.remcostoeten.nl/r/animated-icon-terminal.json",
+				"https://www.remcostoeten.nl/r/animated-icon-theme.json",
+				"https://www.remcostoeten.nl/r/animated-icon-toggle.json",
 				"https://www.remcostoeten.nl/r/animated-icon-trash.json",
-				"https://www.remcostoeten.nl/r/animated-icon-user.json"
+				"https://www.remcostoeten.nl/r/animated-icon-upload.json",
+				"https://www.remcostoeten.nl/r/animated-icon-user.json",
+				"https://www.remcostoeten.nl/r/animated-icon-voice.json",
+				"https://www.remcostoeten.nl/r/animated-icon-volume.json",
+				"https://www.remcostoeten.nl/r/animated-icon-waves.json"
 			],
 			"files": []
 		}

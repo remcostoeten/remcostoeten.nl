@@ -2,14 +2,14 @@
 
 import { Download, Film, Image as ImageIcon, Loader2 } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { Segmented, ToggleChip } from "../../link-extractor/components/segmented";
 import { GIF_FPS_OPTIONS } from "../constants";
-import type { TSendableVideoStore } from "../hooks/use-sendable-video-store";
+import type { SendableVideoStore } from "../hooks/use-sendable-video-store";
 import { bytesToHuman } from "../../utils/format";
 
 type Props = {
-  store: TSendableVideoStore;
+  store: SendableVideoStore;
 };
 
 export function ExportPanel({ store }: Props) {
@@ -17,10 +17,7 @@ export function ExportPanel({ store }: Props) {
   const canExport = store.file !== null && !busy;
 
   return (
-    <section
-      aria-label="Export"
-      className="flex flex-col gap-3 border border-(--color-border-subtle) bg-(--color-card-bg) p-3"
-    >
+    <section aria-label="Export" className="flex flex-col gap-3 tool-panel p-3">
       <div className="flex flex-wrap items-center gap-2">
         <ToggleChip
           pressed={options.muteAudio}

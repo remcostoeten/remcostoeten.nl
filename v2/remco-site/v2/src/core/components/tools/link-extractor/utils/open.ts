@@ -1,6 +1,6 @@
 import { toHref } from "./links";
 
-export type TOpenReport = {
+type OpenReport = {
   opened: string[];
   blocked: number;
 };
@@ -10,7 +10,7 @@ export type TOpenReport = {
  * @description Opens every url in a new tab. Stays synchronous on purpose, a `setTimeout` between calls loses the user gesture and every tab after the first is blocked.
  * @example openUrls(urls)
  */
-export function openUrls(urls: readonly string[]): TOpenReport {
+export function openUrls(urls: readonly string[]): OpenReport {
   const opened: string[] = [];
   let blocked = 0;
 

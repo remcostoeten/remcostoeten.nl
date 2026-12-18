@@ -1,24 +1,32 @@
-import type { TToolSlug } from "./tools";
+import type { ToolSlug } from "./tools";
 
-export type TToolSeoContent = {
+type ToolFaq = {
+  question: string;
+  answer: string;
+};
+
+export type ToolSeoContent = {
   metaTitle: string;
   metaDescription: string;
   intro: string;
   highlights: readonly string[];
   steps: readonly string[];
   formats: string;
+  faqs: readonly ToolFaq[];
 };
 
 const TOOL_SEO_CONTENT = {
   "find-replace": {
     metaTitle: "Find and Replace Text Online with Regex",
     metaDescription:
-      "Find and replace text in the browser with regex, whole-word and case options, line sorting, whitespace cleanup, snapshots and undo. Nothing is uploaded.",
+      "Find and replace text in the browser with regex, extract matches, convert case, join or split lines, sort and clean up text, with snapshots and undo. Nothing is uploaded.",
     intro:
       "A find and replace editor for text that is too big or too messy for a quick edit. Matches are highlighted live, regular expressions support capture groups, and every change can be undone or saved as a snapshot to compare later.",
     highlights: [
       "Match case, whole words, regular expressions and multiline patterns, with an option to preserve the case of each match.",
-      "Sort, trim, dedupe and remove empty lines, or collapse runs of blank lines.",
+      "Extract only the matches, one per line, and use capture groups such as $1 to keep just the part you need.",
+      "Sort, trim, dedupe and remove empty lines, add a prefix or suffix to every line, number lines, join or split them, or turn them into a JavaScript array or SQL IN list.",
+      "Convert text to lower case, UPPER CASE, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case or CONSTANT_CASE.",
       "Keep up to 20 workspaces and 50 snapshots in your browser, and send any snapshot to the Diff Checker.",
     ],
     steps: [
@@ -28,6 +36,28 @@ const TOOL_SEO_CONTENT = {
     ],
     formats:
       "Input: pasted text or text files up to 10 MB, such as .txt, .md, .json, .csv, .log, .xml, .yaml, .html, .css, .js, .ts, .sql and .env. Output: the edited text, copied or downloaded.",
+    faqs: [
+      {
+        question: "Does the find and replace tool support regular expressions?",
+        answer:
+          "Yes. Turn on regex mode to use patterns with capture groups such as $1 in the replacement. Multiline mode lets ^ and $ match at every line.",
+      },
+      {
+        question: "Is my text uploaded anywhere?",
+        answer:
+          "No. All matching and replacing happens in your browser. Workspaces and snapshots are stored in your browser's local storage, not on a server.",
+      },
+      {
+        question: "Can I pull only the matches out of a text?",
+        answer:
+          "Yes. Turn on extract mode next to the replace field. The output then lists every match on its own line. With regex mode on, a replacement such as $1 keeps only that capture group, for example the domain of each email address.",
+      },
+      {
+        question: "Can I undo a replace all?",
+        answer:
+          "Yes. Replacements can be undone step by step, and you can save a snapshot before a large edit to compare it later in the Diff Checker.",
+      },
+    ],
   },
   "diff-checker": {
     metaTitle: "Diff Checker: Compare Two Texts Online",
@@ -47,6 +77,22 @@ const TOOL_SEO_CONTENT = {
     ],
     formats:
       "Input: any plain text, including code, JSON, CSV and prose. Output: an inline view of added, removed and unchanged text.",
+    faqs: [
+      {
+        question: "How do I compare two texts?",
+        answer:
+          "Paste the original on the left and the changed version on the right. Added and removed parts are highlighted right away.",
+      },
+      {
+        question: "What is the difference between line, word and character mode?",
+        answer:
+          "Line mode marks whole lines that changed, which suits code and config files. Word mode suits prose. Character mode shows single-letter changes, such as a renamed identifier.",
+      },
+      {
+        question: "Is the text I compare sent to a server?",
+        answer: "No. The diff is calculated in your browser and nothing is uploaded.",
+      },
+    ],
   },
   "json-tool": {
     metaTitle: "JSON Formatter, Validator and Converter",
@@ -66,6 +112,23 @@ const TOOL_SEO_CONTENT = {
     ],
     formats:
       "Input: JSON up to 5 million characters. Output: formatted or minified JSON, TypeScript, YAML and CSV.",
+    faqs: [
+      {
+        question: "How do I find a JSON syntax error?",
+        answer:
+          "Paste the JSON. When it does not parse, the tool shows the line and column where the parser stopped, which is usually where the error is or just after it.",
+      },
+      {
+        question: "Can I convert JSON to a TypeScript type?",
+        answer:
+          "Yes. Pick TypeScript as the output and the tool generates a named type from the structure of your JSON. YAML and CSV are also available.",
+      },
+      {
+        question: "Is there a size limit?",
+        answer:
+          "The tool accepts JSON up to 5 million characters. It runs in your browser, so very large files depend on your device's memory.",
+      },
+    ],
   },
   "svg-converter": {
     metaTitle: "SVG to React Converter: Generate TSX Components",
@@ -85,6 +148,22 @@ const TOOL_SEO_CONTENT = {
     ],
     formats:
       "Input: SVG markup and .svg files. Output: React TSX components, combined registries and downloadable ZIP packages.",
+    faqs: [
+      {
+        question: "How do I convert an SVG to a React component?",
+        answer:
+          "Paste the SVG markup or drop .svg files. The tool generates a TSX component per SVG that you can copy, or download as files or a ZIP.",
+      },
+      {
+        question: "Why does the converter rewrite IDs?",
+        answer:
+          "Icons often reuse the same IDs for gradients and masks. When several icons render on one page, those IDs collide. Rewriting them keeps each component self-contained.",
+      },
+      {
+        question: "Are my SVG files uploaded?",
+        answer: "No. Parsing, sanitizing and conversion run in your browser.",
+      },
+    ],
   },
   "link-extractor": {
     metaTitle: "Link Extractor: Pull URLs Out of Any Text",
@@ -104,6 +183,23 @@ const TOOL_SEO_CONTENT = {
     ],
     formats:
       "Input: plain text up to 2 million characters. Output: filtered text or a list of URLs, one per line.",
+    faqs: [
+      {
+        question: "How do I get all links out of a block of text?",
+        answer:
+          "Paste the text and set the link filter to keep only links. Each URL ends up on its own line, and you can sort and dedupe the list.",
+      },
+      {
+        question: "Can I filter lines by keyword?",
+        answer:
+          "Yes. Keep or delete lines that contain a word or match a regular expression, so it also works as a quick grep for pasted text.",
+      },
+      {
+        question: "Can I open all extracted links at once?",
+        answer:
+          "They open in batches of up to 50 tabs at a time. Your browser may ask once to allow pop-ups for the site.",
+      },
+    ],
   },
   "coordinate-marker": {
     metaTitle: "Coordinate Marker: Get Latitude and Longitude from a Map",
@@ -122,7 +218,24 @@ const TOOL_SEO_CONTENT = {
       "Click a coordinate, city or address in the list to copy it.",
     ],
     formats:
-      "Output: decimal latitude and longitude, city and street address per pin. Map tiles come from CARTO and OpenStreetMap.",
+      "Output: decimal latitude and longitude, city and street address per pin. Map tiles come from Esri, based on OpenStreetMap and other sources.",
+    faqs: [
+      {
+        question: "How do I find the coordinates of a place on a map?",
+        answer:
+          "Click the spot on the map to drop a pin. The pin shows its latitude and longitude in decimal degrees, plus the address and city from OpenStreetMap.",
+      },
+      {
+        question: "Are my pins saved?",
+        answer:
+          "Yes, in your browser's local storage. They are still there when you come back on the same device and browser.",
+      },
+      {
+        question: "What data is sent to other services?",
+        answer:
+          "Map tiles come from Esri, and each pin's coordinates are sent to OpenStreetMap Nominatim to look up its address.",
+      },
+    ],
   },
   "my-location": {
     metaTitle: "My Location: Show My Current Coordinates and Address",
@@ -142,6 +255,23 @@ const TOOL_SEO_CONTENT = {
     ],
     formats:
       "Output: decimal coordinates, address fields and a JSON object with all of them. Your position is only sent to OpenStreetMap for the address lookup.",
+    faqs: [
+      {
+        question: "How does the tool know where I am?",
+        answer:
+          "It asks your browser through the Geolocation API. Your device decides how to determine the position, for example with GPS or nearby Wi-Fi networks, and reports how accurate it is.",
+      },
+      {
+        question: "Why is my location not accurate?",
+        answer:
+          "On a laptop without GPS, the position is usually based on Wi-Fi or your IP address and can be off by hundreds of metres. A phone outdoors is usually much more accurate.",
+      },
+      {
+        question: "Is my location stored?",
+        answer:
+          "Only when you save it as a pin or send it to another tool. To find the address, the coordinates are sent to OpenStreetMap.",
+      },
+    ],
   },
   hemelsbreed: {
     metaTitle: "Hemelsbreed Radius Map: Draw Distance Circles in the Netherlands",
@@ -161,6 +291,23 @@ const TOOL_SEO_CONTENT = {
     ],
     formats:
       "Input: Dutch addresses and postcodes, decimal coordinates and full Google Maps URLs. Output: circles on a map, a crossing estimate in decimal coordinates and saved maps.",
+    faqs: [
+      {
+        question: "What does hemelsbreed mean?",
+        answer:
+          "Hemelsbreed is Dutch for as the crow flies: the straight-line distance between two points, ignoring roads.",
+      },
+      {
+        question: "How do I find a place from several distances?",
+        answer:
+          "Add a circle around each known point with its straight-line distance as the radius. The place sits where the circles overlap, and with three or more circles the tool estimates the most likely crossing point.",
+      },
+      {
+        question: "Does it work outside the Netherlands?",
+        answer:
+          "Address search uses the Dutch PDOK Locatieserver, so it only finds Dutch addresses and postcodes. You can still add circles anywhere by clicking the map or pasting coordinates.",
+      },
+    ],
   },
   "heic-converter": {
     metaTitle: "HEIC to JPG and PNG Converter in Your Browser",
@@ -180,6 +327,23 @@ const TOOL_SEO_CONTENT = {
     ],
     formats:
       "Input: HEIC and HEIF photos. Output: broadly compatible JPG or lossless PNG images. EXIF metadata is not copied to the converted files.",
+    faqs: [
+      {
+        question: "How do I open an iPhone HEIC photo on Windows or in a website?",
+        answer:
+          "Convert it to JPG or PNG. Drop the HEIC files in the converter, pick a format and download the result. JPG and PNG open everywhere.",
+      },
+      {
+        question: "Should I pick JPG or PNG?",
+        answer:
+          "JPG gives much smaller files and is fine for photos. PNG is lossless but larger, which helps when you need to edit the image further.",
+      },
+      {
+        question: "Are my photos uploaded?",
+        answer:
+          "No. The photos are decoded and converted in your browser. EXIF metadata such as location is not copied to the converted files.",
+      },
+    ],
   },
   "sendable-video": {
     metaTitle: "WhatsApp Video Converter: MOV and MKV to MP4",
@@ -199,6 +363,23 @@ const TOOL_SEO_CONTENT = {
     ],
     formats:
       "Input: MP4, MOV, MKV, WebM and AVI. Output: chat-friendly H.264 MP4 or an optimized animated GIF.",
+    faqs: [
+      {
+        question: "Why won't my video send on WhatsApp Web?",
+        answer:
+          "WhatsApp handles H.264 MP4 best. Videos in MOV, MKV, WebM or AVI, or with an unusual codec, often fail to send or preview. Converting to H.264 MP4 usually fixes that.",
+      },
+      {
+        question: "How large can the video be?",
+        answer:
+          "Up to 900 MB. Conversion runs in your browser with FFmpeg, so long or high-resolution videos take a while on slower devices. Trimming first makes it faster.",
+      },
+      {
+        question: "Is my video uploaded?",
+        answer:
+          "No. The video is processed on your device. Only the FFmpeg program itself is downloaded the first time you convert.",
+      },
+    ],
   },
   "gif-to-video": {
     metaTitle: "GIF to MP4 and WebM Converter",
@@ -218,6 +399,23 @@ const TOOL_SEO_CONTENT = {
     ],
     formats:
       "Input: animated GIF files. Output: H.264 MP4 for compatibility or WebM for efficient web delivery.",
+    faqs: [
+      {
+        question: "Why convert a GIF to MP4?",
+        answer:
+          "A GIF stores every frame with a limited palette, which makes files large. The same animation as an MP4 or WebM video is usually many times smaller and looks the same or better.",
+      },
+      {
+        question: "Should I choose MP4 or WebM?",
+        answer:
+          "MP4 with H.264 plays almost everywhere, including chat apps and older devices. WebM with VP9 is often smaller but mainly plays in browsers.",
+      },
+      {
+        question: "Is my GIF uploaded?",
+        answer:
+          "No. The GIF is converted in your browser with FFmpeg. GIFs up to 300 MB are accepted.",
+      },
+    ],
   },
   "video-to-gif": {
     metaTitle: "Video to GIF Converter for MP4, MOV and WebM",
@@ -237,14 +435,102 @@ const TOOL_SEO_CONTENT = {
     ],
     formats:
       "Input: MP4, MOV, MKV, WebM and AVI video. Output: optimized animated GIF with a generated color palette.",
+    faqs: [
+      {
+        question: "How do I make a small GIF from a video?",
+        answer:
+          "Trim to the shortest clip you need, lower the width and the frame rate, and pick a lower quality. The preview shows an estimated size before you render the whole clip.",
+      },
+      {
+        question: "Which video formats work?",
+        answer: "MP4, MOV, MKV, WebM and AVI, up to 900 MB.",
+      },
+      {
+        question: "Is my video uploaded?",
+        answer:
+          "No. The conversion runs in your browser with FFmpeg. Only the FFmpeg program itself is downloaded the first time you convert.",
+      },
+    ],
   },
-} as const satisfies Record<TToolSlug, TToolSeoContent>;
+  "remove-duplicate-lines": {
+    metaTitle: "Remove Duplicate Lines Online",
+    metaDescription:
+      "Paste a list and remove duplicate lines instantly. Ignore case or surrounding whitespace, drop empty lines, and keep the first or last occurrence. Runs in your browser.",
+    intro:
+      "Paste a list of emails, URLs, tags, log lines or anything else with one item per line, and get it back with every repeated line removed. The order of the remaining lines stays the same, and the result updates while you type or change an option.",
+    highlights: [
+      "Ignore case so that Apple and apple count as the same line, and trim whitespace so that indented or padded copies count as duplicates too.",
+      "Keep the first or the last occurrence of each line, and optionally drop empty and whitespace-only lines.",
+      "See how many duplicates were removed, then copy the result or feed it back in as new input. For sorting, regex replacing and other text edits, use Sort Lines or Find & Replace.",
+    ],
+    steps: [
+      "Paste your text into the input panel, one item per line.",
+      "Choose whether to ignore case, trim whitespace, remove empty lines, and keep the first or last occurrence.",
+      "Copy the deduplicated output, or move it to the input to process it further.",
+    ],
+    formats:
+      "Input: any plain text with one item per line, separated by LF or CRLF line breaks. Output: the same lines without duplicates, separated by LF line breaks.",
+    faqs: [
+      {
+        question: "Which occurrence of a duplicate line is kept?",
+        answer:
+          "By default the first occurrence stays where it is and later copies are removed. Switch to keep last to keep the final occurrence instead. Either way the kept lines stay in their original order.",
+      },
+      {
+        question: "Does trim whitespace change my lines?",
+        answer:
+          "No. Trimming only affects the comparison, so a line with extra spaces at the start or end matches the same line without them. The line you keep is copied to the output unchanged.",
+      },
+      {
+        question: "Is my text uploaded anywhere?",
+        answer:
+          "No. Duplicate lines are removed in your browser and nothing is sent to a server or saved after you leave the page.",
+      },
+    ],
+  },
+  "sort-lines": {
+    metaTitle: "Sort Lines Alphabetically, Numerically or by Length",
+    metaDescription:
+      "Sort lines of text A to Z, Z to A, in natural number order or by length, or reverse and shuffle them. Remove empty and duplicate lines. Runs in your browser.",
+    intro:
+      "Paste a list with one item per line and sort it the way you need. Natural order sorts numbers by their value, so item 2 comes before item 10, which a plain alphabetical sort gets wrong. The output updates while you type or switch modes.",
+    highlights: [
+      "Sort A to Z or Z to A, in natural numeric order, from shortest to longest line, in reverse input order, or shuffled.",
+      "Ignore case while sorting, and remove empty or duplicate lines in the same pass.",
+      "Copy the result or move it back to the input to keep working. To remove duplicates with more control, use Remove Duplicate Lines, and for regex replacing and other text edits, use Find & Replace.",
+    ],
+    steps: [
+      "Paste your text into the input panel, one item per line.",
+      "Pick a sort mode and turn on ignore case, remove empty or remove duplicates if you need them.",
+      "Copy the sorted output, or move it to the input to sort or edit it again.",
+    ],
+    formats:
+      "Input: any plain text with one item per line, separated by LF or CRLF line breaks. Output: the reordered lines, separated by LF line breaks.",
+    faqs: [
+      {
+        question: "What is the difference between A to Z and natural sort?",
+        answer:
+          "A to Z compares lines character by character, so item 10 comes before item 2 because 1 is lower than 2. Natural sort reads runs of digits as numbers, so item 2 comes before item 10.",
+      },
+      {
+        question: "How does ignore case affect sorting?",
+        answer:
+          "Sorting already follows your browser's language rules, so apple and Banana are ordered alphabetically either way. With ignore case off, lines that differ only in case are put uppercase first. With it on they count as equal and keep their input order, and remove duplicates treats them as the same line.",
+      },
+      {
+        question: "Is my text sent to a server?",
+        answer:
+          "No. Sorting, shuffling and removing lines all happen in your browser and nothing is uploaded or stored.",
+      },
+    ],
+  },
+} as const satisfies Record<ToolSlug, ToolSeoContent>;
 
 /**
  * @name getToolSeoContent
  * @description Returns the server-rendered guide content and meta copy for a tool slug.
  * @example getToolSeoContent('json-tool')?.metaTitle
  */
-export function getToolSeoContent(slug: TToolSlug): TToolSeoContent {
+export function getToolSeoContent(slug: ToolSlug): ToolSeoContent {
   return TOOL_SEO_CONTENT[slug];
 }

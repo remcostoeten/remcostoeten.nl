@@ -3,7 +3,7 @@
 	"name": "animated-icon-trash",
 	"type": "registry:component",
 	"title": "Trash Icon",
-	"description": "Animated trash icon. Lid lifts, slots redraw.",
+	"description": "Animated trash icon. Lid lifts, slots shorten.",
 	"registryDependencies": [
 		"https://www.remcostoeten.nl/r/animated-icon-base.json"
 	],
@@ -18,7 +18,7 @@
 			"path": "registry/animated-icon-trash/icons/trash.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/trash.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"trash\"] {\n    & [data-part=\"lid\"] {\n      transform-origin: 3px 5.5px;\n      animation-name: icon-trash-lid;\n    }\n\n    & [data-part=\"slot\"] {\n      --icon-delay: 200ms;\n      animation-name: icon-draw;\n      animation-duration: var(--icon-duration-short);\n      animation-timing-function: var(--ease-icon);\n    }\n  }\n}\n\n@keyframes icon-trash-lid {\n  35% {\n    transform: translateY(-2.5px) rotate(-14deg);\n  }\n  70% {\n    transform: translateY(0.4px) rotate(1deg);\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"trash\"] {\n    & [data-part=\"lid\"] {\n      transform-origin: 3px 5.5px;\n      animation-name: icon-trash-lid;\n    }\n\n    & [data-part=\"slot\"] {\n      --icon-delay: 200ms;\n      animation-name: icon-draw;\n      animation-duration: var(--icon-duration);\n      animation-timing-function: var(--ease-icon);\n    }\n  }\n}\n\n@keyframes icon-trash-lid {\n  35% {\n    transform: translateY(-2.5px) rotate(-14deg);\n  }\n  70% {\n    transform: translateY(0.4px) rotate(1deg);\n  }\n}\n"
 		}
 	]
 }

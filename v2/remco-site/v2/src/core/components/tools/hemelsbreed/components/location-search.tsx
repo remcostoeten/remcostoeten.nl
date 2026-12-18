@@ -3,19 +3,20 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Crosshair, Loader2, MapPin, Search } from "lucide-react";
 import { Input } from "@/core/components/tools/ui/input";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 import { parseLatLng } from "../utils/geo";
 import { isGoogleMapsShortLink, parseGoogleMapsUrl } from "../utils/google-maps";
 import { lookupLocation, suggestLocations } from "../utils/pdok";
-import type { TPdokLocation, TPdokSuggestion } from "../types";
+import type { PdokLocation, PdokSuggestion } from "../types";
+import { PasteButton } from "../../components/clipboard-buttons";
 
 type Props = {
-  onPick: (location: TPdokLocation) => void;
+  onPick: (location: PdokLocation) => void;
 };
 
 export function LocationSearch({ onPick }: Props) {
   const [query, setQuery] = useState("");
-  const [suggestions, setSuggestions] = useState<TPdokSuggestion[]>([]);
+  const [suggestions, setSuggestions] = useState<PdokSuggestion[]>([]);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [active, setActive] = useState(0);
@@ -83,7 +84,7 @@ export function LocationSearch({ onPick }: Props) {
     setQuery("");
   }
 
-  async function pick(suggestion: TPdokSuggestion) {
+  async function pick(suggestion: PdokSuggestion) {
     setOpen(false);
     setQuery(suggestion.label);
     try {
@@ -137,14 +138,24 @@ export function LocationSearch({ onPick }: Props) {
           onFocus={() => (coords || gmaps || shortLink || suggestions.length > 0) && setOpen(true)}
           onKeyDown={onKeyDown}
           placeholder="Address, postcode, place or Google Maps link"
-          className="pl-8 pr-8 transition-colors focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:bg-muted/50"
+          className="pl-8 pr-8 transition-colors focus-visible:bg-muted/50"
           aria-label="Search a location in the Netherlands"
           autoComplete="off"
         />
-        {loading && (
+        {loading ? (
           <Loader2
             aria-hidden
             className="absolute right-2.5 top-1/2 size-4 -translate-y-1/2 animate-spin text-muted-foreground"
+          />
+        ) : (
+          <PasteButton
+            label="Paste an address, postcode or Maps link"
+            tipAlign="end"
+            className="absolute right-1 top-1/2 -translate-y-1/2"
+            onPaste={(text) => {
+              setQuery(text.trim());
+              setOpen(true);
+            }}
           />
         )}
       </div>

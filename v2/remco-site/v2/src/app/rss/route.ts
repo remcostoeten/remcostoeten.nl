@@ -1,4 +1,4 @@
-import { BLOG_DESCRIPTION, getPosts } from "@/core/components/blog/posts";
+import { BLOG_DESCRIPTION, getPosts } from "@/core/components/blog/data/posts";
 import { site } from "@/core/configs/site-config";
 import type { BlogPost } from "@/types/semantics";
 

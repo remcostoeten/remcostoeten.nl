@@ -12,6 +12,11 @@ export function AnimatedStarIcon({ filled = false, ...props }: Props) {
   return (
     <AnimatedIconFrame name="star" data-filled={filled ? "" : undefined} {...props}>
       <g data-part="star">
+        <g data-part="trail" data-stagger="">
+          <path d="M5.85 15.5l-5.2 5.2" />
+          <path d="M2.85 11.9l-3.6 3.6" />
+          <path d="M9.5 20.55l-3.6 3.6" />
+        </g>
         <path data-part="fill" d={starPath} />
         <path d={starPath} />
       </g>

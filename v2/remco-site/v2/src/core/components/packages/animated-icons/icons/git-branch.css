@@ -1,0 +1,65 @@
+.animated-icon[data-icon="git-branch"] [data-part="commit"] {
+  opacity: 0;
+}
+
+:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
+  &[data-icon="git-branch"] [data-part] {
+    animation-duration: 1100ms;
+  }
+
+  &[data-icon="git-branch"] [data-part="commit"] {
+    animation-name: icon-git-branch-commit;
+  }
+
+  &[data-icon="git-branch"] [data-part="trunk"] {
+    animation-name: icon-git-branch-trunk;
+  }
+
+  &[data-icon="git-branch"] [data-part="tip"] {
+    animation-name: icon-git-branch-tip;
+  }
+}
+
+@keyframes icon-git-branch-commit {
+  0% {
+    opacity: 1;
+    stroke-width: 0;
+    stroke-dashoffset: 0;
+  }
+  18% {
+    stroke-width: 4.5px;
+    stroke-dashoffset: 0;
+  }
+  68% {
+    stroke-width: 4.5px;
+    stroke-dashoffset: -100;
+  }
+  92%,
+  100% {
+    opacity: 1;
+    stroke-width: 0;
+    stroke-dashoffset: -100;
+  }
+}
+
+@keyframes icon-git-branch-trunk {
+  18% {
+    r: 3.1px;
+  }
+  40% {
+    r: 2.2px;
+  }
+  60% {
+    r: 2.5px;
+  }
+}
+
+@keyframes icon-git-branch-tip {
+  0%,
+  58% {
+    r: 2.5px;
+  }
+  74% {
+    r: 3.4px;
+  }
+}

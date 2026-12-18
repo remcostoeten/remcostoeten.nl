@@ -73,7 +73,12 @@ function registryItems() {
 			description:
 				'One React EmptyState component with illustrations, actions, guides, entrance and loop motion, and pointer tilt or parallax. Styled with Tailwind v4.',
 			dir: 'src/components/empty-state',
-			files: ['empty-state.tsx', 'illustrations.tsx']
+			files: [
+				'empty-state.tsx',
+				'illustrations.tsx',
+				'motion-illustrations.tsx',
+				'illustration-motion.ts'
+			]
 		},
 		{
 			name: iconBase,

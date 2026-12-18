@@ -7,11 +7,11 @@
     }
 
     & [data-part="hand-long"] {
-      --icon-turn: -360deg;
+      --icon-turn: 720deg;
     }
 
     & [data-part="hand-short"] {
-      --icon-turn: -90deg;
+      --icon-turn: 360deg;
     }
   }
 }

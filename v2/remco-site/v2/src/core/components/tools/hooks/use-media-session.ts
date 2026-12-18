@@ -1,17 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
-import type { TTrimRange } from "../types/media";
+import type { TrimRange } from "../types/media";
 import {
   loadMediaSession,
   saveMediaFile,
   saveMediaOutput,
   saveMediaTrim,
-  type TPersistedOutput,
-  type TPersistedSession,
+  type PersistedOutput,
+  type PersistedSession,
 } from "../utils/media-persistence";
 
-export type TRestoredMediaSession = TPersistedSession & { file: File };
+type RestoredMediaSession = PersistedSession & { file: File };
 
 function warn(error: unknown) {
   console.warn("Media session persistence failed", error);
@@ -24,7 +24,7 @@ function warn(error: unknown) {
  */
 export function useMediaSession(
   toolKey: string,
-  onRestore: (session: TRestoredMediaSession) => void,
+  onRestore: (session: RestoredMediaSession) => void,
 ) {
   const onRestoreRef = useRef(onRestore);
 
@@ -53,14 +53,14 @@ export function useMediaSession(
   );
 
   const persistTrim = useCallback(
-    (trim: TTrimRange | null) => {
+    (trim: TrimRange | null) => {
       saveMediaTrim(toolKey, trim).catch(warn);
     },
     [toolKey],
   );
 
   const persistOutput = useCallback(
-    (output: TPersistedOutput | null) => {
+    (output: PersistedOutput | null) => {
       saveMediaOutput(toolKey, output).catch(warn);
     },
     [toolKey],

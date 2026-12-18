@@ -1,9 +1,9 @@
-export type TVideoFormat = "mp4" | "webm";
+export type VideoFormat = "mp4" | "webm";
 
-export type TVideoQuality = "small" | "balanced" | "high";
+export type VideoQuality = "small" | "balanced" | "high";
 
-export type TPersistedOptions = {
+export type PersistedOptions = {
   version: 1;
-  format: TVideoFormat;
-  quality: TVideoQuality;
+  format: VideoFormat;
+  quality: VideoQuality;
 };

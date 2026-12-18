@@ -1,16 +1,18 @@
 import { cloneElement, isValidElement } from "react";
 import type { ButtonHTMLAttributes, ReactElement, Ref } from "react";
-import { cn } from "@/core/components/tools/shared/cn";
+import { cn } from "@/core/utils/cn";
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "default" | "outline" | "secondary" | "ghost" | "link";
   size?: "default" | "sm" | "lg" | "icon";
   asChild?: boolean;
+  tip?: string;
+  tipAlign?: "start" | "end";
   ref?: Ref<HTMLButtonElement>;
 };
 
 const base =
-  "inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border text-xs font-medium outline-none transition-colors duration-200 disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0";
+  "inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border text-xs font-medium outline-none [transition:color_200ms_ease,background-color_200ms_ease,border-color_200ms_ease,scale_160ms_var(--ease-out-quint)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0";
 
 const variants = {
   default:
@@ -36,6 +38,8 @@ export function Button({
   variant = "default",
   size = "default",
   asChild,
+  tip,
+  tipAlign,
   children,
   ref,
   ...props
@@ -46,7 +50,15 @@ export function Button({
     return cloneElement(child, { className: cn(classes, child.props.className) });
   }
   return (
-    <button className={classes} ref={ref} type="button" {...props}>
+    <button
+      aria-label={tip}
+      className={classes}
+      data-tip={tip}
+      data-tip-align={tip ? tipAlign : undefined}
+      ref={ref}
+      type="button"
+      {...props}
+    >
       {children}
     </button>
   );

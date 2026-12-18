@@ -1,7 +1,7 @@
-import { cn } from "@/core/components/packages/cn";
+import { cn } from "@/core/utils/cn";
 
 const tokenPattern =
-  /(\/\/.*$)|('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`)|((?<=<\/?)[A-Za-z][\w.]*)|(\b[a-zA-Z][\w-]*(?==[^=>]))|(\b(?:import|from|export|default|function|return|const|let|if|else|await|async|new|type|as|use|fn|mut|pub|impl|struct|move|match|mod|crate|self)\b)|(\b(?:\d+(?:\.\d+)?|true|false|null|undefined)\b)|(\b[A-Za-z_]\w*(?=(?:<[^<>()]*>)?\())|(\b[A-Z]\w*\b)/gm;
+  /(\/\/.*$)|('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`)|((?<=<\/?)[A-Za-z][\w.]*)|(\b[a-zA-Z][\w-]*(?==[^=>]))|((?<!::)\b(?:import|from|export|default|function|return|const|let|if|else|await|async|new|type|as|use|fn|mut|pub|impl|struct|enum|extern|for|move|match|mod|crate|self)\b)|(\b(?:0x[\da-f]+|\d+(?:\.\d+)?|true|false|null|undefined)\b)|(\b[A-Za-z_]\w*(?=(?:<[^<>()]*>)?\())|(\b[A-Z]\w*\b)/gm;
 
 const tokenKinds = [
   "comment",
@@ -30,15 +30,36 @@ function tokenClass(match: RegExpMatchArray) {
   return kind ? tokenClasses[kind] : undefined;
 }
 
-export function HighlightedLine({ line }: { line: string }) {
+function symbolName(line: string, match: RegExpMatchArray) {
+  const owner = line.slice(0, match.index).match(/(\w+)::$/)?.[1];
+  return owner ? `${owner}::${match[0]}` : match[0];
+}
+
+export function HighlightedLine({
+  line,
+  symbols,
+}: {
+  line: string;
+  symbols?: Pick<ReadonlyMap<string, object>, "has">;
+}) {
   const nodes: React.ReactNode[] = [];
   let cursor = 0;
 
   for (const match of line.matchAll(tokenPattern)) {
     const index = match.index ?? 0;
     if (index > cursor) nodes.push(line.slice(cursor, index));
+    const symbol = symbolName(line, match);
+    const isSymbol = symbols?.has(symbol);
     nodes.push(
-      <span key={`${index}-${match[0]}`} className={tokenClass(match)}>
+      <span
+        key={`${index}-${match[0]}`}
+        className={cn(
+          tokenClass(match),
+          isSymbol &&
+            "rounded-[2px] transition-colors duration-100 ease-out data-active:bg-foreground/12",
+        )}
+        data-symbol={isSymbol ? symbol : undefined}
+      >
         {match[0]}
       </span>,
     );

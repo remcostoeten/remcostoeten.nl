@@ -1,0 +1,13 @@
+:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
+  &[data-icon="credit-card"] [data-part="number"] {
+    animation-name: icon-credit-card-number;
+    animation-duration: 900ms;
+  }
+}
+
+@keyframes icon-credit-card-number {
+  48%,
+  58% {
+    stroke-dasharray: 11 30;
+  }
+}

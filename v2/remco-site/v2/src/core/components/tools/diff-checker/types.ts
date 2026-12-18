@@ -1,15 +1,15 @@
-export type TDiffLineType = "equal" | "added" | "removed";
+type DiffLineType = "equal" | "added" | "removed";
 
-export type TDiffLine = {
-  type: TDiffLineType;
+export type DiffLine = {
+  type: DiffLineType;
   text: string;
   aLine: number | null;
   bLine: number | null;
 };
 
-export type TDiffSegment = {
-  type: TDiffLineType;
+export type DiffSegment = {
+  type: DiffLineType;
   text: string;
 };
 
-export type TDiffGranularity = "line" | "word" | "char";
+export type DiffGranularity = "line" | "word" | "char";

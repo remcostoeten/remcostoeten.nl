@@ -1,8 +1,8 @@
 ---
 title: "What I've been shipping lately"
 publishedAt: '2026-10-16'
-updatedAt: '2026-10-16'
-summary: 'A lightweight running log of what I have been building, what shipped, what changed, and what I am paying attention to next.'
+updatedAt: '2026-12-18'
+summary: 'Four small things I shipped instead of waiting until they felt finished: my own analytics, a shortcut hook, an OAuth app generator and a disk cleaner.'
 tags: ['Personal', 'Build Log', 'Shipping']
 topic: 'Personal'
 author: 'Remco Stoeten'
@@ -10,123 +10,61 @@ slug: 'what-ive-been-shipping-lately'
 draft: false
 ---
 
-Lately I have been trying to ship smaller things more often instead of waiting until a project feels "finished." This post is a simple running note: what went out, what changed behind the scenes, what is still rough, and what I want to improve next.
+Lately I've been shipping smaller things more often instead of waiting until a project feels "finished". This is a snapshot of what went out, written while it's still fresh.
 
-It is less of a polished launch post and more of a snapshot. A place to document momentum while the work is still fresh.
+## Spoar
 
-## What shipped
+There was no real reason for this, besides me wanting to roll my own analytics and learn more back-end. Spoar sends pageviews, events, errors and page speed to my own Postgres database. It sets no cookies and never stores raw IP addresses.
 
-- **[ @remcostoeten/analytics ]**  
-  There was no real reason for this, besides me wanting to roll my own service and learn some more back-end. It's a privacy-first, event-sourced analytics engine built on **Bun**, **Hono** (Vercel Edge), and **Neon/Postgres**. It leverages JSONB for a schema-less event stream that supports advanced forensics (Browser/OS parsing) out of the box.
-    - **Possibilities**: Track Web Vitals (LCP, CLS, INP), E-commerce revenue, A/B test variants, and full user funnels without migrations.
-    - **Usage**:
+One SDK covers the browser and the server:
 
-        ```tsx
-        import {
-        	Analytics,
-        	trackEvent,
-        	useAnalytics
-        } from '@remcostoeten/analytics'
+```ts title="lib/analytics.ts"
+import { createAnalytics } from '@spoar/sdk'
+import { errors, speedInsights } from '@spoar/sdk/plugins'
+import type { Events } from './events'
 
-        // 1. Initialize globally with robust user segmentation
-        export default function RootLayout({ children }) {
-        	return (
-        		<Analytics
-        			ingestUrl="https://ingest.remcostoeten.nl"
-        			options={{
-        				trackWebVitals: { lcp: true, fid: true, cls: true },
-        				sessionReplay: 'sampled', // Record 10% of sessions for performance
-        				anonymizeIp: true
-        			}}
-        		>
-        			{children}
-        		</Analytics>
-        	)
-        }
+export const analytics = createAnalytics<Events>({
+	project: 'my-site',
+	key: 'pk_live_...',
+	endpoint: '/_ra',
+	plugins: [speedInsights(), errors()]
+})
 
-        // 2. Rich e-commerce tracking integrated into feature components
-        function CheckoutButton({ cart }) {
-        	const { identify, track } = useAnalytics()
+analytics.track('signup', { plan: 'pro' })
+```
 
-        	const handleCheckout = () => {
-        		// Tie subsequent events to a specific user identity securely
-        		identify('USR_8921', { trait: 'premium_tier', LTV: 450 })
+The `/_ra` endpoint is a same-origin proxy, so ad blockers don't block the events.
 
-        		// Fire a complex schema-less event with full type-safety payload
-        		track('checkout_initiated', {
-        			cartValue: cart.total,
-        			currency: 'EUR',
-        			items: cart.items.map(i => i.sku),
-        			appliedDiscount: 'SUMMER_SALES_26',
-        			abTestVariant: 'checkout_v2_red_btn'
-        		})
-        	}
+[Package](/packages/analytics) · [GitHub](https://github.com/remcostoeten/analytics)
 
-        	return <button onClick={handleCheckout}>Checkout</button>
-        }
-        ```
+## use-shortcut
 
-    - **GitHub**: [remcostoeten/analytics](https://github.com/remcostoeten/analytics)
-    - **Live Demo**: [analytics.remcostoeten.nl](https://analytics.remcostoeten.nl)
+Existing shortcut libraries felt clunky to me. I wanted shortcuts that read like a sentence and autocomplete every key and modifier.
 
-- **[ @remcostoeten/use-shortcut ]**  
-  I built this because existing shortcut libraries felt clunky. I wanted a "human-readable" API that felt like writing a sentence, with perfect TypeScript autocompletion for every key and modifier.
-    - **Tech Talk**: A zero-dependency React hook built with a fluent/chainable builder pattern. It handles event listener cleanup automatically and supports advanced modifier combinations without manual string parsing.
-    - **Possibilities**: Support for command combos (Ctrl/Cmd + K), sequential key presses (G then H), global/scoped listeners, and automatic documentation generation via description tags.
-    - **Usage**:
+```tsx title="components/command-menu.tsx"
+import { useShortcutBinding } from '@remcostoeten/use-shortcut/react'
 
-        ```tsx
-        import { useShortcut, ScopeProvider } from '@remcostoeten/use-shortcut'
+export function CommandMenu() {
+	useShortcutBinding('mod+k', openPalette, {
+		description: 'Open command palette'
+	})
 
-        function AdvancedCommandPalette() {
-        	const searchRef = useRef<HTMLInputElement>(null)
+	useShortcutBinding('escape', closePalette)
+}
+```
 
-        	// Builder pattern enables complex sequencing and scope locking
-        	useShortcut()
-        		.sequence('g', 't') // Wait for 'g' THEN 't' (Go To)
-        		.or()
-        		.cmd()
-        		.shift()
-        		.key('p') // Or use standard modifier combo
-        		.scope(searchRef) // Only trigger if this element doesn't have focus
-        		.preventDefault()
-        		.debounce(150) // Prevent rapid firing bounds
-        		.action((event, meta) => {
-        			console.log(`Triggered via: ${meta.triggerType}`)
-        			searchRef.current?.focus()
-        		})
-        		.description('Navigate to specific project view')
-        		.build()
+It also does sequences like `g then d`, scopes that only fire while a part of the app is active, and a map of shortcuts from one config object.
 
-        	return <input ref={searchRef} placeholder="Search..." />
-        }
-        ```
+[Package](/packages/use-shortcut) · [GitHub](https://github.com/remcostoeten/use-shortcut)
 
-    - **GitHub**: [remcostoeten/use-shortcut](https://github.com/remcostoeten/use-shortcut)
-    - **Live Demo**: [use-shortcut.vercel.app](https://use-shortcut.vercel.app)
+## OAuth App Automator
 
-- **[ oauth-app-automator ]**  
-  I hate creating OAuth applications when using social providers. Thus I automated the process with a Python program. Authenticate once and from there you're able to create, (bulk) delete apps and test credentials. Write secret and client ID to clipboard, or straight in your environment variable.
-    - **Tech Talk**: Python-based automation that scripts the actual browser interactions (via Selenium/Playwright) to fetch credentials directly from provider portals (GitHub/Google).
-    - **Possibilities**: Bulk creation of developer apps, automatic `.env` file updates, and a clean interactive CLI/TUI for managing credentials.
-    - **GitHub**: [remcostoeten/oauth-app-automator](https://github.com/remcostoeten/oauth-app-automator)
+I hate creating OAuth applications every time I use a social login provider, so I automated it. You authenticate once, and from then on you create, bulk delete and test GitHub and Google OAuth apps from the terminal. The client ID and secret go to your clipboard or straight into your `.env`.
 
-- **[ Kuizer ]**  
-  Maintaining large TypeScript projects often leads to "dead code rot." I needed a fast, reliable way to prune the tree without manual auditing, so I built Kuizer to handle the heavy lifting.
-    - **Tech Talk**: A high-performance CLI built with **Bun**. It analyzes the TypeScript import graph to detect unreachable files and unused exports by deep-diving into the AST.
-    - **Possibilities**: Browse findings in an interactive terminal UI (TUI), categorize unused exports (types vs components), and safe snapshot-based rollbacks for every automated fix.
-    - **Usage**:
-        ```bash
-        # Run a deep AST dependency graph analysis to find dead code
-        # -i: Interactive TUI mode for reviewing findings
-        # --fix: Automatically treeshake and safely remove unused code
-        # --snapshot: Create a rollback snapshot before mutating files
-        # --exclude: Glob array pattern for files to ignore during analysis
-        kuizer analyze \
-          --interactive \
-          --fix \
-          --snapshot ./.kuizer-backups/ \
-          --exclude "**/*.test.ts" "src/legacy-api/**" \
-          --threshold "medium"
-        ```
-    - **GitHub**: [remcostoeten/kuizer](https://github.com/remcostoeten/kuizer)
+[GitHub](https://github.com/remcostoeten/oauth-app-automator)
+
+## Kuizer
+
+Kuizer is a disk cleaner for developers. It finds `node_modules`, `target` folders, tool caches, old toolchains and Docker leftovers on Linux and macOS, lists them by size, and removes only what you select. It checks every item again right before it deletes it.
+
+[Website](https://kuizer.app) · [GitHub](https://github.com/remcostoeten/kuizer)

@@ -2,18 +2,18 @@
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { MAX_INPUT_CHARS } from "../constants";
-import type { TConversion, TIndent, TJsonToolOptions, TPersistedState } from "../types";
+import type { Conversion, Indent, JsonToolOptions, PersistedState } from "../types";
 import { toCsv, toTypeScript, toYaml } from "../utils/convert";
 import { measure, parseJson, sortKeysDeep } from "../utils/parse";
 import { createInitialState, loadPersistedState, savePersistedState } from "../utils/storage";
 
-function indentOf(indent: TIndent): string | number {
+function indentOf(indent: Indent): string | number {
   if (indent === "tab") return "\t";
   return Number(indent);
 }
 
 export function useJsonToolStore() {
-  const [state, setState] = useState<TPersistedState>(createInitialState);
+  const [state, setState] = useState<PersistedState>(createInitialState);
   const [hydrated, setHydrated] = useState(false);
   const saveTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -49,7 +49,7 @@ export function useJsonToolStore() {
     return measure(value, new Blob([deferredInput]).size);
   }, [value, deferredInput]);
 
-  const output = useMemo<TConversion>(() => {
+  const output = useMemo<Conversion>(() => {
     if (!parsed.ok) return { ok: false, error: parsed.error };
     if (deferredInput.trim() === "") return { ok: true, text: "" };
 
@@ -78,7 +78,7 @@ export function useJsonToolStore() {
   }, []);
 
   const setOption = useCallback(
-    <TKey extends keyof TJsonToolOptions>(key: TKey, optionValue: TJsonToolOptions[TKey]) => {
+    <TKey extends keyof JsonToolOptions>(key: TKey, optionValue: JsonToolOptions[TKey]) => {
       setState((previous) => ({
         ...previous,
         options: { ...previous.options, [key]: optionValue },
@@ -129,4 +129,4 @@ export function useJsonToolStore() {
   };
 }
 
-export type TJsonToolStore = ReturnType<typeof useJsonToolStore>;
+export type JsonToolStore = ReturnType<typeof useJsonToolStore>;
