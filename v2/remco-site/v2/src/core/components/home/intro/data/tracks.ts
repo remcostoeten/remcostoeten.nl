@@ -1,12 +1,6 @@
-import type { Href, TrackDetails } from "@/types/semantics";
+import type { Track } from "@/types/semantics";
 
-export type Track = {
-  name: string;
-  artist: string;
-  image: Href;
-  url?: Href;
-  details?: TrackDetails;
-};
+export type { Track };
 
 export const tracks: readonly Track[] = [
   {

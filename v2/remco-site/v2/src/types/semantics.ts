@@ -60,3 +60,16 @@ export type TrackDetails = {
   popularity: number;
   playedAt: IsoDateTime | null;
 };
+
+export type Track = {
+  name: string;
+  artist: string;
+  image: Href;
+  url?: Href;
+  details?: TrackDetails;
+};
+
+export type SoundtrackEntry = {
+  commit: PublicCommit;
+  track: Track;
+};

@@ -4,10 +4,11 @@ import { RevealSection } from "@/core/components/ui/reveal-section";
 import { getContributionCalendar, getRecentCommits } from "@/core/lib/github";
 import { getListening } from "@/core/lib/spotify";
 import type { ContributionCalendar } from "@/types/semantics";
-import { CommitFeed } from "./commit-feed";
 import { ContributionCard } from "./contribution-card";
 import { contributionDate, formatContributionMonth } from "../utils/contributions";
+import { pairSoundtrack } from "../utils/soundtrack";
 import { ListeningCard } from "./listening-card";
+import { Soundtrack } from "./soundtrack";
 import "../styles/activity.css";
 
 type CalendarProps = {
@@ -66,49 +67,45 @@ function Contributions({ calendar }: CalendarProps) {
 
 const emptyDays: readonly number[] = Array.from({ length: 53 * 7 }, () => 0);
 
-function GitHubFallback() {
+function ContributionsFallback() {
   return (
-    <>
-      <article className="group ps-card" inert>
-        <i className="ps-marks" />
-        <ContributionCard
-          days={emptyDays}
-          start="2026-01-04"
-          label="Loading GitHub contributions"
-          weeks={53}
-          months={<div className="ac-months" />}
-          legend={
-            <div className="ac-legend">
-              <span>&nbsp;</span>
-            </div>
-          }
-        />
-      </article>
-      <div className="ac-feed" inert>
-        <span className="ac-glyph" />
-        <div className="ac-text">
-          <span className="ac-where">&nbsp;</span>
-          <span className="ac-msg">&nbsp;</span>
-        </div>
-      </div>
-    </>
+    <article className="group ps-card" inert>
+      <i className="ps-marks" />
+      <ContributionCard
+        days={emptyDays}
+        start="2026-01-04"
+        label="Loading GitHub contributions"
+        weeks={53}
+        months={<div className="ac-months" />}
+        legend={
+          <div className="ac-legend">
+            <span>&nbsp;</span>
+          </div>
+        }
+      />
+    </article>
   );
 }
 
-async function GitHubActivity() {
-  const [calendar, commits] = await Promise.all([getContributionCalendar(), getRecentCommits(5)]);
+async function GitHubContributions() {
+  const calendar = await getContributionCalendar();
+  return calendar && <Contributions calendar={calendar} />;
+}
 
+function SoundtrackFallback() {
   return (
-    <>
-      {calendar && <Contributions calendar={calendar} />}
-      {commits && <CommitFeed commits={commits} />}
-    </>
+    <article className="group ps-card mt-3" inert>
+      <i className="ps-marks" />
+      <div className="ps-card-in h-[123px]" />
+    </article>
   );
 }
 
 async function Listening() {
-  const listening = await getListening(7);
+  const [commits, listening] = await Promise.all([getRecentCommits(5), getListening(7)]);
+  const entries = pairSoundtrack(commits ?? [], listening?.tracks ?? tracks);
 
+  if (entries.length > 0) return <Soundtrack entries={entries} />;
   return (
     <ListeningCard
       playing={listening?.playing ?? false}
@@ -131,10 +128,10 @@ export function Activity() {
           working on <a href="https://skriuw.app/app">Skriuw</a>, a Notion-like desktop application,
           and <a href="https://doradb.app/app">DoraDB</a>, both currently in beta.
         </p>
-        <Suspense fallback={<GitHubFallback />}>
-          <GitHubActivity />
+        <Suspense fallback={<ContributionsFallback />}>
+          <GitHubContributions />
         </Suspense>
-        <Suspense fallback={<ListeningCard playing={false} recent={false} tracks={tracks} />}>
+        <Suspense fallback={<SoundtrackFallback />}>
           <Listening />
         </Suspense>
       </div>

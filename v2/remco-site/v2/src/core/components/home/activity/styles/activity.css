@@ -106,61 +106,6 @@
   margin-right: 4px;
 }
 
-.ac-feed {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 12px;
-  padding: 10px 8px 10px 12px;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 6px;
-  background: var(--color-card-bg);
-}
-
-.ac-glyph {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 6px;
-  color: var(--muted-foreground);
-}
-
-.ac-glyph svg {
-  width: 15px;
-  height: 15px;
-}
-
-.ac-text {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-  gap: 2px;
-}
-
-.ac-where {
-  font: 400 10px/14px var(--font-jetbrains_mono);
-  color: #878787;
-}
-
-.ac-where b {
-  font-weight: 500;
-  color: var(--muted-foreground);
-}
-
-.ac-msg {
-  overflow: hidden;
-  color: var(--foreground);
-  outline: none;
-  text-decoration-color: color-mix(in oklab, var(--foreground) 40%, transparent);
-  text-underline-offset: 3px;
-  font: 400 12px/18px var(--font-jetbrains_mono);
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
 .ac-pager {
   display: flex;
   flex: none;
@@ -189,10 +134,6 @@
 .ac-pager button:focus-visible {
   color: var(--foreground);
   background: var(--color-button-bg-hover);
-}
-
-.ac-msg:focus-visible {
-  text-decoration-line: underline;
 }
 
 .ac-pager button:active {
@@ -241,10 +182,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .ac-msg:hover {
-    text-decoration-line: underline;
-  }
-
   .ac-pager button:hover {
     color: var(--foreground);
     background: var(--color-button-bg-hover);
@@ -254,5 +191,26 @@
 @media (prefers-reduced-motion: reduce) {
   .ac-eq i {
     animation: none;
+  }
+}
+
+@keyframes ac-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ac-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes ac-fade {
+  from {
+    opacity: 0;
   }
 }
