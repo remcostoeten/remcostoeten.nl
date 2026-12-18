@@ -23,6 +23,7 @@ import { WallRow, type RowState } from "./wall-row";
 import { WallSearch } from "./wall-search";
 import { WallSteps } from "./wall-steps";
 import { FavoriteButton } from "./favorite-button";
+import { FavoriteToast, type FavoriteEvent } from "./favorite-toast";
 import { WallTile } from "./wall-tile";
 
 export type WallDetailProps<Entry extends WallEntry> = {
@@ -42,7 +43,7 @@ export type WallFinder = {
   noMatches: (query: string, clear: () => void) => React.ReactNode;
 };
 
-type WallFavorites = {
+export type WallFavorites = {
   ids: readonly string[];
   notes: Readonly<Record<string, string>>;
   toggle: (id: string) => void;
@@ -102,6 +103,7 @@ export function Wall<Entry extends WallEntry>({
   const [editing, setEditing] = useState(false);
   const { warmId, warm, cancel, cool } = useWarmTile();
   const [query, setQuery] = useState("");
+  const [lastFavorite, setLastFavorite] = useState<FavoriteEvent | null>(null);
   const {
     entries,
     tiles,
@@ -240,9 +242,11 @@ export function Wall<Entry extends WallEntry>({
                       <FavoriteButton
                         active={favorites.ids.includes(entry.id)}
                         name={entry.name}
-                        note={favorites.notes[entry.id] ?? ""}
-                        onNote={(message) => favorites.note(entry.id, message)}
-                        onToggle={() => favorites.toggle(entry.id)}
+                        onToggle={() => {
+                          if (!favorites.ids.includes(entry.id))
+                            setLastFavorite({ id: entry.id, name: entry.name, key: Date.now() });
+                          favorites.toggle(entry.id);
+                        }}
                       />
                     ) : null
                   }
@@ -305,6 +309,14 @@ export function Wall<Entry extends WallEntry>({
         </button>
         <MoreBelow docs={docs} gridRef={gridRef} openId={openId} />
       </div>
+      {favorites ? (
+        <FavoriteToast
+          isFavorite={(id) => favorites.ids.includes(id)}
+          last={lastFavorite}
+          noteFor={(id) => favorites.notes[id] ?? ""}
+          onNote={favorites.note}
+        />
+      ) : null}
     </div>
   );
 }

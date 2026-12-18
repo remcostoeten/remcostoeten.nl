@@ -2,7 +2,7 @@
 
 import { EmptyState } from "@/core/components/packages/empty-state/empty-state";
 import { LensIllustration } from "@/core/components/packages/empty-state/motion-illustrations";
-import { useLocalStorage } from "@/core/components/tools/hooks/use-local-storage";
+import { useWallFavorites } from "../wall/use-wall-favorites";
 import { Wall, type WallFinder } from "../wall/wall";
 import { EmptyStatesHeader } from "./empty-states-header";
 import { wallEntries, type DemoEntry } from "./entries";
@@ -56,19 +56,7 @@ function hasNoEntrance(entry: DemoEntry) {
 
 export function EmptyStatesWall({ installs }: Props) {
   const { framework } = useFramework();
-  const [favorites, setFavorites] = useLocalStorage<string[]>("empty-states:favorites", []);
-
-  const [notes, setNotes] = useLocalStorage<Record<string, string>>("empty-states:notes", {});
-
-  function saveNote(id: string, message: string) {
-    setNotes((current) => ({ ...current, [id]: message }));
-  }
-
-  function toggleFavorite(id: string) {
-    setFavorites((current) =>
-      current.includes(id) ? current.filter((favorite) => favorite !== id) : [...current, id],
-    );
-  }
+  const favorites = useWallFavorites("empty-states");
 
   return (
     <Wall
@@ -76,7 +64,7 @@ export function EmptyStatesWall({ installs }: Props) {
       Detail={WallDetail}
       docs={docs[framework]}
       entries={wallEntries}
-      favorites={{ ids: favorites, notes, toggle: toggleFavorite, note: saveNote }}
+      favorites={favorites}
       featuredId="photos"
       finder={finder}
       header={(search) => (
