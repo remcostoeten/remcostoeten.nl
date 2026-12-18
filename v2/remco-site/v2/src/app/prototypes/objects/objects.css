@@ -1,0 +1,485 @@
+.ob {
+  --ob-bg: var(--color-page-bg);
+  --ob-edge: color-mix(in oklab, var(--foreground) 62%, var(--ob-bg));
+  --ob-hot: oklch(0.72 0.17 52);
+  overflow: visible;
+  fill: none;
+  stroke: var(--ob-edge);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:root:not(.dark) .ob {
+  --ob-hot: oklch(0.64 0.19 45);
+}
+
+.ob-top {
+  fill: color-mix(in oklab, var(--foreground) 13%, var(--ob-bg));
+}
+
+.ob-left {
+  fill: color-mix(in oklab, var(--foreground) 6%, var(--ob-bg));
+}
+
+.ob-right {
+  fill: color-mix(in oklab, var(--foreground) 2%, var(--ob-bg));
+}
+
+.ob-paper {
+  fill: color-mix(in oklab, var(--foreground) 22%, var(--ob-bg));
+}
+
+.ob-bare {
+  stroke: none;
+}
+
+.ob-fine,
+.ob-grid {
+  stroke: color-mix(in oklab, var(--foreground) 22%, var(--ob-bg));
+  stroke-width: 0.8;
+}
+
+.ob-grid {
+  stroke-dasharray: 2 4;
+}
+
+.ob-text {
+  stroke: color-mix(in oklab, var(--foreground) 38%, var(--ob-bg));
+  stroke-width: 2;
+}
+
+.ob-bold {
+  stroke: var(--foreground);
+  stroke-width: 4;
+}
+
+.ob-ring {
+  stroke: color-mix(in oklab, var(--foreground) 80%, var(--ob-bg));
+  stroke-width: 1.4;
+}
+
+.ob-slot {
+  stroke: color-mix(in oklab, var(--foreground) 45%, var(--ob-bg));
+  stroke-width: 3;
+}
+
+.ob-accent {
+  stroke: var(--ob-hot);
+  stroke-width: 1.8;
+}
+
+.ob-accent-fill,
+.ob-led {
+  fill: var(--ob-hot);
+  stroke: none;
+}
+
+.ob-accent-soft {
+  fill: color-mix(in oklab, var(--ob-hot) 22%, transparent);
+  stroke: none;
+}
+
+.ob-print {
+  fill: color-mix(in oklab, var(--foreground) 58%, var(--ob-bg));
+  stroke: none;
+}
+
+.ob-hole {
+  fill: color-mix(in oklab, var(--foreground) 30%, var(--ob-bg));
+  stroke: none;
+}
+
+.ob-hot path {
+  stroke: var(--ob-hot);
+}
+
+.ob-hot .ob-top {
+  fill: color-mix(in oklab, var(--ob-hot) 70%, var(--ob-bg));
+}
+
+.ob-hot .ob-left {
+  fill: color-mix(in oklab, var(--ob-hot) 34%, var(--ob-bg));
+}
+
+.ob-hot .ob-right {
+  fill: color-mix(in oklab, var(--ob-hot) 18%, var(--ob-bg));
+}
+
+.ob-hot-fill {
+  fill: color-mix(in oklab, var(--ob-hot) 60%, var(--ob-bg));
+  stroke: var(--ob-hot);
+}
+
+.ob-hair,
+.ob-hair-hot,
+.ob-knurl {
+  stroke: color-mix(in oklab, var(--foreground) 20%, var(--ob-bg));
+  stroke-width: 0.6;
+}
+
+.ob-hair-hot {
+  stroke: color-mix(in oklab, var(--ob-hot) 75%, var(--ob-bg));
+}
+
+.ob-knurl {
+  stroke: color-mix(in oklab, var(--foreground) 46%, var(--ob-bg));
+}
+
+.ob-thin {
+  stroke-width: 1.5;
+}
+
+.ob-mid {
+  stroke-width: 1.6;
+}
+
+.ob-vent {
+  stroke: color-mix(in oklab, var(--foreground) 30%, var(--ob-bg));
+  stroke-width: 1.3;
+}
+
+.ob-dark,
+.ob-hole-dark {
+  fill: color-mix(in oklab, #000 40%, var(--ob-bg));
+  stroke: none;
+}
+
+:root:not(.dark) :is(.ob-dark, .ob-hole-dark, .ob-glass) {
+  fill: color-mix(in oklab, var(--foreground) 62%, var(--ob-bg));
+}
+
+.ob-edge {
+  stroke: var(--ob-edge);
+  stroke-width: 0.8;
+}
+
+.ob-glass {
+  fill: color-mix(in oklab, #000 50%, var(--ob-bg));
+}
+
+.ob-glint,
+.ob-shine {
+  stroke: color-mix(in oklab, var(--foreground) 88%, var(--ob-bg));
+  stroke-width: 1.4;
+}
+
+:root:not(.dark) .ob-glint {
+  stroke: var(--ob-bg);
+}
+
+.ob-shine {
+  opacity: 0.5;
+}
+
+.ob-head {
+  fill: color-mix(in oklab, var(--foreground) 22%, var(--ob-bg));
+  stroke: none;
+}
+
+.ob-metal,
+.ob-bolt,
+.ob-bright .ob-top {
+  fill: color-mix(in oklab, var(--foreground) 30%, var(--ob-bg));
+}
+
+.ob-bolt {
+  stroke-width: 0.7;
+}
+
+.ob-wood {
+  fill: color-mix(in oklab, var(--foreground) 46%, var(--ob-bg));
+}
+
+.ob-ring-dark {
+  stroke: color-mix(in oklab, var(--foreground) 26%, var(--ob-bg));
+  stroke-width: 0.6;
+}
+
+.ob-cable,
+.ob-strap {
+  stroke: color-mix(in oklab, var(--foreground) 42%, var(--ob-bg));
+  stroke-width: 2.4;
+}
+
+.ob-faint-print {
+  fill: color-mix(in oklab, var(--foreground) 24%, var(--ob-bg));
+  stroke: none;
+}
+
+.ob-trend {
+  stroke: var(--ob-hot);
+  stroke-dasharray: 3 3;
+}
+
+.ob-node {
+  fill: var(--ob-bg);
+}
+
+.ob-node-hot,
+.ob-handle {
+  fill: var(--foreground);
+  stroke: none;
+}
+
+.ob-node-hot {
+  fill: var(--ob-hot);
+}
+
+.ob-pin-eye {
+  fill: var(--ob-bg);
+  stroke: var(--ob-hot);
+}
+
+.ob-ripple {
+  stroke: var(--ob-hot);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ob-ripple 1.8s ease-out infinite;
+}
+
+.ob-pin {
+  animation: ob-hop 0.9s cubic-bezier(0.3, 0, 0.7, 1) infinite alternate;
+}
+
+.ob-blink {
+  animation: ob-blink 2.1s steps(1) infinite;
+}
+
+.ob-stripe-a,
+.ob-stripe-b,
+.ob-stripe-c {
+  fill: color-mix(in oklab, var(--foreground) 74%, var(--ob-bg));
+  stroke: none;
+}
+
+.ob-stripe-b {
+  fill: color-mix(in oklab, var(--foreground) 44%, var(--ob-bg));
+}
+
+.ob-stripe-c {
+  fill: color-mix(in oklab, var(--foreground) 24%, var(--ob-bg));
+}
+
+.ob-flash {
+  fill: color-mix(in oklab, var(--foreground) 30%, var(--ob-bg));
+  animation: ob-flash 7s infinite;
+}
+
+.ob-shadow {
+  fill: color-mix(in oklab, var(--foreground) 5%, transparent);
+  stroke: none;
+  filter: blur(7px);
+}
+
+.ob-write {
+  stroke-dasharray: 1;
+  animation: ob-write 7s infinite;
+}
+
+.ob-pen {
+  animation: ob-pen 7s infinite;
+}
+
+.ob-lid {
+  animation: ob-lid 7s cubic-bezier(0.65, 0, 0.25, 1) infinite;
+}
+
+.ob-slab {
+  animation: ob-slab 7s cubic-bezier(0.65, 0, 0.25, 1) infinite;
+}
+
+.ob-step {
+  animation: ob-step 7s both infinite;
+}
+
+.ob-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ob-bar 7s cubic-bezier(0.3, 0, 0.1, 1) both infinite;
+}
+
+.ob-photo {
+  animation: ob-photo 7s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+}
+
+.ob-press {
+  animation: ob-press 7s infinite;
+}
+
+.ob-spark {
+  opacity: 0;
+  animation: ob-spark 7s infinite;
+}
+
+@keyframes ob-write {
+  0%,
+  46% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  52% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  53% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  56% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+    animation-timing-function: linear;
+  }
+  96%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes ob-lid {
+  0%,
+  48%,
+  100% {
+    transform: none;
+  }
+  62%,
+  72% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes ob-slab {
+  0%,
+  42%,
+  100% {
+    transform: none;
+  }
+  62%,
+  68% {
+    transform: translate(-34px, -19.6px);
+  }
+}
+
+@keyframes ob-step {
+  0% {
+    opacity: 0;
+  }
+  5%,
+  52% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes ob-bar {
+  0% {
+    transform: scaleY(0.45);
+  }
+  9%,
+  52% {
+    transform: none;
+  }
+  62%,
+  100% {
+    transform: scaleY(0.45);
+  }
+}
+
+@keyframes ob-photo {
+  0%,
+  54% {
+    transform: none;
+    opacity: 1;
+  }
+  60% {
+    transform: translate(-14px, 8px);
+    opacity: 0;
+  }
+  61% {
+    transform: translate(66px, -38px);
+    opacity: 0;
+  }
+  66% {
+    transform: translate(66px, -38px);
+    opacity: 1;
+  }
+  92%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ob-press {
+  0%,
+  58%,
+  66%,
+  100% {
+    transform: none;
+  }
+  62% {
+    transform: translateY(3px);
+  }
+}
+
+@keyframes ob-flash {
+  0%,
+  61%,
+  72%,
+  100% {
+    fill: color-mix(in oklab, var(--foreground) 30%, var(--ob-bg));
+  }
+  64% {
+    fill: var(--ob-hot);
+  }
+}
+
+@keyframes ob-spark {
+  0%,
+  62%,
+  72%,
+  100% {
+    opacity: 0;
+  }
+  64%,
+  67% {
+    opacity: 1;
+  }
+}
+
+@keyframes ob-ripple {
+  from {
+    transform: scale(0.45);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes ob-hop {
+  to {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ob-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 0.2;
+  }
+  52% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 0.2;
+  }
+}
