@@ -4,24 +4,28 @@ import { RevealSection } from "@/core/components/ui/reveal-section";
 import { getContributionCalendar, getRecentCommits } from "@/core/services/github";
 import { getListening } from "@/core/services/spotify";
 import type { ContributionCalendar } from "@/types/semantics";
-import { ContributionCard } from "./contribution-card";
 import { contributionDate, formatContributionMonth } from "../utils/contributions";
 import { pairSoundtrack } from "../utils/soundtrack";
+import { ContributionCard } from "./contribution-card";
 import { ListeningCard } from "./listening-card";
 import { Soundtrack } from "./soundtrack";
 import "../styles/activity.css";
 
-type CalendarProps = {
+const unlabeledTrailingWeeks = 2;
+const fallbackStart = "2026-01-04";
+const emptyDays: readonly number[] = Array.from({ length: 53 * 7 }, () => 0);
+
+type Props = {
   calendar: ContributionCalendar;
 };
 
-function Contributions({ calendar }: CalendarProps) {
+function Contributions({ calendar }: Props) {
   const { start, days } = calendar;
   const weeks = Math.ceil(days.length / 7);
   const total = days.reduce((sum, count) => sum + count, 0).toLocaleString("en");
   const first = formatContributionMonth(contributionDate(start, 0), true);
   const last = formatContributionMonth(contributionDate(start, days.length - 1), true);
-  const monthLabels = Array.from({ length: weeks - 2 }, (_, week) =>
+  const monthLabels = Array.from({ length: weeks - unlabeledTrailingWeeks }, (_, week) =>
     contributionDate(start, week * 7),
   )
     .map((date, week) => ({ date, week }))
@@ -65,15 +69,13 @@ function Contributions({ calendar }: CalendarProps) {
   );
 }
 
-const emptyDays: readonly number[] = Array.from({ length: 53 * 7 }, () => 0);
-
 function ContributionsFallback() {
   return (
     <article className="group ps-card" inert>
-      <i className="ps-marks" />
+      <i className="ps-marks" aria-hidden="true" />
       <ContributionCard
         days={emptyDays}
-        start="2026-01-04"
+        start={fallbackStart}
         label="Loading GitHub contributions"
         weeks={53}
         months={<div className="ac-months" />}
@@ -95,7 +97,7 @@ async function GitHubContributions() {
 function SoundtrackFallback() {
   return (
     <article className="group ps-card mt-3" inert>
-      <i className="ps-marks" />
+      <i className="ps-marks" aria-hidden="true" />
       <div className="ps-card-in h-[123px]" />
     </article>
   );
@@ -103,14 +105,15 @@ function SoundtrackFallback() {
 
 async function Listening() {
   const [commits, listening] = await Promise.all([getRecentCommits(5), getListening(7)]);
-  const entries = pairSoundtrack(commits ?? [], listening?.tracks ?? tracks);
+  const recentTracks = listening?.tracks ?? [];
+  const entries = pairSoundtrack(commits ?? [], recentTracks);
 
   if (entries.length > 0) return <Soundtrack entries={entries} />;
   return (
     <ListeningCard
       playing={listening?.playing ?? false}
       recent={listening !== null}
-      tracks={listening?.tracks ?? tracks}
+      tracks={recentTracks.length > 0 ? recentTracks : tracks}
     />
   );
 }
@@ -120,12 +123,12 @@ export function Activity() {
     <RevealSection className="ps-sec" id="activity">
       <header className="ps-head">
         <h2>Activity</h2>
-        <span className="ps-meta">2026</span>
+        <span className="ps-meta">GitHub and Spotify</span>
       </header>
       <div className="ps-body">
         <p className="ps-lead">
           Besides my professional work, I also build a lot of open source. Primarily I&apos;ve been
-          working on <a href="https://skriuw.app/app">Skriuw</a>, a Notion-like desktop application,
+          working on <a href="https://skriuw.com/app">Skriuw</a>, a Notion-like desktop application,
           and <a href="https://doradb.app/app">DoraDB</a>, both currently in beta.
         </p>
         <Suspense fallback={<ContributionsFallback />}>
