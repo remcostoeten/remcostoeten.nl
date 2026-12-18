@@ -13,8 +13,8 @@ import { ToolQuickNav } from "@/core/components/tools/hub/tool-quick-nav";
 import { ToolIsland } from "@/core/components/tools/tool-island";
 import { PageHeader } from "@/core/components/ui/page-header";
 import { SectionBand } from "@/core/components/ui/section-band";
-import { notFoundMetadata, pageSEO } from "@/core/lib/seo";
-import { breadcrumbJsonLd, faqJsonLd, toolJsonLd } from "@/core/lib/tools/structured-data";
+import { notFoundMetadata, pageSEO } from "@/core/seo/metadata";
+import { breadcrumbJsonLd, faqJsonLd, toolJsonLd } from "@/core/seo/tool-structured-data";
 
 type Props = {
   params: Promise<{ slug: string }>;

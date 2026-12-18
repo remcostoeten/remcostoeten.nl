@@ -3,8 +3,8 @@
 import nextDynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import { Check, Clipboard, Download, RotateCcw, WandSparkles } from "lucide-react";
-import type { SvgItem } from "../types/svg-converter";
-import { generateCombined } from "../utilities/convert-collection";
+import type { SvgItem } from "../types";
+import { generateCombined } from "../utils/convert-collection";
 
 const HighlightedCode = nextDynamic(() => import("./lazy-code").then((module) => module.LazyCode), {
   loading: () => <CodeFallback />,

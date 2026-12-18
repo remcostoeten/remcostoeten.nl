@@ -2,7 +2,7 @@
 
 import { EmptyStateCycle } from "./empty-state-cycle";
 import { firstEmptyState } from "../data/first-empty-state";
-import type { EmptyStateName } from "../types/empty-state";
+import type { EmptyStateName } from "@/core/components/packages/empty-state/types";
 
 function loadStates() {
   return import("../data/empty-states").then((module) => module.emptyStates);

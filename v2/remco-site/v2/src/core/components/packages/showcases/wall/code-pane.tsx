@@ -4,7 +4,7 @@ import { memo, useEffect, useRef } from "react";
 import { cn } from "@/core/utils/cn";
 import { HighlightedLine } from "@/core/components/packages/code/highlight";
 import { hangingIndent } from "@/core/components/packages/code/hanging-indent";
-import { useCopy } from "@/core/components/packages/use-copy";
+import { useCopy } from "@/core/components/packages/hooks/use-copy";
 import { CodeHover } from "./code-hover";
 import { CopyLabel } from "./copy-label";
 import { CopyMark } from "./copy-mark";

@@ -1,8 +1,8 @@
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { extractSvgs } from "../utilities/extract-svgs";
-import { componentName, filenameFor, toKebabCase, uniqueName } from "../utilities/format-name";
-import { normalizeSources } from "../utilities/normalize-svg";
-import type { ConversionSettings, SvgItem } from "../types/svg-converter";
+import { extractSvgs } from "../utils/extract-svgs";
+import { componentName, filenameFor, toKebabCase, uniqueName } from "../utils/format-name";
+import { normalizeSources } from "../utils/normalize-svg";
+import type { ConversionSettings, SvgItem } from "../types";
 
 export function useSvgCollection() {
   const [input, setInput] = useState("");

@@ -1,4 +1,4 @@
-export type PullRequest = {
+type PullRequest = {
   number: number;
   title: string;
   opened: string;
@@ -7,12 +7,12 @@ export type PullRequest = {
   commits: readonly string[];
 };
 
-export type ReleaseTag = {
+type ReleaseTag = {
   name: string;
   at: string;
 };
 
-export type GraphSource = {
+type GraphSource = {
   pulls: readonly PullRequest[];
   direct: readonly string[];
   tags: readonly ReleaseTag[];
@@ -33,7 +33,7 @@ export type Branch = {
   merge: Point;
 };
 
-export type ReleaseMark = { x: number; label: string | null };
+type ReleaseMark = { x: number; label: string | null };
 
 export type GitGraph = {
   height: number;

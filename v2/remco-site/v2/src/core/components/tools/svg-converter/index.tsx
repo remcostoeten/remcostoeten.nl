@@ -8,13 +8,13 @@ import { SvgInput } from "./components/svg-input";
 import { SvgList } from "./components/svg-list";
 import { useClipboard } from "./hooks/use-clipboard";
 import { useSvgCollection } from "./hooks/use-svg-collection";
-import { generateCombined } from "./utilities/convert-collection";
-import { generateComponent } from "./utilities/convert-svg";
-import { createRegistry } from "./utilities/create-registry";
-import { createIconPackage, createIndividualZip } from "./utilities/create-package";
-import { downloadBlob, downloadText } from "./utilities/download-file";
-import type { ExportScope } from "./types/svg-converter";
-import { DEFAULT_SETTINGS } from "./types/svg-converter";
+import { generateCombined } from "./utils/convert-collection";
+import { generateComponent } from "./utils/convert-svg";
+import { createRegistry } from "./utils/create-registry";
+import { createIconPackage, createIndividualZip } from "./utils/create-package";
+import { downloadBlob, downloadText } from "./utils/download-file";
+import type { ExportScope } from "./types";
+import { DEFAULT_SETTINGS } from "./data/default-settings";
 
 export default function SvgConverter() {
   const collection = useSvgCollection();

@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import { cn } from "@/core/utils/cn";
-import { useCopy } from "@/core/components/packages/use-copy";
+import { useCopy } from "@/core/components/packages/hooks/use-copy";
 import { CopyMark } from "./copy-mark";
 
 type Props = {

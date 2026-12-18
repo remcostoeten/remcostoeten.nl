@@ -3,9 +3,9 @@ import { GithubGlyph } from "@/core/components/home/projects/components/glyphs";
 import "@/core/components/home/resources/styles/resources.css";
 import { ExternalLink } from "@/core/components/ui/external-link";
 import type { Href } from "@/types/semantics";
-import { HighlightedCommand, HighlightedLine } from "./code/highlight";
-import type { DeveloperPackage } from "./data";
-import "./packages.css";
+import { HighlightedCommand, HighlightedLine } from "../code/highlight";
+import type { DeveloperPackage } from "../data/packages";
+import "../styles/packages.css";
 
 type LinkItem = {
   label: string;

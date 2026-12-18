@@ -1,7 +1,5 @@
 import type { Track } from "@/types/semantics";
 
-export type { Track };
-
 export const tracks: readonly Track[] = [
   {
     name: "Zij",

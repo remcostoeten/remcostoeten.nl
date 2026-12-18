@@ -1,7 +1,7 @@
 "use client";
 
 import { EmptyStateCycle } from "@/core/components/home/resources/components/empty-state-cycle";
-import type { EmptyStateName } from "@/core/components/home/resources/types/empty-state";
+import type { EmptyStateName } from "@/core/components/packages/empty-state/types";
 import { firstGpuiState } from "./first-gpui-state";
 
 const halfCycle = 2100;

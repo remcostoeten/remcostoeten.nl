@@ -4,7 +4,7 @@ import { getPost } from "@/core/components/blog/data/posts";
 import { site } from "@/core/configs/site-config";
 import { PageHeader } from "@/core/components/ui/page-header";
 import { SectionBand } from "@/core/components/ui/section-band";
-import { pageSEO } from "@/core/lib/seo";
+import { pageSEO } from "@/core/seo/metadata";
 import type { Href } from "@/types/semantics";
 
 export const metadata = pageSEO({

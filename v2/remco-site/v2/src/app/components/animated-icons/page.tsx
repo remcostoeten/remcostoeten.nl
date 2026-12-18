@@ -1,6 +1,6 @@
-import { requirePackage } from "@/core/components/packages/data";
-import { packageJsonLd, packageMetadata } from "@/core/components/packages/package-seo";
-import "@/core/components/packages/packages.css";
+import { requirePackage } from "@/core/components/packages/data/packages";
+import { packageJsonLd, packageMetadata } from "@/core/components/packages/utils/package-seo";
+import "@/core/components/packages/styles/packages.css";
 import { IconsGuide } from "@/core/components/packages/showcases/animated-icons/icons-guide";
 import { IconsWall } from "@/core/components/packages/showcases/animated-icons/icons-wall";
 

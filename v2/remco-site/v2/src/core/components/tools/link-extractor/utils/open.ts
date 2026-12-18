@@ -1,6 +1,6 @@
 import { toHref } from "./links";
 
-export type TOpenReport = {
+type TOpenReport = {
   opened: string[];
   blocked: number;
 };

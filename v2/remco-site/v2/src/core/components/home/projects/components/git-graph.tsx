@@ -2,7 +2,12 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 import { useInView } from "@/core/hooks/use-in-view";
-import { GRAPH_WIDTH, type Branch, type BranchKind, type GitGraph as Graph } from "../utils/git-graph-layout";
+import {
+  GRAPH_WIDTH,
+  type Branch,
+  type BranchKind,
+  type GitGraph as Graph,
+} from "../utils/git-graph-layout";
 
 type Props = {
   graph: Graph;

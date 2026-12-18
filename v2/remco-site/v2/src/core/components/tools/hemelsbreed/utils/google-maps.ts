@@ -1,4 +1,4 @@
-export type TGoogleMapsPoint = {
+type TGoogleMapsPoint = {
   lat: number;
   lng: number;
   label: string | null;

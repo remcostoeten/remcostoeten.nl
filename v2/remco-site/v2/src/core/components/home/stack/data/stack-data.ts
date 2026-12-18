@@ -9,7 +9,7 @@ export const toolSwaps: readonly ToolSwapPair[] = [
   ["Elixir", "work"],
 ];
 
-export type ToolGroup = {
+type ToolGroup = {
   title: string;
   tools: readonly string[];
 };

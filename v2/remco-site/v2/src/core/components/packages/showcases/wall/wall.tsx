@@ -42,7 +42,7 @@ export type WallFinder = {
   noMatches: (query: string, clear: () => void) => React.ReactNode;
 };
 
-export type WallFavorites = {
+type WallFavorites = {
   ids: readonly string[];
   notes: Readonly<Record<string, string>>;
   toggle: (id: string) => void;

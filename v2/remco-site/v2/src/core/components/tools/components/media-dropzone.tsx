@@ -8,7 +8,7 @@ import { AnimatedUploadIcon } from "@/core/components/packages/animated-icons/ic
 import { cn } from "@/core/utils/cn";
 import { bytesToHuman } from "../utils/format";
 
-export type MediaSelection = {
+type MediaSelection = {
   name: string;
   detail: string;
 };

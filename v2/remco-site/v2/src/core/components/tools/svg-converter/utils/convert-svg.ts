@@ -2,7 +2,7 @@ import { convertAttribute } from "./convert-attributes";
 import { isBlackLike, normalizeColor } from "./detect-colors";
 import { registryKey } from "./format-name";
 import { rewriteIds } from "./rewrite-ids";
-import type { ConversionSettings, SvgItem } from "../types/svg-converter";
+import type { ConversionSettings, SvgItem } from "../types";
 
 type GenerateOptions = {
   sharedType?: boolean;

@@ -2,7 +2,7 @@ import { PostList } from "@/core/components/blog/components/post-list";
 import { getPosts } from "@/core/components/blog/data/posts";
 import { PageHeader } from "@/core/components/ui/page-header";
 import { SectionBand } from "@/core/components/ui/section-band";
-import { notFoundMetadata } from "@/core/lib/seo";
+import { notFoundMetadata } from "@/core/seo/metadata";
 import { IntentLink } from "@/core/components/ui/intent-link";
 
 export const metadata = notFoundMetadata("Post not found");

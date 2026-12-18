@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { EmptyState as EmptyStateView } from "@/core/components/packages/empty-state/empty-state";
 import { useInView } from "@/core/hooks/use-in-view";
-import type { EmptyState, EmptyStateName } from "../types/empty-state";
+import type { EmptyState, EmptyStateName } from "@/core/components/packages/empty-state/types";
 
 type Props = {
   first: EmptyState;

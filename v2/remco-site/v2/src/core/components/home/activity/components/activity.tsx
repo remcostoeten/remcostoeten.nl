@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import { tracks } from "@/core/components/home/intro/data/tracks";
 import { RevealSection } from "@/core/components/ui/reveal-section";
-import { getContributionCalendar, getRecentCommits } from "@/core/lib/github";
-import { getListening } from "@/core/lib/spotify";
+import { getContributionCalendar, getRecentCommits } from "@/core/services/github";
+import { getListening } from "@/core/services/spotify";
 import type { ContributionCalendar } from "@/types/semantics";
 import { ContributionCard } from "./contribution-card";
 import { contributionDate, formatContributionMonth } from "../utils/contributions";

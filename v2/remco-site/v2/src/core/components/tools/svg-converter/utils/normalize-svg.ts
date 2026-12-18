@@ -1,7 +1,7 @@
 import { componentName, filenameFor, uniqueName } from "./format-name";
 import { parseSvg } from "./parse-svg";
-import type { SvgItem, SvgSource } from "../types/svg-converter";
-import { DEFAULT_SETTINGS } from "../types/svg-converter";
+import type { SvgItem, SvgSource } from "../types";
+import { DEFAULT_SETTINGS } from "../data/default-settings";
 
 function stableHash(value: string): string {
   let hash = 2166136261;

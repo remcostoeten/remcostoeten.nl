@@ -1,4 +1,4 @@
-import type { ConversionSettings, SvgItem } from "../types/svg-converter";
+import type { ConversionSettings, SvgItem } from "../types";
 
 type Props = {
   item: SvgItem;

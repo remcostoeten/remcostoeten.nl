@@ -1,8 +1,8 @@
 import { createElement, useMemo, useState } from "react";
 import type { ReactNode } from "react";
-import { convertAttribute } from "../utilities/convert-attributes";
-import { normalizeColor } from "../utilities/detect-colors";
-import type { SvgItem } from "../types/svg-converter";
+import { convertAttribute } from "../utils/convert-attributes";
+import { normalizeColor } from "../utils/detect-colors";
+import type { SvgItem } from "../types";
 
 function reactName(name: string): string {
   return convertAttribute(name, "").split("=")[0];

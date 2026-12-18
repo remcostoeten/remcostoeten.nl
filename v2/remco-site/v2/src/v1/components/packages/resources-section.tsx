@@ -4,7 +4,7 @@ import { ArrowUpRight, Braces } from "lucide-react";
 import type { Route } from "next";
 import { Section } from "@/v1/components/ui/section";
 import { DrawArrow } from "@/v1/components/ui/micro-glyphs";
-import { developerPackages } from "@/core/components/packages/data";
+import { developerPackages } from "@/core/components/packages/data/packages";
 import { EmptyStateTiles } from "./empty-states/tiles";
 import { GpuiTiles } from "./gpui-empty-states/tiles";
 import { demoEntries } from "./empty-states/entries";

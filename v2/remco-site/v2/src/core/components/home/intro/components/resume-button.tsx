@@ -1,6 +1,6 @@
 "use client";
 
-import { setResumeView, useResumeView } from "@/core/state/resume-view";
+import { setResumeView, useResumeView } from "@/core/hooks/use-resume-view";
 import { useReducedMotion } from "@/core/hooks/use-reduced-motion";
 import { RollLabel } from "./roll-label";
 

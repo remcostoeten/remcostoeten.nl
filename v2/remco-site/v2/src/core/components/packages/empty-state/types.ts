@@ -1,5 +1,5 @@
 import type { ComponentType } from "react";
-import type { IllustrationProps } from "@/core/components/packages/empty-state/illustrations";
+import type { IllustrationProps } from "./illustrations";
 
 type GpuiVariant =
   | "Inbox"

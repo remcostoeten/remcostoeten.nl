@@ -14,7 +14,7 @@ type Frontmatter = {
   slug?: unknown;
 };
 
-export type TopicSummary = {
+type TopicSummary = {
   name: BlogTopic;
   slug: string;
   count: number;

@@ -1,5 +1,5 @@
 import { CartIllustration } from "@/core/components/packages/empty-state/scene-illustrations";
-import type { EmptyState } from "../types/empty-state";
+import type { EmptyState } from "@/core/components/packages/empty-state/types";
 
 export const firstEmptyState: EmptyState = {
   name: "cart",

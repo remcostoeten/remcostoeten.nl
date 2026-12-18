@@ -66,7 +66,7 @@ export type DemoAction = {
   icon?: ReactNode;
 };
 
-export type DemoGuide = {
+type DemoGuide = {
   id: string;
   label: string;
   href: string;

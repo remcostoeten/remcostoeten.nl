@@ -11,10 +11,10 @@ import {
   TOOL_CATEGORY_LABELS,
   TOOLS,
 } from "../constants/tools";
-import type { TToolCategory } from "../types";
+import type { ToolCategory } from "@/types/semantics";
 import { ToolCard } from "./tool-card";
 
-type CategoryFilter = TToolCategory | "all";
+type CategoryFilter = ToolCategory | "all";
 
 type FilterOption = {
   value: CategoryFilter;

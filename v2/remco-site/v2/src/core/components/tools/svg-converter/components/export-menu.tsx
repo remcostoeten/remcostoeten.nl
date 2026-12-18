@@ -1,5 +1,5 @@
 import { Archive, Clipboard, Download, Package } from "lucide-react";
-import type { ExportScope, SvgItem } from "../types/svg-converter";
+import type { ExportScope, SvgItem } from "../types";
 
 type Props = {
   items: SvgItem[];

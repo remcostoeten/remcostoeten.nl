@@ -1,6 +1,6 @@
 import { detectColors } from "./detect-colors";
 import { sanitizeSvg } from "./sanitize-svg";
-import type { SvgMetadata } from "../types/svg-converter";
+import type { SvgMetadata } from "../types";
 
 export function parseSvg(markup: string): SvgMetadata {
   const sanitized = sanitizeSvg(markup);

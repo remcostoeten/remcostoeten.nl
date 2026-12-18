@@ -16,7 +16,7 @@ export type Panel = {
   order: number;
 };
 
-export type WallLayout = {
+type WallLayout = {
   wideColumns: number;
   narrowColumns: number;
   tileLimit: number;

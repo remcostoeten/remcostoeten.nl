@@ -14,9 +14,45 @@ a Dutch frontend developer and software engineer.
 - Keep the sitemap and structured data accurate.
 - Never promise search rankings.
 
-## Performance and architecture
+## Stack
 
-- Use Next.js App Router, TypeScript, Bun, Oxlint, and Oxfmt.
+- Next.js 16 App Router, React 19, TypeScript, Bun, Tailwind 4, Oxlint, Oxfmt.
+- `next.config.ts` enables `cacheComponents`, `partialPrefetching`,
+  `reactCompiler` and the Rust React Compiler in Turbopack.
+- Class names go through `cn` from the `cn` package (`src/core/utils/cn.ts`).
+- Old URLs are kept with permanent redirects in `next.config.ts`.
+
+## Layout
+
+- `src/app`: routes. Home, about, blog (MDX in `content/blog`), tools,
+  packages, components showcases, prototypes, legal pages, RSS, sitemap, OG.
+- `src/core/components/<feature>`: split into `components`, `data`, `hooks`,
+  `utils` and `styles` folders.
+- `src/core/services`: GitHub, Spotify and weather fetchers, edge cache.
+- `src/core/seo`: metadata and structured data helpers.
+- `src/v1` and `src/app/v1`: the previous site, kept at `/v1`.
+- `worker` and `cloudflare.config.ts`: the vinext Cloudflare Worker.
+- `tests`: Playwright e2e specs, mirroring `src/app` and `src/core`.
+- `plans`: animation audit plans and their status.
+
+## Checks
+
+- `bun run lint`, `bun run typecheck`, `bun run format:check`.
+- `bun run build` for Next, `bun run build:vinext` for the Worker.
+- `bun run test:e2e` builds and runs the whole Playwright suite. Run single
+  specs with `--workers=1` instead, and only when asked.
+
+## Deploys
+
+- The v2 site runs on the Cloudflare test Worker `remcostoeten-nl-v2`
+  through vinext and the `cf` CLI. Secrets: `GITHUB_TOKEN` and the Spotify
+  client id, secret and refresh token.
+- `worker/localize.ts` rewrites site origins for the `.com` domain.
+- Production for remcostoeten.nl is not on this Worker yet. Don't deploy,
+  attach domains or change secrets without approval.
+
+## Performance
+
 - Prefer Server Components and small client boundaries.
 - Keep the hero and likely LCP element in initial HTML.
 - Don't block the page on Spotify or GitHub.
@@ -25,11 +61,11 @@ a Dutch frontend developer and software engineer.
 - Experimental features are welcome when justified and measured.
 - Document experimental flags, risks, and rollback.
 
-## Planned features
+## Not built yet
 
-Portfolio, Spotify activity, GitHub contributions, MDX blog,
-custom analytics, and a protected Better Auth/Postgres admin.
-Confirm requirements before connecting services or changing data.
+Custom analytics and a protected Better Auth/Postgres admin. There is no
+database in v2. Confirm requirements before connecting services or
+changing data.
 
 ## Security and privacy
 

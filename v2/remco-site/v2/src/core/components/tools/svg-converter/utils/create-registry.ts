@@ -1,5 +1,5 @@
 import { registryKey } from "./format-name";
-import type { SvgItem } from "../types/svg-converter";
+import type { SvgItem } from "../types";
 
 export function createRegistry(items: SvgItem[]): string {
   const used = new Set<string>();

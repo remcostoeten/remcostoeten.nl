@@ -5,14 +5,14 @@ export type TGifPreset = {
   maxWidth: number;
 };
 
-export type TStatusMode = "idle" | "processing" | "success" | "error";
+type TStatusMode = "idle" | "processing" | "success" | "error";
 
 export type TStatus = {
   message: string;
   mode: TStatusMode;
 };
 
-export type TOutputKind = "mp4" | "gif";
+type TOutputKind = "mp4" | "gif";
 
 export type TOutputFile = {
   url: string;

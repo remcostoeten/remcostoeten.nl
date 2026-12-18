@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { fanStyle } from "../utils/fan-style";
 import { musicFanPlacements } from "../data/intro-data";
-import type { Track } from "../data/tracks";
+import type { Track } from "@/types/semantics";
 
 type Props = {
   tracks: readonly Track[];

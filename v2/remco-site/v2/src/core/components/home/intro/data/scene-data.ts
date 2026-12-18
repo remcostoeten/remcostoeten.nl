@@ -52,7 +52,7 @@ export const noteLines: readonly NoteLine[] = [
 
 type ColumnKey = "PK" | "FK" | "";
 
-export type DoraTable = {
+type DoraTable = {
   name: string;
   rows: string;
   x: number;

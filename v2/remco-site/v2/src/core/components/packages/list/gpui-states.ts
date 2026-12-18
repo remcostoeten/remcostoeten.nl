@@ -1,4 +1,4 @@
-import type { EmptyState } from "@/core/components/home/resources/types/empty-state";
+import type { EmptyState } from "@/core/components/packages/empty-state/types";
 import {
   BackupsIllustration,
   BookmarksIllustration,

@@ -2,7 +2,7 @@ import { BlogIndex } from "@/core/components/blog/components/blog-index";
 import { BLOG_DESCRIPTION, getPosts } from "@/core/components/blog/data/posts";
 import { PageHeader } from "@/core/components/ui/page-header";
 import { SectionBand } from "@/core/components/ui/section-band";
-import { pageSEO } from "@/core/lib/seo";
+import { pageSEO } from "@/core/seo/metadata";
 
 export const metadata = pageSEO({
   title: "Blog",

@@ -6,7 +6,7 @@ import {
   playIcon,
 } from "@/core/components/packages/animated-icons/icon-frame";
 import { cn } from "@/core/utils/cn";
-import { useCopy } from "@/core/components/packages/use-copy";
+import { useCopy } from "@/core/components/packages/hooks/use-copy";
 import { CopyMark } from "../wall/copy-mark";
 import { DetailFrame } from "../wall/detail-frame";
 import type { WallDetailProps } from "../wall/wall";

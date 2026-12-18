@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import type { Track } from "@/core/components/home/intro/data/tracks";
+import type { Track } from "@/types/semantics";
 import { useInView } from "@/core/hooks/use-in-view";
 
 type Props = {

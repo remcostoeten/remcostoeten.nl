@@ -43,7 +43,7 @@ const BLOCKED_ELEMENTS = new Set([
 ]);
 const URL_ATTRIBUTES = new Set(["href", "xlink:href", "src"]);
 
-export type SanitizeResult = {
+type SanitizeResult = {
   markup: string;
   errors: string[];
   warnings: string[];

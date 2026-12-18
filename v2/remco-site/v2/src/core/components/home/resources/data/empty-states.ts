@@ -10,7 +10,7 @@ import {
   RecordingsIllustration,
 } from "@/core/components/packages/empty-state/scene-illustrations";
 import { firstEmptyState } from "./first-empty-state";
-import type { EmptyState } from "../types/empty-state";
+import type { EmptyState } from "@/core/components/packages/empty-state/types";
 
 export const emptyStates: readonly EmptyState[] = [
   firstEmptyState,

@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/core/utils/cn";
-import { useCopy } from "./use-copy";
+import { useCopy } from "../hooks/use-copy";
 
 type Props = {
   command: string;

@@ -1,6 +1,6 @@
 import type { TToolSlug } from "./tools";
 
-export type TToolFaq = {
+type TToolFaq = {
   question: string;
   answer: string;
 };

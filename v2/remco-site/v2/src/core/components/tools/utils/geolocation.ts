@@ -4,7 +4,7 @@ const GEOLOCATION_ERRORS: Record<number, string> = {
   3: "Timed out while locating you. Try again.",
 };
 
-export type TFix = {
+type TFix = {
   lat: number;
   lng: number;
   accuracy: number;

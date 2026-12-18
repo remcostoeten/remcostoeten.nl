@@ -1,4 +1,4 @@
-import { getNpmPackage, getWeeklyDownloads, type DeveloperPackage } from "../data";
+import { getNpmPackage, getWeeklyDownloads, type DeveloperPackage } from "../data/packages";
 import { PackageCard } from "./package-card";
 
 type Props = {

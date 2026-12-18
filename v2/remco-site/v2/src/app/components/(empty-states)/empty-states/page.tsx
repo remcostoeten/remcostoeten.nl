@@ -1,5 +1,5 @@
-import { requirePackage } from "@/core/components/packages/data";
-import { packageJsonLd, packageMetadata } from "@/core/components/packages/package-seo";
+import { requirePackage } from "@/core/components/packages/data/packages";
+import { packageJsonLd, packageMetadata } from "@/core/components/packages/utils/package-seo";
 import { EmptyStatesGuide } from "@/core/components/packages/showcases/empty-states/empty-states-guide";
 import { PageTop } from "@/core/components/packages/showcases/wall/page-top";
 

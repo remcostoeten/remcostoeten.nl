@@ -101,5 +101,3 @@ export function useTrimState() {
     resetTrim,
   };
 }
-
-export type TTrimState = ReturnType<typeof useTrimState>;

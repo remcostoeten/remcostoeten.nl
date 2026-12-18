@@ -1,7 +1,7 @@
 "use client";
 
 import { lazy, Suspense, useState } from "react";
-import type { Track } from "../data/tracks";
+import type { Track } from "@/types/semantics";
 
 const MusicFanCards = lazy(() =>
   import("./music-fan-cards").then((module) => ({ default: module.MusicFanCards })),

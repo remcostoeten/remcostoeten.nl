@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getPosts, getTopics } from "@/core/components/blog/data/posts";
-import { developerPackages, packagePath } from "@/core/components/packages/data";
-import { getAvailableTools } from "@/core/components/tools/constants/tools";
+import { developerPackages, packagePath } from "@/core/components/packages/data/packages";
+import { TOOLS } from "@/core/components/tools/constants/tools";
 import { site } from "@/core/configs/site-config";
 
 function entry(path: string, lastModified?: string): MetadataRoute.Sitemap[number] {
@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/components"),
     ...developerPackages.map((pkg) => entry(packagePath(pkg), pkg.updatedAt)),
     entry("/tools"),
-    ...getAvailableTools().map((tool) => entry(`/tools/${tool.slug}`)),
+    ...TOOLS.map((tool) => entry(`/tools/${tool.slug}`)),
     entry("/privacy", "2026-12-10"),
     entry("/terms", "2026-12-10"),
   ];

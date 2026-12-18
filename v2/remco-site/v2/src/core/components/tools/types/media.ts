@@ -1,4 +1,4 @@
-export type TMediaStatusMode = "idle" | "processing" | "success" | "error";
+type TMediaStatusMode = "idle" | "processing" | "success" | "error";
 
 export type TMediaStatus = {
   message: string;

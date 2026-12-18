@@ -1,13 +1,13 @@
 import type { Href } from "@/types/semantics";
 
-export type ProjectPeek = {
+type ProjectPeek = {
   app: Href;
   poster: string;
   width: number;
   height: number;
 };
 
-export type ProjectLink = {
+type ProjectLink = {
   label: string;
   href: Href;
   purpose: string;

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { StaticCode } from "@/core/components/packages/code/static-code";
-import { requirePackage } from "@/core/components/packages/data";
-import { packageJsonLd } from "@/core/components/packages/package-seo";
+import { requirePackage } from "@/core/components/packages/data/packages";
+import { packageJsonLd } from "@/core/components/packages/utils/package-seo";
 import { Peek } from "@/core/components/packages/showcases/wall/peek";
 import { PageTop } from "@/core/components/packages/showcases/wall/page-top";
 import {
@@ -22,7 +22,7 @@ import {
 } from "@/core/components/packages/showcases/gpui/states";
 import { RevealSection } from "@/core/components/ui/reveal-section";
 import { SectionBand } from "@/core/components/ui/section-band";
-import { pageSEO } from "@/core/lib/seo";
+import { pageSEO } from "@/core/seo/metadata";
 
 type Props = {
   id: string;

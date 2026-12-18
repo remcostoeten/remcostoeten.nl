@@ -6,7 +6,7 @@ import { Projects } from "@/core/components/home/projects/components/projects";
 import { Resources } from "@/core/components/home/resources/components/resources";
 import { Stack } from "@/core/components/home/stack/components/stack";
 import { SectionBand } from "@/core/components/ui/section-band";
-import { personJsonLd } from "@/core/lib/structured-data";
+import { personJsonLd } from "@/core/seo/structured-data";
 import { site } from "@/core/configs/site-config";
 
 export const metadata: Metadata = {

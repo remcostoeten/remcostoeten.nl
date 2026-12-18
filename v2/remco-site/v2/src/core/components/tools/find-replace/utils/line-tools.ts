@@ -1,4 +1,4 @@
-export type TListKind = "js" | "sql";
+type TListKind = "js" | "sql";
 
 export type TCaseKind =
   | "lower"

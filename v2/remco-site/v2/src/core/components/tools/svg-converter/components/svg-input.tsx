@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { ClipboardPaste, FileUp, Trash2 } from "lucide-react";
 import { Button } from "@/core/components/tools/ui/button";
-import { extractSvgs } from "../utilities/extract-svgs";
+import { extractSvgs } from "../utils/extract-svgs";
 
 type Props = {
   value: string;

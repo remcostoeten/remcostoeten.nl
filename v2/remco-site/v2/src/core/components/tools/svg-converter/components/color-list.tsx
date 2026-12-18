@@ -1,4 +1,4 @@
-import type { SvgItem } from "../types/svg-converter";
+import type { SvgItem } from "../types";
 
 export function ColorList({
   item,

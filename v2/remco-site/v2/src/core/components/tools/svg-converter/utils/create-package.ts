@@ -1,6 +1,6 @@
 import { createPackageFiles } from "./convert-collection";
 import { createZip } from "./create-zip";
-import type { SvgItem } from "../types/svg-converter";
+import type { SvgItem } from "../types";
 
 export function createIconPackage(items: SvgItem[]): Blob {
   return createZip(createPackageFiles(items));

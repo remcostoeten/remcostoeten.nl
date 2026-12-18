@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { site } from "@/core/configs/site-config";
-import { pageSEO, type SEOImage } from "@/core/lib/seo";
-import { packagePath, packageSection, type DeveloperPackage, type NpmPackage } from "./data";
+import { pageSEO, type SEOImage } from "@/core/seo/metadata";
+import {
+  packagePath,
+  packageSection,
+  type DeveloperPackage,
+  type NpmPackage,
+} from "../data/packages";
 
 type SourceCodeExtras = {
   license?: string;

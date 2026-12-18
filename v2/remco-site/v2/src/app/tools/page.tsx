@@ -2,8 +2,8 @@ import { TOOLS } from "@/core/components/tools/constants/tools";
 import { ToolsHub } from "@/core/components/tools/hub/tools-hub";
 import { PageHeader } from "@/core/components/ui/page-header";
 import { SectionBand } from "@/core/components/ui/section-band";
-import { pageSEO } from "@/core/lib/seo";
-import { breadcrumbJsonLd, toolListJsonLd } from "@/core/lib/tools/structured-data";
+import { pageSEO } from "@/core/seo/metadata";
+import { breadcrumbJsonLd, toolListJsonLd } from "@/core/seo/tool-structured-data";
 
 export const metadata = pageSEO({
   title: "Tools",

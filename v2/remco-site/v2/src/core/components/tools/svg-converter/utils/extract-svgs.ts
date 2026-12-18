@@ -1,6 +1,6 @@
-import type { SvgSource } from "../types/svg-converter";
+import type { SvgSource } from "../types";
 
-export type ExtractionResult = {
+type ExtractionResult = {
   sources: SvgSource[];
   errors: string[];
 };

@@ -1,4 +1,4 @@
-import type { SvgColor } from "../types/svg-converter";
+import type { SvgColor } from "../types";
 
 const COLOR_ATTRIBUTES = new Set(["fill", "stroke", "stop-color", "flood-color", "color"]);
 

@@ -11,7 +11,7 @@ import {
   type TPersistedSession,
 } from "../utils/media-persistence";
 
-export type TRestoredMediaSession = TPersistedSession & { file: File };
+type TRestoredMediaSession = TPersistedSession & { file: File };
 
 function warn(error: unknown) {
   console.warn("Media session persistence failed", error);

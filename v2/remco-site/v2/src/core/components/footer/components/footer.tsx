@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getLemmerWeather } from "@/core/lib/weather";
+import { getLemmerWeather } from "@/core/services/weather";
 import { ContactLink, ResumeLink } from "./footer-links";
 import { FooterStage } from "./footer-stage";
 import { describeWeather } from "../scene/lemmer-weather";

@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { useReducedMotion } from "@/core/hooks/use-reduced-motion";
-import { useResumeView } from "@/core/state/resume-view";
+import { useResumeView } from "@/core/hooks/use-resume-view";
 
 type Props = {
   story: ReactNode;

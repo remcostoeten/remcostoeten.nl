@@ -4,7 +4,7 @@ type Frame = readonly [time: number, pose: Keyframe, easing?: string];
 
 export type SceneTrack = readonly [part: string, frames: readonly Frame[]];
 
-export type SceneClip = {
+type SceneClip = {
   duration: number;
   tracks: () => readonly SceneTrack[];
 };

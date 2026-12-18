@@ -1,7 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import { setResumeView, useResumeView } from "@/core/state/resume-view";
+import { setResumeView, useResumeView } from "@/core/hooks/use-resume-view";
 
 export function ResumeToggle() {
   const open = useResumeView() === "cv";

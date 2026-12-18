@@ -14,15 +14,16 @@ import {
   VideoConvertIcon,
   VideoToGifIcon,
 } from "../components/icons/animated-icons";
-import type { TToolCategory, TToolDefinition } from "../types";
+import type { ToolCategory } from "@/types/semantics";
+import type { TToolDefinition } from "../types";
 
-export const TOOL_CATEGORY_LABELS: Record<TToolCategory, string> = {
+export const TOOL_CATEGORY_LABELS: Record<ToolCategory, string> = {
   text: "Text",
   geo: "Maps",
   media: "Media",
 };
 
-export const TOOL_CATEGORIES = Object.keys(TOOL_CATEGORY_LABELS) as TToolCategory[];
+export const TOOL_CATEGORIES = Object.keys(TOOL_CATEGORY_LABELS) as ToolCategory[];
 
 export const TOOLS = [
   {
@@ -33,7 +34,6 @@ export const TOOLS = [
     updatedAt: "2026-07-04",
     category: "text",
     icon: FindReplaceIcon,
-    status: "available",
     keywords: [
       "search",
       "replace",
@@ -57,7 +57,6 @@ export const TOOLS = [
     updatedAt: "2026-07-12",
     category: "text",
     icon: DiffIcon,
-    status: "available",
     keywords: ["diff", "compare", "changes", "text", "character"],
   },
   {
@@ -68,7 +67,6 @@ export const TOOLS = [
     updatedAt: "2026-12-16",
     category: "text",
     icon: RemoveDuplicateLinesIcon,
-    status: "available",
     keywords: [
       "remove duplicate lines",
       "dedupe",
@@ -88,7 +86,6 @@ export const TOOLS = [
     updatedAt: "2026-12-16",
     category: "text",
     icon: SortLinesIcon,
-    status: "available",
     keywords: [
       "sort lines",
       "alphabetize",
@@ -111,7 +108,6 @@ export const TOOLS = [
     updatedAt: "2026-08-01",
     category: "text",
     icon: BracesIcon,
-    status: "available",
     keywords: [
       "json",
       "json formatter",
@@ -135,7 +131,6 @@ export const TOOLS = [
     updatedAt: "2026-08-01",
     category: "text",
     icon: SvgToReactIcon,
-    status: "available",
     keywords: ["svg", "react", "tsx", "icon", "converter", "component", "sanitize", "zip"],
   },
   {
@@ -146,7 +141,6 @@ export const TOOLS = [
     updatedAt: "2026-08-01",
     category: "text",
     icon: LinkExtractIcon,
-    status: "available",
     keywords: [
       "link extractor",
       "url extractor",
@@ -172,7 +166,6 @@ export const TOOLS = [
     updatedAt: "2026-08-01",
     category: "geo",
     icon: CoordinateIcon,
-    status: "available",
     keywords: [
       "coordinates",
       "latitude",
@@ -195,7 +188,6 @@ export const TOOLS = [
     updatedAt: "2026-07-11",
     category: "geo",
     icon: LocateIcon,
-    status: "available",
     keywords: [
       "my location",
       "current location",
@@ -220,7 +212,6 @@ export const TOOLS = [
     updatedAt: "2026-08-01",
     category: "geo",
     icon: RadiusIcon,
-    status: "available",
     keywords: [
       "hemelsbreed",
       "radius",
@@ -246,7 +237,6 @@ export const TOOLS = [
     updatedAt: "2026-08-10",
     category: "media",
     icon: ImageConvertIcon,
-    status: "available",
     keywords: [
       "heic to jpg",
       "heic to jpeg",
@@ -265,7 +255,6 @@ export const TOOLS = [
     updatedAt: "2026-08-01",
     category: "media",
     icon: VideoConvertIcon,
-    status: "available",
     keywords: [
       "video",
       "video converter",
@@ -292,7 +281,6 @@ export const TOOLS = [
     updatedAt: "2026-08-01",
     category: "media",
     icon: GifToVideoIcon,
-    status: "available",
     keywords: [
       "gif to mp4",
       "gif to webm",
@@ -314,7 +302,6 @@ export const TOOLS = [
     updatedAt: "2026-08-01",
     category: "media",
     icon: VideoToGifIcon,
-    status: "available",
     keywords: [
       "video to gif",
       "mp4 to gif",
@@ -363,27 +350,18 @@ export function getToolBySlug(slug: string): TToolDefinition | undefined {
 }
 
 /**
- * @name getAvailableTools
- * @description Returns every tool that is live on the site.
- * @example getAvailableTools().length
- */
-export function getAvailableTools(): readonly TToolDefinition[] {
-  return TOOLS.filter((tool) => tool.status === "available");
-}
-
-/**
  * @name getToolCountsByCategory
  * @description Counts the tools in each category for the filter buttons.
  * @example getToolCountsByCategory().media
  */
-export function getToolCountsByCategory(): Record<TToolCategory, number> {
+export function getToolCountsByCategory(): Record<ToolCategory, number> {
   return TOOLS.reduce(
     (counts, tool) => {
       counts[tool.category] += 1;
       return counts;
     },
     Object.fromEntries(TOOL_CATEGORIES.map((category) => [category, 0])) as Record<
-      TToolCategory,
+      ToolCategory,
       number
     >,
   );
@@ -391,16 +369,16 @@ export function getToolCountsByCategory(): Record<TToolCategory, number> {
 
 /**
  * @name getToolsGroupedByCategory
- * @description Groups the available tools by category, leaving out empty categories.
+ * @description Groups the tools by category, leaving out empty categories.
  * @example getToolsGroupedByCategory().map((group) => group.category)
  */
 export function getToolsGroupedByCategory(): readonly {
-  category: TToolCategory;
+  category: ToolCategory;
   tools: readonly TToolDefinition[];
 }[] {
   return TOOL_CATEGORIES.map((category) => ({
     category,
-    tools: getAvailableTools().filter((tool) => tool.category === category),
+    tools: TOOLS.filter((tool) => tool.category === category),
   })).filter((group) => group.tools.length > 0);
 }
 

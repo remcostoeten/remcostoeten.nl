@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { npmPackages } from "@/core/components/packages/data";
+import { npmPackages } from "@/core/components/packages/data/packages";
 import { PackagesList } from "@/core/components/packages/list/packages-list";
-import "@/core/components/packages/packages.css";
+import "@/core/components/packages/styles/packages.css";
 import { PageHeader } from "@/core/components/ui/page-header";
 import { RevealSection } from "@/core/components/ui/reveal-section";
 import { SectionBand } from "@/core/components/ui/section-band";
-import { pageSEO } from "@/core/lib/seo";
+import { pageSEO } from "@/core/seo/metadata";
 
 export const metadata = pageSEO({
   title: "Open-source React packages",

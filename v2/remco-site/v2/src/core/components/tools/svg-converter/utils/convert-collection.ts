@@ -1,6 +1,6 @@
 import { generateComponent } from "./convert-svg";
 import { createRegistry } from "./create-registry";
-import type { SvgItem } from "../types/svg-converter";
+import type { SvgItem } from "../types";
 
 export const SHARED_TYPE = `export type IconProps = ComponentPropsWithRef<"svg"> & {\n\tlabel?: string;\n\tsize?: number | string;\n};`;
 

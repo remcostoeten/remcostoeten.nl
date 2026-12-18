@@ -7,17 +7,17 @@ import {
   getNpmPackage,
   npmPackages,
   type DeveloperPackage,
-} from "@/core/components/packages/data";
-import { LazyDemo, type DemoName } from "@/core/components/packages/lazy-demo";
+} from "@/core/components/packages/data/packages";
+import { LazyDemo, type DemoName } from "@/core/components/packages/components/lazy-demo";
 import {
   ApiDetails,
   ApiList,
   InstallLine,
   PackageLinks,
-} from "@/core/components/packages/package-parts";
-import { packageJsonLd, packageMetadata } from "@/core/components/packages/package-seo";
+} from "@/core/components/packages/components/package-parts";
+import { packageJsonLd, packageMetadata } from "@/core/components/packages/utils/package-seo";
 import { PageHeader } from "@/core/components/ui/page-header";
-import { notFoundMetadata } from "@/core/lib/seo";
+import { notFoundMetadata } from "@/core/seo/metadata";
 import { SectionBand } from "@/core/components/ui/section-band";
 import { RevealSection } from "@/core/components/ui/reveal-section";
 

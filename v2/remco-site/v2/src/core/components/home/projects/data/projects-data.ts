@@ -1,6 +1,6 @@
 import type { Href } from "@/types/semantics";
 
-export type ProjectBadge = "alpha" | "beta" | "sdk";
+type ProjectBadge = "alpha" | "beta" | "sdk";
 
 export type ProjectShot = {
   src: string;
@@ -17,7 +17,7 @@ export type ProjectScene = {
   alt: string;
 };
 
-export type ProjectLink = {
+type ProjectLink = {
   label: string;
   href: Href;
 };

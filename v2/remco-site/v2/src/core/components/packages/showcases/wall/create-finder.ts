@@ -1,4 +1,4 @@
-export type Findable = {
+type Findable = {
   id: string;
   name: string;
   synonyms: readonly string[];

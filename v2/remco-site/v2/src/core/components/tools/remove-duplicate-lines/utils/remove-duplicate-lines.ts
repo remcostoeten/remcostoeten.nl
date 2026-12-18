@@ -7,12 +7,12 @@ export type TDedupeOptions = {
   keep: TKeepOccurrence;
 };
 
-export type TSplitText = {
+type TSplitText = {
   lines: string[];
   trailingNewline: boolean;
 };
 
-export type TDedupeResult = {
+type TDedupeResult = {
   lines: string[];
   duplicatesRemoved: number;
   emptyRemoved: number;

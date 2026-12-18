@@ -4,8 +4,8 @@ import { IconStack } from "@/core/components/packages/empty-state/illustrations"
 import { ColorList } from "./color-list";
 import { ConvertOptions } from "./convert-options";
 import { SvgPreview } from "./svg-preview";
-import { DEFAULT_SETTINGS } from "../types/svg-converter";
-import type { ConversionSettings, SvgItem } from "../types/svg-converter";
+import { DEFAULT_SETTINGS } from "../data/default-settings";
+import type { ConversionSettings, SvgItem } from "../types";
 
 type Props = {
   item?: SvgItem;

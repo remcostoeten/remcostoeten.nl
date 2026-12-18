@@ -4,7 +4,7 @@ import { BlogIndex } from "@/core/components/blog/components/blog-index";
 import { getTopic, getTopics, topicSlug } from "@/core/components/blog/data/posts";
 import { PageHeader } from "@/core/components/ui/page-header";
 import { SectionBand } from "@/core/components/ui/section-band";
-import { notFoundMetadata, pageSEO } from "@/core/lib/seo";
+import { notFoundMetadata, pageSEO } from "@/core/seo/metadata";
 import type { BlogTopic } from "@/types/semantics";
 
 type Props = {

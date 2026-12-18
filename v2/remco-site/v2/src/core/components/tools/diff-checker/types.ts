@@ -1,4 +1,4 @@
-export type TDiffLineType = "equal" | "added" | "removed";
+type TDiffLineType = "equal" | "added" | "removed";
 
 export type TDiffLine = {
   type: TDiffLineType;

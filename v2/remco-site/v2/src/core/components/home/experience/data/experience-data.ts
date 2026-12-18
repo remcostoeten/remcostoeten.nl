@@ -16,7 +16,7 @@ export type StoryJob = {
   link?: { to: JobKey; text: string };
 };
 
-export type CvJob = {
+type CvJob = {
   key: JobKey;
   from: number;
   to: number;

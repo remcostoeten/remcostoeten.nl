@@ -1,8 +1,8 @@
 import type { Href } from "@/types/semantics";
 
-export type MoreProjectKind = "app" | "ui" | "npm" | "cli" | "ext";
+type MoreProjectKind = "app" | "ui" | "npm" | "cli" | "ext";
 
-export type MoreProject = {
+type MoreProject = {
   name: string;
   desc: string;
   kind: MoreProjectKind;

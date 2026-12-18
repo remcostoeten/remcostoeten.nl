@@ -7,7 +7,7 @@ import {
 
 export type TSortMode = "ascending" | "descending" | "natural" | "length" | "reverse" | "shuffle";
 
-export type TSortOptions = {
+type TSortOptions = {
   mode: TSortMode;
   ignoreCase: boolean;
   removeEmpty: boolean;
@@ -15,7 +15,7 @@ export type TSortOptions = {
   seed: number;
 };
 
-export type TSortResult = {
+type TSortResult = {
   output: string;
   duplicatesRemoved: number;
   emptyRemoved: number;
