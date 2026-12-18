@@ -3,6 +3,7 @@ import Link from "next/link";
 import { IntentLink } from "@/core/components/ui/intent-link";
 import { notFound } from "next/navigation";
 import { PostBody } from "@/core/components/blog/components/post-body";
+import { postHero } from "@/core/components/blog/components/post-hero";
 import {
   formatPostDate,
   getAdjacentPosts,
@@ -91,6 +92,7 @@ export default async function BlogPostPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: blogPostingJsonLd(post) }}
       />
       <PageHeader
+        art={postHero(post.slug)}
         lead={post.summary || undefined}
         meta={
           <>
