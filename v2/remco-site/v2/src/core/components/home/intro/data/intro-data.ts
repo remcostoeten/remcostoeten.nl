@@ -27,7 +27,7 @@ export const projectLinks: readonly ProjectLink[] = [
       height: 525,
     },
   },
-  { label: "Skriuw", href: "https://skriuw.app/app", purpose: "notes and headspace" },
+  { label: "Skriuw", href: "https://skriuw.com/app", purpose: "notes and headspace" },
   { label: "Spoar", href: "https://analytics.remcostoeten.nl", purpose: "analytics" },
   { label: "Kuizer", href: "https://kuizer.app", purpose: "cleaning disks" },
 ];
