@@ -36,15 +36,11 @@ export function useRoles() {
   return useContext(RolesContext);
 }
 
-function focusOf(box: DOMRect, line: number) {
+function focusOf(top: number, height: number, line: number) {
   const reach = innerHeight * 0.45;
-  const distance = Math.max(0, box.top - line, line - box.bottom);
+  const distance = Math.max(0, top - line, line - top - height);
   const t = Math.min(1, distance / reach);
   return 1 - t * t * (3 - 2 * t);
-}
-
-function railMask(offset: number) {
-  return `linear-gradient(to bottom, transparent ${offset - 72}px, black ${offset}px, transparent ${offset + 72}px)`;
 }
 
 export function TimelineTrack({ initialOpen, children }: Props) {
@@ -68,11 +64,18 @@ export function TimelineTrack({ initialOpen, children }: Props) {
         logo: node.querySelector<HTMLElement>(".job-logo"),
       }),
     );
-    const glows = Array.from(list.querySelectorAll<HTMLElement>("[data-rail-glow]"));
+    const root = list;
+    const rows = jobs.map((job) => ({
+      ...job,
+      glow: job.node.querySelector<HTMLElement>("[data-rail-glow]"),
+      top: 0,
+      height: 0,
+      railTop: 0,
+    }));
+    let dirty = true;
     let frame = 0;
     let active = false;
 
-    const glowMasks = glows.map(() => "");
     const written = new Map<HTMLElement, string>();
 
     function write(node: HTMLElement | null, name: string, value: string) {
@@ -83,26 +86,34 @@ export function TimelineTrack({ initialOpen, children }: Props) {
 
     function paint() {
       frame = 0;
-      const line = innerHeight * 0.6;
-      const glowBoxes = glows.map((glow) => glow.getBoundingClientRect());
-      const boxes = jobs.map((job) => job.node.getBoundingClientRect());
-      glows.forEach((glow, index) => {
-        const box = glowBoxes[index];
-        const offset = line - box.top;
-        const mask =
-          offset < -72 || offset > box.height + 72
-            ? "linear-gradient(transparent, transparent)"
-            : railMask(Math.round(offset));
-        if (glowMasks[index] === mask) return;
-        glowMasks[index] = mask;
-        glow.style.maskImage = mask;
-      });
-      jobs.forEach((job, index) => {
-        const box = boxes[index];
-        if (box.height === 0) return;
-        const progress = Math.min(1, Math.max(0, (line - box.top) / box.height));
+      const origin = root.getBoundingClientRect().top;
+      const line = innerHeight * 0.6 - origin;
+      if (dirty) {
+        for (const job of rows) {
+          const box = job.node.getBoundingClientRect();
+          job.top = box.top - origin;
+          job.height = box.height;
+          const rail = job.glow?.parentElement;
+          if (rail) job.railTop = rail.getBoundingClientRect().top - origin;
+        }
+        dirty = false;
+      }
+      rows.forEach((job) => {
+        if (job.height === 0) return;
+        if (job.glow) {
+          const y = Math.round(
+            Math.max(-144, Math.min(job.top + job.height - job.railTop, line - job.railTop - 72)),
+          );
+          write(job.glow, "transform", `translateY(${y}px)`);
+          write(
+            job.glow.firstElementChild as HTMLElement | null,
+            "transform",
+            `translateY(${-(y % 8)}px)`,
+          );
+        }
+        const progress = Math.min(1, Math.max(0, (line - job.top) / job.height));
         write(job.fill, "transform", `scaleY(${progress.toFixed(3)})`);
-        const focus = focusOf(box, line);
+        const focus = focusOf(job.top, job.height, line);
         write(job.logo, "--f", focus.toFixed(1));
         job.logo?.toggleAttribute("data-lit", focus > 0.85);
         const now = progress > 0 && progress < 1;
@@ -119,6 +130,12 @@ export function TimelineTrack({ initialOpen, children }: Props) {
     function schedule() {
       frame ||= requestAnimationFrame(paint);
     }
+
+    const sizes = new ResizeObserver(() => {
+      dirty = true;
+      if (active) schedule();
+    });
+    for (const job of rows) sizes.observe(job.node);
 
     function listen(on: boolean) {
       if (on === active) return;
@@ -143,6 +160,7 @@ export function TimelineTrack({ initialOpen, children }: Props) {
     live.observe(list);
 
     return () => {
+      sizes.disconnect();
       observer.disconnect();
       live.disconnect();
       listen(false);

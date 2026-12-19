@@ -54,7 +54,28 @@ export function TileGrid({ items }: Props) {
       { threshold: [0, RUN_RATIO] },
     );
     for (const tile of grid.querySelectorAll("article")) observer.observe(tile);
-    return () => observer.disconnect();
+    let timer = 0;
+    function resume() {
+      gridRef.current?.removeAttribute("data-scrolling");
+      timer = 0;
+    }
+    function pause() {
+      if (!timer) gridRef.current?.setAttribute("data-scrolling", "");
+      clearTimeout(timer);
+      timer = window.setTimeout(resume, 100);
+    }
+    const visibility = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) addEventListener("scroll", pause, { passive: true });
+      else removeEventListener("scroll", pause);
+    });
+    visibility.observe(grid);
+    return () => {
+      observer.disconnect();
+      visibility.disconnect();
+      removeEventListener("scroll", pause);
+      clearTimeout(timer);
+      grid.removeAttribute("data-scrolling");
+    };
   }, []);
 
   useLayoutEffect(() => {

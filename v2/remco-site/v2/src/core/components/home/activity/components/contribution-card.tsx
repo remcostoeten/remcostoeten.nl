@@ -86,8 +86,12 @@ export function ContributionCard({ days, start, label, weeks, months, legend }: 
     if (!canvas || !context) return;
     let frame = 0;
     let color = "";
+    let width = 0;
+    let height = 0;
+    let full = true;
 
     function readColor() {
+      full = true;
       if (canvas) color = getComputedStyle(canvas).color;
     }
 
@@ -96,15 +100,29 @@ export function ContributionCard({ days, start, label, weeks, months, legend }: 
       if (!canvas || !context) return;
       const now = performance.now();
       const start = startRef.current;
-      const scale = canvas.width / canvas.clientWidth || 1;
-      const cellWidth = (canvas.clientWidth - GAP * (weeks - 1)) / weeks;
-      const cellHeight = (canvas.clientHeight - GAP * 6) / 7;
+      const scale = canvas.width / width || 1;
+      const cellWidth = (width - GAP * (weeks - 1)) / weeks;
+      const cellHeight = (height - GAP * 6) / 7;
       const fades = fadesRef.current;
       let busy = false;
       context.setTransform(scale, 0, 0, scale, 0, 0);
-      context.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+      if (full) context.clearRect(0, 0, width, height);
       context.fillStyle = color;
-      if (start === null) return;
+      if (start === null || !width || !height) return;
+      if (!full) {
+        for (const index of fades.keys()) {
+          const x = Math.floor(index / 7) * (cellWidth + GAP);
+          const y = (index % 7) * (cellHeight + GAP);
+          context.clearRect(x - GAP / 2, y - GAP / 2, cellWidth + GAP, cellHeight + GAP);
+          context.globalAlpha = alphas[index] + (1 - alphas[index]) * highlightAt(index, now);
+          context.beginPath();
+          context.roundRect(x, y, cellWidth, cellHeight, RADIUS);
+          context.fill();
+        }
+        context.globalAlpha = 1;
+        if (fades.size) schedule();
+        return;
+      }
       for (let index = 0; index < alphas.length; index++) {
         const elapsed = now - start - (delaysRef.current[index] ?? 0);
         const shown = easeOut(elapsed / FADE_MS);
@@ -114,14 +132,7 @@ export function ContributionCard({ days, start, label, weeks, months, legend }: 
         }
         const size = 0.4 + 0.6 * easePop(elapsed / POP_MS);
         if (elapsed < POP_MS) busy = true;
-        let highlight = activeRef.current === index ? 1 : 0;
-        const fade = fades.get(index);
-        if (fade) {
-          const progress = Math.min(1, (now - fade.start) / HOVER_MS);
-          highlight = fade.from + (fade.to - fade.from) * progress;
-          if (progress < 1) busy = true;
-          else fades.delete(index);
-        }
+        const highlight = highlightAt(index, now);
         const width = cellWidth * size;
         const height = cellHeight * size;
         const x = Math.floor(index / 7) * (cellWidth + GAP) + (cellWidth - width) / 2;
@@ -132,7 +143,17 @@ export function ContributionCard({ days, start, label, weeks, months, legend }: 
         context.fill();
       }
       context.globalAlpha = 1;
-      if (busy) frame = requestAnimationFrame(draw);
+      full = busy;
+      if (busy || fades.size) schedule();
+    }
+
+    function highlightAt(index: number, now: number) {
+      const fades = fadesRef.current;
+      const fade = fades.get(index);
+      if (!fade) return activeRef.current === index ? 1 : 0;
+      const progress = Math.min(1, (now - fade.start) / HOVER_MS);
+      if (progress === 1) fades.delete(index);
+      return fade.from + (fade.to - fade.from) * progress;
     }
 
     function schedule() {
@@ -142,8 +163,11 @@ export function ContributionCard({ days, start, label, weeks, months, legend }: 
     function resize() {
       if (!canvas) return;
       const ratio = devicePixelRatio || 1;
-      canvas.width = Math.round(canvas.clientWidth * ratio);
-      canvas.height = Math.round(canvas.clientHeight * ratio);
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      full = true;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
       cancelAnimationFrame(frame);
       draw();
     }
@@ -220,14 +244,13 @@ export function ContributionCard({ days, start, label, weeks, months, legend }: 
     const date = formatContributionDay(start, index);
     const amount = document.createElement("b");
     amount.textContent = count ? String(count) : "No";
-    tip.replaceChildren(amount, ` contribution${count === 1 ? "" : "s"} · ${date}`);
     const cellWidth = (canvas.clientWidth - GAP * (weeks - 1)) / weeks;
     const cellHeight = (canvas.clientHeight - GAP * 6) / 7;
-    const half = tip.offsetWidth / 2;
     const center = canvas.offsetLeft + Math.floor(index / 7) * (cellWidth + GAP) + cellWidth / 2;
-    const x = Math.max(half + 4, Math.min(card.clientWidth - half - 4, center));
-    tip.style.left = `${x}px`;
-    tip.style.top = `${canvas.offsetTop + (index % 7) * (cellHeight + GAP)}px`;
+    const y = canvas.offsetTop + (index % 7) * (cellHeight + GAP);
+    const right = card.clientWidth - 4;
+    tip.replaceChildren(amount, ` contribution${count === 1 ? "" : "s"} · ${date}`);
+    tip.style.transform = `translate(clamp(4px, calc(${center}px - 50%), calc(${right}px - 100%)), calc(${y - 6}px - 100%))`;
     tip.setAttribute("data-show", "");
     return `${count || "No"} contributions on ${date}`;
   }

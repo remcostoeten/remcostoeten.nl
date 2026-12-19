@@ -7,7 +7,7 @@ const MARK_STEP = 128;
 const TICK_STEP = 8;
 const EQ_STRIDE = 16;
 const EQ_MS = 2600;
-const EQ_STEPS = 65;
+const EQ_STEPS = 16;
 const EQ_ATTACK = 0.14;
 const EQ_REACH = 10;
 const EQ_OPACITY = 0.3;
@@ -80,12 +80,17 @@ export function ShellChrome() {
     if (!column || !left || !right) return;
 
     let marks = -1;
+    const media = matchMedia(RAILS_QUERY);
+    let bounds = column.getBoundingClientRect();
+    let origin = bounds.top + scrollY;
 
     function layoutRails() {
       if (!column || !left || !right) return;
+      bounds = column.getBoundingClientRect();
+      origin = bounds.top + scrollY;
+      const next = Math.max(0, Math.floor((bounds.height - 33) / MARK_STEP));
       column.style.setProperty("--edge-travel", `${document.documentElement.scrollHeight - 180}px`);
-      const next = Math.max(0, Math.floor((column.offsetHeight - 33) / MARK_STEP));
-      if (next === marks) return;
+      if (!media.matches || next === marks) return;
       let markup = "";
       for (let i = Math.max(marks, 0) + 1; i <= next; i++) {
         markup += `<span style="top:${i * MARK_STEP}px">${pad(i * MARK_STEP, 4)}</span>`;
@@ -108,8 +113,8 @@ export function ShellChrome() {
       pointerFrame = 0;
       const cursor = cursorRef.current;
       if (!column || !cursor) return;
-      const rect = column.getBoundingClientRect();
-      const y = pointer ? pointer.y - rect.top : -1;
+      const rect = bounds;
+      const y = pointer ? pointer.y + scrollY - origin : -1;
       if (!pointer || y < 0 || y > rect.height) {
         cursor.removeAttribute("data-on");
         return;
@@ -136,16 +141,32 @@ export function ShellChrome() {
       if (pointer) pointerFrame ||= requestAnimationFrame(paintPointer);
     }
 
-    addEventListener("pointermove", onPointerMove, { passive: true });
-    addEventListener("scroll", onScroll, { passive: true });
-    document.documentElement.addEventListener("pointerleave", onPointerLeave);
-
-    return () => {
-      resize.disconnect();
+    function detach() {
       cancelAnimationFrame(pointerFrame);
+      pointerFrame = 0;
+      pointer = null;
+      cursorRef.current?.removeAttribute("data-on");
       removeEventListener("pointermove", onPointerMove);
       removeEventListener("scroll", onScroll);
       document.documentElement.removeEventListener("pointerleave", onPointerLeave);
+    }
+
+    function syncRails() {
+      if (!media.matches) return detach();
+      layoutRails();
+      addEventListener("pointermove", onPointerMove, { passive: true });
+      addEventListener("scroll", onScroll, { passive: true });
+      document.documentElement.addEventListener("pointerleave", onPointerLeave);
+    }
+
+    syncRails();
+    media.addEventListener("change", syncRails);
+    addEventListener("resize", layoutRails);
+    return () => {
+      resize.disconnect();
+      media.removeEventListener("change", syncRails);
+      removeEventListener("resize", layoutRails);
+      detach();
     };
   }, []);
 

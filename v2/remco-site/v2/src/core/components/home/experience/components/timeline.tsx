@@ -39,10 +39,15 @@ function Rail() {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute top-8 bottom-0 left-[14.5px] w-px"
+      className="pointer-events-none absolute top-8 bottom-0 left-[14.5px] w-px overflow-hidden"
     >
       <span className="rail absolute inset-0 text-(--color-border-subtle)" />
-      <span data-rail-glow className="rail absolute inset-0 text-foreground/85" />
+      <span
+        data-rail-glow
+        className="absolute inset-x-0 top-0 h-[144px] overflow-hidden [mask-image:linear-gradient(transparent,black,transparent)] text-foreground/85"
+      >
+        <span className="rail absolute inset-x-0 -inset-y-2" />
+      </span>
     </span>
   );
 }

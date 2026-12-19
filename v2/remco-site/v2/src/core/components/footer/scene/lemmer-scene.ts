@@ -103,8 +103,7 @@ const HOUSE_TYPES: HouseType[] = [
   "tuit",
   "zadel",
 ];
-const FRAME_MS = 1000 / 30;
-const SCROLL_FRAME_MS = 1000 / 60;
+const FRAME_MS = 1000 / 60;
 const SMOOTH_COST_MS = 4;
 const SCROLL_SETTLE_MS = 400;
 const WEATHER_SETTLE_MS = 3000;
@@ -165,7 +164,7 @@ function rgbCss(color: Rgb) {
 
 /**
  * @name createLemmerScene
- * @description Runs the hand-drawn Lemmer night scene on an OffscreenCanvas inside a worker. It renders only while the host reports the footer on screen and the tab visible, holds still until a third of it has been revealed, runs at 30 frames per second once scrolling stops, draws a single still frame under reduced motion and draws the weather Lemmer has right now. The host forwards scroll, size, pointer and weather preview changes through `receive`.
+ * @description Runs the hand-drawn Lemmer night scene on an OffscreenCanvas inside a worker. It renders only while the host reports the footer on screen and the tab visible, holds still until a third of it has been revealed, follows display refresh while drawing is cheap, draws a single still frame under reduced motion and draws the weather Lemmer has right now. The host forwards scroll, size, pointer and weather preview changes through `receive`.
  * @example
  * const scene = createLemmerScene({ canvas, weather, reduced, post });
  * scene.receive({ type: "visible", value: true });
@@ -2100,7 +2099,7 @@ export function createLemmerScene({ canvas, weather, reduced: startReduced, post
   function loop(now: number) {
     reveal(true);
     const scrolling = now - scrolledAt < SCROLL_SETTLE_MS;
-    const gap = scrolling && cost < SMOOTH_COST_MS ? SCROLL_FRAME_MS : cost > 16 ? 48 : FRAME_MS;
+    const gap = cost < SMOOTH_COST_MS ? 0 : cost > 16 ? 48 : cost > 8 ? FRAME_MS * 2 : FRAME_MS;
     if (now - paintedAt >= gap - 2) {
       paintedAt = now;
       const began = performance.now();

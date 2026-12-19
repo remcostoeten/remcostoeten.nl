@@ -731,6 +731,7 @@
   animation-play-state: paused;
 }
 
+[data-scrolling] .ob :is(.ob-run, .ob-packet, .ob-steam, .ob-route),
 .group\/object:is(:not([data-run]), [inert]) .ob * {
   animation-play-state: paused;
 }
