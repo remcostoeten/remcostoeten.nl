@@ -1,18 +1,6 @@
-import { readdirSync, readFileSync } from "node:fs";
-import path from "node:path";
-import { parse } from "yaml";
 import type { BlogPost, BlogTopic, IsoDate } from "@/types/semantics";
-
-type Frontmatter = {
-  title?: unknown;
-  publishedAt?: unknown;
-  updatedAt?: unknown;
-  summary?: unknown;
-  tags?: unknown;
-  topic?: unknown;
-  draft?: unknown;
-  slug?: unknown;
-};
+import { isDraft, splitFrontmatter } from "../utils/frontmatter";
+import { readPostFiles, type PostFile } from "./post-files";
 
 type TopicSummary = {
   name: BlogTopic;
@@ -25,7 +13,6 @@ export const BLOG_TOPICS: readonly BlogTopic[] = ["Engineering", "Guides", "Pers
 export const BLOG_DESCRIPTION =
   "Nothing more than some random thoughts. I don't expect anyone to read these, nor care. When learning a subject, writing it down makes the subject stick way easier, and I simply enjoy it.";
 
-const POSTS_DIR = path.join(process.cwd(), "content", "blog");
 const GUIDE_TAGS = new Set([
   "guide",
   "tutorial",
@@ -35,19 +22,9 @@ const GUIDE_TAGS = new Set([
   "frontmatter",
   "seo",
 ]);
-// Splits a leading YAML frontmatter block from the markdown body.
-const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 let cache: readonly BlogPost[] | undefined;
-
-function listFiles(dir: string): string[] {
-  return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) return listFiles(full);
-    return /\.mdx?$/.test(entry.name) ? [full] : [];
-  });
-}
 
 function readString(value: unknown) {
   return typeof value === "string" && value.trim() ? value.trim() : undefined;
@@ -70,14 +47,9 @@ function readTopic(file: string, value: unknown, tags: readonly string[]): BlogT
   return "Engineering";
 }
 
-function readPost(fullPath: string): BlogPost | null {
-  const file = path.relative(POSTS_DIR, fullPath).split(path.sep).join("/");
-  const raw = readFileSync(fullPath, "utf8");
-  const match = FRONTMATTER.exec(raw);
-  const data = (match ? parse(match[1]) : {}) as Frontmatter;
-  const source = (match ? raw.slice(match[0].length) : raw).trim();
-  const inDrafts = file.split("/").some((segment) => segment.toLowerCase() === "drafts");
-  if (data.draft === true || inDrafts) return null;
+function readPost({ file, raw }: PostFile): BlogPost | null {
+  const { data, body: source } = splitFrontmatter(raw);
+  if (isDraft(file, data)) return null;
 
   const title = readString(data.title);
   const publishedAt = readDate(data.publishedAt, file);
@@ -101,13 +73,9 @@ function readPost(fullPath: string): BlogPost | null {
 }
 
 function loadPosts(): readonly BlogPost[] {
-  let files: string[];
-  try {
-    files = listFiles(POSTS_DIR);
-  } catch {
-    return [];
-  }
-  const posts = files.map(readPost).filter((post): post is BlogPost => post !== null);
+  const posts = readPostFiles()
+    .map(readPost)
+    .filter((post): post is BlogPost => post !== null);
   return posts.toSorted((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 

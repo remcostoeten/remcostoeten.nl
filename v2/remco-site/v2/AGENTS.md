@@ -39,6 +39,9 @@ a Dutch frontend developer and software engineer.
 
 - `bun run lint`, `bun run typecheck`, `bun run format:check`.
 - `bun run build` for Next, `bun run build:vinext` for the Worker.
+- `bun run smoke` serves the built Worker and requests the home page, every
+  published post, the topics, the feed and the sitemap. With `SMOKE_ORIGIN`
+  set it checks that origin instead.
 - `bun run test:e2e` builds and runs the whole Playwright suite. Run single
   specs with `--workers=1` instead, and only when asked.
 
@@ -47,6 +50,15 @@ a Dutch frontend developer and software engineer.
 - The v2 site runs on the Cloudflare test Worker `remcostoeten-nl-v2`
   through vinext and the `cf` CLI. Secrets: `GITHUB_TOKEN` and the Spotify
   client id, secret and refresh token.
+- `.github/workflows/v2.yml` lints, typechecks, builds and smoke tests the
+  Worker on every pull request that touches this folder, and deploys it on a
+  push to `v2-site`. It needs the `CLOUDFLARE_API_TOKEN` and
+  `CLOUDFLARE_ACCOUNT_ID` repository secrets. The `V2_WORKER_URL` repository
+  variable turns on a smoke test of the live Worker after a deploy.
+- A Worker has no disk and may not compile code from strings, so the vinext
+  build bundles the posts: `vite.config.mts` swaps `post-files` and
+  `post-content` for their `.vite` variants, and `vite/blog-posts.ts`
+  compiles the MDX at build time.
 - `worker/localize.ts` rewrites site origins for the `.com` domain.
 - Production for remcostoeten.nl is not on this Worker yet. Don't deploy,
   attach domains or change secrets without approval.
