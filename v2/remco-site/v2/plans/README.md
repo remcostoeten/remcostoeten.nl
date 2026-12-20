@@ -1,6 +1,6 @@
 # Animation plans
 
-Plans from `improve-animations` audits: 001 to 004 cover the tool tooltips (`src/core/components/tools/components/tool-panel.css` and `tip-warmth.tsx`), 005 and 006 cover the home page load entrance (`reveal-section.tsx`, `shell.css`, `experience.tsx`), 007 covers the Island like toast in the heart feedback prototype.
+Plans from `improve-animations` audits: 001 to 004 cover the tool tooltips (`src/core/components/tools/components/tool-panel.css` and `tip-warmth.tsx`), 005 and 006 cover the home page load entrance (`reveal-section.tsx`, `shell.css`, `experience.tsx`), 007 covers the Island like toast in the heart feedback prototype, and 008 to 010 cover the performance of the 404 anglerfish (`src/app/prototypes/404/angler`). `angler-work.ts` counts its canvas work for those three.
 
 | # | Plan | Severity | Status |
 | --- | --- | --- | --- |
@@ -11,6 +11,9 @@ Plans from `improve-animations` audits: 001 to 004 cover the tool tooltips (`src
 | 005 | [Reveal the first viewport with CSS, in document order](005-reveal-first-viewport-without-js.md) | HIGH | DONE |
 | 006 | [Make Experience a reveal section like its neighbours](006-experience-joins-the-reveal.md) | MEDIUM | DONE |
 | 007 | [Give the Island like toast one clean entrance and one clean exit](007-island-toast-in-and-out.md) | HIGH | DONE |
+| 008 | [Cap the angler's frame rate and match its canvas to the screen](008-angler-frame-budget.md) | HIGH | DONE |
+| 009 | [Draw the angler's fixed details once and reuse them](009-angler-reuse-drawn-parts.md) | HIGH | DONE |
+| 010 | [Crop the angler's layers and build them in slices](010-angler-lighter-start.md) | MEDIUM | DONE |
 
 ## Order
 
@@ -23,3 +26,5 @@ Run them in number order: 001, 002, 003, 004. They all edit the same CSS block, 
 Run 005 before 006. They touch different files, but 006 only puts Experience in order once 005 has moved the entrance of on-screen sections to CSS. On its own, 006 still fixes the missing Experience header underline.
 
 007 stands alone.
+
+Run 008, 009 and 010 in that order. 009 puts its sprites in the stage that 008 creates, and 010 makes that stage async.
