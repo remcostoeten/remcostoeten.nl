@@ -103,8 +103,8 @@ export function ExportPanel({ store }: Props) {
                     className='h-1 w-full overflow-hidden rounded-sm bg-muted/60'
                 >
                     <div
-                        className='h-full bg-foreground transition-[width] duration-200'
-                        style={{ width: `${progress}%` }}
+                        className='h-full origin-left bg-foreground transition-transform duration-200'
+                        style={{ transform: `scaleX(${progress / 100})` }}
                     />
                 </div>
             ) : null}

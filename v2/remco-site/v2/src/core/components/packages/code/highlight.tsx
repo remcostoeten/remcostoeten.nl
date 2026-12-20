@@ -1,7 +1,9 @@
 import { cn } from '@/core/utils/cn'
 
+import { commandTokens } from './command-tokens'
+
 const tokenPattern =
-    /(\/\/.*$)|('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`)|((?<=<\/?)[A-Za-z][\w.]*)|(\b[a-zA-Z][\w-]*(?==[^=>]))|((?<!::)\b(?:import|from|export|default|function|return|const|let|if|else|await|async|new|type|as|use|fn|mut|pub|impl|struct|enum|extern|for|move|match|mod|crate|self)\b)|(\b(?:0x[\da-f]+|\d+(?:\.\d+)?|true|false|null|undefined)\b)|(\b[A-Za-z_]\w*(?=(?:<[^<>()]*>)?\())|(\b[A-Z]\w*\b)/gm
+    /(\/\/.*$|^# .*$)|('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`)|((?<=<\/?)[A-Za-z][\w.]*)|(\b[a-zA-Z][\w-]*(?==[^=>]))|((?<!::)\b(?:import|from|export|default|function|return|const|let|if|else|await|async|new|type|as|use|fn|mut|pub|impl|struct|enum|extern|for|move|match|mod|crate|self)\b)|(\b(?:0x[\da-f]+|\d+(?:\.\d+)?|true|false|null|undefined)\b)|(\b[A-Za-z_]\w*(?=(?:<[^<>()]*>)?\())|(\b[A-Z]\w*\b)/gm
 
 const tokenKinds = [
     'comment',
@@ -70,64 +72,10 @@ export function HighlightedLine({
     return <>{nodes}</>
 }
 
-function commandTokenClass(token: string, index: number) {
-    if (index === 0) return 'text-[hsl(var(--sh-keyword))]'
-    if (/^https?:\/\//.test(token)) return 'text-[hsl(var(--sh-string))]'
-    if (token.startsWith('-')) return 'text-[hsl(var(--sh-number))]'
-    if (index === 1) return 'text-[hsl(var(--sh-function))]'
-    return undefined
-}
-
 export function HighlightedCommand({ command }: { command: string }) {
-    return (
-        <>
-            {command.split(' ').map((token, index) => (
-                <span key={`${index}-${token}`} className={commandTokenClass(token, index)}>
-                    {index > 0 && ' '}
-                    {token}
-                </span>
-            ))}
-        </>
-    )
-}
-
-export function PackageCode({
-    code,
-    fileName,
-    className
-}: {
-    code: string
-    fileName: string
-    className?: string
-}) {
-    return (
-        <div
-            className={cn(
-                'overflow-hidden rounded-[3px] border border-[hsl(var(--sh-border))] bg-[hsl(var(--sh-background))]',
-                className
-            )}
-        >
-            <div className='flex items-center justify-between border-b border-[hsl(var(--sh-border))] px-4 py-2.5'>
-                <span className='font-mono text-[11px] text-muted-foreground'>{fileName}</span>
-                <span className='font-mono text-[10px] tracking-wider text-muted-foreground uppercase'>
-                    {fileName.split('.').pop()}
-                </span>
-            </div>
-            <pre className='max-w-full min-w-0 overflow-x-hidden p-4 font-mono text-xs leading-6 [overflow-wrap:anywhere] break-words whitespace-pre-wrap text-[hsl(var(--sh-text))]'>
-                <code>
-                    {code.split('\n').map((line, index) => (
-                        <span
-                            key={`${line}-${index}`}
-                            className='block min-w-0 [overflow-wrap:anywhere] break-words whitespace-pre-wrap'
-                        >
-                            <span className='mr-4 inline-block w-4 text-right text-[hsl(var(--sh-comment))] select-none'>
-                                {index + 1}
-                            </span>
-                            <HighlightedLine line={line} />
-                        </span>
-                    ))}
-                </code>
-            </pre>
-        </div>
-    )
+    return commandTokens(command).map(({ text, kind }, index) => (
+        <span className={kind && tokenClasses[kind]} key={`${index}-${text}`}>
+            {text}
+        </span>
+    ))
 }

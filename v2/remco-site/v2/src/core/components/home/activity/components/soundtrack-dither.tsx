@@ -1,0 +1,134 @@
+'use client'
+
+import { getImageProps } from 'next/image'
+import { useEffect, useRef } from 'react'
+
+type Rgb = readonly [number, number, number]
+
+type Props = {
+    image: string
+}
+
+const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
+const grey: Rgb = [170, 170, 170]
+const cell = 3
+const dot = 1.5
+const growMs = 900
+
+function readCover(image: HTMLImageElement) {
+    const size = 12
+    const canvas = document.createElement('canvas')
+    canvas.width = size
+    canvas.height = size
+    const context = canvas.getContext('2d', { willReadFrequently: true })
+    if (!context) return null
+    context.drawImage(image, 0, 0, size, size)
+    return context.getImageData(0, 0, size, size).data
+}
+
+function vividColor(data: Uint8ClampedArray): Rgb {
+    let best = grey
+    let score = 0.12
+    for (let offset = 0; offset < data.length; offset += 4) {
+        const [r, g, b] = data.subarray(offset, offset + 3)
+        const weight = (Math.max(r, g, b) - Math.min(r, g, b)) / 255
+        if (weight <= score) continue
+        score = weight
+        best = [r, g, b]
+    }
+    if (best === grey) return grey
+    const scale = 225 / Math.max(...best)
+    return [best[0] * scale, best[1] * scale, best[2] * scale]
+}
+
+async function coverTint(src: string) {
+    const { props } = getImageProps({ alt: '', height: 48, src, width: 48 })
+    const image = new window.Image()
+    image.crossOrigin = 'anonymous'
+    image.src = props.src
+    await image.decode()
+    const data = readCover(image)
+    return data ? vividColor(data) : grey
+}
+
+function fitCanvas(canvas: HTMLCanvasElement) {
+    const ratio = Math.min(devicePixelRatio, 2)
+    const width = canvas.clientWidth
+    const height = canvas.clientHeight
+    canvas.width = Math.round(width * ratio)
+    canvas.height = Math.round(height * ratio)
+    const context = canvas.getContext('2d')
+    context?.setTransform(ratio, 0, 0, ratio, 0, 0)
+    return { context, width, height }
+}
+
+function paint(canvas: HTMLCanvasElement, [r, g, b]: Rgb, progress: number) {
+    const { context, width, height } = fitCanvas(canvas)
+    const radius = Math.min(width * 0.7, 480) * progress
+    if (!context || radius <= 0) return
+    context.fillStyle = `rgb(${r} ${g} ${b} / 0.5)`
+    const firstColumn = Math.max(0, Math.floor((width - radius) / cell))
+    const firstRow = Math.max(0, Math.floor((height - radius) / cell))
+    for (let row = firstRow; row * cell < height; row++) {
+        for (let column = firstColumn; column * cell < width; column++) {
+            const x = column * cell
+            const y = row * cell
+            const distance = Math.hypot(width - x, height - y) / radius
+            const level = Math.max(0, 1 - distance) ** 1.5 * 0.9
+            const threshold = (bayer[(row % 4) * 4 + (column % 4)] + 0.5) / 16
+            if (level > threshold) context.fillRect(x, y, dot, dot)
+        }
+    }
+}
+
+export function SoundtrackDither({ image }: Props) {
+    const ref = useRef<HTMLCanvasElement>(null)
+
+    useEffect(() => {
+        const canvas = ref.current
+        if (!canvas) return
+        let frame = 0
+        let cancelled = false
+        let tint: Rgb | null = null
+        const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+        function grow(node: HTMLCanvasElement, color: Rgb) {
+            const start = performance.now()
+            function draw(now: number) {
+                const elapsed = still ? 1 : Math.min(Math.max((now - start) / growMs, 0), 1)
+                paint(node, color, 1 - (1 - elapsed) ** 3)
+                if (elapsed < 1) frame = requestAnimationFrame(draw)
+            }
+            draw(start)
+        }
+
+        const observer = new ResizeObserver(() => {
+            if (!tint) return
+            cancelAnimationFrame(frame)
+            paint(canvas, tint, 1)
+        })
+        observer.observe(canvas)
+
+        void coverTint(image)
+            .catch(() => grey)
+            .then((color) => {
+                if (cancelled) return
+                tint = color
+                grow(canvas, color)
+            })
+
+        return () => {
+            cancelled = true
+            cancelAnimationFrame(frame)
+            observer.disconnect()
+        }
+    }, [image])
+
+    return (
+        <canvas
+            aria-hidden='true'
+            className='pointer-events-none absolute inset-0 -z-10 size-full'
+            ref={ref}
+        />
+    )
+}

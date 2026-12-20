@@ -19,7 +19,7 @@ export function FavoriteButton({ name, active, onToggle }: Props) {
             aria-label={active ? `Remove ${name} from favorites` : `Add ${name} to favorites`}
             aria-pressed={active}
             className={cn(
-                'absolute top-2 right-2 z-20 flex size-8 cursor-pointer items-center justify-center rounded-md transition-[opacity,scale,filter,color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] outline-none group-hover/tile:scale-100 group-hover/tile:opacity-100 group-hover/tile:blur-none group-hover/tile:duration-200 hover:bg-foreground/6 focus-visible:bg-foreground/8 focus-visible:opacity-100 focus-visible:blur-none active:scale-90 [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100 [@media(hover:none)]:blur-none',
+                'absolute top-2 right-2 z-20 flex size-8 cursor-pointer items-center justify-center rounded-md transition-[opacity,scale,filter,color,background-color] duration-150 ease-(--ease-out-quint) outline-none group-hover/tile:scale-100 group-hover/tile:opacity-100 group-hover/tile:blur-none group-hover/tile:duration-200 hover:bg-foreground/6 focus-visible:bg-foreground/8 focus-visible:opacity-100 focus-visible:blur-none active:scale-90 [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100 [@media(hover:none)]:blur-none',
                 active ? 'scale-100 opacity-100 blur-none' : 'scale-90 opacity-0 blur-[2px]',
                 active
                     ? popping
@@ -34,9 +34,7 @@ export function FavoriteButton({ name, active, onToggle }: Props) {
             type='button'
         >
             <AnimatedHeartIcon
-                className={cn(
-                    popping && 'animate-[pk-heart-pop_440ms_cubic-bezier(0.23,1,0.32,1)]'
-                )}
+                className={cn(popping && 'animate-[pk-heart-pop_440ms_var(--ease-out-quint)]')}
                 filled={active}
                 onAnimationEnd={(event) => {
                     if (event.target === event.currentTarget) setPopping(false)

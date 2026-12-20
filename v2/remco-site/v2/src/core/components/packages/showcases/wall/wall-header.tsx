@@ -53,7 +53,7 @@ export function WallHeader({
                     {title}{' '}
                     <span
                         className={cn(
-                            'pk-ink inline-block font-mono text-[0.86em] tracking-[-0.04em] transition-[opacity,translate] duration-250 ease-(--ease-out-quint)',
+                            'inline-block font-mono text-[0.86em] tracking-[-0.04em] transition-[opacity,translate] duration-250 ease-(--ease-out-quint)',
                             color,
                             switched && 'starting:translate-y-1.5 starting:opacity-0'
                         )}

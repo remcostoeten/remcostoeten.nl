@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 
+import { InstallLine } from '@/core/components/packages/code/install-line'
 import { IntentLink } from '@/core/components/ui/intent-link'
 import { RevealSection } from '@/core/components/ui/reveal-section'
 
-import { CopyButton } from './copy-button'
 import { EmptyStateStage } from './empty-state-stage'
 import { IconStage } from './icon-stage'
 
@@ -36,16 +36,10 @@ function ResourceCard({ stage, title, count, description, registry, href }: Prop
                         <p className='rs-desc'>{description}</p>
                     </div>
                 </IntentLink>
-                <div className='rs-cmd'>
-                    <code>
-                        <span className='d'>npx</span> shadcn@latest add{' '}
-                        <span className='d'>{url}</span>
-                    </code>
-                    <CopyButton
-                        command={`npx shadcn@latest add ${url}`}
-                        label={`Copy install command for ${title}`}
-                    />
-                </div>
+                <InstallLine
+                    command={`npx shadcn@latest add ${url}`}
+                    label={`Copy install command for ${title}`}
+                />
             </div>
         </article>
     )

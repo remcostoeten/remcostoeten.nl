@@ -7,6 +7,7 @@ import { getListening } from '@/core/services/spotify'
 import type { ContributionCalendar } from '@/types/semantics'
 
 import { contributionDate, formatContributionMonth } from '../utils/contributions'
+import { pickCommits } from '../utils/pick-commits'
 import { pairSoundtrack } from '../utils/soundtrack'
 import { ContributionCard } from './contribution-card'
 import { ListeningCard } from './listening-card'
@@ -104,15 +105,15 @@ function SoundtrackFallback() {
     return (
         <article className='group ps-card mt-3' inert>
             <i className='ps-marks' aria-hidden='true' />
-            <div className='ps-card-in h-[123px]' />
+            <div className='ps-card-in h-[251px] sm:h-[142px]' />
         </article>
     )
 }
 
 async function Listening() {
-    const [commits, listening] = await Promise.all([getRecentCommits(5), getListening(7)])
+    const [commits, listening] = await Promise.all([getRecentCommits(), getListening(7)])
     const recentTracks = listening?.tracks ?? []
-    const entries = pairSoundtrack(commits ?? [], recentTracks)
+    const entries = pairSoundtrack(pickCommits(commits ?? [], 5), recentTracks)
 
     if (entries.length > 0) return <Soundtrack entries={entries} />
     return (

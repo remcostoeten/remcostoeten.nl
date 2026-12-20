@@ -11,7 +11,7 @@ const glow =
     'before:absolute before:inset-0 before:-z-1 before:bg-[radial-gradient(120%_160%_at_100%_0%,color-mix(in_oklab,var(--foreground)_14%,transparent),transparent_70%)] before:opacity-0 before:transition-opacity before:duration-300 before:ease-out hover:before:opacity-100 focus-visible:before:opacity-100'
 
 const arrowMotion =
-    'transition-transform duration-500 ease-[cubic-bezier(0.45,0,0.15,1)] group-hover/glyph:translate-x-3 group-hover/glyph:-translate-y-3 group-focus-visible/glyph:translate-x-3 group-focus-visible/glyph:-translate-y-3'
+    'transition-transform duration-500 ease-(--ease-glyph) group-hover/glyph:translate-x-3 group-hover/glyph:-translate-y-3 group-focus-visible/glyph:translate-x-3 group-focus-visible/glyph:-translate-y-3'
 
 export function ExternalLink({ href, children }: Props) {
     return (

@@ -8,12 +8,6 @@ const momentFormat = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Europe/Amsterdam'
 })
 
-export const dayFormat = new Intl.DateTimeFormat('en-US', {
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC'
-})
-
 /**
  * @name pairSoundtrack
  * @description Pairs each commit with a track in order, cycling through the tracks when there are fewer tracks than commits.
@@ -60,4 +54,36 @@ export function formatDuration(ms: number) {
  */
 export function formatMoment(value: string) {
     return momentFormat.format(new Date(value))
+}
+
+/**
+ * @name formatClock
+ * @description Formats a playback position as minutes and seconds, rounded down so a timer never runs ahead.
+ * @example
+ * formatClock(61900);
+ */
+export function formatClock(ms: number) {
+    const seconds = Math.max(0, Math.floor(ms / 1000))
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+}
+
+/**
+ * @name formatAgo
+ * @description Formats how long ago a timestamp was, from minutes up to years. Timestamps in the future, from a commit on a machine with a wrong clock, read as just now.
+ * @example
+ * formatAgo("2026-12-18T13:59:56Z", Date.now());
+ */
+export function formatAgo(value: string, now: number) {
+    const minutes = Math.round((now - new Date(value).getTime()) / 60000)
+    if (minutes < 2) return 'just now'
+    if (minutes < 60) return `${minutes} min ago`
+    const hours = Math.round(minutes / 60)
+    if (hours < 24) return `${hours} h ago`
+    const days = Math.round(hours / 24)
+    if (days === 1) return 'yesterday'
+    if (days < 14) return `${days} days ago`
+    if (days < 60) return `${Math.round(days / 7)} weeks ago`
+    if (days < 365) return `${Math.round(days / 30)} months ago`
+    const years = Math.round(days / 365)
+    return years === 1 ? '1 year ago' : `${years} years ago`
 }

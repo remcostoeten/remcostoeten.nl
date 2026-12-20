@@ -10,7 +10,7 @@ const docs = symbolDocs.gpui
 
 export function GpuiApi() {
     return (
-        <CodeHover as='div' className='pk-ink outline-none' docs={docs} label='Builder API'>
+        <CodeHover as='div' className='outline-none' docs={docs} label='Builder API'>
             <dl className='pk-list'>
                 {gpuiApi.map(({ name, description }) => (
                     <div key={name}>

@@ -35,7 +35,7 @@ function Beam({ color }: BeamProps) {
             aria-hidden='true'
             className='pointer-events-none absolute inset-x-px top-0 z-10 h-8 overflow-hidden'
         >
-            <span className='absolute top-0 left-[8%] h-full w-[45%] animate-[beam-drift_7s_cubic-bezier(0.45,0,0.15,1)_infinite_alternate]'>
+            <span className='absolute top-0 left-[8%] h-full w-[45%] animate-[beam-drift_7s_var(--ease-glyph)_infinite_alternate]'>
                 <span
                     className='absolute inset-x-0 top-0 h-px'
                     style={{

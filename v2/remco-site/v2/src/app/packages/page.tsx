@@ -1,6 +1,7 @@
 import Link from 'next/link'
 
 import { npmPackages } from '@/core/components/packages/data/packages'
+import { PackagesHero } from '@/core/components/packages/list/packages-hero'
 import { PackagesList } from '@/core/components/packages/list/packages-list'
 import { PageHeader } from '@/core/components/ui/page-header'
 import { RevealSection } from '@/core/components/ui/reveal-section'
@@ -22,6 +23,7 @@ export default function PackagesPage() {
     return (
         <>
             <PageHeader
+                art={<PackagesHero />}
                 lead={
                     <>
                         Small, focused React and TypeScript tools built from problems I kept running

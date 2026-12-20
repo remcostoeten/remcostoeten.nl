@@ -6,6 +6,7 @@ import { flushSync } from 'react-dom'
 import { EmptyState as EmptyStateView } from '@/core/components/packages/empty-state/empty-state'
 import type { EmptyState, EmptyStateName } from '@/core/components/packages/empty-state/types'
 import { useInView } from '@/core/hooks/use-in-view'
+import { easeOutQuint } from '@/core/utils/easing'
 
 type Props = {
     first: EmptyState
@@ -14,7 +15,6 @@ type Props = {
     offset?: number
 }
 
-const easeOut = 'cubic-bezier(0.23, 1, 0.32, 1)'
 const artSelector = 'section > div > div:first-child'
 
 const interval = 4200
@@ -53,7 +53,7 @@ function enter(node: HTMLElement) {
             {
                 duration: index === 0 ? 520 : 380,
                 delay: index === 0 ? 0 : 120 + index * 70,
-                easing: easeOut,
+                easing: easeOutQuint,
                 fill: 'backwards'
             }
         )
@@ -88,7 +88,7 @@ export function EmptyStateCycle({ first, load, label, offset = 0 }: Props) {
                     { opacity: 1, transform: 'none', filter: 'blur(0)' },
                     { opacity: 0, transform: 'translateY(-4px)', filter: 'blur(2px)' }
                 ],
-                { duration: 150, easing: easeOut, fill: 'forwards' }
+                { duration: 150, easing: easeOutQuint, fill: 'forwards' }
             ).finished
             const states = await load()
             indexRef.current = (indexRef.current + 1) % states.length

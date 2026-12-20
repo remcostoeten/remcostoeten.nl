@@ -12,6 +12,8 @@ import { InstallCommand } from './install-command'
 import { isTyping } from './is-typing'
 import { MoreBelow, type WallDocs } from './more-below'
 import { playWall, snapshotWall, type WallSnapshot } from './row-motion'
+import { setupPrompt, type Collection } from './setup'
+import { SetupButton } from './setup-button'
 import { useWarmTile } from './use-warm-tile'
 import {
     denseLayout,
@@ -55,7 +57,7 @@ export type WallFavorites = {
 type Props<Entry extends WallEntry> = {
     entries: readonly Entry[]
     featuredId: string
-    install: { command: string; explanation: string }
+    install: { collection: Collection; command: string; explanation: string }
     docs: WallDocs
     hoverPlays?: boolean
     dense?: boolean
@@ -205,7 +207,21 @@ export function Wall<Entry extends WallEntry>({
         <div className='pk'>
             <WallOrderScript entries={source} featuredId={featuredId} layout={layout} />
             {header(search)}
-            <InstallCommand {...install} />
+            <div className='flex flex-wrap items-center border-y border-(--color-border-subtle)'>
+                <InstallCommand {...install} />
+                <div className='flex grow items-center justify-end gap-3 px-3 sm:grow-0'>
+                    <a
+                        className='font-mono text-[11px] text-muted-foreground hover:text-foreground focus-visible:text-foreground'
+                        href={`/r#${install.collection}`}
+                    >
+                        Catalogue
+                    </a>
+                    <SetupButton
+                        key={install.collection}
+                        prompt={setupPrompt(install.collection, install.command, source)}
+                    />
+                </div>
+            </div>
             <div className='overflow-x-clip [overflow-anchor:none]'>
                 <WallSteps />
                 {finder ? (

@@ -2,6 +2,9 @@
 
 import { useEffect, useId, useState } from 'react'
 
+import { CodeFrame, codeClass } from '@/core/components/packages/code/code-frame'
+import { CodeLines } from '@/core/components/packages/code/code-lines'
+
 type FieldProps = {
     label: string
     value: string
@@ -51,17 +54,10 @@ export function SpotifyEnvGenerator() {
     const [clientSecret, setClientSecret] = useState('')
     const [refreshToken, setRefreshToken] = useState('')
     const [redirectUri, setRedirectUri] = useState(FALLBACK_REDIRECT)
-    const [copied, setCopied] = useState(false)
 
     useEffect(() => {
         setRedirectUri(`${window.location.origin}/api/spotify/callback`)
     }, [])
-
-    useEffect(() => {
-        if (!copied) return
-        const timer = window.setTimeout(() => setCopied(false), 1600)
-        return () => window.clearTimeout(timer)
-    }, [copied])
 
     const idValid = clientId.length === 32
     const secretValid = clientSecret.length === 32
@@ -83,15 +79,6 @@ export function SpotifyEnvGenerator() {
         `SPOTIFY_REDIRECT_URI="${redirectUri}"`,
         `SPOTIFY_REFRESH_TOKEN="${refreshToken ? `${refreshToken.slice(0, 20)}...` : 'your_refresh_token'}"`
     ].join('\n')
-
-    async function copy() {
-        try {
-            await navigator.clipboard.writeText(envBlock)
-            setCopied(true)
-        } catch {
-            setCopied(false)
-        }
-    }
 
     return (
         <div className='ps-card my-6'>
@@ -134,18 +121,11 @@ export function SpotifyEnvGenerator() {
                     valid={tokenValid}
                     value={refreshToken}
                 />
-                <div className='relative'>
-                    <pre className='m-0 overflow-x-auto rounded-[3px] border border-(--color-border-subtle) bg-(--color-page-bg) p-3 pr-20 font-mono text-[11.5px] leading-relaxed text-muted-foreground'>
-                        <code>{preview}</code>
+                <CodeFrame className='blog-code' text={envBlock} title='.env.local'>
+                    <pre className={codeClass}>
+                        <CodeLines code={preview} />
                     </pre>
-                    <button
-                        className='absolute top-2 right-2 btn rounded-[3px] px-2 py-1 font-mono text-[11px]'
-                        onClick={copy}
-                        type='button'
-                    >
-                        {copied ? 'Copied' : 'Copy'}
-                    </button>
-                </div>
+                </CodeFrame>
                 <p aria-live='polite' className='font-mono text-[11px] text-muted-foreground'>
                     {ready
                         ? 'Client ID and secret look valid.'

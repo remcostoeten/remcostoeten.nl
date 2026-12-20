@@ -172,7 +172,7 @@ function rgbCss(color: Rgb) {
  * scene.dispose();
  */
 export function createLemmerScene({ canvas, weather, reduced: startReduced, post }: SceneOptions) {
-    const ctx = canvas.getContext('2d', { alpha: false })
+    const ctx = canvas.getContext('2d', { alpha: false, willReadFrequently: true })
     const off = new OffscreenCanvas(1, 1)
     const oc = off.getContext('2d', { alpha: false })
     if (!ctx || !oc)
@@ -2085,6 +2085,8 @@ export function createLemmerScene({ canvas, weather, reduced: startReduced, post
         }
     }
 
+    let painted = false
+
     function render(now: number, scrolling = false) {
         if (!ctx || !oc) return
         const t = now / 1000
@@ -2124,6 +2126,10 @@ export function createLemmerScene({ canvas, weather, reduced: startReduced, post
         sky.rain(ctx, t, step, drawn.rain, slant, settle, addRipple)
         sky.snow(ctx, t, step, drawn.snow, air.drift, settle)
         sky.mist(ctx, step, drawn.fog, air.drift, settle)
+        if (!painted && cssW) {
+            painted = true
+            post({ type: 'painted' })
+        }
     }
 
     function breathe(t: number, dt: number) {

@@ -2,39 +2,10 @@
     --color-surface: var(--color-project-card-inner);
     --pk-accent: oklch(78% 0.13 165);
     --pk-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
-    --sh-background: 0 0% 8%;
-    --sh-border: 0 0% 17%;
-    --sh-text: 0 0% 93%;
-    --sh-comment: 0 0% 56%;
-    --sh-keyword: 355 80% 75%;
-    --sh-string: 180 60% 75%;
-    --sh-function: 270 70% 78%;
-    --sh-number: 40 80% 70%;
-    --sh-tag: 120 60% 72%;
-    --sh-soft: 0 0% 74%;
 }
 
 :root:not(.dark) .pk {
     --pk-accent: oklch(52% 0.12 165);
-    --sh-background: 0 0% 98%;
-    --sh-border: 0 0% 85%;
-    --sh-text: 222 47% 11%;
-    --sh-comment: 215 16% 42%;
-    --sh-keyword: 335 78% 42%;
-    --sh-string: 160 60% 28%;
-    --sh-function: 250 50% 45%;
-    --sh-number: 25 80% 38%;
-    --sh-tag: 210 50% 38%;
-    --sh-soft: 0 0% 30%;
-}
-
-.pk-ink {
-    --sh-faint: 220 6% 52%;
-    --sh-function: 212 48% 77%;
-    --sh-keyword: 348 48% 76%;
-    --sh-number: 34 58% 74%;
-    --sh-string: 154 34% 68%;
-    --sh-tag: 38 52% 78%;
 }
 
 .pk-copy,
@@ -45,7 +16,7 @@
         copy;
 }
 
-.pk-ink [data-symbol] {
+.pk [data-symbol] {
     cursor:
         url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><path d='M2 2v16.1l4.4-3.9 2.8 6 3-1.4-2.8-5.9h5.3Z' fill='%23fafafa' stroke='%23161616' stroke-width='1.2' stroke-linejoin='round'/><g fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%23161616' stroke-width='4'><path d='M19.5 19.5a2.8 2.8 0 1 1 4 2.5c-.9.5-1.2 1-1.2 2M22.3 27.5v.01'/></g><g stroke='%23fafafa' stroke-width='1.5'><path d='M19.5 19.5a2.8 2.8 0 1 1 4 2.5c-.9.5-1.2 1-1.2 2M22.3 27.5v.01'/></g></g></svg>")
             2 2,
@@ -58,15 +29,6 @@
         url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><path d='M2 2v16.1l4.4-3.9 2.8 6 3-1.4-2.8-5.9h5.3Z' fill='%23fafafa' stroke='%23161616' stroke-width='1.2' stroke-linejoin='round'/><g fill='none' stroke-linecap='round' stroke-linejoin='round'><g stroke='%23161616' stroke-width='4'><path d='m17.5 23 3.2 3.2 6-6.7'/></g><g stroke='%23fafafa' stroke-width='1.5'><path d='m17.5 23 3.2 3.2 6-6.7'/></g></g></svg>")
             2 2,
         copy;
-}
-
-:root:not(.dark) .pk-ink {
-    --sh-faint: 220 6% 42%;
-    --sh-function: 214 60% 38%;
-    --sh-keyword: 345 55% 42%;
-    --sh-number: 28 75% 34%;
-    --sh-string: 156 55% 26%;
-    --sh-tag: 30 65% 32%;
 }
 
 .pk-grid {
@@ -362,5 +324,11 @@
     }
     100% {
         transform: scale(1);
+    }
+}
+
+@keyframes pkg-settle {
+    from {
+        transform: translateY(-20px);
     }
 }

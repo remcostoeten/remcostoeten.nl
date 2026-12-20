@@ -43,16 +43,14 @@ function keyframes(frames: readonly Frame[], duration: number): Keyframe[] {
  * const running = playClip(node, scene.loop, { iterations: Infinity });
  */
 export function playClip(node: HTMLElement, clip: SceneClip, timing: KeyframeAnimationOptions) {
-    return clip
-        .tracks()
-        .flatMap(([part, frames]) =>
-            [...node.querySelectorAll<SVGElement>(`[data-a="${part}"]`)].map((target) =>
-                target.animate(keyframes(frames, clip.duration), {
-                    duration: clip.duration,
-                    ...timing
-                })
-            )
+    return clip.tracks().flatMap(([part, frames]) =>
+        [...node.querySelectorAll<SVGElement>(`[data-a="${part}"]`)].map((target) =>
+            target.animate(keyframes(frames, clip.duration), {
+                duration: clip.duration,
+                ...timing
+            })
         )
+    )
 }
 
 function poseOf(part: SVGElement): Keyframe {

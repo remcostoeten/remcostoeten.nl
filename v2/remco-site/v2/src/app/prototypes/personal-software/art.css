@@ -253,7 +253,7 @@
 }
 
 .ex-plate {
-    fill: color-mix(in oklab, var(--color-page-bg) 82%, transparent);
+    fill: color-mix(in oklab, var(--color-page-bg) 90%, transparent);
 }
 
 .ex-hot {
@@ -531,5 +531,80 @@
     }
     .ex-node {
         opacity: 1;
+    }
+}
+
+.dk-inner {
+    opacity: 0;
+    translate: 0 -18px;
+    animation: dk-in 520ms var(--ease-out) forwards;
+    animation-delay: var(--d);
+}
+
+@keyframes dk-in {
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+.dk-card[data-held] .dk-inner {
+    scale: 1.04;
+    box-shadow:
+        0 1px 0 var(--color-shadow-inset) inset,
+        0 24px 48px -16px rgb(0 0 0 / 0.6);
+}
+
+.dk-select {
+    transform-origin: 0 0;
+    animation: dk-select 3.6s var(--ease-out) infinite;
+}
+
+@keyframes dk-select {
+    0% {
+        transform: scale(0.08);
+        opacity: 0;
+    }
+    6% {
+        opacity: 1;
+    }
+    35%,
+    90% {
+        transform: none;
+        opacity: 1;
+    }
+    100% {
+        transform: none;
+        opacity: 0;
+    }
+}
+
+.dk-frame {
+    animation: dk-frame 1.5s linear infinite;
+}
+
+@keyframes dk-frame {
+    0% {
+        left: 0;
+        opacity: 0;
+    }
+    15%,
+    80% {
+        opacity: 1;
+    }
+    100% {
+        left: calc(100% - 16px);
+        opacity: 0;
+    }
+}
+
+.dk-ants {
+    animation: wb-ants 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dk-inner {
+        opacity: 1;
+        translate: none;
     }
 }

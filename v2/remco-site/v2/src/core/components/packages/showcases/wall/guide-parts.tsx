@@ -1,5 +1,9 @@
+import { CodeFrame } from '@/core/components/packages/code/code-frame'
+import { CodeLines } from '@/core/components/packages/code/code-lines'
 import { RevealSection } from '@/core/components/ui/reveal-section'
 import { SectionBand } from '@/core/components/ui/section-band'
+
+import { CopyButton } from './copy-button'
 
 type SectionProps = {
     id: string
@@ -13,8 +17,13 @@ type StepProps = {
     children: React.ReactNode
 }
 
+type SnippetProps = {
+    code: string
+    label: string
+}
+
 export const codeClass =
-    'font-mono text-[11px] leading-5 text-muted-foreground [font-variant-ligatures:none]'
+    'font-mono text-[11px] leading-5 text-[hsl(var(--sh-faint))] [font-variant-ligatures:none]'
 
 export function Section({ id, title, children }: SectionProps) {
     return (
@@ -30,8 +39,17 @@ export function Section({ id, title, children }: SectionProps) {
     )
 }
 
-export function Text({ children }: { children: React.ReactNode }) {
-    return <b className='font-normal text-foreground'>&quot;{children}&quot;</b>
+export function Snippet({ code, label }: SnippetProps) {
+    return (
+        <CodeFrame text={code}>
+            <pre className={`px-3 pt-2.5 pb-9 ${codeClass}`}>
+                <CodeLines code={code} />
+            </pre>
+            <div className='absolute right-3 bottom-2.5'>
+                <CopyButton label={label} text={code} />
+            </div>
+        </CodeFrame>
+    )
 }
 
 export function Strong({ children }: { children: React.ReactNode }) {

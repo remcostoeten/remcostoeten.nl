@@ -147,7 +147,7 @@ export function FavoriteToast({ last, isFavorite, noteFor, onNote }: Props) {
                                             size={16}
                                         />
                                         <span
-                                            className='min-w-0 truncate text-sm text-foreground transition-[opacity,translate,filter] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] starting:translate-y-1 starting:opacity-0 starting:blur-[2px]'
+                                            className='min-w-0 truncate text-sm text-foreground transition-[opacity,translate,filter] duration-300 ease-(--ease-out-quint) starting:translate-y-1 starting:opacity-0 starting:blur-[2px]'
                                             key={item.key}
                                         >
                                             {item.name}
@@ -164,7 +164,7 @@ export function FavoriteToast({ last, isFavorite, noteFor, onNote }: Props) {
                                     </div>
                                     <div className='border-t border-(--color-border-subtle) p-3'>
                                         <div
-                                            className='transition-[opacity,filter] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] starting:opacity-0 starting:blur-[2px]'
+                                            className='transition-[opacity,filter] duration-200 ease-(--ease-out-quint) starting:opacity-0 starting:blur-[2px]'
                                             key={item.key}
                                         >
                                             <FavoriteNote

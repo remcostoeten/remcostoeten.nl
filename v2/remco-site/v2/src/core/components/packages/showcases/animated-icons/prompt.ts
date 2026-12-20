@@ -18,17 +18,18 @@ const triggerSteps: Record<IconTrigger, string> = {
  */
 export function buildIconPrompt(entry: IconEntry, values: IconValues, code: string) {
     return buildPrompt({
-        task: `Add the animated "${entry.name}" icon to this React project.`,
+        task: `Add the animated "${entry.name}" icon to this React project.\nMotion: ${entry.summary}\nSelected settings: ${entry.component}, ${values.size}px, stroke width ${values.stroke}, ${values.trigger} trigger.`,
         page: `${pageUrl}?component=${entry.id}`,
         language: 'tsx',
         code,
         steps: [
+            'Locate the control this icon belongs to. If several controls fit or the target is unclear, ask which one to update before installing anything.',
             shadcnStep(iconInstall(entry), 'components/animated-icons'),
-            'Find where this icon belongs. If an icon with the same meaning is already there, replace it and keep the label, handlers and styling. Ask me if the place is not clear.',
+            'The registry item includes the selected SVG component and shared icon-frame helpers. Use the snippet to adapt the control in place. Replace only its icon. Preserve its label, keyboard behavior, click handler and hit area. Keep the SVG decorative and give an icon-only control an accessible name for its action.',
             triggerSteps[values.trigger],
             ...(entry.state
                 ? [
-                      `The \`${entry.state.prop}\` prop shows the second state of the icon. Set it from the state this project already has.`
+                      `The preview uses \`${entry.state.prop}\` set to ${values.on}. Bind it to the existing ${entry.state.label} state so the icon follows changes made elsewhere in the app.`
                   ]
                 : []),
             'Match the import alias of this project. In the Next.js App Router, a file with an effect or a handler needs "use client".',

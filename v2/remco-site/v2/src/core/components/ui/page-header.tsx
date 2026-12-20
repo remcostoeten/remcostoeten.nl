@@ -57,7 +57,7 @@ export function PageHeader({ title, lead, meta, trail = [], art }: Props) {
                 <div className='relative mt-4 h-[420px] overflow-hidden md:h-[520px]'>
                     {art}
                     <div className='pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-(--color-page-bg) to-transparent' />
-                    <h1 className='pointer-events-none absolute inset-x-0 bottom-0 px-6 pb-6 font-reckless text-[44px] leading-[1.02] font-light tracking-[-0.025em] text-balance md:text-[76px]'>
+                    <h1 className='pointer-events-none absolute inset-x-0 bottom-0 px-6 pb-6 font-reckless text-[min(44px,12vw)] leading-[1.02] font-light tracking-[-0.025em] text-balance md:text-[76px]'>
                         {title}
                     </h1>
                 </div>

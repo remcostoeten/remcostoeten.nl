@@ -41,7 +41,16 @@
     --color-border-dark: #000;
     --color-status-badge: #404040;
     --color-shadow-inset: #fff3;
+    --sh-faint: 220 6% 52%;
+    --sh-soft: 0 0% 74%;
+    --sh-comment: 0 0% 56%;
+    --sh-function: 212 48% 77%;
+    --sh-keyword: 348 48% 76%;
+    --sh-number: 34 58% 74%;
+    --sh-string: 154 34% 68%;
+    --sh-tag: 38 52% 78%;
     --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-glyph: cubic-bezier(0.45, 0, 0.15, 1);
 }
 
 :root:not(.dark) {
@@ -61,6 +70,14 @@
     --color-border-dark: #a0a0a0;
     --color-status-badge: #b8b8b8;
     --color-shadow-inset: #0000001a;
+    --sh-faint: 220 6% 42%;
+    --sh-soft: 0 0% 30%;
+    --sh-comment: 215 16% 42%;
+    --sh-function: 214 60% 38%;
+    --sh-keyword: 345 55% 42%;
+    --sh-number: 28 75% 34%;
+    --sh-string: 156 55% 26%;
+    --sh-tag: 30 65% 32%;
 }
 
 @layer base {

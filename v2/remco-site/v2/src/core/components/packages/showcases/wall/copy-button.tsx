@@ -23,7 +23,7 @@ export function CopyButton({ text, label }: Props) {
         <button
             aria-label={label}
             className={cn(
-                'pk-copy relative flex items-center gap-2 font-mono text-[11px] text-muted-foreground transition-colors duration-150 ease-out outline-none after:absolute after:-inset-3 hover:text-foreground focus-visible:text-foreground',
+                'pk-copy relative flex shrink-0 cursor-pointer items-center gap-2 font-mono text-[11px] text-muted-foreground transition-colors duration-150 ease-out outline-none after:absolute after:-inset-3 hover:text-foreground focus-visible:text-foreground',
                 status && 'text-foreground'
             )}
             data-copied={status === 'Copied' ? '' : undefined}

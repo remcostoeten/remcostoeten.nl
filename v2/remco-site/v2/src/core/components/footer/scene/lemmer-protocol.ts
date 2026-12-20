@@ -15,4 +15,4 @@ export type HostMessage =
     | { type: 'preview'; index: number }
     | { type: 'dispose' }
 
-export type SceneMessage = { type: 'cursor'; value: string }
+export type SceneMessage = { type: 'painted' } | { type: 'cursor'; value: string }

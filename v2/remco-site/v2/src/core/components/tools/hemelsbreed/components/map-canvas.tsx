@@ -196,10 +196,7 @@ export function MapCanvas({
     }, [measuring])
 
     useEffect(() => {
-        const map = mapRef.current
-        if (!map) return
-        const timeout = setTimeout(() => map.invalidateSize(), 220)
-        return () => clearTimeout(timeout)
+        mapRef.current?.invalidateSize()
     }, [expanded])
 
     function requestHeat() {
@@ -469,7 +466,7 @@ export function MapCanvas({
             <div
                 ref={containerRef}
                 className={cn(
-                    'relative w-full overflow-hidden rounded-[3px] border border-(--color-border-subtle) bg-muted/40 transition-[height] duration-200',
+                    'relative w-full overflow-hidden rounded-[3px] border border-(--color-border-subtle) bg-muted/40',
                     expanded ? 'h-[560px] @3xl:h-[80vh]' : 'h-[420px] @3xl:h-[560px]'
                 )}
                 role='application'

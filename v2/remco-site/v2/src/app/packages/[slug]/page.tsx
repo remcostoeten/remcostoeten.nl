@@ -2,12 +2,12 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
-import { PackageCode } from '@/core/components/packages/code/highlight'
+import { InstallLine } from '@/core/components/packages/code/install-line'
+import { PackageCode } from '@/core/components/packages/code/package-code'
 import { LazyDemo, type DemoName } from '@/core/components/packages/components/lazy-demo'
 import {
     ApiDetails,
     ApiList,
-    InstallLine,
     PackageLinks
 } from '@/core/components/packages/components/package-parts'
 import {

@@ -98,10 +98,6 @@
     mask-image: linear-gradient(to right, #000 82%, transparent);
 }
 
-.rs-cmd .d {
-    color: #878787;
-}
-
 .rs-copy {
     display: grid;
     flex: none;

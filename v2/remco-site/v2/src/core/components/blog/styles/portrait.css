@@ -1,0 +1,10 @@
+.portrait-art {
+    mask-image:
+        linear-gradient(transparent, #000 8% 70%, transparent 98%),
+        linear-gradient(90deg, transparent, #000a 12%, #000 27% 73%, #000a 88%, transparent);
+    mask-composite: intersect;
+}
+
+:root:not(.dark) .portrait-art {
+    filter: invert(1) hue-rotate(180deg);
+}

@@ -22,17 +22,26 @@ span.job-mark {
 }
 
 #job-nextgen .job-logo {
+    --ng-base: color-mix(
+        in oklab,
+        var(--foreground) calc(40% + var(--f) * 60%),
+        var(--muted-foreground)
+    );
+    opacity: calc(0.85 + var(--f) * 0.15);
+    color: var(--ng-base);
     scale: calc(1 + var(--f) * 0.1);
     box-shadow: 0 0 18px -4px rgb(255 140 60 / calc(var(--f) * 0.35));
 }
 
 .job:is(:hover, :focus-within) .job-logo {
+    --ng-base: var(--foreground);
     opacity: 1;
     border-color: color-mix(in oklab, var(--foreground) 35%, transparent);
     color: var(--foreground);
 }
 
 .job[data-linked] .job-logo {
+    --ng-base: var(--foreground);
     opacity: 1;
     border-color: color-mix(in oklab, var(--foreground) 40%, transparent);
     color: var(--foreground);
@@ -61,6 +70,10 @@ span.job-mark {
     background: linear-gradient(to top, rgb(255 140 60 / 0.22), rgb(255 140 60 / 0.04));
     transform: scaleY(0);
     transform-origin: bottom;
+}
+
+#story:not([data-ready]) :is(.job-logo, .ng-dot) {
+    transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -547,7 +560,7 @@ span.job-mark {
 
 .ng-dot {
     --l: clamp(0, (var(--f, 0) - var(--x) * 0.05) * 3, 1);
-    fill: color-mix(in oklab, rgb(255 140 60) calc(var(--l) * 100%), currentColor);
+    fill: color-mix(in oklab, rgb(255 140 60) calc(var(--l) * 100%), var(--ng-base));
     scale: calc(0.88 + var(--l) * 0.12);
     transform-box: fill-box;
     transform-origin: center;
@@ -562,7 +575,7 @@ span.job-mark {
 }
 
 .job-logo[data-lit] .ng-dot {
-    animation: ng-chase 1800ms var(--ease-out-quint) calc(var(--x) * 70ms) infinite;
+    animation: ng-chase 1800ms var(--ease-out-quint) calc(var(--x) * 70ms) 2;
 }
 
 @keyframes ng-chase {

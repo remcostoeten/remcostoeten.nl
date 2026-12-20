@@ -143,7 +143,7 @@ export function CodePane({ code, prompt, docs, language, switched = false, class
     return (
         <div
             className={cn(
-                'pk-ink pk-copy group relative flex min-w-0 scroll-mt-10 flex-col border-(--color-border-subtle) bg-(--color-project-card-inner)',
+                'pk-copy group relative flex min-w-0 scroll-mt-10 flex-col border-(--color-border-subtle) bg-(--color-project-card-inner)',
                 className
             )}
             data-copied={status === 'Copied' || promptStatus === 'Copied' ? '' : undefined}

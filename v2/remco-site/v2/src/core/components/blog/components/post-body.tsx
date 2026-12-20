@@ -6,6 +6,8 @@ import rehypeShiki from '@shikijs/rehype'
 import remarkGfm from 'remark-gfm'
 import type { ShikiTransformer } from 'shiki'
 
+import { codeTheme, installCommands } from '@/core/components/packages/code/shiki-theme'
+
 import { getPost } from '../data/posts'
 import { mdxComponents } from './mdx-components'
 
@@ -61,12 +63,11 @@ export async function PostBody({ slug }: Props) {
             [
                 rehypeShiki,
                 {
-                    themes: { light: 'github-light', dark: 'github-dark' },
-                    defaultColor: false,
+                    theme: codeTheme,
                     langs: LANGS,
                     defaultLanguage: 'text',
                     fallbackLanguage: 'text',
-                    transformers: [codeTitle]
+                    transformers: [codeTitle, installCommands]
                 }
             ]
         ]

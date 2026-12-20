@@ -2,6 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
+import { easeDrawer } from '@/core/utils/easing'
+
 export type TileItem = {
     slug: string
     title: string
@@ -19,7 +21,6 @@ type Snapshot = {
     anchor: HTMLElement
 }
 
-const SLIDE = 'cubic-bezier(0.32,0.72,0,1)'
 const DURATION = 480
 const RUN_RATIO = 0.35
 const PART_SELECTOR = '[data-tile-art], [data-tile-caption]'
@@ -103,7 +104,7 @@ export function TileGrid({ items }: Props) {
                         translate: [`${x}px ${y}px`, '0 0'],
                         clipPath: [`inset(0 ${right}px ${bottom}px 0)`, 'inset(0 0 0 0)']
                     },
-                    { duration: DURATION, easing: SLIDE }
+                    { duration: DURATION, easing: easeDrawer }
                 )
                 reveal.finished.then(
                     () => (tile.style.zIndex = ''),
@@ -120,7 +121,7 @@ export function TileGrid({ items }: Props) {
                             running.current.push(
                                 part.animate(
                                     { translate: [`0 ${dy}px`, '0 0'] },
-                                    { duration: DURATION, easing: SLIDE }
+                                    { duration: DURATION, easing: easeDrawer }
                                 )
                             )
                         }
@@ -130,7 +131,7 @@ export function TileGrid({ items }: Props) {
                 running.current.push(
                     tile.animate(
                         { translate: [`${x}px ${y}px`, '0 0'] },
-                        { duration: DURATION, easing: SLIDE }
+                        { duration: DURATION, easing: easeDrawer }
                     )
                 )
             }
@@ -140,9 +141,9 @@ export function TileGrid({ items }: Props) {
     function choose(slug: string, anchor: HTMLElement | null) {
         const grid = gridRef.current
         if (!grid || !anchor || slug === open) return
+        before.current = { ...measure(grid), anchor }
         for (const animation of running.current) animation.cancel()
         running.current = []
-        before.current = { ...measure(grid), anchor }
         setOpen(slug)
     }
 
@@ -177,7 +178,7 @@ export function TileGrid({ items }: Props) {
                                 <div
                                     className='h-full starting:-translate-x-6 starting:opacity-0'
                                     style={{
-                                        transition: `opacity 320ms ease-out 120ms, translate ${DURATION}ms ${SLIDE} 40ms`
+                                        transition: `opacity 320ms ease-out 120ms, translate ${DURATION}ms ${easeDrawer} 40ms`
                                     }}
                                 >
                                     {item.panel}

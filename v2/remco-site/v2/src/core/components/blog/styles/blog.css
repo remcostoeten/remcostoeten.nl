@@ -23,48 +23,12 @@
     border-top: 1px solid var(--color-border-subtle);
 }
 
-.blog-prose pre {
-    background: var(--color-project-card-inner);
-}
-
-.blog-prose pre.shiki,
-.blog-prose pre.shiki span {
-    color: var(--shiki-light);
-}
-
-.dark .blog-prose pre.shiki,
-.dark .blog-prose pre.shiki span {
-    color: var(--shiki-dark);
-}
-
-.blog-code {
-    overflow: hidden;
-    border: 1px solid var(--color-border-subtle);
-    border-radius: 8px;
-}
-
-.blog-code figcaption {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 6px 16px;
-    border-bottom: 1px solid var(--color-border-subtle);
-    background: var(--color-card-bg);
-    font: 400 11px/20px var(--font-jetbrains_mono);
-    color: var(--muted-foreground);
-}
-
-.blog-code figcaption span:first-child {
-    overflow: hidden;
-    color: var(--foreground);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
 .blog-prose .blog-code pre {
-    margin: 0;
+    padding: 14px 16px;
     border: 0;
     border-radius: 0;
+    font: 400 12px/22px var(--font-jetbrains_mono);
+    font-variant-ligatures: none;
 }
 
 .blog-prose table {

@@ -90,6 +90,7 @@ export function IconsWall({ install }: Props) {
             hoverPlays
             illustration={drawTile}
             install={{
+                collection: 'animated-icons',
                 command: install,
                 explanation: `Adds all ${iconEntries.length} icons to components/animated-icons`
             }}

@@ -71,7 +71,7 @@ export function HoverCard({ anchor, doc, role, id, onClose }: Props) {
 
     return (
         <span
-            className='pk-ink pointer-events-none fixed inset-auto m-0 w-max max-w-[min(26rem,calc(100vw-24px))] rounded-md border border-(--color-border-subtle) bg-(--color-card-bg) text-left font-mono text-[11px] leading-4.5 text-[hsl(var(--sh-faint))] shadow-lg transition-opacity duration-120 ease-out [font-variant-ligatures:none] starting:open:opacity-0'
+            className='pointer-events-none fixed inset-auto m-0 w-max max-w-[min(26rem,calc(100vw-24px))] rounded-md border border-(--color-border-subtle) bg-(--color-card-bg) text-left font-mono text-[11px] leading-4.5 text-[hsl(var(--sh-faint))] shadow-lg transition-opacity duration-120 ease-out [font-variant-ligatures:none] starting:open:opacity-0'
             id={id}
             popover='manual'
             ref={ref}

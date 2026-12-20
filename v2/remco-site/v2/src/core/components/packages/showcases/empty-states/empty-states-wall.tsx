@@ -74,7 +74,11 @@ export function EmptyStatesWall({ installs }: Props) {
                 </EmptyStatesHeader>
             )}
             illustration={drawTile}
-            install={{ command: installs[framework], explanation: explanations[framework] }}
+            install={{
+                collection: framework === 'gpui' ? 'gpui-empty-states' : 'empty-states',
+                command: installs[framework],
+                explanation: explanations[framework]
+            }}
         />
     )
 }

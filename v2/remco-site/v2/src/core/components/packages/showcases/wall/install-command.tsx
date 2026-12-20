@@ -2,6 +2,7 @@
 
 import { useId } from 'react'
 
+import { HighlightedCommand } from '@/core/components/packages/code/highlight'
 import { useCopy } from '@/core/components/packages/hooks/use-copy'
 import { cn } from '@/core/utils/cn'
 
@@ -14,15 +15,13 @@ type Props = {
 
 export function InstallCommand({ command, explanation }: Props) {
     const tooltipId = useId()
-    const [program, ...rest] = command.split(' ')
-    const target = rest.pop()
     const { status, copy } = useCopy(command)
 
     return (
         <button
             aria-describedby={tooltipId}
             aria-label={status ?? `Copy the install command: ${command}`}
-            className='group relative flex h-11 w-full cursor-copy items-center gap-3 border-y border-(--color-border-subtle) px-6 text-left font-mono text-[11px] text-muted-foreground transition-colors duration-150 ease-out outline-none hover:bg-foreground/3 hover:text-foreground focus-visible:bg-foreground/5 focus-visible:text-foreground active:bg-foreground/5'
+            className='group relative flex h-11 min-w-0 flex-[1_1_22rem] cursor-copy items-center gap-3 px-6 text-left font-mono text-[11px] text-muted-foreground transition-colors duration-150 ease-out outline-none hover:bg-foreground/3 hover:text-foreground focus-visible:bg-foreground/5 focus-visible:text-foreground active:bg-foreground/5'
             onClick={() => void copy()}
             type='button'
         >
@@ -30,8 +29,7 @@ export function InstallCommand({ command, explanation }: Props) {
                 $
             </span>
             <span className='min-w-0 flex-1 truncate'>
-                <span className='text-foreground'>{program}</span> {rest.join(' ')}{' '}
-                <span className='text-foreground'>{target}</span>
+                <HighlightedCommand command={command} />
             </span>
             <span
                 aria-live='polite'

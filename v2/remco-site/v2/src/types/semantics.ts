@@ -50,8 +50,24 @@ export type PublicCommit = {
     url: Href
 }
 
+export type RepoInfo = {
+    description: string | null
+    stars: number
+    pushedAt: IsoDateTime
+    languages: readonly { name: string; share: number }[]
+}
+
+export type CommitInfo = {
+    body: string | null
+    additions: number
+    deletions: number
+    files: number
+    repo: RepoInfo | null
+}
+
 export type TrackDetails = {
     album: string
+    albumId: string
     albumType: string
     year: string
     trackNumber: number
@@ -61,12 +77,44 @@ export type TrackDetails = {
     playedAt: IsoDateTime | null
 }
 
+export type ArtistRef = {
+    id: string
+    name: string
+}
+
 export type Track = {
+    id?: string
     name: string
     artist: string
+    artists?: readonly ArtistRef[]
     image: Href
     url?: Href
     details?: TrackDetails
+}
+
+export type ArtistInfo = ArtistRef & {
+    image: Href | null
+    followers: number | null
+    genres: readonly string[]
+    topTracks: readonly { name: string; image: Href | null; durationMs: number }[]
+    latestAlbum: { name: string; year: string } | null
+}
+
+export type AlbumInfo = {
+    label: string | null
+    previousTrack: string | null
+    nextTrack: string | null
+}
+
+export type TrackInfo = {
+    artists: readonly ArtistInfo[]
+    album: AlbumInfo | null
+}
+
+export type NowPlaying = {
+    track: Track
+    progressMs: number
+    durationMs: number
 }
 
 export type SoundtrackEntry = {

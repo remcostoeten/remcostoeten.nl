@@ -2,7 +2,7 @@ import { site } from '@/core/configs/site-config'
 
 type EdgeCaches = CacheStorage & { default?: Cache }
 
-const schemaVersion = 1
+const schemaVersion = 2
 
 function edgeCache() {
     return (globalThis.caches as EdgeCaches | undefined)?.default ?? null

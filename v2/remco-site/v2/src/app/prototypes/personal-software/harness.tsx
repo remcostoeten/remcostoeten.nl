@@ -3,19 +3,21 @@
 import type { ComponentProps } from 'react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
+import { TerrainHero } from '@/core/components/blog/components/heroes/terrain'
 import { PageHeader } from '@/core/components/ui/page-header'
 
-import { Audience } from './audience'
-import { Terminal } from './terminal'
-import { Workbench } from './workbench'
+import { Ascii } from './ascii'
+import { Desk } from './desk'
+import { Exploded } from './exploded'
 
 import './picker.css'
 import './art.css'
 
 const variants = [
-    { name: 'Workbench', View: Workbench },
-    { name: 'Terminal', View: Terminal },
-    { name: 'Audience', View: Audience }
+    { name: 'Exploded', View: Exploded },
+    { name: 'ASCII', View: Ascii },
+    { name: 'Desk', View: Desk },
+    { name: 'Terrain (now)', View: TerrainHero }
 ]
 
 type Props = Omit<ComponentProps<typeof PageHeader>, 'art'> & {

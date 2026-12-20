@@ -1,12 +1,10 @@
 import { GithubGlyph } from '@/core/components/home/projects/components/glyphs'
-import { CopyButton } from '@/core/components/home/resources/components/copy-button'
 import { ExternalLink } from '@/core/components/ui/external-link'
 import type { Href } from '@/types/semantics'
 
-import { HighlightedCommand, HighlightedLine } from '../code/highlight'
+import { HighlightedLine } from '../code/highlight'
 import type { DeveloperPackage } from '../data/packages'
 
-import '@/core/components/home/resources/styles/resources.css'
 import '../styles/packages.css'
 
 type LinkItem = {
@@ -17,11 +15,6 @@ type LinkItem = {
 type LinksProps = {
     pkg: DeveloperPackage
     short?: boolean
-}
-
-type InstallProps = {
-    command: string
-    label: string
 }
 
 type PackageProps = {
@@ -54,17 +47,6 @@ export function PackageLinks({ pkg, short = false }: LinksProps) {
     )
 }
 
-export function InstallLine({ command, label }: InstallProps) {
-    return (
-        <div className='rs-cmd'>
-            <code>
-                <HighlightedCommand command={command} />
-            </code>
-            <CopyButton command={command} label={label} />
-        </div>
-    )
-}
-
 export function ApiList({ pkg }: PackageProps) {
     if (pkg.api.length === 0) return null
     return (
@@ -86,7 +68,7 @@ export function ApiDetails({ pkg }: PackageProps) {
             {pkg.apiDetails.map((item) => (
                 <div key={item.name}>
                     <h3 className='pk-h3'>{item.name}</h3>
-                    <code className='mt-2 block overflow-x-auto rounded-[3px] border border-[hsl(var(--sh-border))] bg-[hsl(var(--sh-background))] px-3 py-2 font-mono text-xs text-[hsl(var(--sh-text))]'>
+                    <code className='mt-2 block overflow-x-auto rounded-[3px] border border-(--color-border-subtle) bg-(--color-project-card-inner) px-4 py-2.5 font-mono text-xs text-[hsl(var(--sh-faint))]'>
                         <HighlightedLine line={item.signature} />
                     </code>
                     <dl className='pk-list mt-2'>

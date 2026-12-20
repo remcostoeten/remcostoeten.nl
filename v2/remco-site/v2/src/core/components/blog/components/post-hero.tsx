@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
 
-import { TerrainHero } from './heroes/terrain'
+import { PortraitHero } from './heroes/portrait'
 
 const heroes: Record<string, ReactNode> = {
-    'personal-software-is-so-back': <TerrainHero />
+    'personal-software-is-so-back': <PortraitHero />
 }
 
 /**

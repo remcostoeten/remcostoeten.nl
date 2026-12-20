@@ -115,7 +115,7 @@ export function SvgPreview({ item }: Props) {
                         height: size,
                         transform: `scale(${zoom})`
                     }}
-                    className='grid place-items-center transition-transform'
+                    className='grid place-items-center'
                 >
                     {node}
                 </div>

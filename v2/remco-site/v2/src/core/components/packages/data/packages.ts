@@ -341,14 +341,27 @@ export const adapter = createAdapter({
         sourceUrl: 'https://github.com/remcostoeten/use-shortcut',
         install: 'npm install @remcostoeten/use-shortcut',
         quickStartFile: 'components/command-menu.tsx',
-        quickStart: `import { useShortcutBinding } from '@remcostoeten/use-shortcut/react'
+        quickStart: `import { useState } from 'react'
+import { useShortcutBinding } from '@remcostoeten/use-shortcut/react'
 
 export function CommandMenu() {
+  const [open, setOpen] = useState(false)
+
+  function openPalette() {
+    setOpen(true)
+  }
+
+  function closePalette() {
+    setOpen(false)
+  }
+
   useShortcutBinding('mod+k', openPalette, {
     description: 'Open command palette'
   })
 
   useShortcutBinding('escape', closePalette)
+
+  return open ? <div role="dialog">Command palette</div> : null
 }`,
         api: [
             {
@@ -367,34 +380,66 @@ export function CommandMenu() {
         apiExamples: [
             {
                 title: 'Sequences',
-                description: 'Press g, then d.',
+                description: 'Press g, then d to open the dashboard.',
                 fileName: 'components/navigation.tsx',
-                code: `useShortcutBinding('g then d', goToDashboard, {
-  sequenceTimeout: 1000
-})`
+                code: `function goToDashboard() {
+  window.location.assign('/dashboard')
+}
+
+export function Navigation() {
+  useShortcutBinding('g then d', goToDashboard, {
+    sequenceTimeout: 1000
+  })
+
+  return <a href="/dashboard">Dashboard</a>
+}`
             },
             {
                 title: 'Scopes',
                 description: 'A shortcut tied to a scope only fires while that scope is active.',
                 fileName: 'components/editor.tsx',
-                code: `const $ = useShortcut({ activeScopes: 'navigation' })
+                code: `function saveFile() {
+  document.querySelector('form')?.requestSubmit()
+}
 
-useEffect(() => {
-  const save = $.in('editor').mod.key('s').on(saveFile)
-  $.setScopes('editor')
+export function EditorShortcuts() {
+  const $ = useShortcut({ activeScopes: 'navigation' })
 
-  return () => save.unbind()
-}, [$, saveFile])`
+  useEffect(() => {
+    const save = $.in('editor').mod.key('s').on(saveFile)
+    $.setScopes('editor')
+
+    return () => save.unbind()
+  }, [$])
+
+  return null
+}`
             },
             {
                 title: 'Shortcut maps',
                 description: 'Useful when shortcuts come from settings or config.',
                 fileName: 'components/shortcuts.tsx',
-                code: `useShortcutMap({
-  save: { keys: 'mod+s', handler: save },
-  close: { keys: 'escape', handler: closeDialog },
-  dashboard: { keys: 'g then d', handler: goToDashboard }
-})`
+                code: `function saveFile() {
+  document.querySelector('form')?.requestSubmit()
+}
+
+function closeDialog() {
+  document.querySelector('dialog')?.close()
+}
+
+function goToDashboard() {
+  window.location.assign('/dashboard')
+}
+
+export function Shortcuts() {
+  useShortcutMap({
+    save: { keys: 'mod+s', handler: saveFile },
+    close: { keys: 'escape', handler: closeDialog },
+    dashboard: { keys: 'g then d', handler: goToDashboard }
+  })
+
+  return null
+}`
             }
         ],
         apiDetails: [

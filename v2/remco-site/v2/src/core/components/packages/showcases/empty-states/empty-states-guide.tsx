@@ -1,3 +1,4 @@
+import { HighlightedLine } from '@/core/components/packages/code/highlight'
 import {
     InboxIllustration,
     OfflineIllustration,
@@ -7,16 +8,15 @@ import {
 } from '@/core/components/packages/empty-state/illustrations'
 import { cn } from '@/core/utils/cn'
 
-import { CopyButton } from '../wall/copy-button'
 import {
     Branch,
     codeClass,
     Extension,
     Folder,
     Section,
+    Snippet,
     Step,
-    Strong,
-    Text
+    Strong
 } from '../wall/guide-parts'
 import { LoopWhileVisible } from '../wall/loop-while-visible'
 import { EntrancePicker } from './entrance-picker'
@@ -138,7 +138,7 @@ export function EmptyStatesGuide() {
                                         {text}
                                     </p>
                                     <code className={cn('mt-2 block', codeClass)}>
-                                        title=<Text>{example}</Text>
+                                        <HighlightedLine line={`title="${example}"`} />
                                     </code>
                                 </div>
                             </li>
@@ -211,7 +211,7 @@ export function EmptyStatesGuide() {
                     text='One command copies all the empty state blocks into your project as source code, so you can change anything. You need React 18 or newer and Tailwind v4.'
                     title='Install with shadcn'
                 >
-                    <pre className={cn('pk-ink', codeClass)}>
+                    <pre className={codeClass}>
                         <Folder name='components' />
                         <Branch>{'\n└─ '}</Branch>
                         <Folder name='empty-state' />
@@ -255,27 +255,10 @@ export function EmptyStatesGuide() {
                     text='Put your own Button components inside as children. They get the same spacing and entrance as the built-in ones.'
                     title='Use your own buttons'
                 >
-                    <div className='relative'>
-                        <pre className={codeClass}>
-                            {'<'}
-                            <Strong>EmptyState</Strong>
-                            {' title='}
-                            <Text>No records yet</Text>
-                            {'>\n  <'}
-                            <Strong>Button</Strong>
-                            {'>Connect source</'}
-                            <Strong>Button</Strong>
-                            {'>\n</'}
-                            <Strong>EmptyState</Strong>
-                            {'>'}
-                        </pre>
-                        <div className='absolute right-0 bottom-0.5'>
-                            <CopyButton
-                                label='Copy the example with your own button'
-                                text={ownButtonExample}
-                            />
-                        </div>
-                    </div>
+                    <Snippet
+                        code={ownButtonExample}
+                        label='Copy the example with your own button'
+                    />
                 </Step>
                 <Step
                     text={

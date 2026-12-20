@@ -3,6 +3,8 @@ import { isValidElement } from 'react'
 
 import type { MDXComponents } from 'mdx/types'
 
+import { CodeFrame } from '@/core/components/packages/code/code-frame'
+
 import { Notice } from './notice'
 import { SpotifyEnvGenerator } from './spotify-env-generator'
 
@@ -71,16 +73,14 @@ function MdxLink({ href = '', children, ...props }: React.ComponentProps<'a'>) {
 }
 
 function MdxPre({ 'data-title': title, 'data-language': language, children, ...props }: PreProps) {
-    const block = <pre {...props}>{children}</pre>
-    if (!title) return block
     return (
-        <figure className='blog-code'>
-            <figcaption>
-                <span>{title}</span>
-                {language && language !== 'text' ? <span>{language}</span> : null}
-            </figcaption>
-            {block}
-        </figure>
+        <CodeFrame
+            className='blog-code'
+            text={textOf(children).trimEnd()}
+            title={title ?? (language === 'text' ? undefined : language)}
+        >
+            <pre {...props}>{children}</pre>
+        </CodeFrame>
     )
 }
 

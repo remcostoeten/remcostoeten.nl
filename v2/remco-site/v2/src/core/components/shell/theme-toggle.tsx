@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from 'react'
 
 import { noop } from '@/core/components/tools/shared/noop'
+import { easeOutQuint } from '@/core/utils/easing'
 
 const listeners = new Set<() => void>()
 
@@ -64,7 +65,7 @@ function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
             },
             {
                 duration: REVEAL_MS,
-                easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+                easing: easeOutQuint,
                 pseudoElement: '::view-transition-new(root)'
             }
         )
@@ -98,7 +99,7 @@ export function ThemeToggle() {
             >
                 <circle cx='12' cy='12' r='4' />
                 <path
-                    className='origin-[12px_12px] transition-transform duration-[900ms] ease-[cubic-bezier(0.45,0,0.15,1)] [transform-box:view-box] group-hover/glyph:rotate-90 group-focus-visible/glyph:rotate-90'
+                    className='origin-[12px_12px] transition-transform duration-[900ms] ease-(--ease-glyph) [transform-box:view-box] group-hover/glyph:rotate-90 group-focus-visible/glyph:rotate-90'
                     d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'
                 />
             </svg>

@@ -292,7 +292,7 @@ export function Exploded() {
             if (visible && !calm) frame = requestAnimationFrame(loop)
         })
         views.observe(svg)
-        const surface = svg.parentElement ?? svg
+        const surface = svg.parentElement ?? document.body
         surface.addEventListener('pointermove', move)
         surface.addEventListener('pointerleave', leave)
         const timer = calm

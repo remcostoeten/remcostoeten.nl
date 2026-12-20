@@ -3,6 +3,7 @@
 import type { MouseEvent } from 'react'
 
 import { useReducedMotion } from '@/core/hooks/use-reduced-motion'
+import { easeOutQuint } from '@/core/utils/easing'
 
 type Props = {
     targetId: string
@@ -24,7 +25,7 @@ export function LinkChip({ targetId, text }: Props) {
         if (!still)
             target.animate([{ opacity: 0.4 }, { opacity: 1 }], {
                 duration: 700,
-                easing: 'cubic-bezier(0.23, 1, 0.32, 1)'
+                easing: easeOutQuint
             })
     }
 

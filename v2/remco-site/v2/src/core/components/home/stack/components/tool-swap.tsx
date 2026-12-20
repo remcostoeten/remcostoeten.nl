@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import { useInView } from '@/core/hooks/use-in-view'
 import { useReducedMotion } from '@/core/hooks/use-reduced-motion'
+import { easeOutQuint } from '@/core/utils/easing'
 
 import type { ToolSwapPair } from '../data/stack-data'
 
@@ -12,7 +13,6 @@ type Props = {
 }
 
 const INTERVAL_MS = 5000
-const enterEase = 'cubic-bezier(0.23, 1, 0.32, 1)'
 const exitFrames: Keyframe[] = [
     { opacity: 1, transform: 'none', filter: 'blur(0)' },
     { opacity: 0, transform: 'translateY(-6px)', filter: 'blur(3px)' }
@@ -39,11 +39,11 @@ export function ToolSwap({ swaps }: Props) {
             const toolNode = toolRef.current
             const placeNode = placeRef.current
             if (!toolNode || !placeNode) return
-            toolNode.animate(exitFrames, { duration: 160, easing: enterEase, fill: 'forwards' })
+            toolNode.animate(exitFrames, { duration: 160, easing: easeOutQuint, fill: 'forwards' })
             const exit = placeNode.animate(exitFrames, {
                 duration: 160,
                 delay: 50,
-                easing: enterEase,
+                easing: easeOutQuint,
                 fill: 'forwards'
             })
             exit.onfinish = () => {
@@ -59,13 +59,13 @@ export function ToolSwap({ swaps }: Props) {
         entering.current = false
         toolRef.current?.animate(enterFrames, {
             duration: 280,
-            easing: enterEase,
+            easing: easeOutQuint,
             fill: 'forwards'
         })
         placeRef.current?.animate(enterFrames, {
             duration: 280,
             delay: 60,
-            easing: enterEase,
+            easing: easeOutQuint,
             fill: 'forwards'
         })
     }, [index])

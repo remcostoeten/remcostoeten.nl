@@ -2,14 +2,15 @@ import { cacheLife } from 'next/cache'
 
 import { edgeCached } from '@/core/services/edge-cache'
 import { reportUpstream, upstreamFailureLife } from '@/core/utils/upstream'
-import type { Href, IsoDateTime, Track } from '@/types/semantics'
+import type { ArtistRef, Href, IsoDateTime, NowPlaying, Track } from '@/types/semantics'
 
 type SpotifyTrack = {
     id: string
     name: string
     type: string
-    artists: { name: string }[]
+    artists: ArtistRef[]
     album: {
+        id: string
         name: string
         album_type: string
         release_date: string
@@ -29,6 +30,7 @@ type Play = {
 
 type CurrentlyPlaying = {
     is_playing: boolean
+    progress_ms: number | null
     item: SpotifyTrack | null
 }
 
@@ -43,9 +45,10 @@ type RecentlyPlayed = {
 
 const api = 'https://api.spotify.com/v1/me/player'
 const historySize = 50
+const nowPlayingLife = { stale: 10, revalidate: 10, expire: 20 }
 const listeningLife = { stale: 30, revalidate: 60, expire: 86400 }
 
-async function accessToken() {
+export async function accessToken() {
     'use cache'
     cacheLife({ stale: 3000, revalidate: 3000, expire: 3300 })
 
@@ -82,12 +85,15 @@ function toTrack({ track, playedAt }: Play): Track | null {
     const image = images.find((item) => (item.width ?? 0) <= 300) ?? images[0]
     if (track.type !== 'track' || !image) return null
     return {
+        id: track.id,
         name: track.name,
         artist: track.artists.map((artist) => artist.name).join(', '),
+        artists: track.artists.map(({ id, name }) => ({ id, name })),
         image: image.url,
         url: track.external_urls.spotify,
         details: {
             album: track.album.name,
+            albumId: track.album.id,
             albumType: track.album.album_type,
             year: track.album.release_date.slice(0, 4),
             trackNumber: track.track_number,
@@ -144,4 +150,42 @@ export async function getListening(limit: number): Promise<Listening | null> {
     ).catch((error) => reportUpstream('spotify', error))
     cacheLife(listening ? listeningLife : upstreamFailureLife)
     return listening
+}
+
+async function loadNowPlaying() {
+    'use cache'
+    cacheLife(nowPlayingLife)
+
+    const token = await accessToken().catch(() => null)
+    if (!token) return null
+    const response = await fetch(`${api}/currently-playing`, {
+        headers: { Authorization: `Bearer ${token}` },
+        signal: AbortSignal.timeout(5000)
+    }).catch((error) => reportUpstream('spotify', error))
+    if (!response || response.status === 204) return null
+    if (!response.ok)
+        return reportUpstream('spotify', `currently-playing failed with ${response.status}`)
+
+    const now: CurrentlyPlaying = await response.json()
+    const track = now.is_playing && now.item && toTrack({ track: now.item, playedAt: null })
+    if (!track || !now.item) return null
+    return {
+        track,
+        durationMs: now.item.duration_ms,
+        startedAt: Date.now() - (now.progress_ms ?? 0)
+    }
+}
+
+/**
+ * @name getNowPlaying
+ * @description Fetches the Spotify track playing right now with its position. All visitors share one Spotify call per ten seconds; the position is recalculated per call. Returns null when nothing plays, when the track has ended since, or when Spotify is unreachable.
+ * @example
+ * const now = await getNowPlaying();
+ */
+export async function getNowPlaying(): Promise<NowPlaying | null> {
+    const now = await loadNowPlaying()
+    if (!now) return null
+    const { track, durationMs, startedAt } = now
+    const progressMs = Math.max(0, Date.now() - startedAt)
+    return progressMs < durationMs ? { track, durationMs, progressMs } : null
 }

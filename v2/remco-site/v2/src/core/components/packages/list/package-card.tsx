@@ -5,8 +5,9 @@ import { EmptyStateStage } from '@/core/components/home/resources/components/emp
 import { IconStage } from '@/core/components/home/resources/components/icon-stage'
 
 import { HighlightedLine } from '../code/highlight'
+import { InstallLine } from '../code/install-line'
 import { LazyDemo } from '../components/lazy-demo'
-import { InstallLine, PackageLinks } from '../components/package-parts'
+import { PackageLinks } from '../components/package-parts'
 import { packagePath, type DeveloperPackage } from '../data/packages'
 import { GpuiStage } from './gpui-stage'
 
@@ -20,8 +21,8 @@ const downloadFormat = new Intl.NumberFormat('en', { notation: 'compact' })
 
 function CodeStage({ pkg }: { pkg: DeveloperPackage }) {
     return (
-        <div className='pk-stage bg-[hsl(var(--sh-background))]' aria-hidden='true'>
-            <pre className='p-4 font-mono text-[11px] leading-5 text-[hsl(var(--sh-text))]'>
+        <div className='pk-stage bg-(--color-project-card-inner)!' aria-hidden='true'>
+            <pre className='p-4 font-mono text-[11px] leading-5 text-[hsl(var(--sh-faint))]'>
                 <code>
                     {pkg.quickStart.split('\n').map((line, index) => (
                         <span className='block whitespace-pre' key={`${index}-${line}`}>
@@ -30,7 +31,7 @@ function CodeStage({ pkg }: { pkg: DeveloperPackage }) {
                     ))}
                 </code>
             </pre>
-            <span className='pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-[hsl(var(--sh-background))] to-transparent' />
+            <span className='pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-(--color-project-card-inner) to-transparent' />
         </div>
     )
 }

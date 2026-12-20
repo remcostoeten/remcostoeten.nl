@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react'
 
 import { playWhileVisible } from './tile-motion'
 
-const loop = 'in-data-loop:animate-[var(--motion)_7s_cubic-bezier(0.45,0,0.15,1)_infinite]'
+const loop = 'in-data-loop:animate-[var(--motion)_7s_var(--ease-glyph)_infinite]'
 const diamond = 'm0 8 14-8 14 8-14 8Z'
 const line = { fill: 'none', stroke: 'currentColor', strokeWidth: 1 } as const
 

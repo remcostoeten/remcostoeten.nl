@@ -301,8 +301,8 @@ export default function HeicConverter() {
                     className='h-1 overflow-hidden bg-muted/60'
                 >
                     <div
-                        className='h-full bg-foreground transition-[width] duration-300'
-                        style={{ width: `${progress}%` }}
+                        className='h-full origin-left bg-foreground transition-transform duration-300'
+                        style={{ transform: `scaleX(${progress / 100})` }}
                     />
                 </div>
             ) : null}

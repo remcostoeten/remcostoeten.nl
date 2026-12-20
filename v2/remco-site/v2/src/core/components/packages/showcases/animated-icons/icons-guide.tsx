@@ -2,8 +2,16 @@ import Link from 'next/link'
 
 import { AnimatedBellIcon } from '@/core/components/packages/animated-icons/icons/bell'
 
-import { CopyButton } from '../wall/copy-button'
-import { Branch, codeClass, Extension, Folder, Section, Step, Strong } from '../wall/guide-parts'
+import {
+    Branch,
+    codeClass,
+    Extension,
+    Folder,
+    Section,
+    Snippet,
+    Step,
+    Strong
+} from '../wall/guide-parts'
 import { wallLinkClass } from '../wall/wall-header'
 import { iconEntries } from './entries'
 import { StateIcons } from './state-icons'
@@ -40,7 +48,7 @@ export function IconsGuide() {
                 }
                 title='Install with shadcn'
             >
-                <pre className={`pk-ink ${codeClass}`}>
+                <pre className={codeClass}>
                     <Folder name='components' />
                     <Branch>{'\n└─ '}</Branch>
                     <Folder name='animated-icons' />
@@ -73,20 +81,7 @@ export function IconsGuide() {
                 }
                 title='Animate on hover'
             >
-                <div className='relative'>
-                    <pre className={codeClass}>
-                        {'useEffect(() => '}
-                        <Strong>installIconHover</Strong>
-                        {'(), []);\n\n<button '}
-                        <Strong>data-icon-trigger</Strong>
-                        {'>\n  <'}
-                        <Strong>AnimatedBellIcon</Strong>
-                        {' />\n</button>'}
-                    </pre>
-                    <div className='absolute right-0 bottom-0.5'>
-                        <CopyButton label='Copy the hover example' text={hoverExample} />
-                    </div>
-                </div>
+                <Snippet code={hoverExample} label='Copy the hover example' />
             </Step>
             <Step
                 text={
@@ -98,18 +93,7 @@ export function IconsGuide() {
                 }
                 title='Animate after an action'
             >
-                <div className='relative'>
-                    <pre className={codeClass}>
-                        {'const ref = useRef<SVGSVGElement>(null);\n\n<'}
-                        <Strong>AnimatedBellIcon</Strong>
-                        {' ref={ref} />\n\nif (ref.current) '}
-                        <Strong>playIcon</Strong>
-                        {'(ref.current);'}
-                    </pre>
-                    <div className='absolute right-0 bottom-0.5'>
-                        <CopyButton label='Copy the playIcon example' text={playExample} />
-                    </div>
-                </div>
+                <Snippet code={playExample} label='Copy the playIcon example' />
             </Step>
             <Step
                 text={`${stateCount} icons have a prop for a second state and move from one to the other. Click one to try it.`}
@@ -126,7 +110,7 @@ export function IconsGuide() {
                 }
                 title='It uses your text color'
             >
-                <div aria-hidden='true' className='pk-ink grid grid-cols-3 gap-2'>
+                <div aria-hidden='true' className='grid grid-cols-3 gap-2'>
                     {colors.map((color, index) => (
                         <div
                             className={`flex h-21 items-center justify-center rounded-[5px] border border-(--color-border-subtle) ${color}`}

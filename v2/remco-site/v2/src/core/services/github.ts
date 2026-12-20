@@ -34,8 +34,15 @@ const user = 'remcostoeten'
 const calendarQuery = `query { user(login: "${user}") { contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } } }`
 const contributionsLife = { stale: 300, revalidate: 3600, expire: 86400 }
 const commitsLife = { stale: 300, revalidate: 900, expire: 86400 }
+const commitCount = 100
 
-function headers() {
+/**
+ * @name githubHeaders
+ * @description Builds the headers for a GitHub API request. Returns null when no token is set.
+ * @example
+ * const headers = githubHeaders();
+ */
+export function githubHeaders() {
     const token = process.env.GITHUB_TOKEN
     if (!token) return null
     return {
@@ -61,15 +68,12 @@ async function loadCalendar(init: Record<string, string>): Promise<ContributionC
     return { start: days[0].date, days: days.map((day) => day.contributionCount) }
 }
 
-async function loadCommits(
-    init: Record<string, string>,
-    limit: number
-): Promise<PublicCommit[] | null> {
+async function loadCommits(init: Record<string, string>): Promise<PublicCommit[] | null> {
     const query = new URLSearchParams({
         q: `author:${user} is:public`,
         sort: 'author-date',
         order: 'desc',
-        per_page: String(limit)
+        per_page: String(commitCount)
     })
     const response = await fetch(`https://api.github.com/search/commits?${query}`, {
         headers: init,
@@ -99,7 +103,7 @@ async function loadCommits(
 export async function getContributionCalendar(): Promise<ContributionCalendar | null> {
     'use cache'
 
-    const init = headers()
+    const init = githubHeaders()
     if (!init) {
         cacheLife(contributionsLife)
         return reportUpstream('github', 'GITHUB_TOKEN is not set')
@@ -113,20 +117,20 @@ export async function getContributionCalendar(): Promise<ContributionCalendar | 
 
 /**
  * @name getRecentCommits
- * @description Fetches the latest commits authored in public repositories, newest first, with only the subject line of each message. Cached for fifteen minutes, or one minute after a failure, which is logged. Returns null without a token or when GitHub is unreachable.
+ * @description Fetches the latest 100 commits authored in public repositories, newest first, with only the subject line of each message. Cached for fifteen minutes, or one minute after a failure, which is logged. Returns null without a token or when GitHub is unreachable.
  * @example
- * const commits = await getRecentCommits(5);
+ * const commits = await getRecentCommits();
  */
-export async function getRecentCommits(limit: number): Promise<PublicCommit[] | null> {
+export async function getRecentCommits(): Promise<PublicCommit[] | null> {
     'use cache'
 
-    const init = headers()
+    const init = githubHeaders()
     if (!init) {
         cacheLife(commitsLife)
         return reportUpstream('github', 'GITHUB_TOKEN is not set')
     }
-    const commits = await edgeCached(`github-commits-${limit}`, commitsLife.revalidate, () =>
-        loadCommits(init, limit)
+    const commits = await edgeCached('github-commits', commitsLife.revalidate, () =>
+        loadCommits(init)
     ).catch((error) => reportUpstream('github', error))
     cacheLife(commits ? commitsLife : upstreamFailureLife)
     return commits

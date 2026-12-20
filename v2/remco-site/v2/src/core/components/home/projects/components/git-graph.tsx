@@ -65,7 +65,7 @@ export function GitGraph({ graph, repo, title }: Props) {
             <div className='relative flex justify-end overflow-hidden mask-[linear-gradient(to_right,transparent,#000_18%)]'>
                 <svg
                     aria-hidden='true'
-                    className='shrink-0 transition-[clip-path] duration-1400 ease-[cubic-bezier(0.45,0,0.15,1)] [clip-path:inset(0_55%_0_0)] group-data-shown/graph:[clip-path:inset(0)]'
+                    className='shrink-0 transition-[clip-path] duration-1400 ease-(--ease-glyph) [clip-path:inset(0_55%_0_0)] group-data-shown/graph:[clip-path:inset(0)]'
                     fill='none'
                     height={graph.height}
                     viewBox={`0 0 ${GRAPH_WIDTH} ${graph.height}`}

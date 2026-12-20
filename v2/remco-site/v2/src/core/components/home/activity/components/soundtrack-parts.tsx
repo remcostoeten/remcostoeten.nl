@@ -1,12 +1,13 @@
 'use client'
 
 import Image from 'next/image'
-import type { ReactNode, Ref } from 'react'
+import { Fragment, type ReactNode } from 'react'
 
 import { cn } from '@/core/utils/cn'
-import type { SoundtrackEntry } from '@/types/semantics'
+import type { SoundtrackEntry, Track } from '@/types/semantics'
 
-import { dayFormat, formatDuration, formatMoment, trackHref } from '../utils/soundtrack'
+import { commitPhrase, commitSubject } from '../utils/commit-phrase'
+import { formatAgo, formatDuration, formatMoment, trackHref } from '../utils/soundtrack'
 
 type DiscProps = {
     image: string
@@ -39,73 +40,15 @@ export function Disc({ image, size, spinning }: DiscProps) {
     )
 }
 
-type ProgressProps = {
-    index: number
-    running: boolean
-    onEnd: () => void
-}
-
-export function Progress({ index, running, onEnd }: ProgressProps) {
-    return (
-        <div className='mx-3 mb-2.5 h-px overflow-hidden bg-(--color-border-subtle)'>
-            <i
-                key={index}
-                className='block h-full origin-left animate-[ac-progress_6s_linear_forwards] bg-foreground/50'
-                onAnimationEnd={onEnd}
-                style={{ animationPlayState: running ? 'running' : 'paused' }}
-            />
-        </div>
-    )
-}
-
-function Chevron({ d }: { d: string }) {
-    return (
-        <svg
-            viewBox='0 0 12 12'
-            fill='none'
-            stroke='currentColor'
-            strokeWidth='1.25'
-            strokeLinecap='round'
-            strokeLinejoin='round'
-            aria-hidden='true'
-        >
-            <path d={d} />
-        </svg>
-    )
-}
-
-type PagerProps = {
-    index: number
-    count: number
-    onStep: (direction: number) => void
-}
-
-export function Pager({ index, count, onStep }: PagerProps) {
-    return (
-        <div className='ac-pager'>
-            <button type='button' aria-label='Previous commit' onClick={() => onStep(-1)}>
-                <Chevron d='M7.5 2.5 4 6l3.5 3.5' />
-            </button>
-            <span>
-                {index + 1} / {count}
-            </span>
-            <button type='button' aria-label='Next commit' onClick={() => onStep(1)}>
-                <Chevron d='M4.5 2.5 8 6 4.5 9.5' />
-            </button>
-        </div>
-    )
-}
-
 type SwapProps = {
     peek: boolean
     main: ReactNode
     alt: ReactNode
-    ref?: Ref<HTMLSpanElement>
 }
 
-export function Swap({ peek, main, alt, ref }: SwapProps) {
+export function Swap({ peek, main, alt }: SwapProps) {
     return (
-        <span ref={ref} className='grid min-w-0 flex-1'>
+        <span className='grid w-full min-w-0 sm:w-auto sm:flex-1'>
             <span
                 className={cn(
                     'col-start-1 row-start-1 grid min-w-0 content-center gap-1 transition-[opacity,transform] duration-200 ease-out',
@@ -129,38 +72,98 @@ export function Swap({ peek, main, alt, ref }: SwapProps) {
     )
 }
 
-type LinesProps = {
-    entry: SoundtrackEntry
-    side: number
+// Matches the pull request number GitHub adds to a squashed commit, such as " (#12)".
+const pullNumberPattern = /\s*\(#\d+\)$/
+
+const linkClass =
+    'text-foreground decoration-foreground/40 underline-offset-3 outline-none hover:underline focus-visible:underline'
+
+function Artists({ track }: { track: Track }) {
+    if (!track.artists) return <span className='text-foreground'>{track.artist}</span>
+    return track.artists.map((artist, position) => (
+        <Fragment key={artist.id}>
+            {position > 0 && ', '}
+            <a
+                className={linkClass}
+                data-note={artist.id}
+                href={`https://open.spotify.com/artist/${artist.id}`}
+                rel='noopener'
+                target='_blank'
+            >
+                {artist.name}
+            </a>
+        </Fragment>
+    ))
 }
 
-export function CommitLines({ entry, side }: LinesProps) {
-    const { commit, track } = entry
+type FlowLinesProps = {
+    entries: readonly SoundtrackEntry[]
+    index: number
+    now: number | null
+}
+
+export function FlowLines({ entries, index, now }: FlowLinesProps) {
     return (
-        <>
-            <span className='truncate font-mono text-[10px] text-muted-foreground uppercase'>
-                Side {String.fromCharCode(65 + side)} ·{' '}
-                <b className='font-medium text-foreground normal-case'>{commit.repo}</b> ·{' '}
-                {dayFormat.format(new Date(commit.date))}
+        <span className='block h-(--row) min-w-0 overflow-hidden [--row:93px] sm:pr-12 sm:[--row:80px]'>
+            <span
+                className='grid auto-rows-(--row) grid-cols-[minmax(0,1fr)] transition-transform duration-460 ease-(--ease-out-quint) motion-reduce:transition-none'
+                style={{ transform: `translateY(calc(${-index} * var(--row)))` }}
+            >
+                {entries.map(({ commit, track }, row) => (
+                    <span
+                        className={cn(
+                            'grid min-w-0 content-start transition-opacity duration-300 ease-out sm:content-center',
+                            row !== index && 'opacity-0'
+                        )}
+                        inert={row !== index}
+                        key={commit.url}
+                    >
+                        <span className='line-clamp-3 font-(family-name:--font-reckless) text-lg leading-[23px] font-light tracking-[-0.01em] text-pretty text-muted-foreground sm:line-clamp-2'>
+                            {commitPhrase(commit.message)}{' '}
+                            <a
+                                className={linkClass}
+                                data-note='repo'
+                                href={commit.url.replace(/\/commit\/.*$/, '')}
+                                rel='noopener'
+                                target='_blank'
+                            >
+                                {commit.repo}
+                            </a>{' '}
+                            whilst playing{' '}
+                            <a
+                                className={linkClass}
+                                data-note='track'
+                                href={trackHref(track)}
+                                rel='noopener'
+                                target='_blank'
+                            >
+                                {track.name}
+                            </a>{' '}
+                            by <Artists track={track} />
+                        </span>
+                        <span className='mt-1 flex min-w-0 text-[13px] leading-5 whitespace-nowrap'>
+                            <a
+                                className='min-w-0 overflow-hidden mask-r-from-[calc(100%-1rem)] pr-4 text-foreground/60 transition-colors duration-150 outline-none hover:text-foreground focus-visible:text-foreground'
+                                data-note='commit'
+                                href={commit.url}
+                                rel='noopener'
+                                target='_blank'
+                            >
+                                {commitSubject(commit.message).replace(pullNumberPattern, '')}
+                            </a>
+                            <time
+                                className='shrink-0 text-foreground/50 tabular-nums'
+                                dateTime={commit.committedAt}
+                            >
+                                {now === null
+                                    ? formatMoment(commit.committedAt)
+                                    : formatAgo(commit.committedAt, now)}
+                            </time>
+                        </span>
+                    </span>
+                ))}
             </span>
-            <a
-                className='truncate text-sm text-foreground decoration-foreground/40 underline-offset-3 outline-none hover:underline focus-visible:underline'
-                href={commit.url}
-                rel='noopener'
-                target='_blank'
-                title={commit.message}
-            >
-                {commit.message}
-            </a>
-            <a
-                className='truncate text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:text-foreground'
-                href={trackHref(track)}
-                rel='noopener'
-                target='_blank'
-            >
-                {track.name} · {track.artist}
-            </a>
-        </>
+        </span>
     )
 }
 

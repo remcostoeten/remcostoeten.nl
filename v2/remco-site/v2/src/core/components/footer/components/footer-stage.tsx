@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 
 import type { LemmerWeather } from '@/types/semantics'
 
@@ -20,6 +20,7 @@ const CLOCK_SLOTS = [
 ] as const
 
 export function FooterStage({ children, summary, weather }: Props) {
+    const [local, setLocal] = useState(true)
     const spaceRef = useRef<HTMLElement>(null)
     const footRef = useRef<HTMLDivElement>(null)
     const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -43,9 +44,12 @@ export function FooterStage({ children, summary, weather }: Props) {
             (entries) => {
                 if (!entries.some((entry) => entry.isIntersecting)) return
                 near.disconnect()
-                void import('../scene/lemmer-host').then(({ mountLemmerScene }) => {
+                void import('../scene/lemmer-host').then(async ({ mountLemmerScene }) => {
+                    const renderer = local ? await import('../scene/lemmer-scene') : null
                     if (cancelled) return
                     destroy = mountLemmerScene({
+                        renderer,
+                        onFailure: () => setLocal(true),
                         space,
                         foot,
                         canvas,
@@ -65,13 +69,14 @@ export function FooterStage({ children, summary, weather }: Props) {
             near.disconnect()
             destroy?.()
         }
-    }, [weather])
+    }, [local, weather])
 
     return (
         <footer aria-label='Footer' className='lm-space' ref={spaceRef}>
             <div className='lm-foot' ref={footRef}>
                 <canvas
                     aria-label='Lemmer at night: the Woudagemaal steam pumping station on the IJsselmeer, skûtsjes racing under the moon, the Frisian flag on the pier and a white drawbridge in town, in the weather Lemmer has right now'
+                    key={local ? 'local' : 'worker'}
                     ref={canvasRef}
                     role='img'
                 />

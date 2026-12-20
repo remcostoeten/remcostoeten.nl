@@ -30,8 +30,10 @@ function emit() {
 
 function push(tone: ToastTone, message: string, options?: ToastOptions) {
     const entry = { id: nextId++, tone, message, description: options?.description }
-    entries = [...entries, entry].slice(-MAX_VISIBLE)
+    entries = [...entries, entry]
     emit()
+    const staying = entries.filter((item) => !item.leaving)
+    for (const item of staying.slice(0, -MAX_VISIBLE)) dismiss(item.id)
     return entry.id
 }
 
@@ -94,27 +96,35 @@ function ToastItem({ entry }: ItemProps) {
 
     return (
         <li
-            className='pointer-events-auto flex items-start gap-2.5 rounded-sm border border-(--color-border-subtle) bg-(--color-card-bg) px-3 py-2.5 text-xs text-foreground shadow-lg transition-[opacity,translate] duration-300 ease-(--ease-out-quint) data-leaving:pointer-events-none data-leaving:translate-y-2 data-leaving:opacity-0 data-leaving:duration-200 motion-reduce:translate-none! starting:translate-y-3 starting:opacity-0'
+            className='group/toast grid grid-rows-[1fr] transition-[grid-template-rows,opacity,translate] duration-300 ease-(--ease-out-quint) data-leaving:translate-y-2 data-leaving:grid-rows-[0fr] data-leaving:opacity-0 data-leaving:duration-200 motion-reduce:translate-none! starting:grid-rows-[0fr] starting:opacity-0'
             data-leaving={entry.leaving ? '' : undefined}
         >
-            <span
-                aria-hidden='true'
-                className={`mt-1 size-1.5 shrink-0 rounded-full ${toneDot[entry.tone]}`}
-            />
-            <span className='min-w-0 grow'>
-                <span className='block'>{entry.message}</span>
-                {entry.description ? (
-                    <span className='mt-0.5 block text-muted-foreground'>{entry.description}</span>
-                ) : null}
-            </span>
-            <button
-                aria-label='Dismiss message'
-                className='-mr-1 cursor-pointer rounded-sm px-1 text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground'
-                onClick={() => dismiss(entry.id)}
-                type='button'
-            >
-                ×
-            </button>
+            <div className='min-h-0'>
+                <div className='pt-2'>
+                    <div className='pointer-events-auto flex items-start gap-2.5 rounded-sm border border-(--color-border-subtle) bg-(--color-card-bg) px-3 py-2.5 text-xs text-foreground shadow-lg group-data-leaving/toast:pointer-events-none'>
+                        <span
+                            aria-hidden='true'
+                            className={`mt-1 size-1.5 shrink-0 rounded-full ${toneDot[entry.tone]}`}
+                        />
+                        <span className='min-w-0 grow'>
+                            <span className='block'>{entry.message}</span>
+                            {entry.description ? (
+                                <span className='mt-0.5 block text-muted-foreground'>
+                                    {entry.description}
+                                </span>
+                            ) : null}
+                        </span>
+                        <button
+                            aria-label='Dismiss message'
+                            className='-mr-1 cursor-pointer rounded-sm px-1 text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:text-foreground'
+                            onClick={() => dismiss(entry.id)}
+                            type='button'
+                        >
+                            ×
+                        </button>
+                    </div>
+                </div>
+            </div>
         </li>
     )
 }
@@ -124,7 +134,7 @@ export function ToolToaster() {
     return (
         <ol
             aria-live='polite'
-            className='pointer-events-none fixed right-4 bottom-4 z-50 flex w-[min(320px,calc(100vw-2rem))] flex-col gap-2'
+            className='pointer-events-none fixed right-4 bottom-4 z-50 flex w-[min(320px,calc(100vw-2rem))] flex-col'
         >
             {items.map((entry) => (
                 <ToastItem entry={entry} key={entry.id} />

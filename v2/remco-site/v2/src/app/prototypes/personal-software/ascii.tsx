@@ -2,215 +2,207 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-const RAMP = ' .,-~:;=!*#$@'
-const CELL_W = 7
-const CELL_H = 12
-const HOLD_MS = 5200
-const SWAP_MS = 650
+const RAMP = ' .,:;-=+*#%@'
+const CELL_W = 6
+const CELL_H = 11
+const HOLD_MS = 6000
+const SWAP_MS = 700
+const FOCAL = 4.2
+const BOUND = 1.8
 
-type Part = 'body' | 'hot' | 'spin' | 'orbit'
+let mat = 0
 
-type Mesh = {
+function outer3(a: number, b: number, c: number) {
+    const x = Math.max(a, 0)
+    const y = Math.max(b, 0)
+    const z = Math.max(c, 0)
+    return Math.sqrt(x * x + y * y + z * z) + Math.min(Math.max(a, b, c), 0)
+}
+
+function outer2(a: number, b: number) {
+    const x = Math.max(a, 0)
+    const y = Math.max(b, 0)
+    return Math.sqrt(x * x + y * y) + Math.min(Math.max(a, b), 0)
+}
+
+function roundBox(x: number, y: number, z: number, bx: number, by: number, bz: number, r: number) {
+    return outer3(Math.abs(x) - bx + r, Math.abs(y) - by + r, Math.abs(z) - bz + r) - r
+}
+
+function cylinder(x: number, y: number, z: number, r: number, h: number) {
+    return outer2(Math.sqrt(x * x + y * y) - r, Math.abs(z) - h)
+}
+
+function torus(x: number, y: number, z: number, big: number, small: number) {
+    const q = Math.sqrt(x * x + y * y) - big
+    return Math.sqrt(q * q + z * z) - small
+}
+
+function sphere(x: number, y: number, z: number, r: number) {
+    return Math.sqrt(x * x + y * y + z * z) - r
+}
+
+function frame(x: number, y: number, z: number, bx: number, by: number, bz: number, e: number) {
+    const px = Math.abs(x) - bx
+    const py = Math.abs(y) - by
+    const pz = Math.abs(z) - bz
+    const qx = Math.abs(px + e) - e
+    const qy = Math.abs(py + e) - e
+    const qz = Math.abs(pz + e) - e
+    return Math.min(outer3(px, qy, qz), outer3(qx, py, qz), outer3(qx, qy, pz))
+}
+
+function fan(x: number, y: number, z: number, t: number) {
+    const housing = Math.max(
+        roundBox(x, y, z, 1.12, 1.12, 0.14, 0.1),
+        -cylinder(x, y, z, 1.0, 0.3),
+        -cylinder(Math.abs(x) - 0.92, Math.abs(y) - 0.92, z, 0.06, 0.3)
+    )
+    const hub = cylinder(x, y, z, 0.3, 0.13)
+    const radius = Math.sqrt(x * x + y * y)
+    const sector = (Math.PI * 2) / 7
+    let angle = Math.atan2(y, x) - t * 3.2
+    angle = (((angle % sector) + sector) % sector) - sector / 2
+    const bx = Math.cos(angle) * radius
+    const by = Math.sin(angle) * radius
+    const pitch = 0.55
+    const ty = by * Math.cos(pitch) - z * Math.sin(pitch) - (bx - 0.3) * (bx - 0.3) * 0.35
+    const tz = by * Math.sin(pitch) + z * Math.cos(pitch)
+    const blade =
+        Math.max(roundBox(bx - 0.62, ty, tz, 0.36, 0.17, 0.012, 0.008), radius - 0.97) * 0.8
+    const body = Math.min(housing, blade)
+    mat = hub < body ? 1 : 0
+    return Math.min(body, hub)
+}
+
+function cap(x: number, y: number, z: number) {
+    const taper = 1 + Math.max(0, 0.3 - z) * 0.32
+    const shell = roundBox(x * taper, y * taper, z, 0.5, 0.5, 0.3, 0.1) / taper
+    return Math.max(shell, -sphere(x, y, z + 2.15, 1.92))
+}
+
+function keys(x: number, y: number, z: number) {
+    const meta = cap(x + 0.66, y, z)
+    const alt = cap(x - 0.66, y, z)
+    const shaft = roundBox(x + 0.04, y + 0.74, z + 0.1, 0.18, 0.025, 0.025, 0.02)
+    const head = Math.max(
+        roundBox(x - 0.12, y + 0.74, z + 0.1, 0.09, 0.09, 0.025, 0.02),
+        Math.abs(y + 0.74) - (0.21 - x)
+    )
+    const sign = Math.min(shaft, head)
+    mat = alt < meta || sign < meta ? 1 : 0
+    return Math.min(meta, alt, sign)
+}
+
+function monitor(x: number, y: number, z: number) {
+    let body = roundBox(x, y + 0.22, z, 1.32, 0.8, 0.05, 0.04)
+    body = Math.max(body, -roundBox(x, y + 0.26, z + 0.07, 1.22, 0.7, 0.04, 0.01))
+    const back = roundBox(x, y + 0.15, z - 0.12, 0.6, 0.42, 0.09, 0.07)
+    const stand = roundBox(x, y - 0.86, z - 0.14, 0.08, 0.3, 0.05, 0.03)
+    const foot = roundBox(x, y - 1.16, z - 0.14, 0.52, 0.03, 0.32, 0.025)
+    const solid = Math.min(body, back, stand, foot)
+    const select = frame(x - 0.18, y + 0.32, z + 0.22, 0.62, 0.34, 0.03, 0.055)
+    const handles = roundBox(
+        Math.abs(x - 0.18) - 0.62,
+        Math.abs(y + 0.32) - 0.34,
+        z + 0.22,
+        0.09,
+        0.09,
+        0.04,
+        0.01
+    )
+    const lit = Math.min(select, handles)
+    mat = lit < solid ? 1 : 0
+    return Math.min(solid, lit)
+}
+
+function phone(x: number, y: number, z: number) {
+    const plate = outer2(Math.abs(x) - 0.36, Math.abs(y) - 0.92) - 0.2
+    let body = outer2(plate + 0.03, Math.abs(z) - 0.03) - 0.03
+    body = Math.max(body, -roundBox(x, y, z + 0.075, 0.5, 1.06, 0.02, 0.12))
+    const island = roundBox(x - 0.26, y + 0.78, z - 0.08, 0.22, 0.22, 0.03, 0.08)
+    const lensA = cylinder(x - 0.34, y + 0.86, z - 0.11, 0.075, 0.035)
+    const lensB = cylinder(x - 0.18, y + 0.7, z - 0.11, 0.075, 0.035)
+    const solid = Math.min(body, island)
+    const lit = Math.min(lensA, lensB)
+    mat = lit < solid ? 1 : 0
+    return Math.min(solid, lit)
+}
+
+function agents(x: number, y: number, z: number, t: number) {
+    const tilt = 1.1
+    const c = Math.cos(tilt)
+    const s = Math.sin(tilt)
+    const oy = y * c + z * s
+    const oz = -y * s + z * c
+    const core = roundBox(x, y, z, 0.38, 0.38, 0.38, 0.1)
+    const ring = torus(x, oy, oz, 1.15, 0.035)
+    let orbiters = 10
+    for (let item = 0; item < 6; item += 1) {
+        const angle = (item / 6) * Math.PI * 2 + t * 0.7
+        orbiters = Math.min(
+            orbiters,
+            sphere(x - Math.cos(angle) * 1.15, oy - Math.sin(angle) * 1.15, oz, 0.2)
+        )
+    }
+    const body = Math.min(ring, orbiters)
+    mat = core < body ? 1 : 0
+    return Math.min(body, core)
+}
+
+type Scene = {
     name: string
     line: string
-    points: Float32Array
-    parts: Uint8Array
+    sdf: (x: number, y: number, z: number, t: number) => number
+    turn: 'spin' | 'sway'
+    pitch: number
 }
 
-const PART: Record<Part, number> = { body: 0, hot: 1, spin: 2, orbit: 3 }
-
-type Builder = {
-    push: (p: number[], n: number[], part: Part) => void
-    done: (name: string, line: string) => Mesh
-}
-
-function builder(): Builder {
-    const points: number[] = []
-    const parts: number[] = []
-    return {
-        push(p, n, part) {
-            const length = Math.hypot(n[0], n[1], n[2]) || 1
-            points.push(p[0], p[1], p[2], n[0] / length, n[1] / length, n[2] / length)
-            parts.push(PART[part])
-        },
-        done(name, line) {
-            return { name, line, points: Float32Array.from(points), parts: Uint8Array.from(parts) }
-        }
+const scenes: Scene[] = [
+    {
+        name: 'waaier',
+        line: 'fan daemon, curves per header, gpu floor 50%',
+        sdf: fan,
+        turn: 'sway',
+        pitch: -0.35
+    },
+    {
+        name: 'kearn',
+        line: 'keybinds, devices and the zoom65 that sent meta',
+        sdf: keys,
+        turn: 'sway',
+        pitch: -0.75
+    },
+    {
+        name: 'kiekje',
+        line: 'freeze the screen, pick the part you want',
+        sdf: monitor,
+        turn: 'sway',
+        pitch: -0.15
+    },
+    {
+        name: 'phonedrop',
+        line: 'iphone as a webcam, webrtc into v4l2, 26 MB idle',
+        sdf: phone,
+        turn: 'spin',
+        pitch: -0.2
+    },
+    {
+        name: 'epicctl',
+        line: 'a milestone handed to agents, in waves',
+        sdf: agents,
+        turn: 'spin',
+        pitch: -0.3
     }
-}
-
-function torus(b: Builder, R: number, r: number, part: Part, z = 0, steps = 140) {
-    for (let i = 0; i < steps; i += 1) {
-        const u = (i / steps) * Math.PI * 2
-        for (let j = 0; j < 22; j += 1) {
-            const v = (j / 22) * Math.PI * 2
-            const nx = Math.cos(u) * Math.cos(v)
-            const ny = Math.sin(u) * Math.cos(v)
-            const nz = Math.sin(v)
-            b.push(
-                [Math.cos(u) * R + nx * r, Math.sin(u) * R + ny * r, z + nz * r],
-                [nx, ny, nz],
-                part
-            )
-        }
-    }
-}
-
-function box(
-    b: Builder,
-    sx: number,
-    sy: number,
-    sz: number,
-    part: Part,
-    center = [0, 0, 0],
-    top?: Part
-) {
-    const density = 34
-    const faces: [number, number][] = [
-        [0, 1],
-        [0, -1],
-        [1, 1],
-        [1, -1],
-        [2, 1],
-        [2, -1]
-    ]
-    const size = [sx, sy, sz]
-    for (const [axis, sign] of faces) {
-        const a = (axis + 1) % 3
-        const c = (axis + 2) % 3
-        const na = Math.max(4, Math.round(size[a] * density))
-        const nc = Math.max(4, Math.round(size[c] * density))
-        for (let i = 0; i <= na; i += 1) {
-            for (let j = 0; j <= nc; j += 1) {
-                const p = [0, 0, 0]
-                p[axis] = (sign * size[axis]) / 2
-                p[a] = (i / na - 0.5) * size[a]
-                p[c] = (j / nc - 0.5) * size[c]
-                const n = [0, 0, 0]
-                n[axis] = sign
-                const face = top && axis === 2 && sign === -1 ? top : part
-                b.push([p[0] + center[0], p[1] + center[1], p[2] + center[2]], n, face)
-            }
-        }
-    }
-}
-
-function sphere(b: Builder, r: number, center: number[], part: Part, steps = 26) {
-    for (let i = 0; i <= steps; i += 1) {
-        const phi = (i / steps) * Math.PI
-        for (let j = 0; j < steps * 2; j += 1) {
-            const theta = (j / (steps * 2)) * Math.PI * 2
-            const n = [
-                Math.sin(phi) * Math.cos(theta),
-                Math.sin(phi) * Math.sin(theta),
-                Math.cos(phi)
-            ]
-            b.push([center[0] + n[0] * r, center[1] + n[1] * r, center[2] + n[2] * r], n, part)
-        }
-    }
-}
-
-function fan() {
-    const b = builder()
-    torus(b, 1.05, 0.1, 'body', 0, 200)
-    for (let blade = 0; blade < 7; blade += 1) {
-        const base = (blade / 7) * Math.PI * 2
-        for (let s = 0; s <= 30; s += 1) {
-            const radius = 0.2 + (s / 30) * 0.78
-            for (let t = 0; t <= 14; t += 1) {
-                const k = t / 14 - 0.5
-                const angle = base + k * 0.62 + radius * 0.35
-                const z = k * 0.22
-                b.push(
-                    [Math.cos(angle) * radius, Math.sin(angle) * radius, z],
-                    [Math.sin(angle) * 0.4, -Math.cos(angle) * 0.4, -1],
-                    'spin'
-                )
-            }
-        }
-    }
-    for (let i = 0; i < 40; i += 1) {
-        for (let j = 0; j < 12; j += 1) {
-            const u = (i / 40) * Math.PI * 2
-            const r = (j / 12) * 0.2
-            b.push([Math.cos(u) * r, Math.sin(u) * r, -0.08], [0, 0, -1], 'hot')
-        }
-    }
-    return b.done('waaier', 'fan daemon, curves per header, gpu floor 50%')
-}
-
-function keycap() {
-    const b = builder()
-    box(b, 1.5, 1.5, 0.5, 'body', [0, 0, 0.1])
-    const steps = 40
-    for (let i = 0; i <= steps; i += 1) {
-        for (let j = 0; j <= steps; j += 1) {
-            const x = (i / steps - 0.5) * 1.1
-            const y = (j / steps - 0.5) * 1.1
-            const dish = (x * x + y * y) * 0.12
-            b.push([x, y, -0.32 + dish], [-x * 0.25, -y * 0.25, -1], 'hot')
-        }
-    }
-    return b.done('kearn', 'keybinds, devices and the zoom65 that sent meta')
-}
-
-function phone() {
-    const b = builder()
-    box(b, 1, 2, 0.12, 'body', [0, 0, 0], 'body')
-    box(b, 0.84, 1.8, 0.02, 'body', [0, 0, -0.07])
-    torus(b, 0.13, 0.04, 'hot', -0.12 + 0.24, 60)
-    for (let i = 0; i < 40; i += 1) {
-        for (let j = 0; j < 8; j += 1) {
-            const u = (i / 40) * Math.PI * 2
-            const r = (j / 8) * 0.1
-            b.push([Math.cos(u) * r + 0.28, Math.sin(u) * r - 0.72, 0.1], [0, 0, 1], 'hot')
-        }
-    }
-    return b.done('phonedrop', 'iphone as a webcam, webrtc into v4l2, 26 MB idle')
-}
-
-function monitor() {
-    const b = builder()
-    box(b, 2.3, 1.35, 0.1, 'body', [0, -0.2, 0])
-    box(b, 0.14, 0.6, 0.14, 'body', [0, 0.72, 0.18])
-    box(b, 0.9, 0.08, 0.5, 'body', [0, 1.04, 0.18])
-    const corners = [
-        [-0.55, -0.6],
-        [0.6, -0.6],
-        [0.6, 0.1],
-        [-0.55, 0.1]
-    ]
-    for (let edge = 0; edge < 4; edge += 1) {
-        const [x1, y1] = corners[edge]
-        const [x2, y2] = corners[(edge + 1) % 4]
-        for (let i = 0; i <= 60; i += 1) {
-            if (i % 10 > 6) continue
-            const t = i / 60
-            sphere(b, 0.025, [x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, -0.35], 'hot', 4)
-        }
-    }
-    return b.done('kiekje', 'freeze the screen, pick the part you want')
-}
-
-function agents() {
-    const b = builder()
-    box(b, 0.62, 0.62, 0.62, 'body', [0, 0, 0], 'hot')
-    for (let agent = 0; agent < 7; agent += 1) {
-        const angle = (agent / 7) * Math.PI * 2
-        sphere(b, 0.13, [Math.cos(angle) * 1.15, Math.sin(angle) * 1.15, 0], 'orbit', 14)
-    }
-    torus(b, 1.15, 0.012, 'orbit', 0, 240)
-    return b.done('epicctl', 'a milestone handed to agents, in waves')
-}
+]
 
 /**
  * @name Ascii
- * @description Hero variant: the post's tools as 3D objects rendered in characters, turning with the pointer and cycling one by one.
+ * @description Hero variant: the post's tools raymarched as 3D objects into characters, turning with the pointer and cycling one by one.
  * @example <Ascii />
  */
 export function Ascii() {
     const ref = useRef<HTMLCanvasElement>(null)
-    const meshes = useRef<Mesh[]>([])
     const [index, setIndex] = useState(0)
     const chosen = useRef({ index: 0, at: 0 })
 
@@ -224,26 +216,34 @@ export function Ascii() {
         const context = canvas?.getContext('2d')
         if (!canvas || !context) return
         const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-        if (meshes.current.length === 0)
-            meshes.current = [fan(), keycap(), monitor(), phone(), agents()]
 
         let width = 0
         let height = 0
         let columns = 0
         let rows = 0
-        let depth = new Float32Array(0)
         let glyph = new Uint8Array(0)
         let tone = new Uint8Array(0)
         let frame = 0
         let last = 0
         let shown = chosen.current.index
         let swapStart = -Infinity
-        let visible = true
         let colors = { ink: '', dim: '', hot: '' }
-        const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
-        const font = `11px ${getComputedStyle(canvas).fontFamily}`
         let lastChoice = chosen.current.at
         let cycleFrom = performance.now()
+        const pointer = { x: 0, y: 0, tx: 0, ty: 0 }
+        const font = `10px ${getComputedStyle(canvas).fontFamily}`
+        const origin = [0, 0, 0]
+        const dir = [0, 0, 0]
+        const light = [0, 0, 0]
+        const rotation = { cy: 1, sy: 0, cp: 1, sp: 0 }
+
+        function toObject(vx: number, vy: number, vz: number, out: number[]) {
+            const y1 = vy * rotation.cp - vz * rotation.sp
+            const z1 = vy * rotation.sp + vz * rotation.cp
+            out[0] = vx * rotation.cy + z1 * rotation.sy
+            out[1] = y1
+            out[2] = -vx * rotation.sy + z1 * rotation.cy
+        }
 
         function resize() {
             const rect = canvas!.getBoundingClientRect()
@@ -255,7 +255,6 @@ export function Ascii() {
             context!.setTransform(ratio, 0, 0, ratio, 0, 0)
             columns = Math.ceil(width / CELL_W)
             rows = Math.ceil(height / CELL_H)
-            depth = new Float32Array(columns * rows)
             glyph = new Uint8Array(columns * rows)
             tone = new Uint8Array(columns * rows)
         }
@@ -278,7 +277,7 @@ export function Ascii() {
             } else if (!calm && now - cycleFrom > HOLD_MS) {
                 cycleFrom = now
                 swapStart = now
-                chosen.current.index = (chosen.current.index + 1) % meshes.current.length
+                chosen.current.index = (chosen.current.index + 1) % scenes.length
                 setIndex(chosen.current.index)
             }
             const swap = Math.min(1, (now - swapStart) / SWAP_MS)
@@ -287,68 +286,91 @@ export function Ascii() {
 
             pointer.x += (pointer.tx - pointer.x) * 0.08
             pointer.y += (pointer.ty - pointer.y) * 0.08
+            const scene = scenes[shown]
             const time = calm ? 0 : now / 1000
-            const yaw = time * 0.55 + pointer.x * 1.3
-            const pitch = -0.5 + pointer.y * 0.6 + Math.sin(time * 0.4) * 0.12
-            const spin = time * 4.2
-            const orbit = time * 0.9
-            const cy = Math.cos(yaw)
-            const sy = Math.sin(yaw)
-            const cp = Math.cos(pitch)
-            const sp = Math.sin(pitch)
-            const cs = Math.cos(spin)
-            const ss = Math.sin(spin)
-            const co = Math.cos(orbit)
-            const so = Math.sin(orbit)
-            const narrow = width < 640
-            const centerX = width * (narrow ? 0.5 : 0.66)
-            const centerY = height * (narrow ? 0.3 : 0.34)
-            const scale = Math.min(width * (narrow ? 0.3 : 0.2), height * 0.25)
-            const light = [-0.45, -0.55, -0.7]
+            const yaw =
+                (scene.turn === 'spin' ? time * 0.7 : Math.sin(time * 0.6) * 0.65) + pointer.x * 0.9
+            const pitch = scene.pitch + pointer.y * 0.5 + Math.sin(time * 0.45) * 0.08
+            rotation.cy = Math.cos(-yaw)
+            rotation.sy = Math.sin(-yaw)
+            rotation.cp = Math.cos(-pitch)
+            rotation.sp = Math.sin(-pitch)
 
-            depth.fill(0)
+            const narrow = width < 640
+            const centerX = width * (narrow ? 0.5 : 0.64)
+            const centerY = height * (narrow ? 0.3 : 0.33)
+            const scale = Math.min(width * (narrow ? 0.3 : 0.21), height * 0.22)
+            toObject(-0.5, -0.75, -0.6, light)
+            const lightLength = Math.hypot(light[0], light[1], light[2])
+            light[0] /= lightLength
+            light[1] /= lightLength
+            light[2] /= lightLength
+            toObject(0, 0, -FOCAL, origin)
+
             glyph.fill(0)
-            const mesh = meshes.current[shown]
-            const { points, parts } = mesh
-            for (let index = 0; index < parts.length; index += 1) {
-                const o = index * 6
-                let x = points[o]
-                let y = points[o + 1]
-                let z = points[o + 2]
-                let nx = points[o + 3]
-                let ny = points[o + 4]
-                let nz = points[o + 5]
-                const part = parts[index]
-                if (part === 2 || part === 3) {
-                    const c = part === 2 ? cs : co
-                    const s = part === 2 ? ss : so
-                    const rx = x * c - y * s
-                    y = x * s + y * c
-                    x = rx
-                    const rnx = nx * c - ny * s
-                    ny = nx * s + ny * c
-                    nx = rnx
+            const reach = BOUND * scale
+            const firstColumn = Math.max(0, Math.floor((centerX - reach) / CELL_W))
+            const lastColumn = Math.min(columns - 1, Math.ceil((centerX + reach) / CELL_W))
+            const firstRow = Math.max(0, Math.floor((centerY - reach) / CELL_H))
+            const lastRow = Math.min(rows - 1, Math.ceil((centerY + reach) / CELL_H))
+            const sdf = scene.sdf
+            const c = FOCAL * FOCAL - BOUND * BOUND
+
+            for (let row = firstRow; row <= lastRow; row += 1) {
+                for (let column = firstColumn; column <= lastColumn; column += 1) {
+                    const u = (column * CELL_W + CELL_W / 2 - centerX) / scale
+                    const v = (row * CELL_H + CELL_H / 2 - centerY) / scale
+                    const length = Math.hypot(u, v, FOCAL)
+                    toObject(u / length, v / length, FOCAL / length, dir)
+                    const b = origin[0] * dir[0] + origin[1] * dir[1] + origin[2] * dir[2]
+                    const h = b * b - c
+                    if (h < 0) continue
+                    let distance = Math.max(0, -b - Math.sqrt(h))
+                    const far = -b + Math.sqrt(h)
+                    let hit = false
+                    let px = 0
+                    let py = 0
+                    let pz = 0
+                    for (let step = 0; step < 70; step += 1) {
+                        px = origin[0] + dir[0] * distance
+                        py = origin[1] + dir[1] * distance
+                        pz = origin[2] + dir[2] * distance
+                        const d = sdf(px, py, pz, time)
+                        if (d < 0.0015 * distance) {
+                            hit = true
+                            break
+                        }
+                        distance += d * 0.9
+                        if (distance > far) break
+                    }
+                    if (!hit) continue
+                    sdf(px, py, pz, time)
+                    const material = mat
+                    const e = 0.0025
+                    const k1 = sdf(px + e, py - e, pz - e, time)
+                    const k2 = sdf(px - e, py - e, pz + e, time)
+                    const k3 = sdf(px - e, py + e, pz - e, time)
+                    const k4 = sdf(px + e, py + e, pz + e, time)
+                    let nx = k1 - k2 - k3 + k4
+                    let ny = -k1 - k2 + k3 + k4
+                    let nz = -k1 + k2 - k3 + k4
+                    const nl = Math.hypot(nx, ny, nz) || 1
+                    nx /= nl
+                    ny /= nl
+                    nz /= nl
+                    const lit = nx * light[0] + ny * light[1] + nz * light[2]
+                    const diffuse = Math.max(0, lit)
+                    const facing = Math.max(0, -(nx * dir[0] + ny * dir[1] + nz * dir[2]))
+                    const rx = 2 * lit * nx - light[0]
+                    const ry = 2 * lit * ny - light[1]
+                    const rz = 2 * lit * nz - light[2]
+                    const specular = Math.max(0, -(rx * dir[0] + ry * dir[1] + rz * dir[2])) ** 18
+                    const rim = (1 - facing) ** 3 * 0.25
+                    const lum = Math.min(1, 0.07 + diffuse * 0.78 + specular * 0.55 + rim)
+                    const cell = row * columns + column
+                    glyph[cell] = 1 + Math.round(lum * (RAMP.length - 2))
+                    tone[cell] = material === 1 ? 2 : lum > 0.5 ? 1 : 0
                 }
-                const x1 = x * cy + z * sy
-                const z1 = -x * sy + z * cy
-                const y1 = y * cp - z1 * sp
-                const z2 = y * sp + z1 * cp
-                const nx1 = nx * cy + nz * sy
-                const nz1 = -nx * sy + nz * cy
-                const ny1 = ny * cp - nz1 * sp
-                const nz2 = ny * sp + nz1 * cp
-                const perspective = 3.4 / (3.4 + z2)
-                const column = Math.round((centerX + x1 * scale * perspective) / CELL_W)
-                const row = Math.round((centerY + y1 * scale * perspective) / CELL_H)
-                if (column < 0 || column >= columns || row < 0 || row >= rows) continue
-                const cell = row * columns + column
-                const closeness = 1 / (z2 + 4)
-                if (closeness <= depth[cell]) continue
-                depth[cell] = closeness
-                const facing = nx1 * light[0] + ny1 * light[1] + nz2 * light[2]
-                const lum = Math.max(0.08, Math.min(1, facing * 0.9 + 0.15))
-                glyph[cell] = 1 + Math.floor(lum * (RAMP.length - 2))
-                tone[cell] = part === 1 ? 2 : lum > 0.62 ? 1 : 0
             }
 
             context!.clearRect(0, 0, width, height)
@@ -361,17 +383,16 @@ export function Ascii() {
             ]
             for (const [color, wanted] of buckets) {
                 context!.fillStyle = color
-                for (let cell = 0; cell < glyph.length; cell += 1) {
-                    if (!glyph[cell] || tone[cell] !== wanted) continue
-                    let char = RAMP[glyph[cell]]
-                    if (noise > 0 && Math.random() < noise * 0.85) {
-                        char = RAMP[1 + Math.floor(Math.random() * (RAMP.length - 1))]
+                for (let row = firstRow; row <= lastRow; row += 1) {
+                    for (let column = firstColumn; column <= lastColumn; column += 1) {
+                        const cell = row * columns + column
+                        if (!glyph[cell] || tone[cell] !== wanted) continue
+                        let char = RAMP[glyph[cell]]
+                        if (noise > 0 && Math.random() < noise * 0.9) {
+                            char = RAMP[1 + Math.floor(Math.random() * (RAMP.length - 1))]
+                        }
+                        context!.fillText(char, column * CELL_W, row * CELL_H)
                     }
-                    context!.fillText(
-                        char,
-                        (cell % columns) * CELL_W,
-                        Math.floor(cell / columns) * CELL_H
-                    )
                 }
             }
         }
@@ -405,13 +426,12 @@ export function Ascii() {
         const themes = new MutationObserver(paint)
         themes.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
         const views = new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting
             cancelAnimationFrame(frame)
-            if (visible && !calm) frame = requestAnimationFrame(tick)
+            if (entry.isIntersecting && !calm) frame = requestAnimationFrame(tick)
             else render(performance.now())
         })
         views.observe(canvas)
-        const surface = canvas.parentElement ?? canvas
+        const surface = canvas.parentElement ?? document.body
         surface.addEventListener('pointermove', move)
         surface.addEventListener('pointerleave', leave)
 
@@ -425,15 +445,6 @@ export function Ascii() {
         }
     }, [])
 
-    const names = ['waaier', 'kearn', 'kiekje', 'phonedrop', 'epicctl']
-    const lines = [
-        'fan daemon, curves per header, gpu floor 50%',
-        'keybinds, devices and the zoom65 that sent meta',
-        'freeze the screen, pick the part you want',
-        'iphone as a webcam, webrtc into v4l2, 26 MB idle',
-        'a milestone handed to agents, in waves'
-    ]
-
     return (
         <div className='psx absolute inset-0'>
             <canvas
@@ -441,21 +452,21 @@ export function Ascii() {
                 className='absolute inset-0 size-full font-mono text-foreground'
                 ref={ref}
             />
-            <div className='absolute top-2 left-6 max-w-[16rem] font-mono text-[11px]/5 text-muted-foreground max-sm:hidden'>
+            <div className='absolute top-2 left-6 max-w-[15rem] font-mono text-[11px]/5 text-muted-foreground max-sm:hidden'>
                 <p className='tabular-nums'>
                     <span className='text-(--hot)'>{String(index + 1).padStart(2, '0')}</span> / 05,
                     users: 1
                 </p>
                 <p className='mt-3 font-reckless text-[28px]/8 font-light tracking-[-0.01em] text-foreground'>
-                    {names[index]}
+                    {scenes[index].name}
                 </p>
-                <p className='mt-1 text-pretty'>{lines[index]}</p>
+                <p className='mt-1 text-pretty'>{scenes[index].line}</p>
                 <div className='mt-4 flex gap-1'>
-                    {names.map((name, item) => (
+                    {scenes.map((scene, item) => (
                         <button
-                            aria-label={`Show ${name}`}
+                            aria-label={`Show ${scene.name}`}
                             className='group relative h-5 w-7 cursor-pointer'
-                            key={name}
+                            key={scene.name}
                             onClick={() => pick(item)}
                             type='button'
                         >

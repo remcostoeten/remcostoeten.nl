@@ -1,47 +1,63 @@
 'use client'
 
 import Image from 'next/image'
-import { type FocusEvent, useRef, useState } from 'react'
+import { type FocusEvent, useEffect, useRef, useState } from 'react'
 
 import { useInView } from '@/core/hooks/use-in-view'
+import { useNowPlaying } from '@/core/hooks/use-now-playing'
 import { cn } from '@/core/utils/cn'
+import { easeOutQuint } from '@/core/utils/easing'
 import type { SoundtrackEntry } from '@/types/semantics'
 
 import { trackHref } from '../utils/soundtrack'
-import { CommitLines, DetailLines, Disc, Pager, Progress, Swap } from './soundtrack-parts'
+import { SoundtrackDither } from './soundtrack-dither'
+import { SoundtrackNotes } from './soundtrack-notes'
+import { DetailLines, Disc, FlowLines, Swap } from './soundtrack-parts'
+import { SoundtrackRail } from './soundtrack-rail'
 
 type Props = {
     entries: readonly SoundtrackEntry[]
 }
 
-const easeOut = 'cubic-bezier(0.23, 1, 0.32, 1)'
+function useMinute() {
+    const [now, setNow] = useState<number | null>(null)
+    useEffect(() => {
+        setNow(Date.now())
+        const timer = setInterval(() => setNow(Date.now()), 60_000)
+        return () => clearInterval(timer)
+    }, [])
+    return now
+}
 
-export function Soundtrack({ entries }: Props) {
+export function Soundtrack({ entries: recent }: Props) {
     const ref = useRef<HTMLElement>(null)
-    const textRef = useRef<HTMLSpanElement>(null)
     const recordRef = useRef<HTMLSpanElement>(null)
     const [index, setIndex] = useState(0)
     const [held, setHeld] = useState(false)
     const [peeking, setPeeking] = useState(false)
     const visible = useInView(ref, { threshold: 0.2 })
-    const running = visible && !held
+    const now = useMinute()
+    const live = useNowPlaying(visible)
+    const entries = live
+        ? recent.map((item, row) => (row === 0 ? { ...item, track: live.track } : item))
+        : recent
+    const onAir = index === 0 ? live : null
     const entry = entries[index]
     const { track } = entry
     const peek = peeking && track.details !== undefined
 
-    function step(direction: number) {
-        setIndex((current) => (current + direction + entries.length) % entries.length)
-        textRef.current?.animate(
-            [
-                { opacity: 0, transform: `translateY(${direction * 6}px)` },
-                { opacity: 1, transform: 'none' }
-            ],
-            { duration: 260, easing: easeOut }
+    function pick(next: number) {
+        if (next === index) return
+        const forward = (next - index + entries.length) % entries.length
+        const direction = forward <= entries.length / 2 ? 1 : -1
+        setIndex(next)
+        recordRef.current?.animate(
+            [{ transform: `translateX(${direction * -28}px)` }, { transform: 'none' }],
+            {
+                duration: 420,
+                easing: easeOutQuint
+            }
         )
-        recordRef.current?.animate([{ transform: 'translateX(-28px)' }, { transform: 'none' }], {
-            duration: 420,
-            easing: easeOut
-        })
     }
 
     function onBlur(event: FocusEvent<HTMLElement>) {
@@ -60,18 +76,22 @@ export function Soundtrack({ entries }: Props) {
             onPointerLeave={() => setHeld(false)}
         >
             <i className='ps-marks' aria-hidden='true' />
+            <SoundtrackNotes active={visible} cardRef={ref} entry={entry} now={now} />
             <div className='ps-card-in relative isolate overflow-hidden'>
                 <Image
                     alt=''
                     aria-hidden='true'
                     className='-z-10 scale-150 object-cover opacity-35 blur-3xl saturate-150'
                     fill
-                    key={index}
+                    key={track.image}
                     sizes='160px'
                     src={track.image}
                     style={{ animation: 'ac-fade 700ms ease-out both' }}
                 />
-                <div className='flex items-center gap-5 p-4'>
+                <div className='absolute inset-x-0 top-0 bottom-7 -z-10'>
+                    <SoundtrackDither image={track.image} />
+                </div>
+                <div className='flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-5'>
                     <a
                         aria-label={`${track.name} by ${track.artist}`}
                         className='relative block h-20 w-32 shrink-0 outline-none'
@@ -104,15 +124,17 @@ export function Soundtrack({ entries }: Props) {
                     </a>
                     <Swap
                         alt={<DetailLines entry={entry} />}
-                        main={<CommitLines entry={entry} side={index} />}
+                        main={<FlowLines entries={entries} index={index} now={now} />}
                         peek={peek}
-                        ref={textRef}
                     />
-                    <div className='hidden sm:block'>
-                        <Pager count={entries.length} index={index} onStep={step} />
-                    </div>
                 </div>
-                <Progress index={index} running={running} onEnd={() => step(1)} />
+                <SoundtrackRail
+                    count={entries.length}
+                    index={index}
+                    live={onAir}
+                    onPick={pick}
+                    running={visible && !held}
+                />
             </div>
         </article>
     )

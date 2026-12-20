@@ -1,8 +1,8 @@
 import { PostList } from '@/core/components/blog/components/post-list'
 import { getPosts } from '@/core/components/blog/data/posts'
+import { BackLink } from '@/core/components/status/back-link'
+import { StatusPage } from '@/core/components/status/status-page'
 import { IntentLink } from '@/core/components/ui/intent-link'
-import { PageHeader } from '@/core/components/ui/page-header'
-import { SectionBand } from '@/core/components/ui/section-band'
 import { notFoundMetadata } from '@/core/seo/metadata'
 
 export const metadata = notFoundMetadata('Post not found')
@@ -11,17 +11,14 @@ export default function BlogNotFound() {
     const posts = getPosts().slice(0, 5)
 
     return (
-        <>
-            <PageHeader
-                lead="This post or topic doesn't exist, or it is no longer published."
-                meta='404'
-                title='Post not found'
-                trail={[
-                    { href: '/blog', label: 'Blog' },
-                    { href: '/blog/404', label: 'Not found' }
-                ]}
-            />
-            <SectionBand />
+        <StatusPage
+            action={<BackLink href='/blog' label='Back to blog' />}
+            crumb='Not found'
+            lead="This post or topic doesn't exist, or it is no longer published."
+            meta='404'
+            parents={[{ href: '/blog', label: 'Blog' }]}
+            title='Post not found'
+        >
             <section aria-labelledby='latest-posts' className='ps-sec' data-shown=''>
                 <header className='ps-head'>
                     <h2 id='latest-posts'>Latest posts</h2>
@@ -33,6 +30,6 @@ export default function BlogNotFound() {
                     <PostList posts={posts} />
                 </div>
             </section>
-        </>
+        </StatusPage>
     )
 }

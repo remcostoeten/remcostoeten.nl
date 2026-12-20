@@ -106,45 +106,6 @@
     margin-right: 4px;
 }
 
-.ac-pager {
-    display: flex;
-    flex: none;
-    align-items: center;
-    gap: 2px;
-    font: 400 10px/1 var(--font-jetbrains_mono);
-    font-variant-numeric: tabular-nums;
-    color: #878787;
-}
-
-.ac-pager button {
-    display: grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 4px;
-    color: #878787;
-    cursor: pointer;
-    outline: none;
-    transition:
-        color 150ms ease,
-        background-color 150ms ease,
-        transform 160ms var(--ease-out-quint);
-}
-
-.ac-pager button:focus-visible {
-    color: var(--foreground);
-    background: var(--color-button-bg-hover);
-}
-
-.ac-pager button:active {
-    transform: scale(0.97);
-}
-
-.ac-pager svg {
-    width: 12px;
-    height: 12px;
-}
-
 .ac-eq {
     display: flex;
     align-items: flex-end;
@@ -181,25 +142,84 @@
     }
 }
 
-@media (hover: hover) and (pointer: fine) {
-    .ac-pager button:hover {
-        color: var(--foreground);
-        background: var(--color-button-bg-hover);
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .ac-eq i {
         animation: none;
     }
 }
 
-@keyframes ac-progress {
+.ac-dots {
+    position: relative;
+    display: block;
+    height: 7px;
+    overflow: hidden;
+    color: var(--foreground);
+}
+
+.ac-dots::before,
+.ac-dots-fill {
+    content: '';
+    position: absolute;
+    inset: 2px 0;
+    background: radial-gradient(circle, currentColor 0.8px, transparent 1.2px) 0 50% / 4px 3px
+        repeat-x;
+}
+
+.ac-dots::before {
+    opacity: 0.28;
+}
+
+.ac-dots::before {
+    transition: opacity 150ms ease;
+}
+
+.ac-dots[data-done]::before {
+    opacity: 0.45;
+}
+
+.ac-segment:is(:hover, :focus-visible) .ac-dots::before {
+    opacity: 0.75;
+}
+
+.ac-dots-fill {
+    opacity: 0.75;
+    animation: ac-reveal linear forwards;
+}
+
+.ac-dots-head {
+    position: absolute;
+    inset: 0;
+    animation: ac-travel linear forwards;
+}
+
+.ac-dots-head::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1px;
+    height: 7px;
+    background: currentColor;
+}
+
+@keyframes ac-reveal {
     from {
-        transform: scaleX(0);
+        clip-path: inset(0 100% 0 0);
     }
     to {
-        transform: scaleX(1);
+        clip-path: inset(0);
+    }
+}
+
+@keyframes ac-travel {
+    from {
+        transform: translateX(-100%);
+    }
+}
+
+@keyframes ac-pulse {
+    50% {
+        opacity: 0.35;
     }
 }
 

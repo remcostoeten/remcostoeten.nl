@@ -4,13 +4,12 @@ import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 
 import { useReducedMotion } from '@/core/hooks/use-reduced-motion'
 import { useResumeView } from '@/core/hooks/use-resume-view'
+import { easeOutQuint } from '@/core/utils/easing'
 
 type Props = {
     story: ReactNode
     cv: ReactNode
 }
-
-const ease = 'cubic-bezier(0.23, 1, 0.32, 1)'
 
 export function ExperienceViews({ story, cv }: Props) {
     const view = useResumeView()
@@ -42,7 +41,7 @@ export function ExperienceViews({ story, cv }: Props) {
             [{ height: `${from}px` }, { height: `${root.offsetHeight}px` }],
             {
                 duration: 480,
-                easing: ease
+                easing: easeOutQuint
             }
         )
         next?.animate(
@@ -52,7 +51,7 @@ export function ExperienceViews({ story, cv }: Props) {
             ],
             {
                 duration: 420,
-                easing: ease
+                easing: easeOutQuint
             }
         )
         if (view !== 'cv') return
@@ -60,7 +59,7 @@ export function ExperienceViews({ story, cv }: Props) {
             segment.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], {
                 duration: 600,
                 delay: 120 + index * 70,
-                easing: ease,
+                easing: easeOutQuint,
                 fill: 'backwards'
             })
         )
