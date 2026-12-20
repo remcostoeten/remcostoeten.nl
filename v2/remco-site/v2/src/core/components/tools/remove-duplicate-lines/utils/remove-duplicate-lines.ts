@@ -1,22 +1,22 @@
-export type KeepOccurrence = "first" | "last";
+export type KeepOccurrence = 'first' | 'last'
 
 export type DedupeOptions = {
-  ignoreCase: boolean;
-  trimWhitespace: boolean;
-  removeEmpty: boolean;
-  keep: KeepOccurrence;
-};
+    ignoreCase: boolean
+    trimWhitespace: boolean
+    removeEmpty: boolean
+    keep: KeepOccurrence
+}
 
 type SplitText = {
-  lines: string[];
-  trailingNewline: boolean;
-};
+    lines: string[]
+    trailingNewline: boolean
+}
 
 type DedupeResult = {
-  lines: string[];
-  duplicatesRemoved: number;
-  emptyRemoved: number;
-};
+    lines: string[]
+    duplicatesRemoved: number
+    emptyRemoved: number
+}
 
 /**
  * @name splitLines
@@ -24,11 +24,11 @@ type DedupeResult = {
  * @example splitLines("b\na\n") // { lines: ["b", "a"], trailingNewline: true }
  */
 export function splitLines(text: string): SplitText {
-  if (text === "") return { lines: [], trailingNewline: false };
-  const lines = text.split(/\r?\n/);
-  const trailingNewline = lines.length > 1 && lines[lines.length - 1] === "";
-  if (trailingNewline) lines.pop();
-  return { lines, trailingNewline };
+    if (text === '') return { lines: [], trailingNewline: false }
+    const lines = text.split(/\r?\n/)
+    const trailingNewline = lines.length > 1 && lines[lines.length - 1] === ''
+    if (trailingNewline) lines.pop()
+    return { lines, trailingNewline }
 }
 
 /**
@@ -37,9 +37,9 @@ export function splitLines(text: string): SplitText {
  * @example joinLines(["a", "b"], true) // "a\nb\n"
  */
 export function joinLines(lines: readonly string[], trailingNewline: boolean): string {
-  if (lines.length === 0) return "";
-  const joined = lines.join("\n");
-  return trailingNewline ? `${joined}\n` : joined;
+    if (lines.length === 0) return ''
+    const joined = lines.join('\n')
+    return trailingNewline ? `${joined}\n` : joined
 }
 
 /**
@@ -48,12 +48,12 @@ export function joinLines(lines: readonly string[], trailingNewline: boolean): s
  * @example isEmptyLine("   ") // true
  */
 export function isEmptyLine(line: string): boolean {
-  return line.trim() === "";
+    return line.trim() === ''
 }
 
 function comparisonKey(line: string, ignoreCase: boolean, trimWhitespace: boolean): string {
-  const trimmed = trimWhitespace ? line.trim() : line;
-  return ignoreCase ? trimmed.toLowerCase() : trimmed;
+    const trimmed = trimWhitespace ? line.trim() : line
+    return ignoreCase ? trimmed.toLowerCase() : trimmed
 }
 
 /**
@@ -62,23 +62,23 @@ function comparisonKey(line: string, ignoreCase: boolean, trimWhitespace: boolea
  * @example dedupeLines(["a", "A", "b"], { ignoreCase: true, trimWhitespace: false, removeEmpty: false, keep: "first" }).lines // ["a", "b"]
  */
 export function dedupeLines(lines: readonly string[], options: DedupeOptions): DedupeResult {
-  const candidates = options.removeEmpty ? lines.filter((line) => !isEmptyLine(line)) : lines;
-  const emptyRemoved = lines.length - candidates.length;
-  const keys = candidates.map((line) =>
-    comparisonKey(line, options.ignoreCase, options.trimWhitespace),
-  );
-  const keptIndex = new Map<string, number>();
+    const candidates = options.removeEmpty ? lines.filter((line) => !isEmptyLine(line)) : lines
+    const emptyRemoved = lines.length - candidates.length
+    const keys = candidates.map((line) =>
+        comparisonKey(line, options.ignoreCase, options.trimWhitespace)
+    )
+    const keptIndex = new Map<string, number>()
 
-  keys.forEach((key, index) => {
-    if (options.keep === "last" || !keptIndex.has(key)) keptIndex.set(key, index);
-  });
+    keys.forEach((key, index) => {
+        if (options.keep === 'last' || !keptIndex.has(key)) keptIndex.set(key, index)
+    })
 
-  const kept = candidates.filter((_, index) => keptIndex.get(keys[index]) === index);
-  return {
-    lines: kept,
-    duplicatesRemoved: candidates.length - kept.length,
-    emptyRemoved,
-  };
+    const kept = candidates.filter((_, index) => keptIndex.get(keys[index]) === index)
+    return {
+        lines: kept,
+        duplicatesRemoved: candidates.length - kept.length,
+        emptyRemoved
+    }
 }
 
 /**
@@ -87,10 +87,10 @@ export function dedupeLines(lines: readonly string[], options: DedupeOptions): D
  * @example removeDuplicateLines("a\nb\na", { ignoreCase: false, trimWhitespace: false, removeEmpty: false, keep: "first" }).output // "a\nb"
  */
 export function removeDuplicateLines(
-  text: string,
-  options: DedupeOptions,
+    text: string,
+    options: DedupeOptions
 ): DedupeResult & { output: string } {
-  const { lines, trailingNewline } = splitLines(text);
-  const result = dedupeLines(lines, options);
-  return { ...result, output: joinLines(result.lines, trailingNewline) };
+    const { lines, trailingNewline } = splitLines(text)
+    const result = dedupeLines(lines, options)
+    return { ...result, output: joinLines(result.lines, trailingNewline) }
 }

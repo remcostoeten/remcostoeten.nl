@@ -13,9 +13,9 @@ After the first tooltip has opened, the page gets a `data-tip-warm` attribute an
 
 ```css
 /* src/core/components/tools/components/tool-panel.css — current */
-  :root[data-tip-warm] [data-tip]:is(:hover, :focus-visible)::after {
+:root[data-tip-warm] [data-tip]:is(:hover, :focus-visible)::after {
     transition-delay: 0ms;
-  }
+}
 ```
 
 ```ts
@@ -30,10 +30,10 @@ The attribute is set at 350ms, the exact moment the first tooltip starts its fad
 ## Target
 
 ```css
-  :root[data-tip-warm] [data-tip]::after,
-  :root[data-tip-warm] [data-tip]:is(:hover, :focus-visible)::after {
+:root[data-tip-warm] [data-tip]::after,
+:root[data-tip-warm] [data-tip]:is(:hover, :focus-visible)::after {
     transition: none;
-  }
+}
 ```
 
 ```ts
@@ -64,8 +64,8 @@ const WARM_AFTER_MS = 500;
 
 - **Mechanical**: `bunx tsc --noEmit -p .` shows no errors in `src/core/components/tools`; `./node_modules/.bin/oxlint src/core/components/tools/components/tip-warmth.tsx` is clean; the production build passes.
 - **Feel check** on `/tools/find-replace` (production build):
-  - Hover Undo, wait: it fades in after 350ms and finishes its fade.
-  - Slide to Redo and Reset: each tooltip swaps instantly, and two are never visible at once.
-  - Leave the toolbar for more than 300ms, then hover again: the 350ms delay and fade are back.
-  - Repeat with Tab between buttons: same behaviour.
+    - Hover Undo, wait: it fades in after 350ms and finishes its fade.
+    - Slide to Redo and Reset: each tooltip swaps instantly, and two are never visible at once.
+    - Leave the toolbar for more than 300ms, then hover again: the 350ms delay and fade are back.
+    - Repeat with Tab between buttons: same behaviour.
 - **Done when**: follow-up tooltips swap with no overlap and the first one still fades in completely.

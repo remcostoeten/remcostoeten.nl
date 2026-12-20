@@ -27,11 +27,11 @@ npm install @remcostoeten/use-shortcut
 import { useShortcutBinding } from '@remcostoeten/use-shortcut/react'
 
 export function CommandMenu() {
-	useShortcutBinding('mod+k', openPalette, {
-		description: 'Open command palette'
-	})
+    useShortcutBinding('mod+k', openPalette, {
+        description: 'Open command palette'
+    })
 
-	useShortcutBinding('escape', closePalette)
+    useShortcutBinding('escape', closePalette)
 }
 ```
 
@@ -45,10 +45,10 @@ For anything beyond one key combo, `useShortcut()` returns a builder, and the ch
 const $ = useShortcut({ activeScopes: 'navigation' })
 
 useEffect(() => {
-	const save = $.in('editor').mod.key('s').on(saveFile)
-	$.setScopes('editor')
+    const save = $.in('editor').mod.key('s').on(saveFile)
+    $.setScopes('editor')
 
-	return () => save.unbind()
+    return () => save.unbind()
 }, [$, saveFile])
 ```
 

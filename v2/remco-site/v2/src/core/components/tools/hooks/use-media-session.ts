@@ -1,20 +1,21 @@
-"use client";
+'use client'
 
-import { useCallback, useEffect, useRef } from "react";
-import type { TrimRange } from "../types/media";
+import { useCallback, useEffect, useRef } from 'react'
+
+import type { TrimRange } from '../types/media'
 import {
-  loadMediaSession,
-  saveMediaFile,
-  saveMediaOutput,
-  saveMediaTrim,
-  type PersistedOutput,
-  type PersistedSession,
-} from "../utils/media-persistence";
+    loadMediaSession,
+    saveMediaFile,
+    saveMediaOutput,
+    saveMediaTrim,
+    type PersistedOutput,
+    type PersistedSession
+} from '../utils/media-persistence'
 
-type RestoredMediaSession = PersistedSession & { file: File };
+type RestoredMediaSession = PersistedSession & { file: File }
 
 function warn(error: unknown) {
-  console.warn("Media session persistence failed", error);
+    console.warn('Media session persistence failed', error)
 }
 
 /**
@@ -23,48 +24,48 @@ function warn(error: unknown) {
  * @example useMediaSession(toolKey, onRestore)
  */
 export function useMediaSession(
-  toolKey: string,
-  onRestore: (session: RestoredMediaSession) => void,
+    toolKey: string,
+    onRestore: (session: RestoredMediaSession) => void
 ) {
-  const onRestoreRef = useRef(onRestore);
+    const onRestoreRef = useRef(onRestore)
 
-  useEffect(() => {
-    onRestoreRef.current = onRestore;
-  });
+    useEffect(() => {
+        onRestoreRef.current = onRestore
+    })
 
-  useEffect(() => {
-    let cancelled = false;
-    loadMediaSession(toolKey)
-      .then((session) => {
-        if (cancelled || !session.file) return;
-        onRestoreRef.current({ ...session, file: session.file });
-      })
-      .catch(warn);
-    return () => {
-      cancelled = true;
-    };
-  }, [toolKey]);
+    useEffect(() => {
+        let cancelled = false
+        loadMediaSession(toolKey)
+            .then((session) => {
+                if (cancelled || !session.file) return
+                onRestoreRef.current({ ...session, file: session.file })
+            })
+            .catch(warn)
+        return () => {
+            cancelled = true
+        }
+    }, [toolKey])
 
-  const persistFile = useCallback(
-    (file: File | null) => {
-      saveMediaFile(toolKey, file).catch(warn);
-    },
-    [toolKey],
-  );
+    const persistFile = useCallback(
+        (file: File | null) => {
+            saveMediaFile(toolKey, file).catch(warn)
+        },
+        [toolKey]
+    )
 
-  const persistTrim = useCallback(
-    (trim: TrimRange | null) => {
-      saveMediaTrim(toolKey, trim).catch(warn);
-    },
-    [toolKey],
-  );
+    const persistTrim = useCallback(
+        (trim: TrimRange | null) => {
+            saveMediaTrim(toolKey, trim).catch(warn)
+        },
+        [toolKey]
+    )
 
-  const persistOutput = useCallback(
-    (output: PersistedOutput | null) => {
-      saveMediaOutput(toolKey, output).catch(warn);
-    },
-    [toolKey],
-  );
+    const persistOutput = useCallback(
+        (output: PersistedOutput | null) => {
+            saveMediaOutput(toolKey, output).catch(warn)
+        },
+        [toolKey]
+    )
 
-  return { persistFile, persistTrim, persistOutput };
+    return { persistFile, persistTrim, persistOutput }
 }

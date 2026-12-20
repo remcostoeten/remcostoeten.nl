@@ -1,9 +1,9 @@
-import { toHref } from "./links";
+import { toHref } from './links'
 
 type OpenReport = {
-  opened: string[];
-  blocked: number;
-};
+    opened: string[]
+    blocked: number
+}
 
 /**
  * @name openUrls
@@ -11,17 +11,17 @@ type OpenReport = {
  * @example openUrls(urls)
  */
 export function openUrls(urls: readonly string[]): OpenReport {
-  const opened: string[] = [];
-  let blocked = 0;
+    const opened: string[] = []
+    let blocked = 0
 
-  for (const url of urls) {
-    const tab = window.open(toHref(url), "_blank", "noopener,noreferrer");
-    if (tab === null) {
-      blocked += 1;
-      continue;
+    for (const url of urls) {
+        const tab = window.open(toHref(url), '_blank', 'noopener,noreferrer')
+        if (tab === null) {
+            blocked += 1
+            continue
+        }
+        opened.push(url)
     }
-    opened.push(url);
-  }
 
-  return { opened, blocked };
+    return { opened, blocked }
 }

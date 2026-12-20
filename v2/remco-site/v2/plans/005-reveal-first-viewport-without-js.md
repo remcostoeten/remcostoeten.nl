@@ -11,7 +11,7 @@
 On the home page only the intro animates from CSS. Every other `RevealSection` is hidden (`opacity: 0`) from first paint until React has hydrated it and its IntersectionObserver fires. Sections that are already on screen at load therefore wait for JavaScript, and the page reveals out of order:
 
 - Measured on `localhost:3431/` at 1440x900 in `next dev`: the intro starts its entrance at 449ms, while the Stack section (second section, directly under the intro) stays an empty hole until it gets `data-shown` at 2147ms. In a production build the gap is shorter but still equals the hydration time, and it grows on slow phones.
-- During that gap the Experience section *below* Stack is already fully visible (see plan 006), so the user sees section 3 before section 2.
+- During that gap the Experience section _below_ Stack is already fully visible (see plan 006), so the user sees section 3 before section 2.
 - The header underline of each section (`.ps-head::after`) only draws after `data-shown`, so it also starts after hydration instead of with its section.
 - Bonus bug: on a restored scroll position, sections above the viewport never intersect, so they stay hidden until you scroll back up past them.
 
@@ -20,64 +20,64 @@ Current code:
 ```css
 /* src/core/components/shell/shell.css:198-220, current */
 [data-reveal] {
-  transition:
-    opacity 400ms var(--ease-out-quint),
-    transform 500ms var(--ease-out-quint);
-  transition-delay: var(--reveal-delay, 0ms);
+    transition:
+        opacity 400ms var(--ease-out-quint),
+        transform 500ms var(--ease-out-quint);
+    transition-delay: var(--reveal-delay, 0ms);
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-reveal]:not([data-shown]):not(main > section:first-of-type) {
-    opacity: 0;
-    transform: translateY(8px);
-  }
+    [data-reveal]:not([data-shown]):not(main > section:first-of-type) {
+        opacity: 0;
+        transform: translateY(8px);
+    }
 
-  main > section:first-of-type[data-reveal] {
-    animation: ps-reveal 500ms var(--ease-out-quint) both;
-  }
+    main > section:first-of-type[data-reveal] {
+        animation: ps-reveal 500ms var(--ease-out-quint) both;
+    }
 }
 
 @keyframes ps-reveal {
-  from {
-    transform: translateY(8px);
-  }
+    from {
+        transform: translateY(8px);
+    }
 }
 ```
 
 ```tsx
 // src/core/components/ui/reveal-section.tsx:36-47, current
 export function RevealSection(props: Props) {
-  const ref = useRef<HTMLElement>(null);
+    const ref = useRef<HTMLElement>(null)
 
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const reveal = revealObserver();
-    reveal.observe(node);
-    return () => reveal.unobserve(node);
-  }, []);
+    useEffect(() => {
+        const node = ref.current
+        if (!node) return
+        const reveal = revealObserver()
+        reveal.observe(node)
+        return () => reveal.unobserve(node)
+    }, [])
 
-  return <section {...props} data-reveal ref={ref} />;
+    return <section {...props} data-reveal ref={ref} />
 }
 ```
 
 ```css
 /* src/app/globals.css:176-191, current */
 .ps-head::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--color-border-subtle);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1000ms var(--ease-out-quint) 140ms;
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--color-border-subtle);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1000ms var(--ease-out-quint) 140ms;
 }
 
 .ps-sec[data-shown] .ps-head::after {
-  transform: none;
+    transform: none;
 }
 ```
 
@@ -99,64 +99,64 @@ Target CSS for `src/core/components/shell/shell.css` (replaces lines 198-220 sho
 
 ```css
 [data-reveal] {
-  transition:
-    opacity 400ms var(--ease-out-quint),
-    transform 500ms var(--ease-out-quint);
-  transition-delay: var(--reveal-delay, 0ms);
+    transition:
+        opacity 400ms var(--ease-out-quint),
+        transform 500ms var(--ease-out-quint);
+    transition-delay: var(--reveal-delay, 0ms);
 }
 
 main > section:nth-of-type(2) {
-  --reveal-i: 1;
+    --reveal-i: 1;
 }
 
 main > section:nth-of-type(3) {
-  --reveal-i: 2;
+    --reveal-i: 2;
 }
 
 main > section:nth-of-type(n + 4) {
-  --reveal-i: 3;
+    --reveal-i: 3;
 }
 
 [data-reveal]:not([data-pending]) .ps-head::after {
-  transform: none;
+    transform: none;
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-reveal]:not([data-pending]) {
-    animation: ps-reveal 500ms var(--ease-out-quint) calc(var(--reveal-i, 0) * 80ms) both;
-  }
+    [data-reveal]:not([data-pending]) {
+        animation: ps-reveal 500ms var(--ease-out-quint) calc(var(--reveal-i, 0) * 80ms) both;
+    }
 
-  main > section:first-of-type[data-reveal] {
-    animation-name: ps-rise;
-  }
+    main > section:first-of-type[data-reveal] {
+        animation-name: ps-rise;
+    }
 
-  [data-reveal]:not([data-pending]) .ps-head::after {
-    animation: ps-line 1000ms var(--ease-out-quint) calc(var(--reveal-i, 0) * 80ms + 140ms) both;
-  }
+    [data-reveal]:not([data-pending]) .ps-head::after {
+        animation: ps-line 1000ms var(--ease-out-quint) calc(var(--reveal-i, 0) * 80ms + 140ms) both;
+    }
 
-  [data-reveal][data-pending]:not([data-shown]) {
-    opacity: 0;
-    transform: translateY(8px);
-  }
+    [data-reveal][data-pending]:not([data-shown]) {
+        opacity: 0;
+        transform: translateY(8px);
+    }
 }
 
 @keyframes ps-rise {
-  from {
-    transform: translateY(8px);
-  }
+    from {
+        transform: translateY(8px);
+    }
 }
 
 @keyframes ps-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
 }
 
 @keyframes ps-line {
-  from {
-    transform: scaleX(0);
-  }
+    from {
+        transform: scaleX(0);
+    }
 }
 ```
 
@@ -164,22 +164,22 @@ Target effect in `src/core/components/ui/reveal-section.tsx`:
 
 ```tsx
 export function RevealSection(props: Props) {
-  const ref = useRef<HTMLElement>(null);
+    const ref = useRef<HTMLElement>(null)
 
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    if (node.getBoundingClientRect().top < innerHeight) {
-      node.setAttribute("data-shown", "");
-      return;
-    }
-    node.setAttribute("data-pending", "");
-    const reveal = revealObserver();
-    reveal.observe(node);
-    return () => reveal.unobserve(node);
-  }, []);
+    useEffect(() => {
+        const node = ref.current
+        if (!node) return
+        if (node.getBoundingClientRect().top < innerHeight) {
+            node.setAttribute('data-shown', '')
+            return
+        }
+        node.setAttribute('data-pending', '')
+        const reveal = revealObserver()
+        reveal.observe(node)
+        return () => reveal.unobserve(node)
+    }, [])
 
-  return <section {...props} data-reveal ref={ref} />;
+    return <section {...props} data-reveal ref={ref} />
 }
 ```
 
@@ -211,11 +211,11 @@ export function RevealSection(props: Props) {
 
 - **Mechanical**: from `v2/remco-site/v2`, run `bunx oxlint src/core/components/ui src/core/components/shell`, `bunx oxfmt --check src/core/components/ui/reveal-section.tsx src/core/components/shell/shell.css` and `bunx tsc --noEmit -p .`. Expect no errors for these files.
 - **Feel check**: open `/` at 1440x900 with the cache disabled, using a running dev server.
-  - Throttle the CPU 6x in DevTools (Performance panel) and reload. The intro, then Stack, then Experience (after plan 006) enter top to bottom about 80ms apart, before hydration finishes. There is never a blank hole under the intro.
-  - Each section's header underline draws from left to right shortly after its section starts moving, in the same top-to-bottom order.
-  - Scroll down slowly after load. Projects, Resources and Activity still fade and rise in as they reach the viewport, exactly as before.
-  - Scroll halfway, reload, and let the browser restore the scroll position. Sections above and inside the viewport are visible; nothing stays blank when you scroll back up.
-  - In the Animations panel at 10% playback, the intro only moves (it never fades from 0), and Stack fades and rises over 500ms.
-  - Turn on `prefers-reduced-motion: reduce` in the Rendering panel and reload. Every section is visible immediately with no movement.
-  - Check the console: there are no hydration warnings.
+    - Throttle the CPU 6x in DevTools (Performance panel) and reload. The intro, then Stack, then Experience (after plan 006) enter top to bottom about 80ms apart, before hydration finishes. There is never a blank hole under the intro.
+    - Each section's header underline draws from left to right shortly after its section starts moving, in the same top-to-bottom order.
+    - Scroll down slowly after load. Projects, Resources and Activity still fade and rise in as they reach the viewport, exactly as before.
+    - Scroll halfway, reload, and let the browser restore the scroll position. Sections above and inside the viewport are visible; nothing stays blank when you scroll back up.
+    - In the Animations panel at 10% playback, the intro only moves (it never fades from 0), and Stack fades and rises over 500ms.
+    - Turn on `prefers-reduced-motion: reduce` in the Rendering panel and reload. Every section is visible immediately with no movement.
+    - Check the console: there are no hydration warnings.
 - **Done when**: with 6x CPU throttling, a screenshot taken 300ms after navigation shows the Stack section's content (it may still be part way through its fade), and the order of entrances matches document order.

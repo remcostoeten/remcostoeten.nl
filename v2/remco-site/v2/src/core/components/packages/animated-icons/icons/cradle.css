@@ -1,49 +1,49 @@
-.animated-icon[data-icon="cradle"] [data-part="left"] {
-  transform-origin: 6.3px 4px;
+.animated-icon[data-icon='cradle'] [data-part='left'] {
+    transform-origin: 6.3px 4px;
 }
 
-.animated-icon[data-icon="cradle"] [data-part="right"] {
-  transform-origin: 17.7px 4px;
+.animated-icon[data-icon='cradle'] [data-part='right'] {
+    transform-origin: 17.7px 4px;
 }
 
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="cradle"] :is([data-part="left"], [data-part="right"]) {
-    animation-name: icon-cradle-left;
-    animation-duration: 1250ms;
-  }
+    &[data-icon='cradle'] :is([data-part='left'], [data-part='right']) {
+        animation-name: icon-cradle-left;
+        animation-duration: 1250ms;
+    }
 
-  &[data-icon="cradle"] [data-part="right"] {
-    animation-name: icon-cradle-right;
-  }
+    &[data-icon='cradle'] [data-part='right'] {
+        animation-name: icon-cradle-right;
+    }
 }
 
 @keyframes icon-cradle-left {
-  0% {
-    transform: rotate(0deg);
-    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
-  }
-  24% {
-    transform: rotate(18deg);
-    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
-  }
-  48%,
-  100% {
-    transform: rotate(0deg);
-  }
+    0% {
+        transform: rotate(0deg);
+        animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+    }
+    24% {
+        transform: rotate(18deg);
+        animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+    }
+    48%,
+    100% {
+        transform: rotate(0deg);
+    }
 }
 
 @keyframes icon-cradle-right {
-  0%,
-  48% {
-    transform: rotate(0deg);
-    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
-  }
-  72% {
-    transform: rotate(-18deg);
-    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
-  }
-  96%,
-  100% {
-    transform: rotate(0deg);
-  }
+    0%,
+    48% {
+        transform: rotate(0deg);
+        animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+    }
+    72% {
+        transform: rotate(-18deg);
+        animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+    }
+    96%,
+    100% {
+        transform: rotate(0deg);
+    }
 }

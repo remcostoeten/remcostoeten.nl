@@ -1,8 +1,8 @@
-"use client";
+'use client'
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from 'react'
 
-type SetValue<T> = (value: T | ((previous: T) => T)) => void;
+type SetValue<T> = (value: T | ((previous: T) => T)) => void
 
 /**
  * @name useLocalStorage
@@ -10,33 +10,34 @@ type SetValue<T> = (value: T | ((previous: T) => T)) => void;
  * @example useLocalStorage(key, initialValue)
  */
 export function useLocalStorage<T>(key: string, initialValue: T): [T, SetValue<T>, boolean] {
-  const [value, setValue] = useState<T>(initialValue);
-  const [hydrated, setHydrated] = useState(false);
+    const [value, setValue] = useState<T>(initialValue)
+    const [hydrated, setHydrated] = useState(false)
 
-  useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem(key);
-      if (stored !== null) setValue(JSON.parse(stored) as T);
-    } catch (error) {
-      console.warn(`Could not read localStorage key "${key}"`, error);
-    }
-    setHydrated(true);
-  }, [key]);
-
-  const set = useCallback<SetValue<T>>(
-    (update) => {
-      setValue((previous) => {
-        const next = typeof update === "function" ? (update as (p: T) => T)(previous) : update;
+    useEffect(() => {
         try {
-          window.localStorage.setItem(key, JSON.stringify(next));
+            const stored = window.localStorage.getItem(key)
+            if (stored !== null) setValue(JSON.parse(stored) as T)
         } catch (error) {
-          console.warn(`Could not write localStorage key "${key}"`, error);
+            console.warn(`Could not read localStorage key "${key}"`, error)
         }
-        return next;
-      });
-    },
-    [key],
-  );
+        setHydrated(true)
+    }, [key])
 
-  return [value, set, hydrated];
+    const set = useCallback<SetValue<T>>(
+        (update) => {
+            setValue((previous) => {
+                const next =
+                    typeof update === 'function' ? (update as (p: T) => T)(previous) : update
+                try {
+                    window.localStorage.setItem(key, JSON.stringify(next))
+                } catch (error) {
+                    console.warn(`Could not write localStorage key "${key}"`, error)
+                }
+                return next
+            })
+        },
+        [key]
+    )
+
+    return [value, set, hydrated]
 }

@@ -15,26 +15,27 @@ Experience is the only home section that is a plain `<section>`. It has no `data
 
 ```tsx
 // src/core/components/home/experience/experience.tsx:1-21, current
-import { CvSheet } from "./cv-sheet";
-import { ExperienceViews } from "./experience-views";
-import { ResumeToggle } from "./resume-toggle";
-import { Timeline } from "./timeline";
-import "./experience.css";
+import { CvSheet } from './cv-sheet'
+import { ExperienceViews } from './experience-views'
+import { ResumeToggle } from './resume-toggle'
+import { Timeline } from './timeline'
+
+import './experience.css'
 
 export function Experience() {
-  return (
-    <section className="ps-sec" id="experience">
-      <header className="ps-head">
-        <h2>Experience</h2>
-        <span className="ps-meta">
-          <ResumeToggle />
-        </span>
-      </header>
-      <div className="ps-body">
-        <ExperienceViews story={<Timeline />} cv={<CvSheet />} />
-      </div>
-    </section>
-  );
+    return (
+        <section className='ps-sec' id='experience'>
+            <header className='ps-head'>
+                <h2>Experience</h2>
+                <span className='ps-meta'>
+                    <ResumeToggle />
+                </span>
+            </header>
+            <div className='ps-body'>
+                <ExperienceViews story={<Timeline />} cv={<CvSheet />} />
+            </div>
+        </section>
+    )
 }
 ```
 
@@ -44,27 +45,29 @@ Experience renders through `RevealSection`, exactly like Stack (`src/core/compon
 
 ```tsx
 // target
-import { RevealSection } from "@/core/components/ui/reveal-section";
-import { CvSheet } from "./cv-sheet";
-import { ExperienceViews } from "./experience-views";
-import { ResumeToggle } from "./resume-toggle";
-import { Timeline } from "./timeline";
-import "./experience.css";
+import { RevealSection } from '@/core/components/ui/reveal-section'
+
+import { CvSheet } from './cv-sheet'
+import { ExperienceViews } from './experience-views'
+import { ResumeToggle } from './resume-toggle'
+import { Timeline } from './timeline'
+
+import './experience.css'
 
 export function Experience() {
-  return (
-    <RevealSection className="ps-sec" id="experience">
-      <header className="ps-head">
-        <h2>Experience</h2>
-        <span className="ps-meta">
-          <ResumeToggle />
-        </span>
-      </header>
-      <div className="ps-body">
-        <ExperienceViews story={<Timeline />} cv={<CvSheet />} />
-      </div>
-    </RevealSection>
-  );
+    return (
+        <RevealSection className='ps-sec' id='experience'>
+            <header className='ps-head'>
+                <h2>Experience</h2>
+                <span className='ps-meta'>
+                    <ResumeToggle />
+                </span>
+            </header>
+            <div className='ps-body'>
+                <ExperienceViews story={<Timeline />} cv={<CvSheet />} />
+            </div>
+        </RevealSection>
+    )
 }
 ```
 
@@ -89,8 +92,8 @@ export function Experience() {
 
 - **Mechanical**: from `v2/remco-site/v2`, run `bunx oxlint src/core/components/home/experience`, `bunx oxfmt --check src/core/components/home/experience/experience.tsx` and `bunx tsc --noEmit -p .`. Expect no errors.
 - **Feel check**: open `/` at 1440x900 with 6x CPU throttling and reload.
-  - Experience enters after Stack, never before it.
-  - The line under the "Experience" heading draws from left to right, like the one under "Stack".
-  - On a short viewport (1440x600), Experience starts below the fold, stays hidden, and fades in when you scroll to it.
-  - The Story/CV toggle and the timeline glow still work after the reveal.
+    - Experience enters after Stack, never before it.
+    - The line under the "Experience" heading draws from left to right, like the one under "Stack".
+    - On a short viewport (1440x600), Experience starts below the fold, stays hidden, and fades in when you scroll to it.
+    - The Story/CV toggle and the timeline glow still work after the reveal.
 - **Done when**: in the console, `getComputedStyle(document.querySelector('#experience .ps-head'), '::after').transform` returns `"none"` once the section is on screen.

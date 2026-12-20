@@ -51,21 +51,21 @@ That meant teaching the frontmatter parser to recognize and store that value.
 
 ```typescript title="src/lib/blog/frontmatter.ts"
 switch (trimmedKey) {
-	case 'title':
-		metadata.title = value
-		break
-	case 'summary':
-		metadata.summary = value
-		break
-	case 'draft':
-		metadata.draft = value.toLowerCase() === 'true'
-		break
-	case 'slug':
-		metadata.slug = value
-		break
-	case 'updatedAt':
-		metadata.updatedAt = value
-		break
+    case 'title':
+        metadata.title = value
+        break
+    case 'summary':
+        metadata.summary = value
+        break
+    case 'draft':
+        metadata.draft = value.toLowerCase() === 'true'
+        break
+    case 'slug':
+        metadata.slug = value
+        break
+    case 'updatedAt':
+        metadata.updatedAt = value
+        break
 }
 ```
 
@@ -109,14 +109,14 @@ The helper looks roughly like this:
 
 ```typescript title="src/utils/is-admin.ts"
 export async function isAdmin() {
-	const session = await getServerSession()
+    const session = await getServerSession()
 
-	if (!session?.user) return false
+    if (!session?.user) return false
 
-	const isEmailMatch = isAdminEmail(session.user.email)
-	const isRoleAdmin = session.user.role === 'admin'
+    const isEmailMatch = isAdminEmail(session.user.email)
+    const isRoleAdmin = session.user.role === 'admin'
 
-	return isRoleAdmin || isEmailMatch
+    return isRoleAdmin || isEmailMatch
 }
 ```
 
@@ -137,14 +137,14 @@ File: [`src/app/(marketing)/blog/[...slug]/page.tsx`](https://github.com/remcost
 ```typescript title="src/app/(marketing)/blog/[...slug]/page.tsx"
 const isAdminUser = await checkAdminStatus()
 const allPosts = getAllBlogPosts()
-const post = allPosts.find(p => p.slug === slug)
+const post = allPosts.find((p) => p.slug === slug)
 
 if (!post) {
-	notFound()
+    notFound()
 }
 
 if (post.metadata.draft && !isAdminUser) {
-	notFound()
+    notFound()
 }
 ```
 

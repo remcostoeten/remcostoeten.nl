@@ -1,30 +1,31 @@
-import { cacheLife } from "next/cache";
-import type { LemmerWeather } from "@/types/semantics";
+import { cacheLife } from 'next/cache'
+
+import type { LemmerWeather } from '@/types/semantics'
 
 type Forecast = {
-  current?: Partial<Record<string, number | string>>;
-  daily?: { temperature_2m_max?: (number | null)[] };
-};
+    current?: Partial<Record<string, number | string>>
+    daily?: { temperature_2m_max?: (number | null)[] }
+}
 
 const current = [
-  "temperature_2m",
-  "rain",
-  "showers",
-  "snowfall",
-  "snow_depth",
-  "weather_code",
-  "cloud_cover",
-  "wind_speed_10m",
-  "wind_direction_10m",
-  "wind_gusts_10m",
-  "visibility",
-].join(",");
+    'temperature_2m',
+    'rain',
+    'showers',
+    'snowfall',
+    'snow_depth',
+    'weather_code',
+    'cloud_cover',
+    'wind_speed_10m',
+    'wind_direction_10m',
+    'wind_gusts_10m',
+    'visibility'
+].join(',')
 
-const endpoint = `https://api.open-meteo.com/v1/forecast?latitude=52.8436&longitude=5.7106&current=${current}&daily=temperature_2m_max&past_days=3&forecast_days=1&timezone=Europe%2FAmsterdam`;
+const endpoint = `https://api.open-meteo.com/v1/forecast?latitude=52.8436&longitude=5.7106&current=${current}&daily=temperature_2m_max&past_days=3&forecast_days=1&timezone=Europe%2FAmsterdam`
 
-function read(source: Forecast["current"], key: string) {
-  const value = source?.[key];
-  return typeof value === "number" && Number.isFinite(value) ? value : 0;
+function read(source: Forecast['current'], key: string) {
+    const value = source?.[key]
+    return typeof value === 'number' && Number.isFinite(value) ? value : 0
 }
 
 /**
@@ -34,26 +35,26 @@ function read(source: Forecast["current"], key: string) {
  * const weather = toLemmerWeather(await response.json());
  */
 export function toLemmerWeather(forecast: Forecast): LemmerWeather | null {
-  const now = forecast.current;
-  if (typeof now?.temperature_2m !== "number") return null;
-  const highs = (forecast.daily?.temperature_2m_max ?? []).slice(0, 3);
-  const temperature = read(now, "temperature_2m");
-  return {
-    code: read(now, "weather_code"),
-    temperature,
-    windSpeed: read(now, "wind_speed_10m"),
-    windGust: Math.max(read(now, "wind_gusts_10m"), read(now, "wind_speed_10m")),
-    windDirection: read(now, "wind_direction_10m"),
-    cloudCover: Math.max(0, Math.min(1, read(now, "cloud_cover") / 100)),
-    rain: read(now, "rain") + read(now, "showers"),
-    snowfall: read(now, "snowfall"),
-    snowDepth: read(now, "snow_depth"),
-    visibility: read(now, "visibility"),
-    frozen:
-      temperature <= 0 &&
-      highs.length === 3 &&
-      highs.every((high) => typeof high === "number" && high <= 0),
-  };
+    const now = forecast.current
+    if (typeof now?.temperature_2m !== 'number') return null
+    const highs = (forecast.daily?.temperature_2m_max ?? []).slice(0, 3)
+    const temperature = read(now, 'temperature_2m')
+    return {
+        code: read(now, 'weather_code'),
+        temperature,
+        windSpeed: read(now, 'wind_speed_10m'),
+        windGust: Math.max(read(now, 'wind_gusts_10m'), read(now, 'wind_speed_10m')),
+        windDirection: read(now, 'wind_direction_10m'),
+        cloudCover: Math.max(0, Math.min(1, read(now, 'cloud_cover') / 100)),
+        rain: read(now, 'rain') + read(now, 'showers'),
+        snowfall: read(now, 'snowfall'),
+        snowDepth: read(now, 'snow_depth'),
+        visibility: read(now, 'visibility'),
+        frozen:
+            temperature <= 0 &&
+            highs.length === 3 &&
+            highs.every((high) => typeof high === 'number' && high <= 0)
+    }
 }
 
 /**
@@ -63,15 +64,15 @@ export function toLemmerWeather(forecast: Forecast): LemmerWeather | null {
  * const weather = await getLemmerWeather();
  */
 export async function getLemmerWeather(): Promise<LemmerWeather | null> {
-  "use cache";
-  cacheLife({ stale: 300, revalidate: 900, expire: 3600 });
+    'use cache'
+    cacheLife({ stale: 300, revalidate: 900, expire: 3600 })
 
-  try {
-    const response = await fetch(endpoint);
-    if (!response.ok) return null;
-    const forecast: Forecast = await response.json();
-    return toLemmerWeather(forecast);
-  } catch {
-    return null;
-  }
+    try {
+        const response = await fetch(endpoint)
+        if (!response.ok) return null
+        const forecast: Forecast = await response.json()
+        return toLemmerWeather(forecast)
+    } catch {
+        return null
+    }
 }

@@ -1,12 +1,13 @@
-import type { FFmpeg } from "@ffmpeg/ffmpeg";
-import { noop } from "@/core/components/tools/shared/noop";
+import type { FFmpeg } from '@ffmpeg/ffmpeg'
 
-const CORE_BASE_URL = "https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd";
+import { noop } from '@/core/components/tools/shared/noop'
 
-type ProgressHandler = (ratio: number) => void;
+const CORE_BASE_URL = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd'
 
-let loading: Promise<FFmpeg> | null = null;
-let progressHandler: ProgressHandler = noop;
+type ProgressHandler = (ratio: number) => void
+
+let loading: Promise<FFmpeg> | null = null
+let progressHandler: ProgressHandler = noop
 
 /**
  * @name setFFmpegProgressHandler
@@ -14,26 +15,26 @@ let progressHandler: ProgressHandler = noop;
  * @example setFFmpegProgressHandler(handler)
  */
 export function setFFmpegProgressHandler(handler: ProgressHandler): void {
-  progressHandler = handler;
+    progressHandler = handler
 }
 
 async function createInstance(): Promise<FFmpeg> {
-  const [{ FFmpeg: FFmpegClass }, { toBlobURL }] = await Promise.all([
-    import("@ffmpeg/ffmpeg"),
-    import("@ffmpeg/util"),
-  ]);
+    const [{ FFmpeg: FFmpegClass }, { toBlobURL }] = await Promise.all([
+        import('@ffmpeg/ffmpeg'),
+        import('@ffmpeg/util')
+    ])
 
-  const ffmpeg = new FFmpegClass();
-  await ffmpeg.load({
-    coreURL: await toBlobURL(`${CORE_BASE_URL}/ffmpeg-core.js`, "text/javascript"),
-    wasmURL: await toBlobURL(`${CORE_BASE_URL}/ffmpeg-core.wasm`, "application/wasm"),
-  });
+    const ffmpeg = new FFmpegClass()
+    await ffmpeg.load({
+        coreURL: await toBlobURL(`${CORE_BASE_URL}/ffmpeg-core.js`, 'text/javascript'),
+        wasmURL: await toBlobURL(`${CORE_BASE_URL}/ffmpeg-core.wasm`, 'application/wasm')
+    })
 
-  ffmpeg.on("progress", ({ progress }) => {
-    progressHandler(progress);
-  });
+    ffmpeg.on('progress', ({ progress }) => {
+        progressHandler(progress)
+    })
 
-  return ffmpeg;
+    return ffmpeg
 }
 
 /**
@@ -42,13 +43,13 @@ async function createInstance(): Promise<FFmpeg> {
  * @example loadFFmpeg()
  */
 export function loadFFmpeg(): Promise<FFmpeg> {
-  if (!loading) {
-    loading = createInstance();
-    loading.catch(() => {
-      loading = null;
-    });
-  }
-  return loading;
+    if (!loading) {
+        loading = createInstance()
+        loading.catch(() => {
+            loading = null
+        })
+    }
+    return loading
 }
 
 /**
@@ -57,21 +58,21 @@ export function loadFFmpeg(): Promise<FFmpeg> {
  * @example execWithLogs(ffmpeg, args)
  */
 export async function execWithLogs(ffmpeg: FFmpeg, args: string[]): Promise<void> {
-  const logs: string[] = [];
-  const onLog = ({ message }: { message: string }) => {
-    logs.push(message);
-  };
-  ffmpeg.on("log", onLog);
-
-  try {
-    const exitCode = await ffmpeg.exec(args);
-    if (exitCode !== 0) {
-      const tail = logs.slice(-10).join("\n");
-      throw new Error(`FFmpeg exited with ${exitCode}:\n${tail}`);
+    const logs: string[] = []
+    const onLog = ({ message }: { message: string }) => {
+        logs.push(message)
     }
-  } finally {
-    ffmpeg.off("log", onLog);
-  }
+    ffmpeg.on('log', onLog)
+
+    try {
+        const exitCode = await ffmpeg.exec(args)
+        if (exitCode !== 0) {
+            const tail = logs.slice(-10).join('\n')
+            throw new Error(`FFmpeg exited with ${exitCode}:\n${tail}`)
+        }
+    } finally {
+        ffmpeg.off('log', onLog)
+    }
 }
 
 /**
@@ -80,21 +81,21 @@ export async function execWithLogs(ffmpeg: FFmpeg, args: string[]): Promise<void
  * @example probeLogs(ffmpeg, name)
  */
 export async function probeLogs(ffmpeg: FFmpeg, name: string): Promise<string> {
-  const logs: string[] = [];
-  const onLog = ({ message }: { message: string }) => {
-    logs.push(message);
-  };
-  ffmpeg.on("log", onLog);
+    const logs: string[] = []
+    const onLog = ({ message }: { message: string }) => {
+        logs.push(message)
+    }
+    ffmpeg.on('log', onLog)
 
-  try {
-    await ffmpeg.exec(["-i", name]);
-  } catch {
-    noop();
-  } finally {
-    ffmpeg.off("log", onLog);
-  }
+    try {
+        await ffmpeg.exec(['-i', name])
+    } catch {
+        noop()
+    } finally {
+        ffmpeg.off('log', onLog)
+    }
 
-  return logs.join("\n");
+    return logs.join('\n')
 }
 
 /**
@@ -103,9 +104,9 @@ export async function probeLogs(ffmpeg: FFmpeg, name: string): Promise<string> {
  * @example writeInputFile(ffmpeg, name, file)
  */
 export async function writeInputFile(ffmpeg: FFmpeg, name: string, file: File): Promise<void> {
-  const { fetchFile } = await import("@ffmpeg/util");
-  await deleteQuiet(ffmpeg, name);
-  await ffmpeg.writeFile(name, await fetchFile(file));
+    const { fetchFile } = await import('@ffmpeg/util')
+    await deleteQuiet(ffmpeg, name)
+    await ffmpeg.writeFile(name, await fetchFile(file))
 }
 
 /**
@@ -114,11 +115,11 @@ export async function writeInputFile(ffmpeg: FFmpeg, name: string, file: File): 
  * @example deleteQuiet(ffmpeg, name)
  */
 export async function deleteQuiet(ffmpeg: FFmpeg, name: string): Promise<void> {
-  try {
-    await ffmpeg.deleteFile(name);
-  } catch {
-    noop();
-  }
+    try {
+        await ffmpeg.deleteFile(name)
+    } catch {
+        noop()
+    }
 }
 
 /**
@@ -127,13 +128,13 @@ export async function deleteQuiet(ffmpeg: FFmpeg, name: string): Promise<void> {
  * @example readOutputBlob(ffmpeg, name, type)
  */
 export async function readOutputBlob(ffmpeg: FFmpeg, name: string, type: string): Promise<Blob> {
-  const data = await ffmpeg.readFile(name);
-  if (typeof data === "string") {
-    throw new Error(`Expected binary data for ${name} but got a string`);
-  }
-  const bytes = new Uint8Array(data);
-  if (bytes.byteLength === 0) {
-    throw new Error(`Output file ${name} is empty (0 bytes)`);
-  }
-  return new Blob([bytes], { type });
+    const data = await ffmpeg.readFile(name)
+    if (typeof data === 'string') {
+        throw new Error(`Expected binary data for ${name} but got a string`)
+    }
+    const bytes = new Uint8Array(data)
+    if (bytes.byteLength === 0) {
+        throw new Error(`Output file ${name} is empty (0 bytes)`)
+    }
+    return new Blob([bytes], { type })
 }

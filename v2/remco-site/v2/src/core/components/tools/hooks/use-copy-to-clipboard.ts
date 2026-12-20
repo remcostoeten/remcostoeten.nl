@@ -1,7 +1,8 @@
-"use client";
+'use client'
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { toast } from "@/core/components/tools/ui/toast";
+import { useCallback, useEffect, useRef, useState } from 'react'
+
+import { toast } from '@/core/components/tools/ui/toast'
 
 /**
  * @name useCopyToClipboard
@@ -9,30 +10,30 @@ import { toast } from "@/core/components/tools/ui/toast";
  * @example useCopyToClipboard(resetAfterMs)
  */
 export function useCopyToClipboard(resetAfterMs = 1500) {
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const timeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const [copiedKey, setCopiedKey] = useState<string | null>(null)
+    const timeout = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  useEffect(() => {
-    return () => {
-      if (timeout.current) clearTimeout(timeout.current);
-    };
-  }, []);
+    useEffect(() => {
+        return () => {
+            if (timeout.current) clearTimeout(timeout.current)
+        }
+    }, [])
 
-  const copy = useCallback(
-    async (value: string, key: string, label = "Copied") => {
-      try {
-        await navigator.clipboard.writeText(value);
-        setCopiedKey(key);
-        toast.success(label);
-        if (timeout.current) clearTimeout(timeout.current);
-        timeout.current = setTimeout(() => setCopiedKey(null), resetAfterMs);
-      } catch (error) {
-        console.warn("Clipboard write failed", error);
-        toast.error("Could not copy to clipboard");
-      }
-    },
-    [resetAfterMs],
-  );
+    const copy = useCallback(
+        async (value: string, key: string, label = 'Copied') => {
+            try {
+                await navigator.clipboard.writeText(value)
+                setCopiedKey(key)
+                toast.success(label)
+                if (timeout.current) clearTimeout(timeout.current)
+                timeout.current = setTimeout(() => setCopiedKey(null), resetAfterMs)
+            } catch (error) {
+                console.warn('Clipboard write failed', error)
+                toast.error('Could not copy to clipboard')
+            }
+        },
+        [resetAfterMs]
+    )
 
-  return { copy, copiedKey };
+    return { copy, copiedKey }
 }

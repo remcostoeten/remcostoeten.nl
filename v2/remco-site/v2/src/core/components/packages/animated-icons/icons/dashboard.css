@@ -1,69 +1,69 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="dashboard"] > rect {
-    animation-duration: var(--icon-duration-long);
-  }
+    &[data-icon='dashboard'] > rect {
+        animation-duration: var(--icon-duration-long);
+    }
 
-  &[data-icon="dashboard"] [data-part$="right"] {
-    --icon-delay: 90ms;
-  }
+    &[data-icon='dashboard'] [data-part$='right'] {
+        --icon-delay: 90ms;
+    }
 
-  &[data-icon="dashboard"] [data-part="top-left"] {
-    animation-name: icon-dashboard-top-left;
-  }
+    &[data-icon='dashboard'] [data-part='top-left'] {
+        animation-name: icon-dashboard-top-left;
+    }
 
-  &[data-icon="dashboard"] [data-part="bottom-left"] {
-    animation-name: icon-dashboard-bottom-left;
-  }
+    &[data-icon='dashboard'] [data-part='bottom-left'] {
+        animation-name: icon-dashboard-bottom-left;
+    }
 
-  &[data-icon="dashboard"] [data-part="top-right"] {
-    animation-name: icon-dashboard-top-right;
-  }
+    &[data-icon='dashboard'] [data-part='top-right'] {
+        animation-name: icon-dashboard-top-right;
+    }
 
-  &[data-icon="dashboard"] [data-part="bottom-right"] {
-    animation-name: icon-dashboard-bottom-right;
-  }
+    &[data-icon='dashboard'] [data-part='bottom-right'] {
+        animation-name: icon-dashboard-bottom-right;
+    }
 }
 
 @keyframes icon-dashboard-top-left {
-  36%,
-  52% {
-    height: 5px;
-  }
-  84% {
-    height: 10.6px;
-  }
+    36%,
+    52% {
+        height: 5px;
+    }
+    84% {
+        height: 10.6px;
+    }
 }
 
 @keyframes icon-dashboard-bottom-left {
-  36%,
-  52% {
-    y: 10px;
-    height: 11px;
-  }
-  84% {
-    y: 15.6px;
-    height: 5.4px;
-  }
+    36%,
+    52% {
+        y: 10px;
+        height: 11px;
+    }
+    84% {
+        y: 15.6px;
+        height: 5.4px;
+    }
 }
 
 @keyframes icon-dashboard-top-right {
-  36%,
-  52% {
-    height: 11px;
-  }
-  84% {
-    height: 5.4px;
-  }
+    36%,
+    52% {
+        height: 11px;
+    }
+    84% {
+        height: 5.4px;
+    }
 }
 
 @keyframes icon-dashboard-bottom-right {
-  36%,
-  52% {
-    y: 16px;
-    height: 5px;
-  }
-  84% {
-    y: 10.4px;
-    height: 10.6px;
-  }
+    36%,
+    52% {
+        y: 16px;
+        height: 5px;
+    }
+    84% {
+        y: 10.4px;
+        height: 10.6px;
+    }
 }

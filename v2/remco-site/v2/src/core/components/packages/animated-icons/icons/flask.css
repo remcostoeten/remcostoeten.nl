@@ -1,13 +1,13 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="flask"] [data-part="bubbles"] {
-    animation-name: icon-flask-rise;
-    animation-duration: 1300ms;
-    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
-  }
+    &[data-icon='flask'] [data-part='bubbles'] {
+        animation-name: icon-flask-rise;
+        animation-duration: 1300ms;
+        animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+    }
 }
 
 @keyframes icon-flask-rise {
-  to {
-    stroke-dashoffset: -2;
-  }
+    to {
+        stroke-dashoffset: -2;
+    }
 }

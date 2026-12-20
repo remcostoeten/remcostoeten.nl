@@ -1,84 +1,84 @@
-.animated-icon[data-icon="volume"] {
-  & [data-part="wave"] {
-    transition:
-      r 320ms var(--ease-icon),
-      opacity 120ms linear;
-  }
+.animated-icon[data-icon='volume'] {
+    & [data-part='wave'] {
+        transition:
+            r 320ms var(--ease-icon),
+            opacity 120ms linear;
+    }
 
-  & [data-wave="new"],
-  & [data-part="cross"] {
-    opacity: 0;
-  }
+    & [data-wave='new'],
+    & [data-part='cross'] {
+        opacity: 0;
+    }
 
-  & [data-part="cross"] {
-    transform: translateX(-3px);
-    transition:
-      transform 320ms var(--ease-icon),
-      opacity 160ms linear;
-  }
+    & [data-part='cross'] {
+        transform: translateX(-3px);
+        transition:
+            transform 320ms var(--ease-icon),
+            opacity 160ms linear;
+    }
 
-  &[data-muted] [data-part="wave"] {
-    r: 0.01px;
-    opacity: 0;
-    transition-delay: 0ms, 200ms;
-  }
+    &[data-muted] [data-part='wave'] {
+        r: 0.01px;
+        opacity: 0;
+        transition-delay: 0ms, 200ms;
+    }
 
-  &[data-muted] [data-part="cross"] {
-    opacity: 1;
-    transform: none;
-    transition-delay: 120ms;
-  }
+    &[data-muted] [data-part='cross'] {
+        opacity: 1;
+        transform: none;
+        transition-delay: 120ms;
+    }
 }
 
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="volume"]:not([data-muted]) [data-part="wave"] {
-    animation-duration: var(--icon-duration-long);
-  }
+    &[data-icon='volume']:not([data-muted]) [data-part='wave'] {
+        animation-duration: var(--icon-duration-long);
+    }
 
-  &[data-icon="volume"]:not([data-muted]) [data-wave="new"] {
-    animation-name: icon-volume-new;
-  }
+    &[data-icon='volume']:not([data-muted]) [data-wave='new'] {
+        animation-name: icon-volume-new;
+    }
 
-  &[data-icon="volume"]:not([data-muted]) [data-wave="near"] {
-    animation-name: icon-volume-near;
-  }
+    &[data-icon='volume']:not([data-muted]) [data-wave='near'] {
+        animation-name: icon-volume-near;
+    }
 
-  &[data-icon="volume"]:not([data-muted]) [data-wave="far"] {
-    animation-name: icon-volume-far;
-  }
+    &[data-icon='volume']:not([data-muted]) [data-wave='far'] {
+        animation-name: icon-volume-far;
+    }
 }
 
 @keyframes icon-volume-new {
-  0%,
-  25% {
-    r: 0.01px;
-    opacity: 1;
-  }
-  85%,
-  100% {
-    r: 4px;
-    opacity: 1;
-  }
+    0%,
+    25% {
+        r: 0.01px;
+        opacity: 1;
+    }
+    85%,
+    100% {
+        r: 4px;
+        opacity: 1;
+    }
 }
 
 @keyframes icon-volume-near {
-  0%,
-  12% {
-    r: 4px;
-  }
-  78%,
-  100% {
-    r: 8px;
-  }
+    0%,
+    12% {
+        r: 4px;
+    }
+    78%,
+    100% {
+        r: 8px;
+    }
 }
 
 @keyframes icon-volume-far {
-  45% {
-    opacity: 1;
-  }
-  70%,
-  100% {
-    r: 11.5px;
-    opacity: 0;
-  }
+    45% {
+        opacity: 1;
+    }
+    70%,
+    100% {
+        r: 11.5px;
+        opacity: 0;
+    }
 }

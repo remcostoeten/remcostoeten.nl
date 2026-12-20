@@ -1,17 +1,17 @@
-"use client";
+'use client'
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef } from 'react'
 
-const IDLE_MS = 1800;
-const RIPPLES = 4;
-const MAX_RATIO = 1.25;
+const IDLE_MS = 1800
+const RIPPLES = 4
+const MAX_RATIO = 1.25
 
 const vertex = `
 attribute vec2 position;
 void main() {
   gl_Position = vec4(position, 0.0, 1.0);
 }
-`;
+`
 
 const fragment = `
 #extension GL_OES_standard_derivatives : enable
@@ -96,23 +96,23 @@ void main() {
   vec3 color = mix(uBg, line, clamp(ink + glow, 0.0, 1.0));
   gl_FragColor = vec4(color, 1.0);
 }
-`;
+`
 
 function compile(gl: WebGLRenderingContext, type: number, source: string) {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null;
+    const shader = gl.createShader(type)
+    if (!shader) return null
+    gl.shaderSource(shader, source)
+    gl.compileShader(shader)
+    return gl.getShaderParameter(shader, gl.COMPILE_STATUS) ? shader : null
 }
 
 function rgb(color: string) {
-  const probe = document.createElement("canvas").getContext("2d");
-  if (!probe) return [0, 0, 0];
-  probe.fillStyle = color;
-  probe.fillRect(0, 0, 1, 1);
-  const [r, g, b] = probe.getImageData(0, 0, 1, 1).data;
-  return [r / 255, g / 255, b / 255];
+    const probe = document.createElement('canvas').getContext('2d')
+    if (!probe) return [0, 0, 0]
+    probe.fillStyle = color
+    probe.fillRect(0, 0, 1, 1)
+    const [r, g, b] = probe.getImageData(0, 0, 1, 1).data
+    return [r / 255, g / 255, b / 255]
 }
 
 /**
@@ -121,162 +121,166 @@ function rgb(color: string) {
  * @example <TerrainHero />
  */
 export function TerrainHero() {
-  const ref = useRef<HTMLCanvasElement>(null);
+    const ref = useRef<HTMLCanvasElement>(null)
 
-  useEffect(() => {
-    const canvas = ref.current;
-    const gl = canvas?.getContext("webgl", { antialias: false, alpha: false });
-    if (!canvas || !gl || !gl.getExtension("OES_standard_derivatives")) return;
+    useEffect(() => {
+        const canvas = ref.current
+        const gl = canvas?.getContext('webgl', { antialias: false, alpha: false })
+        if (!canvas || !gl || !gl.getExtension('OES_standard_derivatives')) return
 
-    const vs = compile(gl, gl.VERTEX_SHADER, vertex);
-    const fs = compile(gl, gl.FRAGMENT_SHADER, fragment);
-    const program = gl.createProgram();
-    if (!vs || !fs || !program) return;
-    gl.attachShader(program, vs);
-    gl.attachShader(program, fs);
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
-    gl.useProgram(program);
+        const vs = compile(gl, gl.VERTEX_SHADER, vertex)
+        const fs = compile(gl, gl.FRAGMENT_SHADER, fragment)
+        const program = gl.createProgram()
+        if (!vs || !fs || !program) return
+        gl.attachShader(program, vs)
+        gl.attachShader(program, fs)
+        gl.linkProgram(program)
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return
+        gl.useProgram(program)
 
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    const position = gl.getAttribLocation(program, "position");
-    gl.enableVertexAttribArray(position);
-    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
+        const buffer = gl.createBuffer()
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer)
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
+        const position = gl.getAttribLocation(program, 'position')
+        gl.enableVertexAttribArray(position)
+        gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0)
 
-    const uniform = {
-      res: gl.getUniformLocation(program, "uRes"),
-      time: gl.getUniformLocation(program, "uTime"),
-      mouse: gl.getUniformLocation(program, "uMouse"),
-      active: gl.getUniformLocation(program, "uActive"),
-      bg: gl.getUniformLocation(program, "uBg"),
-      ink: gl.getUniformLocation(program, "uInk"),
-      hot: gl.getUniformLocation(program, "uHot"),
-      ripple: gl.getUniformLocation(program, "uRipple"),
-    };
+        const uniform = {
+            res: gl.getUniformLocation(program, 'uRes'),
+            time: gl.getUniformLocation(program, 'uTime'),
+            mouse: gl.getUniformLocation(program, 'uMouse'),
+            active: gl.getUniformLocation(program, 'uActive'),
+            bg: gl.getUniformLocation(program, 'uBg'),
+            ink: gl.getUniformLocation(program, 'uInk'),
+            hot: gl.getUniformLocation(program, 'uHot'),
+            ripple: gl.getUniformLocation(program, 'uRipple')
+        }
 
-    const begin = performance.now();
-    const pointer = { x: 0.5, y: 0.4 };
-    const cursor = { x: 0.5, y: 0.4 };
-    const ripples = new Float32Array(RIPPLES * 3).fill(-1);
-    let rippleIndex = 0;
-    let lastPointer = -Infinity;
-    let active = 0;
-    let frame = 0;
-    let visible = false;
-    let last = begin;
+        const begin = performance.now()
+        const pointer = { x: 0.5, y: 0.4 }
+        const cursor = { x: 0.5, y: 0.4 }
+        const ripples = new Float32Array(RIPPLES * 3).fill(-1)
+        let rippleIndex = 0
+        let lastPointer = -Infinity
+        let active = 0
+        let frame = 0
+        let visible = false
+        let last = begin
 
-    function background() {
-      let node: HTMLElement | null = canvas!.parentElement;
-      let color = "rgba(0, 0, 0, 0)";
-      while (node && color === "rgba(0, 0, 0, 0)") {
-        color = getComputedStyle(node).backgroundColor;
-        node = node.parentElement;
-      }
-      const [r, g, b] = rgb(color);
-      gl!.uniform3f(uniform.bg, r, g, b);
-      const [ir, ig, ib] = rgb(getComputedStyle(canvas!).color);
-      gl!.uniform3f(uniform.ink, ir, ig, ib);
-      const dark = document.documentElement.classList.contains("dark");
-      const [hr, hg, hb] = rgb(dark ? "#f0883e" : "#d9621c");
-      gl!.uniform3f(uniform.hot, hr, hg, hb);
-    }
+        function background() {
+            let node: HTMLElement | null = canvas!.parentElement
+            let color = 'rgba(0, 0, 0, 0)'
+            while (node && color === 'rgba(0, 0, 0, 0)') {
+                color = getComputedStyle(node).backgroundColor
+                node = node.parentElement
+            }
+            const [r, g, b] = rgb(color)
+            gl!.uniform3f(uniform.bg, r, g, b)
+            const [ir, ig, ib] = rgb(getComputedStyle(canvas!).color)
+            gl!.uniform3f(uniform.ink, ir, ig, ib)
+            const dark = document.documentElement.classList.contains('dark')
+            const [hr, hg, hb] = rgb(dark ? '#f0883e' : '#d9621c')
+            gl!.uniform3f(uniform.hot, hr, hg, hb)
+        }
 
-    function resize() {
-      const ratio = Math.min(MAX_RATIO, window.devicePixelRatio || 1);
-      canvas!.width = Math.round(canvas!.clientWidth * ratio);
-      canvas!.height = Math.round(canvas!.clientHeight * ratio);
-      gl!.viewport(0, 0, canvas!.width, canvas!.height);
-      gl!.uniform2f(uniform.res, canvas!.width, canvas!.height);
-      background();
-    }
+        function resize() {
+            const ratio = Math.min(MAX_RATIO, window.devicePixelRatio || 1)
+            canvas!.width = Math.round(canvas!.clientWidth * ratio)
+            canvas!.height = Math.round(canvas!.clientHeight * ratio)
+            gl!.viewport(0, 0, canvas!.width, canvas!.height)
+            gl!.uniform2f(uniform.res, canvas!.width, canvas!.height)
+            background()
+        }
 
-    function tick(now: number) {
-      const step = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      const time = (now - begin) / 1000;
-      const idle = now - lastPointer > IDLE_MS;
-      const goalX = idle ? 0.5 + 0.3 * Math.sin(time / 2.8) : pointer.x;
-      const goalY = idle ? 0.32 + 0.16 * Math.sin(time / 2.1 + 1) : pointer.y;
-      cursor.x += (goalX - cursor.x) * Math.min(1, step * (idle ? 1.5 : 8));
-      cursor.y += (goalY - cursor.y) * Math.min(1, step * (idle ? 1.5 : 8));
-      active += ((idle ? 0.65 : 1) - active) * Math.min(1, step * 3);
+        function tick(now: number) {
+            const step = Math.min(0.05, (now - last) / 1000)
+            last = now
+            const time = (now - begin) / 1000
+            const idle = now - lastPointer > IDLE_MS
+            const goalX = idle ? 0.5 + 0.3 * Math.sin(time / 2.8) : pointer.x
+            const goalY = idle ? 0.32 + 0.16 * Math.sin(time / 2.1 + 1) : pointer.y
+            cursor.x += (goalX - cursor.x) * Math.min(1, step * (idle ? 1.5 : 8))
+            cursor.y += (goalY - cursor.y) * Math.min(1, step * (idle ? 1.5 : 8))
+            active += ((idle ? 0.65 : 1) - active) * Math.min(1, step * 3)
 
-      gl!.uniform1f(uniform.time, time);
-      gl!.uniform2f(uniform.mouse, cursor.x, cursor.y);
-      gl!.uniform1f(uniform.active, active);
-      gl!.uniform3fv(uniform.ripple, ripples);
-      gl!.drawArrays(gl!.TRIANGLES, 0, 3);
-      frame = requestAnimationFrame(tick);
-    }
+            gl!.uniform1f(uniform.time, time)
+            gl!.uniform2f(uniform.mouse, cursor.x, cursor.y)
+            gl!.uniform1f(uniform.active, active)
+            gl!.uniform3fv(uniform.ripple, ripples)
+            gl!.drawArrays(gl!.TRIANGLES, 0, 3)
+            frame = requestAnimationFrame(tick)
+        }
 
-    function start() {
-      if (frame || !visible || document.hidden) return;
-      last = performance.now();
-      frame = requestAnimationFrame(tick);
-    }
+        function start() {
+            if (frame || !visible || document.hidden) return
+            last = performance.now()
+            frame = requestAnimationFrame(tick)
+        }
 
-    function stop() {
-      cancelAnimationFrame(frame);
-      frame = 0;
-    }
+        function stop() {
+            cancelAnimationFrame(frame)
+            frame = 0
+        }
 
-    function local(event: PointerEvent) {
-      const rect = canvas!.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width;
-      const y = 1 - (event.clientY - rect.top) / rect.height;
-      return { x, y, inside: x >= 0 && x <= 1 && y >= 0 && y <= 1 };
-    }
+        function local(event: PointerEvent) {
+            const rect = canvas!.getBoundingClientRect()
+            const x = (event.clientX - rect.left) / rect.width
+            const y = 1 - (event.clientY - rect.top) / rect.height
+            return { x, y, inside: x >= 0 && x <= 1 && y >= 0 && y <= 1 }
+        }
 
-    function move(event: PointerEvent) {
-      const { x, y, inside } = local(event);
-      if (!inside) return;
-      pointer.x = x;
-      pointer.y = Math.min(y, 0.8);
-      lastPointer = performance.now();
-    }
+        function move(event: PointerEvent) {
+            const { x, y, inside } = local(event)
+            if (!inside) return
+            pointer.x = x
+            pointer.y = Math.min(y, 0.8)
+            lastPointer = performance.now()
+        }
 
-    function press(event: PointerEvent) {
-      const { x, y, inside } = local(event);
-      if (!inside) return;
-      ripples.set([x, Math.min(y, 0.8), (performance.now() - begin) / 1000], rippleIndex * 3);
-      rippleIndex = (rippleIndex + 1) % RIPPLES;
-    }
+        function press(event: PointerEvent) {
+            const { x, y, inside } = local(event)
+            if (!inside) return
+            ripples.set([x, Math.min(y, 0.8), (performance.now() - begin) / 1000], rippleIndex * 3)
+            rippleIndex = (rippleIndex + 1) % RIPPLES
+        }
 
-    function visibility() {
-      if (document.hidden) stop();
-      else start();
-    }
+        function visibility() {
+            if (document.hidden) stop()
+            else start()
+        }
 
-    const sizes = new ResizeObserver(resize);
-    sizes.observe(canvas);
-    const views = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      if (visible) start();
-      else stop();
-    });
-    views.observe(canvas);
-    const theme = new MutationObserver(background);
-    theme.observe(document.documentElement, { attributeFilter: ["class"] });
-    window.addEventListener("pointermove", move, { passive: true });
-    window.addEventListener("pointerdown", press, { passive: true });
-    document.addEventListener("visibilitychange", visibility);
+        const sizes = new ResizeObserver(resize)
+        sizes.observe(canvas)
+        const views = new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting
+            if (visible) start()
+            else stop()
+        })
+        views.observe(canvas)
+        const theme = new MutationObserver(background)
+        theme.observe(document.documentElement, { attributeFilter: ['class'] })
+        window.addEventListener('pointermove', move, { passive: true })
+        window.addEventListener('pointerdown', press, { passive: true })
+        document.addEventListener('visibilitychange', visibility)
 
-    return () => {
-      stop();
-      sizes.disconnect();
-      views.disconnect();
-      theme.disconnect();
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerdown", press);
-      document.removeEventListener("visibilitychange", visibility);
-      gl.deleteProgram(program);
-      gl.deleteBuffer(buffer);
-    };
-  }, []);
+        return () => {
+            stop()
+            sizes.disconnect()
+            views.disconnect()
+            theme.disconnect()
+            window.removeEventListener('pointermove', move)
+            window.removeEventListener('pointerdown', press)
+            document.removeEventListener('visibilitychange', visibility)
+            gl.deleteProgram(program)
+            gl.deleteBuffer(buffer)
+        }
+    }, [])
 
-  return (
-    <canvas aria-hidden="true" className="absolute inset-0 size-full text-foreground" ref={ref} />
-  );
+    return (
+        <canvas
+            aria-hidden='true'
+            className='absolute inset-0 size-full text-foreground'
+            ref={ref}
+        />
+    )
 }

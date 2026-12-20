@@ -5,5 +5,5 @@
  * if (isTyping(event.target)) return;
  */
 export function isTyping(target: EventTarget | null) {
-  return target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName);
+    return target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)
 }

@@ -1,21 +1,22 @@
-"use client";
+'use client'
 
-import { useEffect, useRef } from "react";
-import { playWhileVisible } from "./tile-motion";
+import { useEffect, useRef } from 'react'
+
+import { playWhileVisible } from './tile-motion'
 
 type Props = {
-  className?: string;
-  children: React.ReactNode;
-};
+    className?: string
+    children: React.ReactNode
+}
 
 export function LoopWhileVisible({ className, children }: Props) {
-  const ref = useRef<HTMLDivElement>(null);
+    const ref = useRef<HTMLDivElement>(null)
 
-  useEffect(() => playWhileVisible(ref.current), []);
+    useEffect(() => playWhileVisible(ref.current), [])
 
-  return (
-    <div className={className} ref={ref}>
-      {children}
-    </div>
-  );
+    return (
+        <div className={className} ref={ref}>
+            {children}
+        </div>
+    )
 }

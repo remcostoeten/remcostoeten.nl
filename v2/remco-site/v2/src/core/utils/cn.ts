@@ -1,4 +1,4 @@
-import { createCn } from "cn/config";
+import { createCn } from 'cn/config'
 
 /**
  * @name cn
@@ -7,10 +7,10 @@ import { createCn } from "cn/config";
  * cn("h-9 px-3 text-sm", compact && "h-7 px-2 text-xxs");
  */
 export const cn = createCn({
-  extend: {
-    theme: {
-      text: ["xxs"],
-      ease: ["out-quint"],
-    },
-  },
-});
+    extend: {
+        theme: {
+            text: ['xxs'],
+            ease: ['out-quint']
+        }
+    }
+})

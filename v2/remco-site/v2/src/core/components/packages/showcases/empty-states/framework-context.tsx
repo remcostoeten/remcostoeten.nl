@@ -1,24 +1,25 @@
-"use client";
+'use client'
 
-import { useSelectedLayoutSegment } from "next/navigation";
-import { createContext, useContext, useEffect, useMemo, useState } from "react";
-import type { Framework } from "./framework";
+import { useSelectedLayoutSegment } from 'next/navigation'
+import { createContext, useContext, useEffect, useMemo, useState } from 'react'
+
+import type { Framework } from './framework'
 
 type FrameworkState = {
-  framework: Framework;
-  switched: boolean;
-  choose: (framework: Framework) => void;
-};
+    framework: Framework
+    switched: boolean
+    choose: (framework: Framework) => void
+}
 
 type Props = {
-  children: React.ReactNode;
-};
+    children: React.ReactNode
+}
 
 const FrameworkContext = createContext<FrameworkState>({
-  framework: "react",
-  switched: false,
-  choose: () => {},
-});
+    framework: 'react',
+    switched: false,
+    choose: () => {}
+})
 
 /**
  * @name useFramework
@@ -27,28 +28,28 @@ const FrameworkContext = createContext<FrameworkState>({
  * const { framework } = useFramework();
  */
 export function useFramework() {
-  return useContext(FrameworkContext);
+    return useContext(FrameworkContext)
 }
 
 export function FrameworkProvider({ children }: Props) {
-  const current: Framework = useSelectedLayoutSegment() === "gpui-empty-states" ? "gpui" : "react";
-  const [chosen, setChosen] = useState<Framework | null>(null);
-  const [switched, setSwitched] = useState(false);
-  const framework = chosen ?? current;
+    const current: Framework = useSelectedLayoutSegment() === 'gpui-empty-states' ? 'gpui' : 'react'
+    const [chosen, setChosen] = useState<Framework | null>(null)
+    const [switched, setSwitched] = useState(false)
+    const framework = chosen ?? current
 
-  useEffect(() => setChosen(null), [current]);
+    useEffect(() => setChosen(null), [current])
 
-  const state = useMemo(
-    () => ({
-      framework,
-      switched,
-      choose: (next: Framework) => {
-        setChosen(next);
-        setSwitched(true);
-      },
-    }),
-    [framework, switched],
-  );
+    const state = useMemo(
+        () => ({
+            framework,
+            switched,
+            choose: (next: Framework) => {
+                setChosen(next)
+                setSwitched(true)
+            }
+        }),
+        [framework, switched]
+    )
 
-  return <FrameworkContext value={state}>{children}</FrameworkContext>;
+    return <FrameworkContext value={state}>{children}</FrameworkContext>
 }

@@ -198,66 +198,57 @@ Access tokens expire after 1 hour, so you'll need to refresh them using the refr
 
 ```typescript title="src/app/api/spotify/refresh/route.ts"
 export async function POST(request: NextRequest) {
-	try {
-		const { refresh_token } = await request.json()
+    try {
+        const { refresh_token } = await request.json()
 
-		if (!refresh_token) {
-			return NextResponse.json(
-				{ error: 'Refresh token required' },
-				{ status: 400 }
-			)
-		}
+        if (!refresh_token) {
+            return NextResponse.json({ error: 'Refresh token required' }, { status: 400 })
+        }
 
-		const clientId = process.env.SPOTIFY_CLIENT_ID
-		const clientSecret = process.env.SPOTIFY_CLIENT_SECRET
+        const clientId = process.env.SPOTIFY_CLIENT_ID
+        const clientSecret = process.env.SPOTIFY_CLIENT_SECRET
 
-		if (!clientId || !clientSecret) {
-			return NextResponse.json(
-				{ error: 'Missing credentials' },
-				{ status: 500 }
-			)
-		}
+        if (!clientId || !clientSecret) {
+            return NextResponse.json({ error: 'Missing credentials' }, { status: 500 })
+        }
 
-		const authString = `${clientId}:${clientSecret}`
-		const base64Auth = Buffer.from(authString).toString('base64')
+        const authString = `${clientId}:${clientSecret}`
+        const base64Auth = Buffer.from(authString).toString('base64')
 
-		const response = await fetch('https://accounts.spotify.com/api/token', {
-			method: 'POST',
-			headers: {
-				'Content-Type': 'application/x-www-form-urlencoded',
-				Authorization: `Basic ${base64Auth}`
-			},
-			body: new URLSearchParams({
-				grant_type: 'refresh_token',
-				refresh_token
-			})
-		})
+        const response = await fetch('https://accounts.spotify.com/api/token', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+                Authorization: `Basic ${base64Auth}`
+            },
+            body: new URLSearchParams({
+                grant_type: 'refresh_token',
+                refresh_token
+            })
+        })
 
-		if (!response.ok) {
-			const errorData = await response.json()
-			return NextResponse.json(
-				{
-					error: 'Token refresh failed',
-					details: errorData.error_description || errorData.error
-				},
-				{ status: 400 }
-			)
-		}
+        if (!response.ok) {
+            const errorData = await response.json()
+            return NextResponse.json(
+                {
+                    error: 'Token refresh failed',
+                    details: errorData.error_description || errorData.error
+                },
+                { status: 400 }
+            )
+        }
 
-		const data = await response.json()
+        const data = await response.json()
 
-		return NextResponse.json({
-			access_token: data.access_token,
-			expires_in: data.expires_in,
-			refresh_token: data.refresh_token || refresh_token // Spotify may return a new refresh token
-		})
-	} catch (error) {
-		console.error('Error refreshing token:', error)
-		return NextResponse.json(
-			{ error: 'Internal server error' },
-			{ status: 500 }
-		)
-	}
+        return NextResponse.json({
+            access_token: data.access_token,
+            expires_in: data.expires_in,
+            refresh_token: data.refresh_token || refresh_token // Spotify may return a new refresh token
+        })
+    } catch (error) {
+        console.error('Error refreshing token:', error)
+        return NextResponse.json({ error: 'Internal server error' }, { status: 500 })
+    }
 }
 ```
 
@@ -306,59 +297,52 @@ Here's a complete example of a Spotify API service:
 
 ```typescript title="src/services/spotify.ts"
 class SpotifyAPIService {
-	private accessToken: string | null = null
-	private tokenExpiry: number = 0
+    private accessToken: string | null = null
+    private tokenExpiry: number = 0
 
-	async getCurrentlyPlaying(
-		refreshToken: string
-	): Promise<Record<string, unknown>> {
-		const accessToken = await this.getAccessToken(refreshToken)
+    async getCurrentlyPlaying(refreshToken: string): Promise<Record<string, unknown>> {
+        const accessToken = await this.getAccessToken(refreshToken)
 
-		const response = await fetch(
-			'https://api.spotify.com/v1/me/player/currently-playing',
-			{
-				headers: {
-					Authorization: `Bearer ${accessToken}`
-				}
-			}
-		)
+        const response = await fetch('https://api.spotify.com/v1/me/player/currently-playing', {
+            headers: {
+                Authorization: `Bearer ${accessToken}`
+            }
+        })
 
-		if (response.status === 204) {
-			return null // No track currently playing
-		}
+        if (response.status === 204) {
+            return null // No track currently playing
+        }
 
-		if (!response.ok) {
-			throw new Error(
-				`Failed to fetch currently playing: ${response.status}`
-			)
-		}
+        if (!response.ok) {
+            throw new Error(`Failed to fetch currently playing: ${response.status}`)
+        }
 
-		return await response.json()
-	}
+        return await response.json()
+    }
 
-	private async getAccessToken(refreshToken: string): Promise<string | null> {
-		// Return cached token if still valid
-		if (this.accessToken && Date.now() < this.tokenExpiry) {
-			return this.accessToken
-		}
+    private async getAccessToken(refreshToken: string): Promise<string | null> {
+        // Return cached token if still valid
+        if (this.accessToken && Date.now() < this.tokenExpiry) {
+            return this.accessToken
+        }
 
-		// Refresh the token
-		const response = await fetch('/api/spotify/refresh', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({ refresh_token: refreshToken })
-		})
+        // Refresh the token
+        const response = await fetch('/api/spotify/refresh', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ refresh_token: refreshToken })
+        })
 
-		if (!response.ok) {
-			throw new Error('Failed to refresh access token')
-		}
+        if (!response.ok) {
+            throw new Error('Failed to refresh access token')
+        }
 
-		const data = await response.json()
-		this.accessToken = data.access_token
-		this.tokenExpiry = Date.now() + data.expires_in * 1000
+        const data = await response.json()
+        this.accessToken = data.access_token
+        this.tokenExpiry = Date.now() + data.expires_in * 1000
 
-		return this.accessToken
-	}
+        return this.accessToken
+    }
 }
 ```
 
@@ -372,4 +356,3 @@ Setting up Spotify OAuth2 requires attention to detail, especially with redirect
 - Test thoroughly in different browsers and environments
 
 With this setup, you can now integrate Spotify's rich API into your applications, from music players to analytics dashboards.
-

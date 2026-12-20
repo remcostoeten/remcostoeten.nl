@@ -1,12 +1,12 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="link"] [data-part="link"] {
-    animation-name: icon-link-run;
-    animation-duration: 1100ms;
-  }
+    &[data-icon='link'] [data-part='link'] {
+        animation-name: icon-link-run;
+        animation-duration: 1100ms;
+    }
 }
 
 @keyframes icon-link-run {
-  to {
-    stroke-dashoffset: -40;
-  }
+    to {
+        stroke-dashoffset: -40;
+    }
 }

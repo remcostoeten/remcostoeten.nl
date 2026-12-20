@@ -1,34 +1,41 @@
 {
-  "tabWidth": 4,
-  "useTabs": false,
-  "singleQuote": true,
-  "jsxSingleQuote": true,
-  "semi": false,
-  "trailingComma": "none",
-  "endOfLine": "lf",
-  "insertFinalNewline": true,
-  "ignorePatterns": ["next-env.d.ts", "src/v1/**", "src/app/v1/**", "public/**"],
-  "sortTailwindcss": {
-    "stylesheet": "./src/app/globals.css",
-    "functions": ["cn"]
-  },
-  "sortImports": {
-    "internalPattern": ["@/"],
-    "customGroups": [
-      {
-        "groupName": "framework",
-        "elementNamePattern": ["react", "react/**", "react-dom", "react-dom/**", "next", "next/**"]
-      }
-    ],
-    "groups": [
-      "side_effect",
-      "builtin",
-      "framework",
-      "external",
-      "internal",
-      ["parent", "sibling", "index"],
-      ["side_effect_style", "style"],
-      "unknown"
-    ]
-  }
+    "tabWidth": 4,
+    "useTabs": false,
+    "singleQuote": true,
+    "jsxSingleQuote": true,
+    "semi": false,
+    "trailingComma": "none",
+    "endOfLine": "lf",
+    "insertFinalNewline": true,
+    "ignorePatterns": ["next-env.d.ts", "src/v1/**", "src/app/v1/**", "public/**"],
+    "sortTailwindcss": {
+        "stylesheet": "./src/app/globals.css",
+        "functions": ["cn"]
+    },
+    "sortImports": {
+        "internalPattern": ["@/"],
+        "customGroups": [
+            {
+                "groupName": "framework",
+                "elementNamePattern": [
+                    "react",
+                    "react/**",
+                    "react-dom",
+                    "react-dom/**",
+                    "next",
+                    "next/**"
+                ]
+            }
+        ],
+        "groups": [
+            "side_effect",
+            "builtin",
+            "framework",
+            "external",
+            "internal",
+            ["parent", "sibling", "index"],
+            ["side_effect_style", "style"],
+            "unknown"
+        ]
+    }
 }

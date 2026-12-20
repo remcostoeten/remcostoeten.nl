@@ -1,33 +1,33 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="check-circle"] [data-part="ring"] {
-    animation-name: icon-check-circle-ring;
-    animation-duration: var(--icon-duration-long);
-  }
+    &[data-icon='check-circle'] [data-part='ring'] {
+        animation-name: icon-check-circle-ring;
+        animation-duration: var(--icon-duration-long);
+    }
 
-  &[data-icon="check-circle"] [data-part="tick"] {
-    --icon-delay: 420ms;
-    animation-name: icon-check-circle-tick;
-  }
+    &[data-icon='check-circle'] [data-part='tick'] {
+        --icon-delay: 420ms;
+        animation-name: icon-check-circle-tick;
+    }
 }
 
 @keyframes icon-check-circle-ring {
-  from {
-    stroke-dasharray: 100 34;
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dasharray: 100 34;
-    stroke-dashoffset: -134;
-  }
+    from {
+        stroke-dasharray: 100 34;
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dasharray: 100 34;
+        stroke-dashoffset: -134;
+    }
 }
 
 @keyframes icon-check-circle-tick {
-  from {
-    stroke-dasharray: 1 0.36;
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dasharray: 1 0.36;
-    stroke-dashoffset: -1.36;
-  }
+    from {
+        stroke-dasharray: 1 0.36;
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dasharray: 1 0.36;
+        stroke-dashoffset: -1.36;
+    }
 }

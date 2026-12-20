@@ -1,7 +1,7 @@
-import type * as L from "leaflet";
+import type * as L from 'leaflet'
 
-const ESRI_CANVAS = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas";
-const ATTRIBUTION = "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors";
+const ESRI_CANVAS = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas'
+const ATTRIBUTION = 'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors'
 
 /**
  * @name addDarkBaseTiles
@@ -9,14 +9,14 @@ const ATTRIBUTION = "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contr
  * @example addDarkBaseTiles(leaflet, map)
  */
 export function addDarkBaseTiles(leaflet: typeof L, map: L.Map) {
-  const options = { attribution: ATTRIBUTION, maxNativeZoom: 16, maxZoom: 19 };
-  leaflet
-    .tileLayer(`${ESRI_CANVAS}/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}`, options)
-    .addTo(map);
-  leaflet
-    .tileLayer(`${ESRI_CANVAS}/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, {
-      ...options,
-      attribution: "",
-    })
-    .addTo(map);
+    const options = { attribution: ATTRIBUTION, maxNativeZoom: 16, maxZoom: 19 }
+    leaflet
+        .tileLayer(`${ESRI_CANVAS}/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}`, options)
+        .addTo(map)
+    leaflet
+        .tileLayer(`${ESRI_CANVAS}/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, {
+            ...options,
+            attribution: ''
+        })
+        .addTo(map)
 }

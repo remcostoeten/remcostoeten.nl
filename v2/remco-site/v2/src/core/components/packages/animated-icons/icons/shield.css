@@ -1,17 +1,17 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="shield"] [data-part="pulse"] {
-    animation-name: icon-shield-pulse;
-    animation-duration: 950ms;
-  }
+    &[data-icon='shield'] [data-part='pulse'] {
+        animation-name: icon-shield-pulse;
+        animation-duration: 950ms;
+    }
 }
 
 @keyframes icon-shield-pulse {
-  from {
-    stroke-dasharray: 1 0.45;
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dasharray: 1 0.45;
-    stroke-dashoffset: -1.45;
-  }
+    from {
+        stroke-dasharray: 1 0.45;
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dasharray: 1 0.45;
+        stroke-dashoffset: -1.45;
+    }
 }

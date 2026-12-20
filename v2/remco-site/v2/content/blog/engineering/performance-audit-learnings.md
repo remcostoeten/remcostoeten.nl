@@ -213,11 +213,11 @@ The `ActivitySection` was massive, containing over 700 lines with heavy `framer-
 
 ```tsx title="dynamic-import.tsx"
 const ActivitySection = nextDynamic(
-	() =>
-		import('@/components/landing/activity/section').then(m => ({
-			default: m.ActivitySection
-		})),
-	{ loading: () => <ActivitySkeleton /> }
+    () =>
+        import('@/components/landing/activity/section').then((m) => ({
+            default: m.ActivitySection
+        })),
+    { loading: () => <ActivitySkeleton /> }
 )
 ```
 
@@ -229,11 +229,11 @@ The 23s TBT was caused by a `useEffect` hook that started polling the Spotify AP
 
 ```typescript title="deferred-execution.ts"
 useEffect(() => {
-	// Wait 3s to let hydration finish
-	const timer = setTimeout(() => {
-		startHeavyPolling()
-	}, 3000)
-	return () => clearTimeout(timer)
+    // Wait 3s to let hydration finish
+    const timer = setTimeout(() => {
+        startHeavyPolling()
+    }, 3000)
+    return () => clearTimeout(timer)
 }, [])
 ```
 

@@ -1,9 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef } from 'react'
 
-export type IllustrationMotion = (node: HTMLElement) => void | (() => void);
+export type IllustrationMotion = (node: HTMLElement) => void | (() => void)
 
-export const easeOut = "cubic-bezier(0.23, 1, 0.32, 1)";
-export const easeInOut = "cubic-bezier(0.77, 0, 0.175, 1)";
+export const easeOut = 'cubic-bezier(0.23, 1, 0.32, 1)'
+export const easeInOut = 'cubic-bezier(0.77, 0, 0.175, 1)'
 
 /**
  * @name useIllustrationMotion
@@ -14,42 +14,42 @@ export const easeInOut = "cubic-bezier(0.77, 0, 0.175, 1)";
  * const ref = useIllustrationMotion(animateEnvelope);
  */
 export function useIllustrationMotion(motion: IllustrationMotion) {
-  const ref = useRef<HTMLDivElement>(null);
+    const ref = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    let stop: (() => void) | null = null;
+    useEffect(() => {
+        const node = ref.current
+        if (!node) return
+        let stop: (() => void) | null = null
 
-    function start(target: HTMLElement) {
-      const cleanup = motion(target);
-      return () => {
-        cleanup?.();
-        for (const animation of target.getAnimations({ subtree: true })) animation.cancel();
-      };
-    }
+        function start(target: HTMLElement) {
+            const cleanup = motion(target)
+            return () => {
+                cleanup?.()
+                for (const animation of target.getAnimations({ subtree: true })) animation.cancel()
+            }
+        }
 
-    function sync() {
-      const active = node?.closest("[data-loop]");
-      if (active && node) stop ??= start(node);
-      else {
-        stop?.();
-        stop = null;
-      }
-    }
+        function sync() {
+            const active = node?.closest('[data-loop]')
+            if (active && node) stop ??= start(node)
+            else {
+                stop?.()
+                stop = null
+            }
+        }
 
-    const observer = new MutationObserver(sync);
-    for (const host of [node, node.closest("section")])
-      if (host) observer.observe(host, { attributeFilter: ["data-loop"] });
-    sync();
+        const observer = new MutationObserver(sync)
+        for (const host of [node, node.closest('section')])
+            if (host) observer.observe(host, { attributeFilter: ['data-loop'] })
+        sync()
 
-    return () => {
-      observer.disconnect();
-      stop?.();
-    };
-  }, [motion]);
+        return () => {
+            observer.disconnect()
+            stop?.()
+        }
+    }, [motion])
 
-  return ref;
+    return ref
 }
 
 /**
@@ -61,13 +61,13 @@ export function useIllustrationMotion(motion: IllustrationMotion) {
  * loop(node.querySelector("[data-a=lamp]"), [{ opacity: 0.2 }, { opacity: 0.9 }], { duration: 2200 });
  */
 export function loop(
-  target: Element | null,
-  frames: Keyframe[],
-  options: KeyframeAnimationOptions,
+    target: Element | null,
+    frames: Keyframe[],
+    options: KeyframeAnimationOptions
 ) {
-  return (
-    target?.animate(frames, { iterations: Infinity, easing: "ease-in-out", ...options }) ?? null
-  );
+    return (
+        target?.animate(frames, { iterations: Infinity, easing: 'ease-in-out', ...options }) ?? null
+    )
 }
 
 /**
@@ -79,8 +79,8 @@ export function loop(
  * sequence(flap, [{ transform: "scaleY(1)", offset: 0 }, { transform: "scaleY(0)", offset: 1 }], 5600);
  */
 export function sequence(target: Element | null, frames: Keyframe[], duration: number, delay = 0) {
-  const eased = frames.map((frame) => ({ easing: easeInOut, ...frame }));
-  return loop(target, eased, { duration, delay, easing: "linear", fill: "backwards" });
+    const eased = frames.map((frame) => ({ easing: easeInOut, ...frame }))
+    return loop(target, eased, { duration, delay, easing: 'linear', fill: 'backwards' })
 }
 
 /**
@@ -91,10 +91,10 @@ export function sequence(target: Element | null, frames: Keyframe[], duration: n
  * @example
  * pivot(clapper, "view-box", "110px 22px");
  */
-export function pivot(target: Element | null, box: "fill-box" | "view-box", origin: string) {
-  if (!(target instanceof SVGElement)) return;
-  target.style.transformBox = box;
-  target.style.transformOrigin = origin;
+export function pivot(target: Element | null, box: 'fill-box' | 'view-box', origin: string) {
+    if (!(target instanceof SVGElement)) return
+    target.style.transformBox = box
+    target.style.transformOrigin = origin
 }
 
 /**
@@ -105,7 +105,7 @@ export function pivot(target: Element | null, box: "fill-box" | "view-box", orig
  * all(node, "dot").forEach((dot, index) => loop(dot, frames, { duration: 900, delay: index * 40 }));
  */
 export function all(node: HTMLElement, part: string) {
-  return [...node.querySelectorAll<SVGElement>(`[data-a="${part}"]`)];
+    return [...node.querySelectorAll<SVGElement>(`[data-a="${part}"]`)]
 }
 
 /**
@@ -116,5 +116,5 @@ export function all(node: HTMLElement, part: string) {
  * loop(one(node, "caret"), [{ opacity: 1 }, { opacity: 0 }], { duration: 1000 });
  */
 export function one(node: HTMLElement, part: string) {
-  return node.querySelector<SVGElement>(`[data-a="${part}"]`);
+    return node.querySelector<SVGElement>(`[data-a="${part}"]`)
 }

@@ -1,8 +1,8 @@
-"use client";
+'use client'
 
-import { startTransition, useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState } from 'react'
 
-const hoverMs = 80;
+const hoverMs = 80
 
 /**
  * @name useWarmTile
@@ -11,22 +11,22 @@ const hoverMs = 80;
  * const { warmId, warm, cancel, cool } = useWarmTile();
  */
 export function useWarmTile() {
-  const [warmId, setWarmId] = useState<string | null>(null);
-  const timerRef = useRef(0);
+    const [warmId, setWarmId] = useState<string | null>(null)
+    const timerRef = useRef(0)
 
-  useEffect(() => () => clearTimeout(timerRef.current), []);
+    useEffect(() => () => clearTimeout(timerRef.current), [])
 
-  function warm(id: string, pressed: boolean) {
-    clearTimeout(timerRef.current);
-    timerRef.current = window.setTimeout(
-      () => startTransition(() => setWarmId(id)),
-      pressed ? 0 : hoverMs,
-    );
-  }
+    function warm(id: string, pressed: boolean) {
+        clearTimeout(timerRef.current)
+        timerRef.current = window.setTimeout(
+            () => startTransition(() => setWarmId(id)),
+            pressed ? 0 : hoverMs
+        )
+    }
 
-  function cool(id: string) {
-    setWarmId((current) => (current === id ? null : current));
-  }
+    function cool(id: string) {
+        setWarmId((current) => (current === id ? null : current))
+    }
 
-  return { warmId, warm, cancel: () => clearTimeout(timerRef.current), cool };
+    return { warmId, warm, cancel: () => clearTimeout(timerRef.current), cool }
 }

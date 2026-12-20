@@ -1,35 +1,35 @@
 import {
-  dedupeLines,
-  isEmptyLine,
-  joinLines,
-  splitLines,
-} from "../../remove-duplicate-lines/utils/remove-duplicate-lines";
+    dedupeLines,
+    isEmptyLine,
+    joinLines,
+    splitLines
+} from '../../remove-duplicate-lines/utils/remove-duplicate-lines'
 
-export type SortMode = "ascending" | "descending" | "natural" | "length" | "reverse" | "shuffle";
+export type SortMode = 'ascending' | 'descending' | 'natural' | 'length' | 'reverse' | 'shuffle'
 
 type SortOptions = {
-  mode: SortMode;
-  ignoreCase: boolean;
-  removeEmpty: boolean;
-  removeDuplicates: boolean;
-  seed: number;
-};
+    mode: SortMode
+    ignoreCase: boolean
+    removeEmpty: boolean
+    removeDuplicates: boolean
+    seed: number
+}
 
 type SortResult = {
-  output: string;
-  duplicatesRemoved: number;
-  emptyRemoved: number;
-};
+    output: string
+    duplicatesRemoved: number
+    emptyRemoved: number
+}
 
 function createRandom(seed: number): () => number {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let value = state;
-    value = Math.imul(value ^ (value >>> 15), value | 1);
-    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-  };
+    let state = seed >>> 0
+    return () => {
+        state = (state + 0x6d2b79f5) >>> 0
+        let value = state
+        value = Math.imul(value ^ (value >>> 15), value | 1)
+        value ^= value + Math.imul(value ^ (value >>> 7), value | 61)
+        return ((value ^ (value >>> 14)) >>> 0) / 4294967296
+    }
 }
 
 /**
@@ -38,21 +38,21 @@ function createRandom(seed: number): () => number {
  * @example shuffleLines(["a", "b", "c"], 42)
  */
 export function shuffleLines(lines: readonly string[], seed: number): string[] {
-  const shuffled = [...lines];
-  const random = createRandom(seed);
-  for (let index = shuffled.length - 1; index > 0; index -= 1) {
-    const swapIndex = Math.floor(random() * (index + 1));
-    [shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]];
-  }
-  return shuffled;
+    const shuffled = [...lines]
+    const random = createRandom(seed)
+    for (let index = shuffled.length - 1; index > 0; index -= 1) {
+        const swapIndex = Math.floor(random() * (index + 1))
+        ;[shuffled[index], shuffled[swapIndex]] = [shuffled[swapIndex], shuffled[index]]
+    }
+    return shuffled
 }
 
 function createCollator(numeric: boolean, ignoreCase: boolean): Intl.Collator {
-  return new Intl.Collator(undefined, {
-    numeric,
-    sensitivity: ignoreCase ? "accent" : "variant",
-    caseFirst: ignoreCase ? "false" : "upper",
-  });
+    return new Intl.Collator(undefined, {
+        numeric,
+        sensitivity: ignoreCase ? 'accent' : 'variant',
+        caseFirst: ignoreCase ? 'false' : 'upper'
+    })
 }
 
 /**
@@ -61,18 +61,18 @@ function createCollator(numeric: boolean, ignoreCase: boolean): Intl.Collator {
  * @example orderLines(["item 10", "item 2"], "natural", false, 0) // ["item 2", "item 10"]
  */
 export function orderLines(
-  lines: readonly string[],
-  mode: SortMode,
-  ignoreCase: boolean,
-  seed: number,
+    lines: readonly string[],
+    mode: SortMode,
+    ignoreCase: boolean,
+    seed: number
 ): string[] {
-  if (mode === "reverse") return [...lines].reverse();
-  if (mode === "shuffle") return shuffleLines(lines, seed);
-  if (mode === "length") return [...lines].sort((a, b) => a.length - b.length);
+    if (mode === 'reverse') return [...lines].reverse()
+    if (mode === 'shuffle') return shuffleLines(lines, seed)
+    if (mode === 'length') return [...lines].sort((a, b) => a.length - b.length)
 
-  const collator = createCollator(mode === "natural", ignoreCase);
-  if (mode === "descending") return [...lines].sort((a, b) => collator.compare(b, a));
-  return [...lines].sort(collator.compare);
+    const collator = createCollator(mode === 'natural', ignoreCase)
+    if (mode === 'descending') return [...lines].sort((a, b) => collator.compare(b, a))
+    return [...lines].sort(collator.compare)
 }
 
 /**
@@ -81,21 +81,21 @@ export function orderLines(
  * @example sortLines("b\na", { mode: "ascending", ignoreCase: false, removeEmpty: false, removeDuplicates: false, seed: 1 }).output // "a\nb"
  */
 export function sortLines(text: string, options: SortOptions): SortResult {
-  const { lines, trailingNewline } = splitLines(text);
-  const nonEmpty = options.removeEmpty ? lines.filter((line) => !isEmptyLine(line)) : lines;
-  const deduped = options.removeDuplicates
-    ? dedupeLines(nonEmpty, {
-        ignoreCase: options.ignoreCase,
-        trimWhitespace: false,
-        removeEmpty: false,
-        keep: "first",
-      }).lines
-    : nonEmpty;
-  const ordered = orderLines(deduped, options.mode, options.ignoreCase, options.seed);
+    const { lines, trailingNewline } = splitLines(text)
+    const nonEmpty = options.removeEmpty ? lines.filter((line) => !isEmptyLine(line)) : lines
+    const deduped = options.removeDuplicates
+        ? dedupeLines(nonEmpty, {
+              ignoreCase: options.ignoreCase,
+              trimWhitespace: false,
+              removeEmpty: false,
+              keep: 'first'
+          }).lines
+        : nonEmpty
+    const ordered = orderLines(deduped, options.mode, options.ignoreCase, options.seed)
 
-  return {
-    output: joinLines(ordered, trailingNewline),
-    duplicatesRemoved: nonEmpty.length - deduped.length,
-    emptyRemoved: lines.length - nonEmpty.length,
-  };
+    return {
+        output: joinLines(ordered, trailingNewline),
+        duplicatesRemoved: nonEmpty.length - deduped.length,
+        emptyRemoved: lines.length - nonEmpty.length
+    }
 }

@@ -1,47 +1,48 @@
-"use client";
+'use client'
 
-import { lazy, Suspense, useRef, type ReactNode } from "react";
-import { useInView } from "@/core/hooks/use-in-view";
+import { lazy, Suspense, useRef, type ReactNode } from 'react'
+
+import { useInView } from '@/core/hooks/use-in-view'
 
 const demos = {
-  "auth-drawer": lazy(() =>
-    import("../demos/auth-drawer-demo").then((module) => ({ default: module.AuthDrawerDemo })),
-  ),
-  notifier: lazy(() =>
-    import("../demos/notifier-demo").then((module) => ({ default: module.NotifierDemo })),
-  ),
-  "spoar-preview": lazy(() =>
-    import("../list/spoar-preview").then((module) => ({ default: module.SpoarPreview })),
-  ),
-  "auth-drawer-preview": lazy(() =>
-    import("../list/auth-drawer-preview").then((module) => ({
-      default: module.AuthDrawerPreview,
-    })),
-  ),
-};
+    'auth-drawer': lazy(() =>
+        import('../demos/auth-drawer-demo').then((module) => ({ default: module.AuthDrawerDemo }))
+    ),
+    notifier: lazy(() =>
+        import('../demos/notifier-demo').then((module) => ({ default: module.NotifierDemo }))
+    ),
+    'spoar-preview': lazy(() =>
+        import('../list/spoar-preview').then((module) => ({ default: module.SpoarPreview }))
+    ),
+    'auth-drawer-preview': lazy(() =>
+        import('../list/auth-drawer-preview').then((module) => ({
+            default: module.AuthDrawerPreview
+        }))
+    )
+}
 
-export type DemoName = keyof typeof demos;
+export type DemoName = keyof typeof demos
 
 type Props = {
-  name: DemoName;
-  className?: string;
-  children: ReactNode;
-};
+    name: DemoName
+    className?: string
+    children: ReactNode
+}
 
 export function LazyDemo({ name, className, children }: Props) {
-  const ref = useRef<HTMLDivElement>(null);
-  const near = useInView(ref, { rootMargin: "400px 0px", once: true });
-  const Demo = demos[name];
+    const ref = useRef<HTMLDivElement>(null)
+    const near = useInView(ref, { rootMargin: '400px 0px', once: true })
+    const Demo = demos[name]
 
-  return (
-    <div className={className} ref={ref}>
-      {near ? (
-        <Suspense fallback={children}>
-          <Demo />
-        </Suspense>
-      ) : (
-        children
-      )}
-    </div>
-  );
+    return (
+        <div className={className} ref={ref}>
+            {near ? (
+                <Suspense fallback={children}>
+                    <Demo />
+                </Suspense>
+            ) : (
+                children
+            )}
+        </div>
+    )
 }

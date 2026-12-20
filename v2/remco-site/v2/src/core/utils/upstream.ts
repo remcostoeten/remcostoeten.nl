@@ -4,7 +4,7 @@
  * @example
  * cacheLife(result ? listeningLife : upstreamFailureLife);
  */
-export const upstreamFailureLife = { stale: 30, revalidate: 30, expire: 60 };
+export const upstreamFailureLife = { stale: 30, revalidate: 30, expire: 60 }
 
 /**
  * @name reportUpstream
@@ -13,7 +13,7 @@ export const upstreamFailureLife = { stale: 30, revalidate: 30, expire: 60 };
  * const listening = await loadListening().catch((error) => reportUpstream("spotify", error));
  */
 export function reportUpstream(service: string, error: unknown): null {
-  const message = error instanceof Error ? error.message : String(error);
-  console.error(`[upstream:${service}] ${message}`);
-  return null;
+    const message = error instanceof Error ? error.message : String(error)
+    console.error(`[upstream:${service}] ${message}`)
+    return null
 }

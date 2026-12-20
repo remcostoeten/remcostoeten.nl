@@ -1,18 +1,18 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="archive"] [data-part="lid"] {
-    animation-name: icon-archive-lid;
-    animation-duration: 900ms;
-  }
+    &[data-icon='archive'] [data-part='lid'] {
+        animation-name: icon-archive-lid;
+        animation-duration: 900ms;
+    }
 }
 
 @keyframes icon-archive-lid {
-  36%,
-  46% {
-    y: 2.2px;
-    height: 1.6px;
-  }
-  78% {
-    y: 4px;
-    height: 5.5px;
-  }
+    36%,
+    46% {
+        y: 2.2px;
+        height: 1.6px;
+    }
+    78% {
+        y: 4px;
+        height: 5.5px;
+    }
 }

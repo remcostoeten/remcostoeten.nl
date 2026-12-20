@@ -1,15 +1,15 @@
-"use client";
+'use client'
 
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore } from 'react'
 
-type View = "story" | "cv";
+type View = 'story' | 'cv'
 
-let view: View = "story";
-const listeners = new Set<() => void>();
+let view: View = 'story'
+const listeners = new Set<() => void>()
 
 function subscribe(listener: () => void) {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
+    listeners.add(listener)
+    return () => listeners.delete(listener)
 }
 
 /**
@@ -18,9 +18,9 @@ function subscribe(listener: () => void) {
  * @example setResumeView("cv");
  */
 export function setResumeView(next: View) {
-  if (next === view) return;
-  view = next;
-  for (const listener of listeners) listener();
+    if (next === view) return
+    view = next
+    for (const listener of listeners) listener()
 }
 
 /**
@@ -29,9 +29,9 @@ export function setResumeView(next: View) {
  * @example const open = useResumeView() === "cv";
  */
 export function useResumeView() {
-  return useSyncExternalStore(
-    subscribe,
-    () => view,
-    () => "story" as View,
-  );
+    return useSyncExternalStore(
+        subscribe,
+        () => view,
+        () => 'story' as View
+    )
 }

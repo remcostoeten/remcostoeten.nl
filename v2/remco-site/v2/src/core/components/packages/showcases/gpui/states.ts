@@ -1,13 +1,13 @@
 export const cargoToml = `[dependencies]
 gpui-empty-states = "0.2.0"
-gpui = { package = "gpui-pre", version = "=0.3.10" }`;
+gpui = { package = "gpui-pre", version = "=0.3.10" }`
 
 export const installRoute = `cargo new empty-demo
 cd empty-demo
 cargo add gpui-empty-states
 cargo add gpui-pre@=0.3.10 --rename gpui --no-default-features
 cargo add gpui-pre-platform@=0.3.10 --rename gpui_platform \\
-    --features font-kit,x11,wayland,runtime_shaders`;
+    --features font-kit,x11,wayland,runtime_shaders`
 
 export const fullExample = `use gpui::{Context, IntoElement, ParentElement, Render, Styled, Window, div};
 use gpui_empty_states::{
@@ -39,7 +39,7 @@ impl Render for Projects {
                 ]),
         )
     }
-}`;
+}`
 
 export const themeExample = `use gpui::rgb;
 use gpui_empty_states::{EmptyState, EmptyStateColors, Illustration};
@@ -56,7 +56,7 @@ fn themed() -> EmptyState {
     EmptyState::new("inbox", "You're all caught up")
         .illustration(Illustration::Inbox)
         .colors(colors)
-}`;
+}`
 
 export const animationExample = `use std::time::Duration;
 
@@ -76,4 +76,4 @@ fn floating_sheet() -> impl IntoElement {
                 sheet.with_transformation(Transformation::translate(point(px(0.), px(lift))))
             },
         )
-}`;
+}`

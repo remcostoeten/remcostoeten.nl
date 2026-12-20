@@ -1,37 +1,39 @@
-import { IntentLink } from "@/core/components/ui/intent-link";
-import type { BlogPost, BlogTopic } from "@/types/semantics";
-import { PostLedger } from "./post-ledger";
-import { PostStrip } from "./post-strip";
-import { getPosts, getTopics } from "../data/posts";
-import "../styles/blog.css";
+import { IntentLink } from '@/core/components/ui/intent-link'
+import type { BlogPost, BlogTopic } from '@/types/semantics'
+
+import { getPosts, getTopics } from '../data/posts'
+import { PostLedger } from './post-ledger'
+import { PostStrip } from './post-strip'
+
+import '../styles/blog.css'
 
 type Props = {
-  posts: readonly BlogPost[];
-  active?: BlogTopic;
-};
+    posts: readonly BlogPost[]
+    active?: BlogTopic
+}
 
 type ChipProps = {
-  href: `/${string}`;
-  label: string;
-  count: number;
-  current: boolean;
-};
+    href: `/${string}`
+    label: string
+    count: number
+    current: boolean
+}
 
 function Chip({ href, label, count, current }: ChipProps) {
-  return (
-    <IntentLink
-      aria-current={current ? "page" : undefined}
-      className={`flex items-baseline gap-1.5 rounded-[4px] border px-2.5 py-1 text-[13px] outline-none transition-colors duration-150 ${
-        current
-          ? "border-foreground/30 bg-foreground text-(--color-page-bg)"
-          : "border-(--color-border-subtle) text-muted-foreground hover:bg-(--color-card-bg) hover:text-foreground focus-visible:bg-(--color-card-bg) focus-visible:text-foreground"
-      }`}
-      href={href}
-    >
-      {label}
-      <span className="font-mono text-[10px] opacity-70">{count}</span>
-    </IntentLink>
-  );
+    return (
+        <IntentLink
+            aria-current={current ? 'page' : undefined}
+            className={`flex items-baseline gap-1.5 rounded-[4px] border px-2.5 py-1 text-[13px] transition-colors duration-150 outline-none ${
+                current
+                    ? 'border-foreground/30 bg-foreground text-(--color-page-bg)'
+                    : 'border-(--color-border-subtle) text-muted-foreground hover:bg-(--color-card-bg) hover:text-foreground focus-visible:bg-(--color-card-bg) focus-visible:text-foreground'
+            }`}
+            href={href}
+        >
+            {label}
+            <span className='font-mono text-[10px] opacity-70'>{count}</span>
+        </IntentLink>
+    )
 }
 
 /**
@@ -40,24 +42,24 @@ function Chip({ href, label, count, current }: ChipProps) {
  * @example <BlogIndex posts={getPosts()} />
  */
 export function BlogIndex({ posts, active }: Props) {
-  const all = getPosts();
+    const all = getPosts()
 
-  return (
-    <div className="grid gap-8">
-      <PostStrip posts={all} />
-      <nav aria-label="Topics" className="flex flex-wrap gap-2">
-        <Chip count={all.length} current={!active} href="/blog" label="All" />
-        {getTopics().map((topic) => (
-          <Chip
-            count={topic.count}
-            current={active === topic.name}
-            href={`/blog/topics/${topic.slug}`}
-            key={topic.slug}
-            label={topic.name}
-          />
-        ))}
-      </nav>
-      <PostLedger posts={posts} showTopic={!active} />
-    </div>
-  );
+    return (
+        <div className='grid gap-8'>
+            <PostStrip posts={all} />
+            <nav aria-label='Topics' className='flex flex-wrap gap-2'>
+                <Chip count={all.length} current={!active} href='/blog' label='All' />
+                {getTopics().map((topic) => (
+                    <Chip
+                        count={topic.count}
+                        current={active === topic.name}
+                        href={`/blog/topics/${topic.slug}`}
+                        key={topic.slug}
+                        label={topic.name}
+                    />
+                ))}
+            </nav>
+            <PostLedger posts={posts} showTopic={!active} />
+        </div>
+    )
 }

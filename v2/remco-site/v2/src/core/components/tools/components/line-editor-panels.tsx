@@ -1,65 +1,68 @@
-"use client";
+'use client'
 
-import type { ReactNode } from "react";
-import { ArrowLeft, Eraser } from "lucide-react";
-import { Button } from "@/core/components/tools/ui/button";
-import { toast } from "@/core/components/tools/ui/toast";
-import { cn } from "@/core/utils/cn";
-import { plural } from "@/core/components/tools/shared/plural";
-import { CopyButton, PasteButton } from "./clipboard-buttons";
-import { ResizeHandle, useResizableHeight } from "./resize-handle";
-import { splitLines } from "../remove-duplicate-lines/utils/remove-duplicate-lines";
+import type { ReactNode } from 'react'
+
+import { ArrowLeft, Eraser } from 'lucide-react'
+
+import { plural } from '@/core/components/tools/shared/plural'
+import { Button } from '@/core/components/tools/ui/button'
+import { toast } from '@/core/components/tools/ui/toast'
+import { cn } from '@/core/utils/cn'
+
+import { splitLines } from '../remove-duplicate-lines/utils/remove-duplicate-lines'
+import { CopyButton, PasteButton } from './clipboard-buttons'
+import { ResizeHandle, useResizableHeight } from './resize-handle'
 
 const TEXTAREA_CLASSES =
-  "absolute inset-0 h-full w-full resize-none border-0 bg-transparent p-3 font-mono text-sm leading-relaxed whitespace-pre break-normal focus-visible:outline-none";
+    'absolute inset-0 h-full w-full resize-none border-0 bg-transparent p-3 font-mono text-sm leading-relaxed whitespace-pre break-normal focus-visible:outline-none'
 
 function PanelAction({
-  label,
-  onClick,
-  disabled,
-  last,
-  children,
+    label,
+    onClick,
+    disabled,
+    last,
+    children
 }: {
-  label: string;
-  onClick: () => void;
-  disabled?: boolean;
-  last?: boolean;
-  children: ReactNode;
+    label: string
+    onClick: () => void
+    disabled?: boolean
+    last?: boolean
+    children: ReactNode
 }) {
-  return (
-    <Button
-      variant="ghost"
-      size="sm"
-      className="size-7 p-0 text-muted-foreground hover:text-foreground"
-      tip={label}
-      tipAlign={last ? "end" : undefined}
-      disabled={disabled}
-      onClick={onClick}
-    >
-      {children}
-    </Button>
-  );
+    return (
+        <Button
+            variant='ghost'
+            size='sm'
+            className='size-7 p-0 text-muted-foreground hover:text-foreground'
+            tip={label}
+            tipAlign={last ? 'end' : undefined}
+            disabled={disabled}
+            onClick={onClick}
+        >
+            {children}
+        </Button>
+    )
 }
 
 function Counts({ text, children }: { text: string; children?: ReactNode }) {
-  return (
-    <footer className="flex items-center justify-between gap-3 border-t border-(--color-border-subtle) px-3 py-1.5 font-mono text-[11px] tabular-nums text-muted-foreground">
-      <span>
-        {plural(text.length, "char")} · {plural(splitLines(text).lines.length, "line")}
-      </span>
-      {children && <span className="truncate">{children}</span>}
-    </footer>
-  );
+    return (
+        <footer className='flex items-center justify-between gap-3 border-t border-(--color-border-subtle) px-3 py-1.5 font-mono text-[11px] text-muted-foreground tabular-nums'>
+            <span>
+                {plural(text.length, 'char')} · {plural(splitLines(text).lines.length, 'line')}
+            </span>
+            {children && <span className='truncate'>{children}</span>}
+        </footer>
+    )
 }
 
 type Props = {
-  input: string;
-  output: string;
-  onInputChange: (value: string) => void;
-  inputPlaceholder: string;
-  outputPlaceholder: string;
-  outputStatus?: ReactNode;
-};
+    input: string
+    output: string
+    onInputChange: (value: string) => void
+    inputPlaceholder: string
+    outputPlaceholder: string
+    outputStatus?: ReactNode
+}
 
 /**
  * @name LineEditorPanels
@@ -67,85 +70,89 @@ type Props = {
  * @example <LineEditorPanels input={input} output={output} onInputChange={setInput} inputPlaceholder="Paste lines" outputPlaceholder="Result" />
  */
 export function LineEditorPanels({
-  input,
-  output,
-  onInputChange,
-  inputPlaceholder,
-  outputPlaceholder,
-  outputStatus,
+    input,
+    output,
+    onInputChange,
+    inputPlaceholder,
+    outputPlaceholder,
+    outputStatus
 }: Props) {
-  const resize = useResizableHeight();
+    const resize = useResizableHeight()
 
-  return (
-    <div className="tool-panel flex flex-col p-[4px]">
-      <div className="grid grid-cols-1 divide-y divide-(--color-border-subtle) @3xl:grid-cols-2 @3xl:divide-x @3xl:divide-y-0">
-        <section aria-label="Input" className="flex min-w-0 flex-col">
-          <header className="flex items-center justify-between border-b border-(--color-border-subtle) px-3 py-1">
-            <h3 className="font-mono text-[11px] text-muted-foreground">Input</h3>
-            <div className="flex items-center gap-0.5">
-              <PasteButton onPaste={onInputChange} />
-              <PanelAction
-                last
-                label="Clear input"
-                disabled={input === ""}
-                onClick={() => {
-                  onInputChange("");
-                  toast.success("Input cleared");
-                }}
-              >
-                <Eraser aria-hidden className="size-3.5" />
-              </PanelAction>
-            </div>
-          </header>
-          <div
-            ref={resize.measureRef}
-            style={resize.style}
-            className="relative h-56 grow @3xl:h-72"
-          >
-            <textarea
-              value={input}
-              onChange={(event) => onInputChange(event.target.value)}
-              aria-label="Input text"
-              placeholder={inputPlaceholder}
-              spellCheck={false}
-              className={TEXTAREA_CLASSES}
-            />
-          </div>
-          <Counts text={input} />
-        </section>
+    return (
+        <div className='tool-panel flex flex-col p-[4px]'>
+            <div className='grid grid-cols-1 divide-y divide-(--color-border-subtle) @3xl:grid-cols-2 @3xl:divide-x @3xl:divide-y-0'>
+                <section aria-label='Input' className='flex min-w-0 flex-col'>
+                    <header className='flex items-center justify-between border-b border-(--color-border-subtle) px-3 py-1'>
+                        <h3 className='font-mono text-[11px] text-muted-foreground'>Input</h3>
+                        <div className='flex items-center gap-0.5'>
+                            <PasteButton onPaste={onInputChange} />
+                            <PanelAction
+                                last
+                                label='Clear input'
+                                disabled={input === ''}
+                                onClick={() => {
+                                    onInputChange('')
+                                    toast.success('Input cleared')
+                                }}
+                            >
+                                <Eraser aria-hidden className='size-3.5' />
+                            </PanelAction>
+                        </div>
+                    </header>
+                    <div
+                        ref={resize.measureRef}
+                        style={resize.style}
+                        className='relative h-56 grow @3xl:h-72'
+                    >
+                        <textarea
+                            value={input}
+                            onChange={(event) => onInputChange(event.target.value)}
+                            aria-label='Input text'
+                            placeholder={inputPlaceholder}
+                            spellCheck={false}
+                            className={TEXTAREA_CLASSES}
+                        />
+                    </div>
+                    <Counts text={input} />
+                </section>
 
-        <section aria-label="Output" className="flex min-w-0 flex-col">
-          <header className="flex items-center justify-between border-b border-(--color-border-subtle) px-3 py-1">
-            <h3 className="font-mono text-[11px] text-muted-foreground">Output</h3>
-            <div className="flex items-center gap-0.5">
-              <CopyButton text={output} label="Copy output" disabled={output === ""} />
-              <PanelAction
-                last
-                label="Use output as input"
-                disabled={output === "" || output === input}
-                onClick={() => {
-                  onInputChange(output);
-                  toast.success("Output moved to input");
-                }}
-              >
-                <ArrowLeft aria-hidden className="size-3.5" />
-              </PanelAction>
+                <section aria-label='Output' className='flex min-w-0 flex-col'>
+                    <header className='flex items-center justify-between border-b border-(--color-border-subtle) px-3 py-1'>
+                        <h3 className='font-mono text-[11px] text-muted-foreground'>Output</h3>
+                        <div className='flex items-center gap-0.5'>
+                            <CopyButton
+                                text={output}
+                                label='Copy output'
+                                disabled={output === ''}
+                            />
+                            <PanelAction
+                                last
+                                label='Use output as input'
+                                disabled={output === '' || output === input}
+                                onClick={() => {
+                                    onInputChange(output)
+                                    toast.success('Output moved to input')
+                                }}
+                            >
+                                <ArrowLeft aria-hidden className='size-3.5' />
+                            </PanelAction>
+                        </div>
+                    </header>
+                    <div style={resize.style} className='relative h-56 grow @3xl:h-72'>
+                        <textarea
+                            readOnly
+                            value={output}
+                            aria-label='Output text'
+                            placeholder={outputPlaceholder}
+                            spellCheck={false}
+                            className={cn(TEXTAREA_CLASSES, 'text-muted-foreground')}
+                        />
+                    </div>
+                    <Counts text={output}>{outputStatus}</Counts>
+                </section>
             </div>
-          </header>
-          <div style={resize.style} className="relative h-56 grow @3xl:h-72">
-            <textarea
-              readOnly
-              value={output}
-              aria-label="Output text"
-              placeholder={outputPlaceholder}
-              spellCheck={false}
-              className={cn(TEXTAREA_CLASSES, "text-muted-foreground")}
-            />
-          </div>
-          <Counts text={output}>{outputStatus}</Counts>
-        </section>
-      </div>
-      <ResizeHandle resize={resize} label="Resize the editors" />
-    </div>
-  );
+            <ResizeHandle resize={resize} label='Resize the editors' />
+        </div>
+    )
 }

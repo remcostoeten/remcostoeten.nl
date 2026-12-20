@@ -1,15 +1,15 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="waves"] [data-part="waves"] > path {
-    --icon-stagger: 110ms;
-    animation-name: icon-waves-roll;
-    animation-duration: 1100ms;
-    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
-  }
+    &[data-icon='waves'] [data-part='waves'] > path {
+        --icon-stagger: 110ms;
+        animation-name: icon-waves-roll;
+        animation-duration: 1100ms;
+        animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+    }
 }
 
 @keyframes icon-waves-roll {
-  to {
-    stroke-dashoffset: 0;
-    transform: translateX(9px);
-  }
+    to {
+        stroke-dashoffset: 0;
+        transform: translateX(9px);
+    }
 }

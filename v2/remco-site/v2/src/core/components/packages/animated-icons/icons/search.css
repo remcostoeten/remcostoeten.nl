@@ -1,13 +1,13 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="search"] [data-part="glint"] {
-    animation-name: icon-search-glint;
-    animation-duration: var(--icon-duration-long);
-    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
-  }
+    &[data-icon='search'] [data-part='glint'] {
+        animation-name: icon-search-glint;
+        animation-duration: var(--icon-duration-long);
+        animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);
+    }
 }
 
 @keyframes icon-search-glint {
-  to {
-    stroke-dashoffset: -152.5;
-  }
+    to {
+        stroke-dashoffset: -152.5;
+    }
 }

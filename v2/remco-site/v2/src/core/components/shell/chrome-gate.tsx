@@ -1,11 +1,11 @@
-"use client";
+'use client'
 
-import { usePathname } from "next/navigation";
+import { usePathname } from 'next/navigation'
 
 type Props = {
-  children: React.ReactNode;
-  bare: React.ReactNode;
-};
+    children: React.ReactNode
+    bare: React.ReactNode
+}
 
 /**
  * @name ChromeGate
@@ -16,5 +16,5 @@ type Props = {
  * </ChromeGate>
  */
 export function ChromeGate({ children, bare }: Props) {
-  return usePathname() === "/v1" ? bare : children;
+    return usePathname() === '/v1' ? bare : children
 }

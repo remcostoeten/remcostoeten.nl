@@ -21,10 +21,10 @@ Instead of having generic types like so:
 
 ```ts
 type Post = {
-	id: string | number
-	content: string
-	createdAt: number | string
-	updatedAt: number | string
+    id: string | number
+    content: string
+    createdAt: number | string
+    updatedAt: number | string
 }
 ```
 
@@ -41,12 +41,12 @@ Then create a `base.types.ts` to avoid redefining shapes over and over:
 import { ID, Timestamp } from './semantics'
 
 export type Timestamps = {
-	createdAt: Timestamp
-	updatedAt: Timestamp
+    createdAt: Timestamp
+    updatedAt: Timestamp
 }
 
 export type Entity = {
-	id: ID
+    id: ID
 } & Timestamps
 ```
 
@@ -65,19 +65,19 @@ In my domain logic for creating notes, utilizing the base types yields this:
 
 ```ts
 export type Note = Entity & {
-	name: string
-	content: string
-	icon?: string
-	coverImage?: string
-	tags?: string[]
-	parentFolderId?: ID
-	pinned?: boolean
-	pinnedAt?: Timestamp
-	favorite?: boolean
-	isPublic?: boolean
-	publicId?: string | null
-	userId?: ID
-	type: 'note'
+    name: string
+    content: string
+    icon?: string
+    coverImage?: string
+    tags?: string[]
+    parentFolderId?: ID
+    pinned?: boolean
+    pinnedAt?: Timestamp
+    favorite?: boolean
+    isPublic?: boolean
+    publicId?: string | null
+    userId?: ID
+    type: 'note'
 }
 ```
 
@@ -90,28 +90,28 @@ import { Entity } from './base'
 import { ID, Timestamp } from './semantics'
 
 export type User = Entity & {
-	username: string
-	email: string
-	avatarUrl?: string
-	bio?: string
-	role: 'admin' | 'author' | 'reader'
+    username: string
+    email: string
+    avatarUrl?: string
+    bio?: string
+    role: 'admin' | 'author' | 'reader'
 }
 
 export type Post = Entity & {
-	authorId: ID
-	title: string
-	slug: string
-	content: string
-	published: boolean
-	publishedAt?: Timestamp
-	tags: string[]
+    authorId: ID
+    title: string
+    slug: string
+    content: string
+    published: boolean
+    publishedAt?: Timestamp
+    tags: string[]
 }
 
 export type Comment = Entity & {
-	postId: ID
-	authorId: ID
-	content: string
-	parentId?: ID
+    postId: ID
+    authorId: ID
+    content: string
+    parentId?: ID
 }
 ```
 
@@ -128,11 +128,8 @@ The real power of semantic typing shines when combined with a generic data acces
 By using a generic constraint like `T extends Entity`, you tell TypeScript: "I don't care what specific object this is, whether it's a Note, a User, or a settings config, as long as it adheres to my base entity semantics."
 
 ```ts
-export async function create<T extends Entity>(
-	storageKey: string,
-	data: T
-): Promise<T> {
-	// implementation
+export async function create<T extends Entity>(storageKey: string, data: T): Promise<T> {
+    // implementation
 }
 ```
 
@@ -148,33 +145,34 @@ The timestamps helper adds `createdAt` and `updatedAt`, and `deletedAt` only whe
 
 ```ts title="schema-helpers/base.ts"
 import { timestamp, uuid } from 'drizzle-orm/pg-core'
+
 import type { ID, Timestamp } from '@/types/semantics'
 
 export function timestampsSchema(opts?: { withDeleted?: boolean }) {
-	return {
-		createdAt: timestamp('created_at', { withTimezone: true })
-			.notNull()
-			.defaultNow()
-			.$type<Timestamp>(),
-		updatedAt: timestamp('updated_at', { withTimezone: true })
-			.notNull()
-			.defaultNow()
-			.$type<Timestamp>(),
-		...(opts?.withDeleted
-			? {
-					deletedAt: timestamp('deleted_at', {
-						withTimezone: true
-					}).$type<Timestamp>()
-				}
-			: {})
-	}
+    return {
+        createdAt: timestamp('created_at', { withTimezone: true })
+            .notNull()
+            .defaultNow()
+            .$type<Timestamp>(),
+        updatedAt: timestamp('updated_at', { withTimezone: true })
+            .notNull()
+            .defaultNow()
+            .$type<Timestamp>(),
+        ...(opts?.withDeleted
+            ? {
+                  deletedAt: timestamp('deleted_at', {
+                      withTimezone: true
+                  }).$type<Timestamp>()
+              }
+            : {})
+    }
 }
 
 export function baseEntitySchema(opts?: { withDeleted?: boolean }) {
-	return {
-		id: uuid('id').primaryKey().defaultRandom().$type<ID>(),
-		...timestampsSchema(opts)
-	}
+    return {
+        id: uuid('id').primaryKey().defaultRandom().$type<ID>(),
+        ...timestampsSchema(opts)
+    }
 }
 ```
 
@@ -184,11 +182,12 @@ A table then only declares its own columns:
 
 ```ts title="schema/posts.ts"
 import { boolean, pgTable, text } from 'drizzle-orm/pg-core'
+
 import { baseEntitySchema } from '../schema-helpers/base'
 
 export const posts = pgTable('posts', {
-	...baseEntitySchema({ withDeleted: true }),
-	content: text('content').notNull(),
-	published: boolean('published').notNull().default(false)
+    ...baseEntitySchema({ withDeleted: true }),
+    content: text('content').notNull(),
+    published: boolean('published').notNull().default(false)
 })
 ```

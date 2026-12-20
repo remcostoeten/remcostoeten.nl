@@ -4,14 +4,14 @@
  * @example bytesToHuman(bytes)
  */
 export function bytesToHuman(bytes: number): string {
-  const units = ["B", "KB", "MB", "GB"];
-  let size = bytes;
-  let index = 0;
-  while (size >= 1024 && index < units.length - 1) {
-    size /= 1024;
-    index += 1;
-  }
-  return `${size.toFixed(index === 0 ? 0 : 1)} ${units[index]}`;
+    const units = ['B', 'KB', 'MB', 'GB']
+    let size = bytes
+    let index = 0
+    while (size >= 1024 && index < units.length - 1) {
+        size /= 1024
+        index += 1
+    }
+    return `${size.toFixed(index === 0 ? 0 : 1)} ${units[index]}`
 }
 
 /**
@@ -20,8 +20,8 @@ export function bytesToHuman(bytes: number): string {
  * @example formatSeconds(seconds)
  */
 export function formatSeconds(seconds: number): string {
-  if (!Number.isFinite(seconds)) return "0.00s";
-  return `${seconds.toFixed(2)}s`;
+    if (!Number.isFinite(seconds)) return '0.00s'
+    return `${seconds.toFixed(2)}s`
 }
 
 /**
@@ -30,7 +30,7 @@ export function formatSeconds(seconds: number): string {
  * @example formatRange(start, end)
  */
 export function formatRange(start: number, end: number): string {
-  return `${formatSeconds(start)} - ${formatSeconds(end)}`;
+    return `${formatSeconds(start)} - ${formatSeconds(end)}`
 }
 
 /**
@@ -39,6 +39,6 @@ export function formatRange(start: number, end: number): string {
  * @example stem(filename)
  */
 export function stem(filename: string): string {
-  const index = filename.lastIndexOf(".");
-  return index === -1 ? filename : filename.slice(0, index);
+    const index = filename.lastIndexOf('.')
+    return index === -1 ? filename : filename.slice(0, index)
 }

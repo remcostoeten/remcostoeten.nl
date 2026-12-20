@@ -1,85 +1,85 @@
-.animated-icon[data-icon="theme"] {
-  & :is([data-part="disc"], [data-part="rim"]) {
-    transition: r 480ms var(--ease-icon);
-  }
+.animated-icon[data-icon='theme'] {
+    & :is([data-part='disc'], [data-part='rim']) {
+        transition: r 480ms var(--ease-icon);
+    }
 
-  & [data-part="shadow"] {
-    transition:
-      cx 480ms var(--ease-icon),
-      cy 480ms var(--ease-icon);
-  }
+    & [data-part='shadow'] {
+        transition:
+            cx 480ms var(--ease-icon),
+            cy 480ms var(--ease-icon);
+    }
 
-  & [data-part="disc"] {
-    --icon-moon: 9.25px;
-  }
+    & [data-part='disc'] {
+        --icon-moon: 9.25px;
+    }
 
-  & [data-part="rim"] {
-    --icon-moon: 10px;
-  }
+    & [data-part='rim'] {
+        --icon-moon: 10px;
+    }
 
-  &[data-dark] :is([data-part="disc"], [data-part="rim"]) {
-    r: var(--icon-moon);
-  }
+    &[data-dark] :is([data-part='disc'], [data-part='rim']) {
+        r: var(--icon-moon);
+    }
 
-  &[data-dark] [data-part="shadow"] {
-    cx: 16.5px;
-    cy: 7.5px;
-  }
+    &[data-dark] [data-part='shadow'] {
+        cx: 16.5px;
+        cy: 7.5px;
+    }
 }
 
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="theme"] [data-part] {
-    animation-duration: 1100ms;
-  }
+    &[data-icon='theme'] [data-part] {
+        animation-duration: 1100ms;
+    }
 
-  &[data-icon="theme"] :is([data-part="disc"], [data-part="rim"]) {
-    animation-name: icon-theme-disc;
-  }
+    &[data-icon='theme'] :is([data-part='disc'], [data-part='rim']) {
+        animation-name: icon-theme-disc;
+    }
 
-  &[data-icon="theme"] [data-part="shadow"] {
-    animation-name: icon-theme-shadow;
-  }
+    &[data-icon='theme'] [data-part='shadow'] {
+        animation-name: icon-theme-shadow;
+    }
 
-  &[data-icon="theme"][data-dark] :is([data-part="disc"], [data-part="rim"]) {
-    animation-name: none;
-  }
+    &[data-icon='theme'][data-dark] :is([data-part='disc'], [data-part='rim']) {
+        animation-name: none;
+    }
 
-  &[data-icon="theme"][data-dark] [data-part="shadow"] {
-    animation-name: icon-theme-wax;
-  }
+    &[data-icon='theme'][data-dark] [data-part='shadow'] {
+        animation-name: icon-theme-wax;
+    }
 }
 
 @keyframes icon-theme-disc {
-  32%,
-  66% {
-    r: var(--icon-moon);
-  }
+    32%,
+    66% {
+        r: var(--icon-moon);
+    }
 }
 
 @keyframes icon-theme-shadow {
-  0%,
-  14% {
-    cx: 25px;
-    cy: -1px;
-  }
-  46%,
-  54% {
-    cx: 16.5px;
-    cy: 7.5px;
-  }
-  86% {
-    cx: 25px;
-    cy: -1px;
-  }
+    0%,
+    14% {
+        cx: 25px;
+        cy: -1px;
+    }
+    46%,
+    54% {
+        cx: 16.5px;
+        cy: 7.5px;
+    }
+    86% {
+        cx: 25px;
+        cy: -1px;
+    }
 }
 
 @keyframes icon-theme-wax {
-  45% {
-    cx: 20.5px;
-    cy: 3.5px;
-  }
-  80% {
-    cx: 16px;
-    cy: 8px;
-  }
+    45% {
+        cx: 20.5px;
+        cy: 3.5px;
+    }
+    80% {
+        cx: 16px;
+        cy: 8px;
+    }
 }

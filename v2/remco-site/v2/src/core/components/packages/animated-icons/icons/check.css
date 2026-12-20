@@ -1,16 +1,16 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="check"] [data-part="tick"] {
-    animation-name: icon-check-gap;
-  }
+    &[data-icon='check'] [data-part='tick'] {
+        animation-name: icon-check-gap;
+    }
 }
 
 @keyframes icon-check-gap {
-  from {
-    stroke-dasharray: 1 0.34;
-    stroke-dashoffset: 0;
-  }
-  to {
-    stroke-dasharray: 1 0.34;
-    stroke-dashoffset: -1.34;
-  }
+    from {
+        stroke-dasharray: 1 0.34;
+        stroke-dashoffset: 0;
+    }
+    to {
+        stroke-dasharray: 1 0.34;
+        stroke-dashoffset: -1.34;
+    }
 }

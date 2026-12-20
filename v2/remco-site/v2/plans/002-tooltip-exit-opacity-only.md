@@ -13,18 +13,18 @@ When the pointer leaves, the tooltip runs the full entrance in reverse: it slide
 
 ```css
 /* src/core/components/tools/components/tool-panel.css — [data-tip]::after, after plan 001 */
-    transition:
-      opacity 150ms var(--ease-out-quint),
-      translate 150ms var(--ease-out-quint),
-      filter 150ms var(--ease-out-quint);
+transition:
+    opacity 150ms var(--ease-out-quint),
+    translate 150ms var(--ease-out-quint),
+    filter 150ms var(--ease-out-quint);
 
 /* [data-tip]:is(:hover, :focus-visible)::after — current */
-  [data-tip]:is(:hover, :focus-visible)::after {
+[data-tip]:is(:hover, :focus-visible)::after {
     opacity: 1;
     filter: none;
     translate: -50% 0;
     transition-delay: 350ms;
-  }
+}
 ```
 
 ## Target
@@ -32,21 +32,21 @@ When the pointer leaves, the tooltip runs the full entrance in reverse: it slide
 The base rule describes the exit: opacity fades in 100ms, and translate and filter reset instantly only after the fade has finished, so the tooltip does not jump while it is still visible. The shown rule carries the entrance timing.
 
 ```css
-  /* inside [data-tip]::after */
-    transition:
-      opacity 100ms var(--ease-out-quint),
-      translate 0s linear 100ms,
-      filter 0s linear 100ms;
+/* inside [data-tip]::after */
+transition:
+    opacity 100ms var(--ease-out-quint),
+    translate 0s linear 100ms,
+    filter 0s linear 100ms;
 
-  [data-tip]:is(:hover, :focus-visible)::after {
+[data-tip]:is(:hover, :focus-visible)::after {
     opacity: 1;
     filter: none;
     translate: -50% 0;
     transition:
-      opacity 150ms var(--ease-out-quint) 350ms,
-      translate 150ms var(--ease-out-quint) 350ms,
-      filter 150ms var(--ease-out-quint) 350ms;
-  }
+        opacity 150ms var(--ease-out-quint) 350ms,
+        translate 150ms var(--ease-out-quint) 350ms,
+        filter 150ms var(--ease-out-quint) 350ms;
+}
 ```
 
 ## Repo conventions to follow
@@ -70,7 +70,7 @@ The base rule describes the exit: opacity fades in 100ms, and translate and filt
 
 - **Mechanical**: the production build passes.
 - **Feel check** at 10% speed in the DevTools Animations panel on `/tools/find-replace`:
-  - Entering: still waits 350ms, then rises 3px and unblurs in 150ms.
-  - Leaving: only fades, in 100ms; it does not move down or blur while visible.
-  - Hover again during the fade-out: it fades back in from where it is, without restarting from zero.
+    - Entering: still waits 350ms, then rises 3px and unblurs in 150ms.
+    - Leaving: only fades, in 100ms; it does not move down or blur while visible.
+    - Hover again during the fade-out: it fades back in from where it is, without restarting from zero.
 - **Done when**: exits fade only and entrances look exactly as before.

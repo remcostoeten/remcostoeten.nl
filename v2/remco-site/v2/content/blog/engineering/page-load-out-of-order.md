@@ -29,12 +29,18 @@ Experience wasn't a `RevealSection` at all, so it skipped the entrance and showe
 I flipped the default. Every section now plays its entrance from CSS at first paint, staggered by its position in the page:
 
 ```css
-main > section:nth-of-type(2) { --reveal-i: 1; }
-main > section:nth-of-type(3) { --reveal-i: 2; }
-main > section:nth-of-type(n + 4) { --reveal-i: 3; }
+main > section:nth-of-type(2) {
+    --reveal-i: 1;
+}
+main > section:nth-of-type(3) {
+    --reveal-i: 2;
+}
+main > section:nth-of-type(n + 4) {
+    --reveal-i: 3;
+}
 
 [data-reveal]:not([data-pending]) {
-	animation: ps-reveal 500ms var(--ease-out-quint) calc(var(--reveal-i, 0) * 80ms) both;
+    animation: ps-reveal 500ms var(--ease-out-quint) calc(var(--reveal-i, 0) * 80ms) both;
 }
 ```
 
@@ -42,8 +48,8 @@ After hydration, each section checks where it is. If it's on screen or already s
 
 ```tsx
 if (node.getBoundingClientRect().top < innerHeight) {
-	node.setAttribute('data-shown', '')
-	return
+    node.setAttribute('data-shown', '')
+    return
 }
 node.setAttribute('data-pending', '')
 ```

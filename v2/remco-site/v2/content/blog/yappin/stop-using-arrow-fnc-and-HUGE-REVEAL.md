@@ -22,11 +22,11 @@ Watch this:
 
 ```typescript
 export const SomeView = () => {
-	return () => {}
+    return () => {}
 }
 
 export function SomeView() {
-	return () => {}
+    return () => {}
 }
 ```
 

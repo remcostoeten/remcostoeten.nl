@@ -1,39 +1,39 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="home"] [data-part] {
-    animation-duration: var(--icon-duration-long);
-  }
+    &[data-icon='home'] [data-part] {
+        animation-duration: var(--icon-duration-long);
+    }
 
-  &[data-icon="home"] [data-part="roof"] {
-    --icon-y: 6.5px;
-    animation-name: icon-home-fold;
-  }
+    &[data-icon='home'] [data-part='roof'] {
+        --icon-y: 6.5px;
+        animation-name: icon-home-fold;
+    }
 
-  &[data-icon="home"] [data-part="door"] {
-    --icon-y: 5px;
-    animation-name: icon-home-fold;
-  }
+    &[data-icon='home'] [data-part='door'] {
+        --icon-y: 5px;
+        animation-name: icon-home-fold;
+    }
 
-  &[data-icon="home"] [data-part="wall"] {
-    animation-name: icon-home-wall;
-  }
+    &[data-icon='home'] [data-part='wall'] {
+        animation-name: icon-home-wall;
+    }
 }
 
 @keyframes icon-home-fold {
-  36%,
-  46% {
-    transform: translateY(var(--icon-y));
-  }
-  76% {
-    transform: translateY(calc(var(--icon-y) * -0.16));
-  }
+    36%,
+    46% {
+        transform: translateY(var(--icon-y));
+    }
+    76% {
+        transform: translateY(calc(var(--icon-y) * -0.16));
+    }
 }
 
 @keyframes icon-home-wall {
-  36%,
-  46% {
-    stroke-dasharray: 9.9 30;
-  }
-  76% {
-    stroke-dasharray: 17.4 30;
-  }
+    36%,
+    46% {
+        stroke-dasharray: 9.9 30;
+    }
+    76% {
+        stroke-dasharray: 17.4 30;
+    }
 }

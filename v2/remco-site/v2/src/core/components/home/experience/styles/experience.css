@@ -1,585 +1,585 @@
 .job-mark {
-  display: block;
-  width: 18px;
-  height: 18px;
+    display: block;
+    width: 18px;
+    height: 18px;
 }
 
 span.job-mark {
-  width: auto;
-  height: auto;
+    width: auto;
+    height: auto;
 }
 
 .job-logo {
-  --k2: currentColor;
-  --f: 0;
-  opacity: calc(0.5 + var(--f) * 0.5);
-  border-color: color-mix(
-    in oklab,
-    var(--foreground) calc(var(--f) * 35%),
-    var(--color-border-subtle)
-  );
-  color: color-mix(in oklab, var(--foreground) calc(var(--f) * 100%), var(--muted-foreground));
+    --k2: currentColor;
+    --f: 0;
+    opacity: calc(0.5 + var(--f) * 0.5);
+    border-color: color-mix(
+        in oklab,
+        var(--foreground) calc(var(--f) * 35%),
+        var(--color-border-subtle)
+    );
+    color: color-mix(in oklab, var(--foreground) calc(var(--f) * 100%), var(--muted-foreground));
 }
 
 #job-nextgen .job-logo {
-  scale: calc(1 + var(--f) * 0.1);
-  box-shadow: 0 0 18px -4px rgb(255 140 60 / calc(var(--f) * 0.35));
+    scale: calc(1 + var(--f) * 0.1);
+    box-shadow: 0 0 18px -4px rgb(255 140 60 / calc(var(--f) * 0.35));
 }
 
 .job:is(:hover, :focus-within) .job-logo {
-  opacity: 1;
-  border-color: color-mix(in oklab, var(--foreground) 35%, transparent);
-  color: var(--foreground);
+    opacity: 1;
+    border-color: color-mix(in oklab, var(--foreground) 35%, transparent);
+    color: var(--foreground);
 }
 
 .job[data-linked] .job-logo {
-  opacity: 1;
-  border-color: color-mix(in oklab, var(--foreground) 40%, transparent);
-  color: var(--foreground);
+    opacity: 1;
+    border-color: color-mix(in oklab, var(--foreground) 40%, transparent);
+    color: var(--foreground);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .job .job-mark {
-    animation: none;
-  }
+    .job .job-mark {
+        animation: none;
+    }
 }
 
 .job-logo {
-  transition:
-    opacity 180ms var(--ease-out-quint),
-    scale 180ms var(--ease-out-quint),
-    border-color 180ms ease,
-    color 180ms ease,
-    background-color 200ms ease,
-    box-shadow 180ms ease;
+    transition:
+        opacity 180ms var(--ease-out-quint),
+        scale 180ms var(--ease-out-quint),
+        border-color 180ms ease,
+        color 180ms ease,
+        background-color 200ms ease,
+        box-shadow 180ms ease;
 }
 
 .job-fill {
-  transition: opacity 300ms ease;
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgb(255 140 60 / 0.22), rgb(255 140 60 / 0.04));
-  transform: scaleY(0);
-  transform-origin: bottom;
+    transition: opacity 300ms ease;
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(255 140 60 / 0.22), rgb(255 140 60 / 0.04));
+    transform: scaleY(0);
+    transform-origin: bottom;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .job-logo {
-    transition: none;
-  }
+    .job-logo {
+        transition: none;
+    }
 }
 .rail {
-  overflow: hidden;
+    overflow: hidden;
 }
 
 .rail::before {
-  content: "";
-  position: absolute;
-  inset: -8px 0 0;
-  background-image: linear-gradient(to bottom, currentColor 50%, transparent 50%);
-  background-size: 1px 8px;
+    content: '';
+    position: absolute;
+    inset: -8px 0 0;
+    background-image: linear-gradient(to bottom, currentColor 50%, transparent 50%);
+    background-size: 1px 8px;
 }
 
 #story[data-live] .rail::before {
-  animation: rail-flow 2s linear infinite;
+    animation: rail-flow 2s linear infinite;
 }
 
 @keyframes rail-flow {
-  to {
-    transform: translateY(8px);
-  }
+    to {
+        transform: translateY(8px);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #story[data-live] .rail::before {
-    animation: none;
-  }
+    #story[data-live] .rail::before {
+        animation: none;
+    }
 }
 
 .aw-cup {
-  transform-origin: 50% 90%;
+    transform-origin: 50% 90%;
 }
 
-.aw[data-peek] [role="tooltip"] {
-  opacity: 1;
-  translate: -50% 0;
-  filter: none;
+.aw[data-peek] [role='tooltip'] {
+    opacity: 1;
+    translate: -50% 0;
+    filter: none;
 }
 
 .aw:is(:hover, :focus-visible, [data-peek]) .aw-cup {
-  animation: aw-wiggle 700ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
-  color: #e8c872;
+    animation: aw-wiggle 700ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    color: #e8c872;
 }
 
 .aw-spark {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
 }
 
 .aw-spark b {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 3px;
-  height: 3px;
-  margin: -1.5px;
-  border-radius: 50%;
-  background: #e8c872;
-  opacity: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3px;
+    height: 3px;
+    margin: -1.5px;
+    border-radius: 50%;
+    background: #e8c872;
+    opacity: 0;
 }
 
 .aw:is(:hover, :focus-visible, [data-peek]) .aw-spark b {
-  animation: aw-burst 620ms var(--ease-out-quint) 120ms;
+    animation: aw-burst 620ms var(--ease-out-quint) 120ms;
 }
 
 .aw-spark b:nth-child(1) {
-  --x: -11px;
-  --y: -9px;
+    --x: -11px;
+    --y: -9px;
 }
 .aw-spark b:nth-child(2) {
-  --x: 0px;
-  --y: -13px;
+    --x: 0px;
+    --y: -13px;
 }
 .aw-spark b:nth-child(3) {
-  --x: 11px;
-  --y: -9px;
+    --x: 11px;
+    --y: -9px;
 }
 .aw-spark b:nth-child(4) {
-  --x: -12px;
-  --y: 3px;
+    --x: -12px;
+    --y: 3px;
 }
 .aw-spark b:nth-child(5) {
-  --x: 12px;
-  --y: 3px;
+    --x: 12px;
+    --y: 3px;
 }
 
 @keyframes aw-wiggle {
-  0% {
-    transform: none;
-  }
-  20% {
-    transform: rotate(-14deg) scale(1.15);
-  }
-  40% {
-    transform: rotate(10deg) scale(1.15);
-  }
-  60% {
-    transform: rotate(-6deg) scale(1.1);
-  }
-  80% {
-    transform: rotate(3deg) scale(1.05);
-  }
-  100% {
-    transform: none;
-  }
+    0% {
+        transform: none;
+    }
+    20% {
+        transform: rotate(-14deg) scale(1.15);
+    }
+    40% {
+        transform: rotate(10deg) scale(1.15);
+    }
+    60% {
+        transform: rotate(-6deg) scale(1.1);
+    }
+    80% {
+        transform: rotate(3deg) scale(1.05);
+    }
+    100% {
+        transform: none;
+    }
 }
 
 @keyframes aw-burst {
-  0% {
-    opacity: 1;
-    transform: translate(0, 0) scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--x), var(--y)) scale(0.3);
-  }
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y)) scale(0.3);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aw .aw-cup,
-  .aw .aw-spark b {
-    animation: none !important;
-  }
+    .aw .aw-cup,
+    .aw .aw-spark b {
+        animation: none !important;
+    }
 }
 
 .cv-views {
-  position: relative;
+    position: relative;
 }
 
 .cv-views > [data-view]:not([data-active]) {
-  display: none;
+    display: none;
 }
 
 .cv {
-  --paper: #f2f0eb;
-  --ink: #1b1a19;
-  --ink-2: #57534e;
-  --ink-3: #8f8a83;
-  --rule: #dcd8d0;
-  position: relative;
-  padding: 40px 44px 44px;
-  border-radius: 4px;
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.6) inset,
-    0 24px 48px -24px rgb(0 0 0 / 0.6);
-  font-family: var(--font-figtree);
+    --paper: #f2f0eb;
+    --ink: #1b1a19;
+    --ink-2: #57534e;
+    --ink-3: #8f8a83;
+    --rule: #dcd8d0;
+    position: relative;
+    padding: 40px 44px 44px;
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow:
+        0 1px 0 rgb(255 255 255 / 0.6) inset,
+        0 24px 48px -24px rgb(0 0 0 / 0.6);
+    font-family: var(--font-figtree);
 }
 
 .cv::before {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  border: 1px solid var(--rule);
-  border-radius: 2px;
-  pointer-events: none;
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid var(--rule);
+    border-radius: 2px;
+    pointer-events: none;
 }
 
 .cv-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
 }
 
 .cv-name {
-  font: 400 38px/1 var(--font-reckless);
-  letter-spacing: -0.02em;
+    font: 400 38px/1 var(--font-reckless);
+    letter-spacing: -0.02em;
 }
 
 .cv-role {
-  margin-top: 10px;
-  font-size: 14px;
-  color: var(--ink-2);
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--ink-2);
 }
 
 .cv-meta {
-  margin-top: 6px;
-  font: 400 10px/1.6 var(--font-jetbrains_mono);
-  letter-spacing: 0.04em;
-  color: var(--ink-3);
+    margin-top: 6px;
+    font: 400 10px/1.6 var(--font-jetbrains_mono);
+    letter-spacing: 0.04em;
+    color: var(--ink-3);
 }
 
 .cv-actions {
-  display: flex;
-  gap: 6px;
-  flex-shrink: 0;
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
 }
 
 .cv-actions a,
 .cv-actions button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  font: 500 10px/1 var(--font-jetbrains_mono);
-  letter-spacing: 0.04em;
-  color: var(--ink-2);
-  outline: none;
-  transition:
-    color 150ms ease,
-    border-color 150ms ease,
-    background-color 150ms ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    font: 500 10px/1 var(--font-jetbrains_mono);
+    letter-spacing: 0.04em;
+    color: var(--ink-2);
+    outline: none;
+    transition:
+        color 150ms ease,
+        border-color 150ms ease,
+        background-color 150ms ease;
 }
 
 .cv-actions a:hover,
 .cv-actions a:focus-visible,
 .cv-actions button:hover,
 .cv-actions button:focus-visible {
-  border-color: var(--ink-3);
-  background: rgb(0 0 0 / 0.03);
-  color: var(--ink);
+    border-color: var(--ink-3);
+    background: rgb(0 0 0 / 0.03);
+    color: var(--ink);
 }
 
 .cv-actions svg {
-  width: 12px;
-  height: 12px;
+    width: 12px;
+    height: 12px;
 }
 
 .cv-axis {
-  position: relative;
-  margin-top: 32px;
-  padding-bottom: 22px;
+    position: relative;
+    margin-top: 32px;
+    padding-bottom: 22px;
 }
 
 .cv-track {
-  display: flex;
-  gap: 2px;
-  height: 22px;
+    display: flex;
+    gap: 2px;
+    height: 22px;
 }
 
 .cv-seg {
-  position: relative;
-  flex: var(--w) 0 0;
-  min-width: 0;
-  border-radius: 2px;
-  background: color-mix(in oklab, var(--ink) var(--k), transparent);
-  transform-origin: left;
-  transition:
-    background-color 200ms ease,
-    opacity 200ms ease;
+    position: relative;
+    flex: var(--w) 0 0;
+    min-width: 0;
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--ink) var(--k), transparent);
+    transform-origin: left;
+    transition:
+        background-color 200ms ease,
+        opacity 200ms ease;
 }
 
 .cv-seg[data-edu] {
-  background: repeating-linear-gradient(
-    -45deg,
-    color-mix(in oklab, var(--ink) 22%, transparent) 0 1px,
-    transparent 1px 5px
-  );
-  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 22%, transparent);
+    background: repeating-linear-gradient(
+        -45deg,
+        color-mix(in oklab, var(--ink) 22%, transparent) 0 1px,
+        transparent 1px 5px
+    );
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 22%, transparent);
 }
 
 .cv-seg span {
-  position: absolute;
-  inset: 0 6px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  font: 500 9px/1 var(--font-jetbrains_mono);
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-  color: var(--paper);
+    position: absolute;
+    inset: 0 6px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    font: 500 9px/1 var(--font-jetbrains_mono);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    color: var(--paper);
 }
 
 .cv-seg[data-edu] span {
-  color: var(--ink-2);
+    color: var(--ink-2);
 }
 
 .cv-seg[data-now]::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  right: -4px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ink);
-  box-shadow: 0 0 0 3px var(--paper);
-  transform: translateY(-50%);
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--ink);
+    box-shadow: 0 0 0 3px var(--paper);
+    transform: translateY(-50%);
 }
 
 .cv-axis:has(.cv-seg[data-hot]) .cv-seg:not([data-hot]) {
-  opacity: 0.35;
+    opacity: 0.35;
 }
 
 .cv-years {
-  position: absolute;
-  inset: auto 0 0;
-  height: 14px;
+    position: absolute;
+    inset: auto 0 0;
+    height: 14px;
 }
 
 .cv-years span {
-  position: absolute;
-  bottom: 0;
-  font: 400 9px/1 var(--font-jetbrains_mono);
-  color: var(--ink-3);
-  transform: translateX(-50%);
+    position: absolute;
+    bottom: 0;
+    font: 400 9px/1 var(--font-jetbrains_mono);
+    color: var(--ink-3);
+    transform: translateX(-50%);
 }
 
 .cv-years span::before {
-  content: "";
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  width: 1px;
-  height: 4px;
-  background: var(--rule);
+    content: '';
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    width: 1px;
+    height: 4px;
+    background: var(--rule);
 }
 
 .cv-sec {
-  display: grid;
-  grid-template-columns: 112px 1fr;
-  gap: 24px;
-  margin-top: 28px;
-  padding-top: 20px;
-  border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    gap: 24px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--rule);
 }
 
 .cv-sec-title {
-  font: 500 10px/18px var(--font-jetbrains_mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink-3);
+    font: 500 10px/18px var(--font-jetbrains_mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
 }
 
 .cv-sec p {
-  font-size: 13.5px;
-  line-height: 1.65;
-  color: var(--ink-2);
-  text-wrap: pretty;
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--ink-2);
+    text-wrap: pretty;
 }
 
 .cv-sec p + p {
-  margin-top: 8px;
+    margin-top: 8px;
 }
 
 .cv-job {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  column-gap: 16px;
-  padding: 10px 12px;
-  margin: -10px -12px;
-  border-radius: 4px;
-  transition: background-color 200ms ease;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 16px;
+    padding: 10px 12px;
+    margin: -10px -12px;
+    border-radius: 4px;
+    transition: background-color 200ms ease;
 }
 
 .cv-job + .cv-job {
-  margin-top: 10px;
+    margin-top: 10px;
 }
 
 .cv-job[data-hot] {
-  background: rgb(0 0 0 / 0.04);
+    background: rgb(0 0 0 / 0.04);
 }
 
 .cv-job-title {
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
 }
 
 .cv-job-title em {
-  font-style: normal;
-  font-weight: 400;
-  color: var(--ink-2);
+    font-style: normal;
+    font-weight: 400;
+    color: var(--ink-2);
 }
 
 .cv-job time {
-  font: 400 10px/20px var(--font-jetbrains_mono);
-  color: var(--ink-3);
-  white-space: nowrap;
+    font: 400 10px/20px var(--font-jetbrains_mono);
+    color: var(--ink-3);
+    white-space: nowrap;
 }
 
 .cv-job ul {
-  grid-column: 1 / -1;
-  margin-top: 6px;
+    grid-column: 1 / -1;
+    margin-top: 6px;
 }
 
 .cv-job li {
-  position: relative;
-  padding-left: 14px;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--ink-2);
+    position: relative;
+    padding-left: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-2);
 }
 
 .cv-job li::before {
-  content: "";
-  position: absolute;
-  top: 0.8em;
-  left: 2px;
-  width: 5px;
-  height: 1px;
-  background: var(--ink-3);
+    content: '';
+    position: absolute;
+    top: 0.8em;
+    left: 2px;
+    width: 5px;
+    height: 1px;
+    background: var(--ink-3);
 }
 
 .cv-skills {
-  display: grid;
-  grid-template-columns: 96px 1fr;
-  gap: 7px 16px;
-  font-size: 13px;
-  line-height: 1.55;
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 7px 16px;
+    font-size: 13px;
+    line-height: 1.55;
 }
 
 .cv-skills dt {
-  font: 400 10px/20px var(--font-jetbrains_mono);
-  color: var(--ink-3);
+    font: 400 10px/20px var(--font-jetbrains_mono);
+    color: var(--ink-3);
 }
 
 .cv-skills dd {
-  color: var(--ink-2);
+    color: var(--ink-2);
 }
 
 .cv-foot {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 32px;
-  font: 400 9px/1 var(--font-jetbrains_mono);
-  letter-spacing: 0.06em;
-  color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+    margin-top: 32px;
+    font: 400 9px/1 var(--font-jetbrains_mono);
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
 }
 
 @media (max-width: 640px) {
-  .cv {
-    padding: 28px 24px 32px;
-  }
+    .cv {
+        padding: 28px 24px 32px;
+    }
 
-  .cv-top {
-    flex-direction: column;
-  }
+    .cv-top {
+        flex-direction: column;
+    }
 
-  .cv-name {
-    font-size: 32px;
-  }
+    .cv-name {
+        font-size: 32px;
+    }
 
-  .cv-sec {
-    grid-template-columns: 1fr;
-    gap: 10px;
-  }
+    .cv-sec {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
 
-  .cv-skills {
-    grid-template-columns: 1fr;
-    gap: 2px;
-  }
+    .cv-skills {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
 
-  .cv-skills dd {
-    margin-bottom: 8px;
-  }
+    .cv-skills dd {
+        margin-bottom: 8px;
+    }
 
-  .cv-seg span {
-    display: none;
-  }
+    .cv-seg span {
+        display: none;
+    }
 }
 
 @media print {
-  body:has(.cv[data-print]) * {
-    visibility: hidden;
-  }
+    body:has(.cv[data-print]) * {
+        visibility: hidden;
+    }
 
-  body:has(.cv[data-print]) .cv,
-  body:has(.cv[data-print]) .cv * {
-    visibility: visible;
-  }
+    body:has(.cv[data-print]) .cv,
+    body:has(.cv[data-print]) .cv * {
+        visibility: visible;
+    }
 
-  .cv[data-print] {
-    position: fixed;
-    inset: 0;
-    box-shadow: none;
-  }
+    .cv[data-print] {
+        position: fixed;
+        inset: 0;
+        box-shadow: none;
+    }
 
-  .cv-actions {
-    display: none;
-  }
+    .cv-actions {
+        display: none;
+    }
 }
 
 .ng-dot {
-  --l: clamp(0, (var(--f, 0) - var(--x) * 0.05) * 3, 1);
-  fill: color-mix(in oklab, rgb(255 140 60) calc(var(--l) * 100%), currentColor);
-  scale: calc(0.88 + var(--l) * 0.12);
-  transform-box: fill-box;
-  transform-origin: center;
-  transition:
-    fill 200ms var(--ease-out-quint),
-    scale 200ms var(--ease-out-quint);
+    --l: clamp(0, (var(--f, 0) - var(--x) * 0.05) * 3, 1);
+    fill: color-mix(in oklab, rgb(255 140 60) calc(var(--l) * 100%), currentColor);
+    scale: calc(0.88 + var(--l) * 0.12);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+        fill 200ms var(--ease-out-quint),
+        scale 200ms var(--ease-out-quint);
 }
 
 .job:hover .ng-dot {
-  --l: 1;
-  transition-delay: calc(var(--x) * 40ms);
+    --l: 1;
+    transition-delay: calc(var(--x) * 40ms);
 }
 
 .job-logo[data-lit] .ng-dot {
-  animation: ng-chase 1800ms var(--ease-out-quint) calc(var(--x) * 70ms) infinite;
+    animation: ng-chase 1800ms var(--ease-out-quint) calc(var(--x) * 70ms) infinite;
 }
 
 @keyframes ng-chase {
-  0%,
-  28%,
-  100% {
-    fill: rgb(255 140 60);
-    scale: 1;
-  }
-  10% {
-    fill: rgb(255 226 190);
-    scale: 1.4;
-  }
+    0%,
+    28%,
+    100% {
+        fill: rgb(255 140 60);
+        scale: 1;
+    }
+    10% {
+        fill: rgb(255 226 190);
+        scale: 1.4;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .job-logo[data-lit] .ng-dot {
-    animation: none;
-  }
+    .job-logo[data-lit] .ng-dot {
+        animation: none;
+    }
 }

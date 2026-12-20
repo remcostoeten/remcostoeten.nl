@@ -5,5 +5,5 @@
  * <PageTop />
  */
 export function PageTop() {
-  return <div aria-hidden="true" className="absolute top-0" />;
+    return <div aria-hidden='true' className='absolute top-0' />
 }

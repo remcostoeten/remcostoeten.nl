@@ -12,45 +12,45 @@ The Island toast (`src/app/prototypes/heart-feedback/island.tsx`) appears after 
 
 1. **The exit collapses and fades at the same time.** `close()` in `src/app/prototypes/heart-feedback/shared.tsx:246` sets `open` and `writing` to false in one go. The card shrinks its width and height (350ms) while the shell fades and scales out (200ms), and the note body fades on its own (100ms). Three motions run at once on the way out.
 
-   ```ts
-   // shared.tsx:246, current
-   function close() {
-     setOpen(false);
-     setWriting(false);
-     setTouched(false);
-   }
-   ```
+    ```ts
+    // shared.tsx:246, current
+    function close() {
+        setOpen(false)
+        setWriting(false)
+        setTouched(false)
+    }
+    ```
 
 2. **A second like while the card is open makes it bounce.** The `last` effect (`shared.tsx:230-239`) always runs `setWriting(false)` and then sets it back to true 260ms later. When the card is already open, it collapses to the bar and grows again for a mere content swap.
 
-   ```ts
-   // shared.tsx:230, current
-   useEffect(() => {
-     if (!last || touched || (writing && !autoWrite)) return;
-     setItem(last);
-     setOpen(true);
-     setTouched(false);
-     if (!autoWrite) return;
-     setWriting(false);
-     const timer = window.setTimeout(() => setWriting(true), 260);
-     return () => window.clearTimeout(timer);
-   }, [last]);
-   ```
+    ```ts
+    // shared.tsx:230, current
+    useEffect(() => {
+        if (!last || touched || (writing && !autoWrite)) return
+        setItem(last)
+        setOpen(true)
+        setTouched(false)
+        if (!autoWrite) return
+        setWriting(false)
+        const timer = window.setTimeout(() => setWriting(true), 260)
+        return () => window.clearTimeout(timer)
+    }, [last])
+    ```
 
 3. **The shell scales from its centre and exits as large as it enters.** `toastShell` (`shared.tsx:260`) has no transform origin (so the default is centre) and uses the same 16px drop and 0.95 scale for both directions. The toast sits at the bottom of the screen, so it should grow out of the bottom edge. The exit should be smaller and faster than the entrance.
 
-   ```ts
-   // shared.tsx:260, current
-   export function toastShell(shown: boolean) {
-     return cn(
-       "fixed bottom-20 left-1/2 z-40 -translate-x-1/2 transition-[translate,scale,opacity,filter,visibility]",
-       easeOut,
-       shown
-         ? "translate-y-0 scale-100 opacity-100 blur-none duration-400"
-         : "pointer-events-none invisible translate-y-4 scale-95 opacity-0 blur-[2px] duration-200",
-     );
-   }
-   ```
+    ```ts
+    // shared.tsx:260, current
+    export function toastShell(shown: boolean) {
+        return cn(
+            'fixed bottom-20 left-1/2 z-40 -translate-x-1/2 transition-[translate,scale,opacity,filter,visibility]',
+            easeOut,
+            shown
+                ? 'translate-y-0 scale-100 opacity-100 blur-none duration-400'
+                : 'pointer-events-none invisible translate-y-4 scale-95 opacity-0 blur-[2px] duration-200'
+        )
+    }
+    ```
 
 ## Target
 
@@ -62,13 +62,13 @@ The Island toast (`src/app/prototypes/heart-feedback/island.tsx`) appears after 
 ```ts
 // target, shared.tsx
 export function toastShell(shown: boolean) {
-  return cn(
-    "fixed bottom-20 left-1/2 z-40 origin-bottom -translate-x-1/2 transition-[translate,scale,opacity,filter,visibility]",
-    easeOut,
-    shown
-      ? "translate-y-0 scale-100 opacity-100 blur-none duration-400"
-      : "pointer-events-none invisible translate-y-2 scale-[0.98] opacity-0 blur-[2px] duration-180",
-  );
+    return cn(
+        'fixed bottom-20 left-1/2 z-40 origin-bottom -translate-x-1/2 transition-[translate,scale,opacity,filter,visibility]',
+        easeOut,
+        shown
+            ? 'translate-y-0 scale-100 opacity-100 blur-none duration-400'
+            : 'pointer-events-none invisible translate-y-2 scale-[0.98] opacity-0 blur-[2px] duration-180'
+    )
 }
 ```
 
@@ -84,50 +84,50 @@ export function toastShell(shown: boolean) {
 1. In `shared.tsx`, replace `toastShell` with the target above.
 2. In `useToast` (`shared.tsx`), change `close()` so it only sets `open` and `touched`:
 
-   ```ts
-   function close() {
-     setOpen(false);
-     setTouched(false);
-   }
-   ```
+    ```ts
+    function close() {
+        setOpen(false)
+        setTouched(false)
+    }
+    ```
 
-   Then add an effect after the auto-hide effect that resets `writing` once the toast has left:
+    Then add an effect after the auto-hide effect that resets `writing` once the toast has left:
 
-   ```ts
-   useEffect(() => {
-     if (shown) return;
-     const timer = window.setTimeout(() => setWriting(false), 200);
-     return () => window.clearTimeout(timer);
-   }, [shown]);
-   ```
+    ```ts
+    useEffect(() => {
+        if (shown) return
+        const timer = window.setTimeout(() => setWriting(false), 200)
+        return () => window.clearTimeout(timer)
+    }, [shown])
+    ```
 
 3. In the `last` effect, skip the collapse when the card is already open:
 
-   ```ts
-   useEffect(() => {
-     if (!last || touched || (writing && !autoWrite)) return;
-     setItem(last);
-     setOpen(true);
-     setTouched(false);
-     if (!autoWrite || (shown && writing)) return;
-     setWriting(false);
-     const timer = window.setTimeout(() => setWriting(true), 260);
-     return () => window.clearTimeout(timer);
-   }, [last]);
-   ```
+    ```ts
+    useEffect(() => {
+        if (!last || touched || (writing && !autoWrite)) return
+        setItem(last)
+        setOpen(true)
+        setTouched(false)
+        if (!autoWrite || (shown && writing)) return
+        setWriting(false)
+        const timer = window.setTimeout(() => setWriting(true), 260)
+        return () => window.clearTimeout(timer)
+    }, [last])
+    ```
 
 4. In `island.tsx`, wrap the `<NoteForm … />` element in a keyed div that crossfades on swap:
 
-   ```tsx
-   <div
-     className="transition-[opacity,filter] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] starting:opacity-0 starting:blur-[2px]"
-     key={item.key}
-   >
-     <NoteForm focus={writing} label={…} onSent={toast.close} placeholder={…} />
-   </div>
-   ```
+    ```tsx
+    <div
+      className="transition-[opacity,filter] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] starting:opacity-0 starting:blur-[2px]"
+      key={item.key}
+    >
+      <NoteForm focus={writing} label={…} onSent={toast.close} placeholder={…} />
+    </div>
+    ```
 
-   Move the `key={item.key}` from `NoteForm` to this div. Keep everything else on `NoteForm` the same.
+    Move the `key={item.key}` from `NoteForm` to this div. Keep everything else on `NoteForm` the same.
 
 ## Boundaries
 
@@ -141,8 +141,8 @@ export function toastShell(shown: boolean) {
 
 - **Mechanical**: from `~/dev/remcostoeten.nl/v2/remco-site/v2`, `./node_modules/.bin/oxlint src/app/prototypes/` and `./node_modules/.bin/tsc --noEmit -p . | grep heart-feedback` print nothing. `curl -s -o /dev/null -w "%{http_code}" "http://localhost:3123/prototypes/heart-feedback?v=2"` prints 200.
 - **Feel check** at http://localhost:3123/prototypes/heart-feedback?v=2, with DevTools Animations set to 10%:
-  - A like: the bar rises out of the bottom edge, not out of its centre, then grows into the card.
-  - Escape on the open card: the card leaves as a card. It does not shrink to the bar while it fades.
-  - Liking a second tile while the card is open: the card stays the same size. Only the name, the count and the field change.
-  - Liking again during an exit: the toast turns around and comes back without a jump.
+    - A like: the bar rises out of the bottom edge, not out of its centre, then grows into the card.
+    - Escape on the open card: the card leaves as a card. It does not shrink to the bar while it fades.
+    - Liking a second tile while the card is open: the card stays the same size. Only the name, the count and the field change.
+    - Liking again during an exit: the toast turns around and comes back without a jump.
 - **Done when**: all four feel checks hold and the mechanical checks pass.

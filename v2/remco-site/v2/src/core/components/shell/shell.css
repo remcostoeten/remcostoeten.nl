@@ -1,264 +1,264 @@
 .ps-col {
-  position: relative;
-  max-width: 672px;
-  margin: 0 auto;
-  border-inline: 1px solid var(--color-border-subtle);
-  background: var(--color-page-bg);
-  overflow-y: clip;
+    position: relative;
+    max-width: 672px;
+    margin: 0 auto;
+    border-inline: 1px solid var(--color-border-subtle);
+    background: var(--color-page-bg);
+    overflow-y: clip;
 }
 
 @supports (animation-timeline: scroll()) {
-  .ps-col::before,
-  .ps-col::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    z-index: 41;
-    width: 1px;
-    height: 180px;
-    pointer-events: none;
-    background: linear-gradient(
-      to bottom,
-      transparent,
-      color-mix(in oklab, var(--foreground) 55%, transparent),
-      transparent
-    );
-    animation-name: ps-edge-run;
-    animation-duration: auto;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: scroll(root);
-  }
+    .ps-col::before,
+    .ps-col::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        z-index: 41;
+        width: 1px;
+        height: 180px;
+        pointer-events: none;
+        background: linear-gradient(
+            to bottom,
+            transparent,
+            color-mix(in oklab, var(--foreground) 55%, transparent),
+            transparent
+        );
+        animation-name: ps-edge-run;
+        animation-duration: auto;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+    }
 
-  .ps-col::before {
-    left: -1px;
-  }
+    .ps-col::before {
+        left: -1px;
+    }
 
-  .ps-col::after {
-    right: -1px;
-  }
+    .ps-col::after {
+        right: -1px;
+    }
 }
 
 @keyframes ps-edge-run {
-  from {
-    transform: translateY(0);
-  }
+    from {
+        transform: translateY(0);
+    }
 
-  to {
-    transform: translateY(var(--edge-travel, calc(100vh - 180px)));
-  }
+    to {
+        transform: translateY(var(--edge-travel, calc(100vh - 180px)));
+    }
 }
 
 .ps-rail {
-  --rail-major: rgb(255 255 255 / 0.2);
-  --rail-minor: rgb(255 255 255 / 0.07);
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 48px;
-  pointer-events: auto;
+    --rail-major: rgb(255 255 255 / 0.2);
+    --rail-minor: rgb(255 255 255 / 0.07);
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 48px;
+    pointer-events: auto;
 }
 
 :root:not(.dark) .ps-rail {
-  --rail-major: rgb(0 0 0 / 0.3);
-  --rail-minor: rgb(0 0 0 / 0.14);
+    --rail-major: rgb(0 0 0 / 0.3);
+    --rail-minor: rgb(0 0 0 / 0.14);
 }
 
 .ps-rail-l {
-  right: 100%;
-  background:
-    linear-gradient(to bottom, var(--rail-major) 0 1px, transparent 1px) right 0 top 0 / 12px 128px
-      repeat-y,
-    linear-gradient(to bottom, var(--rail-major) 0 1px, transparent 1px) right 0 top 0 / 8px 32px
-      repeat-y,
-    linear-gradient(to bottom, var(--rail-minor) 0 1px, transparent 1px) right 0 top 0 / 4px 8px
-      repeat-y;
+    right: 100%;
+    background:
+        linear-gradient(to bottom, var(--rail-major) 0 1px, transparent 1px) right 0 top 0 / 12px
+            128px repeat-y,
+        linear-gradient(to bottom, var(--rail-major) 0 1px, transparent 1px) right 0 top 0 / 8px
+            32px repeat-y,
+        linear-gradient(to bottom, var(--rail-minor) 0 1px, transparent 1px) right 0 top 0 / 4px 8px
+            repeat-y;
 }
 
 .ps-rail-r {
-  left: 100%;
-  background:
-    linear-gradient(to bottom, var(--rail-major) 0 1px, transparent 1px) left 0 top 0 / 12px 128px
-      repeat-y,
-    linear-gradient(to bottom, var(--rail-major) 0 1px, transparent 1px) left 0 top 0 / 8px 32px
-      repeat-y,
-    linear-gradient(to bottom, var(--rail-minor) 0 1px, transparent 1px) left 0 top 0 / 4px 8px
-      repeat-y;
+    left: 100%;
+    background:
+        linear-gradient(to bottom, var(--rail-major) 0 1px, transparent 1px) left 0 top 0 / 12px
+            128px repeat-y,
+        linear-gradient(to bottom, var(--rail-major) 0 1px, transparent 1px) left 0 top 0 / 8px 32px
+            repeat-y,
+        linear-gradient(to bottom, var(--rail-minor) 0 1px, transparent 1px) left 0 top 0 / 4px 8px
+            repeat-y;
 }
 
 .ps-rail span {
-  position: absolute;
-  font: 400 9px/1 var(--font-jetbrains_mono);
-  color: #878787;
-  opacity: 0.6;
-  transform: translateY(-50%);
+    position: absolute;
+    font: 400 9px/1 var(--font-jetbrains_mono);
+    color: #878787;
+    opacity: 0.6;
+    transform: translateY(-50%);
 }
 
 .ps-rail-l span {
-  right: 16px;
+    right: 16px;
 }
 
 .ps-rail-r span {
-  left: 16px;
+    left: 16px;
 }
 
 .ps-blip {
-  position: absolute;
-  height: 1px;
-  pointer-events: none;
-  background: linear-gradient(to var(--to), var(--foreground) 55%, transparent);
+    position: absolute;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(to var(--to), var(--foreground) 55%, transparent);
 }
 
 .ps-rail-l .ps-blip {
-  right: 0;
-  --to: left;
-  transform-origin: right;
+    right: 0;
+    --to: left;
+    transform-origin: right;
 }
 
 .ps-rail-r .ps-blip {
-  left: 0;
-  --to: right;
-  transform-origin: left;
+    left: 0;
+    --to: right;
+    transform-origin: left;
 }
 
 .ps-cursor {
-  position: absolute;
-  top: 0;
-  left: -48px;
-  right: -48px;
-  height: 1px;
-  z-index: 35;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 150ms ease;
+    position: absolute;
+    top: 0;
+    left: -48px;
+    right: -48px;
+    height: 1px;
+    z-index: 35;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 150ms ease;
 }
 
 .ps-cursor[data-on] {
-  opacity: 1;
+    opacity: 1;
 }
 
 .ps-cursor i {
-  position: absolute;
-  contain: layout style;
-  top: 0;
-  width: 48px;
-  height: 1px;
-  background: color-mix(in oklab, var(--foreground) 70%, transparent);
+    position: absolute;
+    contain: layout style;
+    top: 0;
+    width: 48px;
+    height: 1px;
+    background: color-mix(in oklab, var(--foreground) 70%, transparent);
 }
 
 .ps-cursor i:first-child {
-  left: 0;
+    left: 0;
 }
 
 .ps-cursor i:last-child {
-  right: 0;
+    right: 0;
 }
 
 .ps-cursor b {
-  position: absolute;
-  bottom: 4px;
-  font: 500 9px/1 var(--font-jetbrains_mono);
-  color: var(--foreground);
-  white-space: nowrap;
+    position: absolute;
+    bottom: 4px;
+    font: 500 9px/1 var(--font-jetbrains_mono);
+    color: var(--foreground);
+    white-space: nowrap;
 }
 
 .ps-cursor i:first-child b {
-  right: 14px;
+    right: 14px;
 }
 
 .ps-cursor i:last-child b {
-  left: 14px;
+    left: 14px;
 }
 
 .ps-bar {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 40px;
-  padding: 0 8px 0 24px;
-  border-bottom: 1px solid var(--color-border-subtle);
-  background: color-mix(in oklab, var(--color-page-bg) 86%, transparent);
-  backdrop-filter: blur(10px) saturate(1.2);
-  font: 400 10px/1 var(--font-jetbrains_mono);
-  color: #878787;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 40px;
+    padding: 0 8px 0 24px;
+    border-bottom: 1px solid var(--color-border-subtle);
+    background: color-mix(in oklab, var(--color-page-bg) 86%, transparent);
+    backdrop-filter: blur(10px) saturate(1.2);
+    font: 400 10px/1 var(--font-jetbrains_mono);
+    color: #878787;
 }
 
 .ps-id {
-  color: var(--foreground);
-  letter-spacing: 0.06em;
+    color: var(--foreground);
+    letter-spacing: 0.06em;
 }
 
 .ps-id span {
-  color: #878787;
+    color: #878787;
 }
 
 [data-reveal] {
-  transition:
-    opacity 400ms var(--ease-out-quint),
-    transform 500ms var(--ease-out-quint);
-  transition-delay: var(--reveal-delay, 0ms);
+    transition:
+        opacity 400ms var(--ease-out-quint),
+        transform 500ms var(--ease-out-quint);
+    transition-delay: var(--reveal-delay, 0ms);
 }
 
 main > section:nth-of-type(2) {
-  --reveal-i: 1;
+    --reveal-i: 1;
 }
 
 main > section:nth-of-type(3) {
-  --reveal-i: 2;
+    --reveal-i: 2;
 }
 
 main > section:nth-of-type(n + 4) {
-  --reveal-i: 3;
+    --reveal-i: 3;
 }
 
 [data-reveal]:not([data-pending]) .ps-head::after {
-  transform: none;
+    transform: none;
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-reveal]:not([data-pending]) {
-    animation: ps-reveal 500ms var(--ease-out-quint) calc(var(--reveal-i, 0) * 80ms) both;
-  }
+    [data-reveal]:not([data-pending]) {
+        animation: ps-reveal 500ms var(--ease-out-quint) calc(var(--reveal-i, 0) * 80ms) both;
+    }
 
-  main > section:first-of-type[data-reveal] {
-    animation-name: ps-rise;
-  }
+    main > section:first-of-type[data-reveal] {
+        animation-name: ps-rise;
+    }
 
-  [data-reveal]:not([data-pending]) .ps-head::after {
-    animation: ps-line 1000ms var(--ease-out-quint) calc(var(--reveal-i, 0) * 80ms + 140ms) both;
-  }
+    [data-reveal]:not([data-pending]) .ps-head::after {
+        animation: ps-line 1000ms var(--ease-out-quint) calc(var(--reveal-i, 0) * 80ms + 140ms) both;
+    }
 
-  [data-reveal][data-pending]:not([data-shown]) {
-    opacity: 0;
-    transform: translateY(8px);
-  }
+    [data-reveal][data-pending]:not([data-shown]) {
+        opacity: 0;
+        transform: translateY(8px);
+    }
 }
 
 @keyframes ps-rise {
-  from {
-    transform: translateY(8px);
-  }
+    from {
+        transform: translateY(8px);
+    }
 }
 
 @keyframes ps-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
 }
 
 @keyframes ps-line {
-  from {
-    transform: scaleX(0);
-  }
+    from {
+        transform: scaleX(0);
+    }
 }
 
 @media (max-width: 775px) {
-  .ps-rail,
-  .ps-cursor {
-    display: none;
-  }
+    .ps-rail,
+    .ps-cursor {
+        display: none;
+    }
 }

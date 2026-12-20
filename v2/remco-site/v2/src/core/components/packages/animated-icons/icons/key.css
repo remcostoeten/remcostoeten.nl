@@ -1,35 +1,35 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="key"] [data-part] {
-    animation-duration: 1100ms;
-  }
+    &[data-icon='key'] [data-part] {
+        animation-duration: 1100ms;
+    }
 
-  &[data-icon="key"] [data-part="bow"] {
-    animation-name: icon-key-bow;
-  }
+    &[data-icon='key'] [data-part='bow'] {
+        animation-name: icon-key-bow;
+    }
 
-  &[data-icon="key"] [data-part="teeth"] {
-    animation-name: icon-key-teeth;
-  }
+    &[data-icon='key'] [data-part='teeth'] {
+        animation-name: icon-key-teeth;
+    }
 }
 
 @keyframes icon-key-bow {
-  0%,
-  50% {
-    ry: 3.75px;
-    animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0);
-  }
-  25%,
-  75% {
-    ry: 0.01px;
-    animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1);
-  }
-  100% {
-    ry: 3.75px;
-  }
+    0%,
+    50% {
+        ry: 3.75px;
+        animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0);
+    }
+    25%,
+    75% {
+        ry: 0.01px;
+        animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1);
+    }
+    100% {
+        ry: 3.75px;
+    }
 }
 
 @keyframes icon-key-teeth {
-  50% {
-    transform: scaleY(-1);
-  }
+    50% {
+        transform: scaleY(-1);
+    }
 }

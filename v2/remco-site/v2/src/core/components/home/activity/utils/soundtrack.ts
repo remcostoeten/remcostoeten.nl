@@ -1,18 +1,18 @@
-import type { Href, PublicCommit, SoundtrackEntry, Track } from "@/types/semantics";
+import type { Href, PublicCommit, SoundtrackEntry, Track } from '@/types/semantics'
 
-const momentFormat = new Intl.DateTimeFormat("en-GB", {
-  month: "short",
-  day: "numeric",
-  hour: "2-digit",
-  minute: "2-digit",
-  timeZone: "Europe/Amsterdam",
-});
+const momentFormat = new Intl.DateTimeFormat('en-GB', {
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Europe/Amsterdam'
+})
 
-export const dayFormat = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  timeZone: "UTC",
-});
+export const dayFormat = new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC'
+})
 
 /**
  * @name pairSoundtrack
@@ -21,11 +21,11 @@ export const dayFormat = new Intl.DateTimeFormat("en-US", {
  * const entries = pairSoundtrack(commits, listening.tracks);
  */
 export function pairSoundtrack(
-  commits: readonly PublicCommit[],
-  tracks: readonly Track[],
+    commits: readonly PublicCommit[],
+    tracks: readonly Track[]
 ): SoundtrackEntry[] {
-  if (tracks.length === 0) return [];
-  return commits.map((commit, index) => ({ commit, track: tracks[index % tracks.length] }));
+    if (tracks.length === 0) return []
+    return commits.map((commit, index) => ({ commit, track: tracks[index % tracks.length] }))
 }
 
 /**
@@ -35,10 +35,10 @@ export function pairSoundtrack(
  * const href = trackHref({ name: "Zij", artist: "Martin Morero", image });
  */
 export function trackHref(track: Track): Href {
-  return (
-    track.url ??
-    `https://open.spotify.com/search/${encodeURIComponent(`${track.artist} ${track.name}`)}`
-  );
+    return (
+        track.url ??
+        `https://open.spotify.com/search/${encodeURIComponent(`${track.artist} ${track.name}`)}`
+    )
 }
 
 /**
@@ -48,8 +48,8 @@ export function trackHref(track: Track): Href {
  * formatDuration(177752);
  */
 export function formatDuration(ms: number) {
-  const seconds = Math.round(ms / 1000);
-  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+    const seconds = Math.round(ms / 1000)
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
 }
 
 /**
@@ -59,5 +59,5 @@ export function formatDuration(ms: number) {
  * formatMoment("2026-12-18T13:59:56.569Z");
  */
 export function formatMoment(value: string) {
-  return momentFormat.format(new Date(value));
+    return momentFormat.format(new Date(value))
 }

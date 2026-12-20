@@ -1,25 +1,25 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="image"] [data-part="sun"] {
-    transform-origin: 12px 19px;
-    animation-name: icon-image-day;
-    animation-duration: 1100ms;
-  }
+    &[data-icon='image'] [data-part='sun'] {
+        transform-origin: 12px 19px;
+        animation-name: icon-image-day;
+        animation-duration: 1100ms;
+    }
 }
 
 @keyframes icon-image-day {
-  0% {
-    transform: rotate(0deg);
-    animation-timing-function: cubic-bezier(0.37, 0, 0.75, 0.6);
-  }
-  52% {
-    transform: rotate(82deg);
-    animation-timing-function: step-end;
-  }
-  54% {
-    transform: rotate(294deg);
-    animation-timing-function: cubic-bezier(0.2, 0.5, 0.3, 1);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
+    0% {
+        transform: rotate(0deg);
+        animation-timing-function: cubic-bezier(0.37, 0, 0.75, 0.6);
+    }
+    52% {
+        transform: rotate(82deg);
+        animation-timing-function: step-end;
+    }
+    54% {
+        transform: rotate(294deg);
+        animation-timing-function: cubic-bezier(0.2, 0.5, 0.3, 1);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
 }

@@ -1,15 +1,15 @@
-import type { JsonToolOptions } from "./types";
+import type { JsonToolOptions } from './types'
 
-export const STORAGE_KEY = "tools:json-tool:v1";
+export const STORAGE_KEY = 'tools:json-tool:v1'
 
-export const MAX_INPUT_CHARS = 5_000_000;
+export const MAX_INPUT_CHARS = 5_000_000
 
 export const DEFAULT_OPTIONS: JsonToolOptions = {
-  mode: "formatted",
-  indent: "2",
-  sortKeys: false,
-  typeName: "TRoot",
-};
+    mode: 'formatted',
+    indent: '2',
+    sortKeys: false,
+    typeName: 'TRoot'
+}
 
 export const SAMPLE_INPUT = `{
   "name": "remcostoeten",
@@ -18,4 +18,4 @@ export const SAMPLE_INPUT = `{
     { "slug": "link-extractor", "category": "text" }
   ],
   "active": true
-}`;
+}`

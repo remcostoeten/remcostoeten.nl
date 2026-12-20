@@ -1,9 +1,9 @@
-"use client";
+'use client'
 
-import Link from "next/link";
-import { useState, type ComponentProps } from "react";
+import Link from 'next/link'
+import { useState, type ComponentProps } from 'react'
 
-type Props = Omit<ComponentProps<typeof Link>, "prefetch">;
+type Props = Omit<ComponentProps<typeof Link>, 'prefetch'>
 
 /**
  * @name IntentLink
@@ -11,19 +11,19 @@ type Props = Omit<ComponentProps<typeof Link>, "prefetch">;
  * @example <IntentLink href="/blog/use-shortcut-release">Read the post</IntentLink>
  */
 export function IntentLink(props: Props) {
-  const [active, setActive] = useState(false);
+    const [active, setActive] = useState(false)
 
-  function activate() {
-    setActive(true);
-  }
+    function activate() {
+        setActive(true)
+    }
 
-  return (
-    <Link
-      {...props}
-      onFocus={activate}
-      onMouseEnter={activate}
-      onTouchStart={activate}
-      prefetch={active ? true : "auto"}
-    />
-  );
+    return (
+        <Link
+            {...props}
+            onFocus={activate}
+            onMouseEnter={activate}
+            onTouchStart={activate}
+            prefetch={active ? true : 'auto'}
+        />
+    )
 }

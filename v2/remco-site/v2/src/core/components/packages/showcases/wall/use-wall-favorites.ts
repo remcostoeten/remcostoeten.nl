@@ -1,7 +1,8 @@
-"use client";
+'use client'
 
-import { useLocalStorage } from "@/core/components/tools/hooks/use-local-storage";
-import type { WallFavorites } from "./wall";
+import { useLocalStorage } from '@/core/components/tools/hooks/use-local-storage'
+
+import type { WallFavorites } from './wall'
 
 /**
  * @name useWallFavorites
@@ -11,16 +12,16 @@ import type { WallFavorites } from "./wall";
  * <Wall favorites={favorites} ... />
  */
 export function useWallFavorites(scope: string): WallFavorites {
-  const [ids, setIds] = useLocalStorage<string[]>(`${scope}:favorites`, []);
-  const [notes, setNotes] = useLocalStorage<Record<string, string>>(`${scope}:notes`, {});
+    const [ids, setIds] = useLocalStorage<string[]>(`${scope}:favorites`, [])
+    const [notes, setNotes] = useLocalStorage<Record<string, string>>(`${scope}:notes`, {})
 
-  return {
-    ids,
-    notes,
-    toggle: (id) =>
-      setIds((current) =>
-        current.includes(id) ? current.filter((entry) => entry !== id) : [...current, id],
-      ),
-    note: (id, message) => setNotes((current) => ({ ...current, [id]: message })),
-  };
+    return {
+        ids,
+        notes,
+        toggle: (id) =>
+            setIds((current) =>
+                current.includes(id) ? current.filter((entry) => entry !== id) : [...current, id]
+            ),
+        note: (id, message) => setNotes((current) => ({ ...current, [id]: message }))
+    }
 }

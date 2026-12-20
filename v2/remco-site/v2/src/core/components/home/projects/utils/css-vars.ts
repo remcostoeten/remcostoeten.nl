@@ -1,6 +1,6 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties } from 'react'
 
-type CustomProperties = Record<`--${string}`, string | number>;
+type CustomProperties = Record<`--${string}`, string | number>
 
 /**
  * @name cssVars
@@ -9,5 +9,5 @@ type CustomProperties = Record<`--${string}`, string | number>;
  * @example <i style={cssVars({ "--i": 3, "--v": "0.5" }, { height: "40%" })} />
  */
 export function cssVars(vars: CustomProperties, base: CSSProperties = {}): CSSProperties {
-  return Object.assign({}, base, vars);
+    return Object.assign({}, base, vars)
 }

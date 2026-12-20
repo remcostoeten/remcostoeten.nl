@@ -1,49 +1,49 @@
-.animated-icon[data-icon="heart"] [data-part="level"] {
-  transform: translateY(20px);
-  transition: transform 520ms var(--ease-icon);
+.animated-icon[data-icon='heart'] [data-part='level'] {
+    transform: translateY(20px);
+    transition: transform 520ms var(--ease-icon);
 }
 
-.animated-icon[data-icon="heart"][data-filled] [data-part="level"] {
-  transform: translateY(-2px);
+.animated-icon[data-icon='heart'][data-filled] [data-part='level'] {
+    transform: translateY(-2px);
 }
 
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="heart"] [data-part="level"] {
-    animation-name: icon-heart-fill;
-    animation-duration: 1100ms;
-  }
+    &[data-icon='heart'] [data-part='level'] {
+        animation-name: icon-heart-fill;
+        animation-duration: 1100ms;
+    }
 
-  &[data-icon="heart"][data-filled] [data-part="level"] {
-    animation-name: icon-heart-slosh;
-  }
+    &[data-icon='heart'][data-filled] [data-part='level'] {
+        animation-name: icon-heart-slosh;
+    }
 
-  &[data-icon="heart"] [data-part="wave"] {
-    animation-name: icon-heart-wave;
-    animation-duration: 1100ms;
-    animation-timing-function: linear;
-  }
+    &[data-icon='heart'] [data-part='wave'] {
+        animation-name: icon-heart-wave;
+        animation-duration: 1100ms;
+        animation-timing-function: linear;
+    }
 }
 
 @keyframes icon-heart-fill {
-  0% {
-    transform: translateY(20px);
-  }
-  50% {
-    transform: translateY(6.5px);
-  }
-  100% {
-    transform: translateY(20px);
-  }
+    0% {
+        transform: translateY(20px);
+    }
+    50% {
+        transform: translateY(6.5px);
+    }
+    100% {
+        transform: translateY(20px);
+    }
 }
 
 @keyframes icon-heart-slosh {
-  45% {
-    transform: translateY(6.5px);
-  }
+    45% {
+        transform: translateY(6.5px);
+    }
 }
 
 @keyframes icon-heart-wave {
-  to {
-    transform: translateX(12px);
-  }
+    to {
+        transform: translateX(12px);
+    }
 }

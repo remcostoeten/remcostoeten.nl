@@ -1,31 +1,33 @@
-import type { Metadata } from "next";
-import { Suspense } from "react";
-import { Resources } from "@/core/components/home/resources/components/resources";
-import { SectionBand } from "@/core/components/ui/section-band";
-import { Harness } from "./harness";
+import type { Metadata } from 'next'
+import { Suspense } from 'react'
+
+import { Resources } from '@/core/components/home/resources/components/resources'
+import { SectionBand } from '@/core/components/ui/section-band'
+
+import { Harness } from './harness'
 
 export const metadata: Metadata = {
-  title: "Projects prototypes",
-  robots: { index: false, follow: false },
-};
+    title: 'Projects prototypes',
+    robots: { index: false, follow: false }
+}
 
 type Props = {
-  searchParams: Promise<{ v?: string }>;
-};
+    searchParams: Promise<{ v?: string }>
+}
 
 async function Picked({ searchParams }: Props) {
-  const { v } = await searchParams;
-  return <Harness requested={Number(v)} />;
+    const { v } = await searchParams
+    return <Harness requested={Number(v)} />
 }
 
 export default function Page({ searchParams }: Props) {
-  return (
-    <>
-      <Suspense>
-        <Picked searchParams={searchParams} />
-      </Suspense>
-      <SectionBand />
-      <Resources />
-    </>
-  );
+    return (
+        <>
+            <Suspense>
+                <Picked searchParams={searchParams} />
+            </Suspense>
+            <SectionBand />
+            <Resources />
+        </>
+    )
 }

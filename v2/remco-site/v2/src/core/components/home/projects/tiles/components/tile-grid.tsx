@@ -1,190 +1,192 @@
-"use client";
+'use client'
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
 export type TileItem = {
-  slug: string;
-  title: string;
-  tile: ReactNode;
-  panel: ReactNode;
-};
+    slug: string
+    title: string
+    tile: ReactNode
+    panel: ReactNode
+}
 
 type Props = {
-  items: readonly TileItem[];
-};
+    items: readonly TileItem[]
+}
 
 type Snapshot = {
-  rects: Map<HTMLElement, DOMRect>;
-  offsets: Map<HTMLElement, number>;
-  anchor: HTMLElement;
-};
+    rects: Map<HTMLElement, DOMRect>
+    offsets: Map<HTMLElement, number>
+    anchor: HTMLElement
+}
 
-const SLIDE = "cubic-bezier(0.32,0.72,0,1)";
-const DURATION = 480;
-const RUN_RATIO = 0.35;
-const PART_SELECTOR = "[data-tile-art], [data-tile-caption]";
+const SLIDE = 'cubic-bezier(0.32,0.72,0,1)'
+const DURATION = 480
+const RUN_RATIO = 0.35
+const PART_SELECTOR = '[data-tile-art], [data-tile-caption]'
 
 function measure(grid: HTMLElement) {
-  const rects = new Map<HTMLElement, DOMRect>();
-  const offsets = new Map<HTMLElement, number>();
-  for (const tile of grid.querySelectorAll<HTMLElement>(":scope > article")) {
-    const rect = tile.getBoundingClientRect();
-    rects.set(tile, rect);
-    for (const part of tile.querySelectorAll<HTMLElement>(PART_SELECTOR)) {
-      offsets.set(part, part.getBoundingClientRect().top - rect.top);
+    const rects = new Map<HTMLElement, DOMRect>()
+    const offsets = new Map<HTMLElement, number>()
+    for (const tile of grid.querySelectorAll<HTMLElement>(':scope > article')) {
+        const rect = tile.getBoundingClientRect()
+        rects.set(tile, rect)
+        for (const part of tile.querySelectorAll<HTMLElement>(PART_SELECTOR)) {
+            offsets.set(part, part.getBoundingClientRect().top - rect.top)
+        }
     }
-  }
-  return { rects, offsets };
+    return { rects, offsets }
 }
 
 export function TileGrid({ items }: Props) {
-  const [open, setOpen] = useState(items[0]?.slug ?? "");
-  const gridRef = useRef<HTMLDivElement>(null);
-  const before = useRef<Snapshot | null>(null);
-  const running = useRef<Animation[]>([]);
+    const [open, setOpen] = useState(items[0]?.slug ?? '')
+    const gridRef = useRef<HTMLDivElement>(null)
+    const before = useRef<Snapshot | null>(null)
+    const running = useRef<Animation[]>([])
 
-  useEffect(() => {
-    const grid = gridRef.current;
-    if (!grid) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          entry.target.toggleAttribute("data-run", entry.intersectionRatio >= RUN_RATIO);
-      },
-      { threshold: [0, RUN_RATIO] },
-    );
-    for (const tile of grid.querySelectorAll("article")) observer.observe(tile);
-    let timer = 0;
-    function resume() {
-      gridRef.current?.removeAttribute("data-scrolling");
-      timer = 0;
-    }
-    function pause() {
-      if (!timer) gridRef.current?.setAttribute("data-scrolling", "");
-      clearTimeout(timer);
-      timer = window.setTimeout(resume, 100);
-    }
-    const visibility = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) addEventListener("scroll", pause, { passive: true });
-      else removeEventListener("scroll", pause);
-    });
-    visibility.observe(grid);
-    return () => {
-      observer.disconnect();
-      visibility.disconnect();
-      removeEventListener("scroll", pause);
-      clearTimeout(timer);
-      grid.removeAttribute("data-scrolling");
-    };
-  }, []);
-
-  useLayoutEffect(() => {
-    const grid = gridRef.current;
-    const snapshot = before.current;
-    if (!grid || !snapshot) return;
-    before.current = null;
-
-    const anchorTop = snapshot.rects.get(snapshot.anchor)?.top ?? 0;
-    const shift = snapshot.anchor.getBoundingClientRect().top - anchorTop;
-    if (Math.abs(shift) >= 1) scrollBy({ top: shift, behavior: "instant" });
-
-    const { rects, offsets } = measure(grid);
-    for (const [tile, after] of rects) {
-      const from = snapshot.rects.get(tile);
-      if (!from) continue;
-      const x = from.left - after.left;
-      const y = from.top - after.top;
-      const right = Math.max(0, after.width - from.width);
-      const bottom = Math.max(0, after.height - from.height);
-      if (right > 1 || bottom > 1) {
-        tile.style.zIndex = "1";
-        const reveal = tile.animate(
-          {
-            translate: [`${x}px ${y}px`, "0 0"],
-            clipPath: [`inset(0 ${right}px ${bottom}px 0)`, "inset(0 0 0 0)"],
-          },
-          { duration: DURATION, easing: SLIDE },
-        );
-        reveal.finished.then(
-          () => (tile.style.zIndex = ""),
-          () => (tile.style.zIndex = ""),
-        );
-        running.current.push(reveal);
-        if (bottom > 1) {
-          for (const part of tile.querySelectorAll<HTMLElement>(PART_SELECTOR)) {
-            const fromOffset = snapshot.offsets.get(part);
-            const afterOffset = offsets.get(part);
-            if (fromOffset === undefined || afterOffset === undefined) continue;
-            const dy = fromOffset - afterOffset;
-            if (Math.abs(dy) >= 0.5) {
-              running.current.push(
-                part.animate(
-                  { translate: [`0 ${dy}px`, "0 0"] },
-                  { duration: DURATION, easing: SLIDE },
-                ),
-              );
-            }
-          }
+    useEffect(() => {
+        const grid = gridRef.current
+        if (!grid) return
+        const observer = new IntersectionObserver(
+            (entries) => {
+                for (const entry of entries)
+                    entry.target.toggleAttribute('data-run', entry.intersectionRatio >= RUN_RATIO)
+            },
+            { threshold: [0, RUN_RATIO] }
+        )
+        for (const tile of grid.querySelectorAll('article')) observer.observe(tile)
+        let timer = 0
+        function resume() {
+            gridRef.current?.removeAttribute('data-scrolling')
+            timer = 0
         }
-      } else if (Math.hypot(x, y) >= 0.5) {
-        running.current.push(
-          tile.animate(
-            { translate: [`${x}px ${y}px`, "0 0"] },
-            { duration: DURATION, easing: SLIDE },
-          ),
-        );
-      }
+        function pause() {
+            if (!timer) gridRef.current?.setAttribute('data-scrolling', '')
+            clearTimeout(timer)
+            timer = window.setTimeout(resume, 100)
+        }
+        const visibility = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) addEventListener('scroll', pause, { passive: true })
+            else removeEventListener('scroll', pause)
+        })
+        visibility.observe(grid)
+        return () => {
+            observer.disconnect()
+            visibility.disconnect()
+            removeEventListener('scroll', pause)
+            clearTimeout(timer)
+            grid.removeAttribute('data-scrolling')
+        }
+    }, [])
+
+    useLayoutEffect(() => {
+        const grid = gridRef.current
+        const snapshot = before.current
+        if (!grid || !snapshot) return
+        before.current = null
+
+        const anchorTop = snapshot.rects.get(snapshot.anchor)?.top ?? 0
+        const shift = snapshot.anchor.getBoundingClientRect().top - anchorTop
+        if (Math.abs(shift) >= 1) scrollBy({ top: shift, behavior: 'instant' })
+
+        const { rects, offsets } = measure(grid)
+        for (const [tile, after] of rects) {
+            const from = snapshot.rects.get(tile)
+            if (!from) continue
+            const x = from.left - after.left
+            const y = from.top - after.top
+            const right = Math.max(0, after.width - from.width)
+            const bottom = Math.max(0, after.height - from.height)
+            if (right > 1 || bottom > 1) {
+                tile.style.zIndex = '1'
+                const reveal = tile.animate(
+                    {
+                        translate: [`${x}px ${y}px`, '0 0'],
+                        clipPath: [`inset(0 ${right}px ${bottom}px 0)`, 'inset(0 0 0 0)']
+                    },
+                    { duration: DURATION, easing: SLIDE }
+                )
+                reveal.finished.then(
+                    () => (tile.style.zIndex = ''),
+                    () => (tile.style.zIndex = '')
+                )
+                running.current.push(reveal)
+                if (bottom > 1) {
+                    for (const part of tile.querySelectorAll<HTMLElement>(PART_SELECTOR)) {
+                        const fromOffset = snapshot.offsets.get(part)
+                        const afterOffset = offsets.get(part)
+                        if (fromOffset === undefined || afterOffset === undefined) continue
+                        const dy = fromOffset - afterOffset
+                        if (Math.abs(dy) >= 0.5) {
+                            running.current.push(
+                                part.animate(
+                                    { translate: [`0 ${dy}px`, '0 0'] },
+                                    { duration: DURATION, easing: SLIDE }
+                                )
+                            )
+                        }
+                    }
+                }
+            } else if (Math.hypot(x, y) >= 0.5) {
+                running.current.push(
+                    tile.animate(
+                        { translate: [`${x}px ${y}px`, '0 0'] },
+                        { duration: DURATION, easing: SLIDE }
+                    )
+                )
+            }
+        }
+    }, [open])
+
+    function choose(slug: string, anchor: HTMLElement | null) {
+        const grid = gridRef.current
+        if (!grid || !anchor || slug === open) return
+        for (const animation of running.current) animation.cancel()
+        running.current = []
+        before.current = { ...measure(grid), anchor }
+        setOpen(slug)
     }
-  }, [open]);
 
-  function choose(slug: string, anchor: HTMLElement | null) {
-    const grid = gridRef.current;
-    if (!grid || !anchor || slug === open) return;
-    for (const animation of running.current) animation.cancel();
-    running.current = [];
-    before.current = { ...measure(grid), anchor };
-    setOpen(slug);
-  }
-
-  return (
-    <div
-      className="@container grid grid-flow-row-dense grid-cols-2 gap-px max-sm:grid-cols-1"
-      ref={gridRef}
-    >
-      {items.map((item) => {
-        const isOpen = open === item.slug;
-        return (
-          <article
-            className={`group/object relative flex min-w-0 overflow-hidden bg-(--color-page-bg) shadow-[0_0_0_1px_var(--color-border-subtle)] [--tile-accent:oklch(0.64_0.19_45)] max-sm:flex-col dark:[--tile-accent:oklch(0.72_0.17_52)] ${isOpen ? "col-span-2 max-sm:col-span-1" : ""}`}
-            data-open={isOpen ? "" : undefined}
-            key={item.slug}
-          >
-            <div className="relative flex w-[50cqw] min-w-0 shrink-0 flex-col px-6 pb-6 max-sm:w-auto">
-              {item.tile}
-              {isOpen ? null : (
-                <button
-                  aria-label={`More about ${item.title}`}
-                  className="absolute inset-0 cursor-pointer outline-none focus-visible:bg-foreground/3"
-                  onClick={(event) => choose(item.slug, event.currentTarget.closest("article"))}
-                  type="button"
-                />
-              )}
-            </div>
-            {isOpen ? (
-              <div className="relative min-w-0 grow border-l border-(--color-border-subtle) max-sm:border-t max-sm:border-l-0">
-                <div
-                  className="h-full starting:-translate-x-6 starting:opacity-0"
-                  style={{
-                    transition: `opacity 320ms ease-out 120ms, translate ${DURATION}ms ${SLIDE} 40ms`,
-                  }}
-                >
-                  {item.panel}
-                </div>
-              </div>
-            ) : null}
-          </article>
-        );
-      })}
-    </div>
-  );
+    return (
+        <div
+            className='@container grid grid-flow-row-dense grid-cols-2 gap-px max-sm:grid-cols-1'
+            ref={gridRef}
+        >
+            {items.map((item) => {
+                const isOpen = open === item.slug
+                return (
+                    <article
+                        className={`group/object relative flex min-w-0 overflow-hidden bg-(--color-page-bg) shadow-[0_0_0_1px_var(--color-border-subtle)] [--tile-accent:oklch(0.64_0.19_45)] max-sm:flex-col dark:[--tile-accent:oklch(0.72_0.17_52)] ${isOpen ? 'col-span-2 max-sm:col-span-1' : ''}`}
+                        data-open={isOpen ? '' : undefined}
+                        key={item.slug}
+                    >
+                        <div className='relative flex w-[50cqw] min-w-0 shrink-0 flex-col px-6 pb-6 max-sm:w-auto'>
+                            {item.tile}
+                            {isOpen ? null : (
+                                <button
+                                    aria-label={`More about ${item.title}`}
+                                    className='absolute inset-0 cursor-pointer outline-none focus-visible:bg-foreground/3'
+                                    onClick={(event) =>
+                                        choose(item.slug, event.currentTarget.closest('article'))
+                                    }
+                                    type='button'
+                                />
+                            )}
+                        </div>
+                        {isOpen ? (
+                            <div className='relative min-w-0 grow border-l border-(--color-border-subtle) max-sm:border-t max-sm:border-l-0'>
+                                <div
+                                    className='h-full starting:-translate-x-6 starting:opacity-0'
+                                    style={{
+                                        transition: `opacity 320ms ease-out 120ms, translate ${DURATION}ms ${SLIDE} 40ms`
+                                    }}
+                                >
+                                    {item.panel}
+                                </div>
+                            </div>
+                        ) : null}
+                    </article>
+                )
+            })}
+        </div>
+    )
 }

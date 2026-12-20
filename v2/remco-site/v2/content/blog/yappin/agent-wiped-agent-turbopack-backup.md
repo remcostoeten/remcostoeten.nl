@@ -1,7 +1,7 @@
 ---
-title: 'My AI agent wiped another agent''s work. Turbopack had a backup.'
+title: "My AI agent wiped another agent's work. Turbopack had a backup."
 publishedAt: '2026-12-18'
-summary: 'I run several AI agents in one checkout. One of them ran git reset --hard in the wrong folder and erased another agent''s uncommitted work. Git had nothing. The Next.js dev cache had almost all of it.'
+summary: "I run several AI agents in one checkout. One of them ran git reset --hard in the wrong folder and erased another agent's uncommitted work. Git had nothing. The Next.js dev cache had almost all of it."
 tags: ['Personal', 'AI', 'Git', 'Next.js']
 topic: 'Personal'
 author: 'Remco Stoeten'

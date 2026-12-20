@@ -21,13 +21,14 @@ One SDK covers the browser and the server:
 ```ts title="lib/analytics.ts"
 import { createAnalytics } from '@spoar/sdk'
 import { errors, speedInsights } from '@spoar/sdk/plugins'
+
 import type { Events } from './events'
 
 export const analytics = createAnalytics<Events>({
-	project: 'my-site',
-	key: 'pk_live_...',
-	endpoint: '/_ra',
-	plugins: [speedInsights(), errors()]
+    project: 'my-site',
+    key: 'pk_live_...',
+    endpoint: '/_ra',
+    plugins: [speedInsights(), errors()]
 })
 
 analytics.track('signup', { plan: 'pro' })
@@ -45,11 +46,11 @@ Existing shortcut libraries felt clunky to me. I wanted shortcuts that read like
 import { useShortcutBinding } from '@remcostoeten/use-shortcut/react'
 
 export function CommandMenu() {
-	useShortcutBinding('mod+k', openPalette, {
-		description: 'Open command palette'
-	})
+    useShortcutBinding('mod+k', openPalette, {
+        description: 'Open command palette'
+    })
 
-	useShortcutBinding('escape', closePalette)
+    useShortcutBinding('escape', closePalette)
 }
 ```
 

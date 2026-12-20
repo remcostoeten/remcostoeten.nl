@@ -1,36 +1,36 @@
-.animated-icon[data-icon="toggle"] [data-part="knob"] {
-  fill: currentColor;
-  fill-opacity: 0;
-  transition:
-    x 360ms var(--ease-icon),
-    fill-opacity 200ms linear;
+.animated-icon[data-icon='toggle'] [data-part='knob'] {
+    fill: currentColor;
+    fill-opacity: 0;
+    transition:
+        x 360ms var(--ease-icon),
+        fill-opacity 200ms linear;
 }
 
-.animated-icon[data-icon="toggle"][data-on] [data-part="knob"] {
-  x: 14px;
-  fill-opacity: 1;
+.animated-icon[data-icon='toggle'][data-on] [data-part='knob'] {
+    x: 14px;
+    fill-opacity: 1;
 }
 
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="toggle"] [data-part="knob"] {
-    animation-name: icon-toggle-reach;
-    animation-duration: 800ms;
-  }
+    &[data-icon='toggle'] [data-part='knob'] {
+        animation-name: icon-toggle-reach;
+        animation-duration: 800ms;
+    }
 
-  &[data-icon="toggle"][data-on] [data-part="knob"] {
-    animation-name: icon-toggle-reach-back;
-  }
+    &[data-icon='toggle'][data-on] [data-part='knob'] {
+        animation-name: icon-toggle-reach-back;
+    }
 }
 
 @keyframes icon-toggle-reach {
-  45% {
-    width: 9px;
-  }
+    45% {
+        width: 9px;
+    }
 }
 
 @keyframes icon-toggle-reach-back {
-  45% {
-    x: 10px;
-    width: 9px;
-  }
+    45% {
+        x: 10px;
+        width: 9px;
+    }
 }

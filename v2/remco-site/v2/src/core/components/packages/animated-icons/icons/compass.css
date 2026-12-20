@@ -1,25 +1,25 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="compass"] [data-part="needle"] {
-    animation-name: icon-compass-seek;
-    animation-duration: 1500ms;
-  }
+    &[data-icon='compass'] [data-part='needle'] {
+        animation-name: icon-compass-seek;
+        animation-duration: 1500ms;
+    }
 }
 
 @keyframes icon-compass-seek {
-  0% {
-    transform: rotate(0deg);
-    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
-  }
-  56% {
-    transform: rotate(384deg);
-  }
-  76% {
-    transform: rotate(350deg);
-  }
-  90% {
-    transform: rotate(364deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
+    0% {
+        transform: rotate(0deg);
+        animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+    }
+    56% {
+        transform: rotate(384deg);
+    }
+    76% {
+        transform: rotate(350deg);
+    }
+    90% {
+        transform: rotate(364deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
 }

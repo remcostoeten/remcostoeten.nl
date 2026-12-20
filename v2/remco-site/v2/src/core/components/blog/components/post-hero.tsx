@@ -1,9 +1,10 @@
-import type { ReactNode } from "react";
-import { TerrainHero } from "./heroes/terrain";
+import type { ReactNode } from 'react'
+
+import { TerrainHero } from './heroes/terrain'
 
 const heroes: Record<string, ReactNode> = {
-  "personal-software-is-so-back": <TerrainHero />,
-};
+    'personal-software-is-so-back': <TerrainHero />
+}
 
 /**
  * @name postHero
@@ -11,5 +12,5 @@ const heroes: Record<string, ReactNode> = {
  * @example <PageHeader art={postHero(post.slug)} title={post.title} />
  */
 export function postHero(slug: string) {
-  return heroes[slug] ?? null;
+    return heroes[slug] ?? null
 }

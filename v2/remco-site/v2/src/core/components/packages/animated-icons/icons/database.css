@@ -1,36 +1,36 @@
-.animated-icon[data-icon="database"] [data-part="peel"] {
-  opacity: 0;
+.animated-icon[data-icon='database'] [data-part='peel'] {
+    opacity: 0;
 }
 
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="database"] :is([data-part="row"], [data-part="peel"]) {
-    animation-name: icon-database-row;
-    animation-duration: var(--icon-duration-long);
-  }
+    &[data-icon='database'] :is([data-part='row'], [data-part='peel']) {
+        animation-name: icon-database-row;
+        animation-duration: var(--icon-duration-long);
+    }
 
-  &[data-icon="database"] [data-part="peel"] {
-    animation-name: icon-database-peel;
-  }
+    &[data-icon='database'] [data-part='peel'] {
+        animation-name: icon-database-peel;
+    }
 }
 
 @keyframes icon-database-row {
-  62%,
-  100% {
-    transform: translateY(6.5px);
-  }
+    62%,
+    100% {
+        transform: translateY(6.5px);
+    }
 }
 
 @keyframes icon-database-peel {
-  0%,
-  18% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  82% {
-    transform: translateY(7.1px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(6.5px);
-  }
+    0%,
+    18% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    82% {
+        transform: translateY(7.1px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(6.5px);
+    }
 }

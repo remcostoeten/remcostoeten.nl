@@ -12,19 +12,19 @@ The tool tooltips use the browser's built-in `ease-out`, while the rest of the s
 
 ```css
 /* src/core/components/tools/components/tool-panel.css:34 — current */
-    transition:
-      opacity 150ms ease-out,
-      translate 150ms ease-out,
-      filter 150ms ease-out;
+transition:
+    opacity 150ms ease-out,
+    translate 150ms ease-out,
+    filter 150ms ease-out;
 ```
 
 ## Target
 
 ```css
-    transition:
-      opacity 150ms var(--ease-out-quint),
-      translate 150ms var(--ease-out-quint),
-      filter 150ms var(--ease-out-quint);
+transition:
+    opacity 150ms var(--ease-out-quint),
+    translate 150ms var(--ease-out-quint),
+    filter 150ms var(--ease-out-quint);
 ```
 
 `--ease-out-quint` is `cubic-bezier(0.23, 1, 0.32, 1)`.

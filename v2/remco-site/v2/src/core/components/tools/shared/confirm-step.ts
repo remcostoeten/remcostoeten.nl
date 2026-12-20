@@ -1,9 +1,9 @@
-import { toast } from "@/core/components/tools/ui/toast";
+import { toast } from '@/core/components/tools/ui/toast'
 
-const WINDOW_MS = 4000;
+const WINDOW_MS = 4000
 
-let armedKey: string | null = null;
-let armedAt = 0;
+let armedKey: string | null = null
+let armedAt = 0
 
 /**
  * @name confirmStep
@@ -11,13 +11,13 @@ let armedAt = 0;
  * @example if (!confirmStep("clear-both", "Clear both sides?")) return
  */
 export function confirmStep(key: string, question: string): boolean {
-  const now = Date.now();
-  if (armedKey === key && now - armedAt < WINDOW_MS) {
-    armedKey = null;
-    return true;
-  }
-  armedKey = key;
-  armedAt = now;
-  toast.warning(question, { description: "Do it again to confirm." });
-  return false;
+    const now = Date.now()
+    if (armedKey === key && now - armedAt < WINDOW_MS) {
+        armedKey = null
+        return true
+    }
+    armedKey = key
+    armedAt = now
+    toast.warning(question, { description: 'Do it again to confirm.' })
+    return false
 }

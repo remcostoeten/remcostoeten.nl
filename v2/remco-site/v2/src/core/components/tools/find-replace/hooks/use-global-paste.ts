@@ -1,14 +1,14 @@
-"use client";
+'use client'
 
-import { useEffect } from "react";
+import { useEffect } from 'react'
 
 function isEditableTarget(target: EventTarget | null): boolean {
-  if (!(target instanceof HTMLElement)) return false;
-  return (
-    target instanceof HTMLInputElement ||
-    target instanceof HTMLTextAreaElement ||
-    target.isContentEditable
-  );
+    if (!(target instanceof HTMLElement)) return false
+    return (
+        target instanceof HTMLInputElement ||
+        target instanceof HTMLTextAreaElement ||
+        target.isContentEditable
+    )
 }
 
 /**
@@ -17,16 +17,16 @@ function isEditableTarget(target: EventTarget | null): boolean {
  * @example useGlobalPaste(onPaste)
  */
 export function useGlobalPaste(onPaste: (text: string) => void): void {
-  useEffect(() => {
-    function handlePaste(event: ClipboardEvent) {
-      if (isEditableTarget(event.target)) return;
-      const text = event.clipboardData?.getData("text/plain");
-      if (!text) return;
-      event.preventDefault();
-      onPaste(text);
-    }
+    useEffect(() => {
+        function handlePaste(event: ClipboardEvent) {
+            if (isEditableTarget(event.target)) return
+            const text = event.clipboardData?.getData('text/plain')
+            if (!text) return
+            event.preventDefault()
+            onPaste(text)
+        }
 
-    document.addEventListener("paste", handlePaste);
-    return () => document.removeEventListener("paste", handlePaste);
-  }, [onPaste]);
+        document.addEventListener('paste', handlePaste)
+        return () => document.removeEventListener('paste', handlePaste)
+    }, [onPaste])
 }

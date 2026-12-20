@@ -1,535 +1,535 @@
 .psx {
-  --hot: #d9621c;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --hot: #d9621c;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .dark .psx {
-  --hot: #f0883e;
+    --hot: #f0883e;
 }
 
 .psx-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: psx-draw 900ms var(--ease-out) forwards;
-  animation-delay: var(--d, 0ms);
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: psx-draw 900ms var(--ease-out) forwards;
+    animation-delay: var(--d, 0ms);
 }
 
 .psx-fade {
-  opacity: 0;
-  animation: psx-fade 500ms var(--ease-out) forwards;
-  animation-delay: var(--d, 0ms);
+    opacity: 0;
+    animation: psx-fade 500ms var(--ease-out) forwards;
+    animation-delay: var(--d, 0ms);
 }
 
 @keyframes psx-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
+    to {
+        stroke-dashoffset: 0;
+    }
 }
 
 @keyframes psx-fade {
-  to {
-    opacity: 1;
-  }
+    to {
+        opacity: 1;
+    }
 }
 
 .wb-tool {
-  color: color-mix(in oklab, currentColor 70%, transparent);
-  transition: color 150ms ease-out;
+    color: color-mix(in oklab, currentColor 70%, transparent);
+    transition: color 150ms ease-out;
 }
 
 .wb-tool .wb-wire {
-  stroke-dasharray: 2 5;
-  opacity: 0.35;
-  animation: wb-flow 1.4s linear infinite;
-  transition: opacity 150ms ease-out;
+    stroke-dasharray: 2 5;
+    opacity: 0.35;
+    animation: wb-flow 1.4s linear infinite;
+    transition: opacity 150ms ease-out;
 }
 
 .wb-tool .wb-label {
-  fill: var(--color-muted-foreground, currentColor);
-  transition: fill 150ms ease-out;
+    fill: var(--color-muted-foreground, currentColor);
+    transition: fill 150ms ease-out;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .wb-tool:hover {
-    color: var(--hot);
-  }
+    .wb-tool:hover {
+        color: var(--hot);
+    }
 
-  .wb-tool:hover .wb-wire {
-    opacity: 1;
-    animation-duration: 0.5s;
-  }
+    .wb-tool:hover .wb-wire {
+        opacity: 1;
+        animation-duration: 0.5s;
+    }
 
-  .wb-tool:hover .wb-label {
-    fill: var(--hot);
-  }
+    .wb-tool:hover .wb-label {
+        fill: var(--hot);
+    }
 }
 
 @keyframes wb-flow {
-  to {
-    stroke-dashoffset: -14;
-  }
+    to {
+        stroke-dashoffset: -14;
+    }
 }
 
 .wb-spin {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: wb-spin 1.6s linear infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wb-spin 1.6s linear infinite;
 }
 
 @keyframes wb-spin {
-  to {
-    transform: rotate(360deg);
-  }
+    to {
+        transform: rotate(360deg);
+    }
 }
 
 .wb-ants {
-  stroke-dasharray: 4 3;
-  animation: wb-ants 0.8s linear infinite;
+    stroke-dasharray: 4 3;
+    animation: wb-ants 0.8s linear infinite;
 }
 
 @keyframes wb-ants {
-  to {
-    stroke-dashoffset: -7;
-  }
+    to {
+        stroke-dashoffset: -7;
+    }
 }
 
 .wb-ping {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: wb-ping 2.4s var(--ease-out) infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: wb-ping 2.4s var(--ease-out) infinite;
 }
 
 @keyframes wb-ping {
-  from {
-    transform: scale(0.4);
-    opacity: 0.9;
-  }
-  70%,
-  to {
-    transform: scale(2.6);
-    opacity: 0;
-  }
+    from {
+        transform: scale(0.4);
+        opacity: 0.9;
+    }
+    70%,
+    to {
+        transform: scale(2.6);
+        opacity: 0;
+    }
 }
 
 .wb-press {
-  animation: wb-press 2.8s var(--ease-out) infinite;
+    animation: wb-press 2.8s var(--ease-out) infinite;
 }
 
 @keyframes wb-press {
-  0%,
-  86%,
-  to {
-    transform: translateY(0);
-  }
-  90% {
-    transform: translateY(2.5px);
-  }
+    0%,
+    86%,
+    to {
+        transform: translateY(0);
+    }
+    90% {
+        transform: translateY(2.5px);
+    }
 }
 
 .wb-line {
-  transform-box: fill-box;
-  transform-origin: left center;
-  animation: wb-line 3.6s var(--ease-out) infinite;
-  animation-delay: var(--d, 0ms);
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: wb-line 3.6s var(--ease-out) infinite;
+    animation-delay: var(--d, 0ms);
 }
 
 @keyframes wb-line {
-  0% {
-    transform: scaleX(0);
-  }
-  18%,
-  85% {
-    transform: scaleX(1);
-    opacity: 1;
-  }
-  to {
-    transform: scaleX(1);
-    opacity: 0;
-  }
+    0% {
+        transform: scaleX(0);
+    }
+    18%,
+    85% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+    to {
+        transform: scaleX(1);
+        opacity: 0;
+    }
 }
 
 .psx-blink {
-  animation: psx-blink 1.1s steps(1) infinite;
+    animation: psx-blink 1.1s steps(1) infinite;
 }
 
 @keyframes psx-blink {
-  50% {
-    opacity: 0;
-  }
+    50% {
+        opacity: 0;
+    }
 }
 
 .tm-row {
-  opacity: 0;
-  transform: translateY(4px);
-  animation: tm-row 320ms var(--ease-out) forwards;
-  animation-delay: var(--d, 0ms);
+    opacity: 0;
+    transform: translateY(4px);
+    animation: tm-row 320ms var(--ease-out) forwards;
+    animation-delay: var(--d, 0ms);
 }
 
 @keyframes tm-row {
-  to {
-    opacity: 1;
-    transform: none;
-  }
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 .au-row {
-  opacity: 0;
-  animation: psx-fade 600ms var(--ease-out) forwards;
-  animation-delay: var(--d, 0ms);
+    opacity: 0;
+    animation: psx-fade 600ms var(--ease-out) forwards;
+    animation-delay: var(--d, 0ms);
 }
 
 .au-seat {
-  transition:
-    fill 150ms ease-out,
-    stroke 150ms ease-out;
+    transition:
+        fill 150ms ease-out,
+        stroke 150ms ease-out;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .au-seat:hover {
-    fill: currentColor;
-  }
+    .au-seat:hover {
+        fill: currentColor;
+    }
 }
 
 .au-ring {
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0;
-  animation: au-ring 1.6s var(--ease-out) 1 forwards;
-  animation-delay: var(--d, 0ms);
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: au-ring 1.6s var(--ease-out) 1 forwards;
+    animation-delay: var(--d, 0ms);
 }
 
 @keyframes au-ring {
-  from {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  to {
-    transform: scale(4);
-    opacity: 0;
-  }
+    from {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .psx *,
-  .psx {
-    animation-duration: 1ms !important;
-    animation-iteration-count: 1 !important;
-    animation-delay: 0ms !important;
-  }
+    .psx *,
+    .psx {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        animation-delay: 0ms !important;
+    }
 
-  .psx .wb-line {
-    animation: none;
-  }
+    .psx .wb-line {
+        animation: none;
+    }
 }
 
 .ex {
-  --ink: color-mix(in oklab, currentColor 62%, transparent);
-  --fine: color-mix(in oklab, currentColor 30%, transparent);
-  font-size: 9px;
+    --ink: color-mix(in oklab, currentColor 62%, transparent);
+    --fine: color-mix(in oklab, currentColor 30%, transparent);
+    font-size: 9px;
 }
 
 .ex-solid {
-  stroke: var(--ink);
-  stroke-width: 1.05;
+    stroke: var(--ink);
+    stroke-width: 1.05;
 }
 
 .ex-fine,
 .ex-dash,
 .ex-leader {
-  stroke: var(--fine);
-  stroke-width: 1;
+    stroke: var(--fine);
+    stroke-width: 1;
 }
 
 .ex-dash {
-  stroke-dasharray: 3 4;
+    stroke-dasharray: 3 4;
 }
 
 .ex-mark {
-  stroke: var(--fine);
+    stroke: var(--fine);
 }
 
 .ex-face {
-  fill: var(--color-page-bg);
+    fill: var(--color-page-bg);
 }
 
 .ex-plate {
-  fill: color-mix(in oklab, var(--color-page-bg) 82%, transparent);
+    fill: color-mix(in oklab, var(--color-page-bg) 82%, transparent);
 }
 
 .ex-hot {
-  stroke: var(--hot);
-  stroke-width: 1.2;
+    stroke: var(--hot);
+    stroke-width: 1.2;
 }
 
 .ex-hit {
-  fill: transparent;
-  stroke: none;
-  pointer-events: all;
+    fill: transparent;
+    stroke: none;
+    pointer-events: all;
 }
 
-.ex[data-draw="on"] :is(.ex-solid, .ex-fine:not(.ex-dash)) {
-  stroke-dasharray: var(--len);
-  stroke-dashoffset: var(--len);
-  animation: ex-draw 1100ms var(--ease-out) forwards;
-  animation-delay: var(--step);
+.ex[data-draw='on'] :is(.ex-solid, .ex-fine:not(.ex-dash)) {
+    stroke-dasharray: var(--len);
+    stroke-dashoffset: var(--len);
+    animation: ex-draw 1100ms var(--ease-out) forwards;
+    animation-delay: var(--step);
 }
 
-.ex[data-draw="on"] :is(.ex-dash, .ex-hot, .ex-label, .ex-note, .ex-me, .ex-node, .ex-bead) {
-  opacity: 0;
-  animation: psx-fade 600ms var(--ease-out) forwards;
-  animation-delay: 1100ms;
+.ex[data-draw='on'] :is(.ex-dash, .ex-hot, .ex-label, .ex-note, .ex-me, .ex-node, .ex-bead) {
+    opacity: 0;
+    animation: psx-fade 600ms var(--ease-out) forwards;
+    animation-delay: 1100ms;
 }
 
-.ex[data-draw="on"] .ex-hot.ex-press,
-.ex[data-draw="on"] .ex-hot.ex-ants,
-.ex[data-draw="on"] .ex-hot.ex-curve,
-.ex[data-draw="on"] .ex-hot.ex-remap {
-  animation:
-    psx-fade 600ms var(--ease-out) 1100ms forwards,
-    var(--loop);
+.ex[data-draw='on'] .ex-hot.ex-press,
+.ex[data-draw='on'] .ex-hot.ex-ants,
+.ex[data-draw='on'] .ex-hot.ex-curve,
+.ex[data-draw='on'] .ex-hot.ex-remap {
+    animation:
+        psx-fade 600ms var(--ease-out) 1100ms forwards,
+        var(--loop);
 }
 
 @keyframes ex-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
+    to {
+        stroke-dashoffset: 0;
+    }
 }
 
 .ex-label {
-  font-size: 9.5px;
+    font-size: 9.5px;
 }
 
 .ex-name {
-  fill: currentColor;
+    fill: currentColor;
 }
 
 .ex-role,
 .ex-note {
-  fill: color-mix(in oklab, currentColor 45%, transparent);
+    fill: color-mix(in oklab, currentColor 45%, transparent);
 }
 
 .ex-note {
-  font-size: 8.5px;
+    font-size: 8.5px;
 }
 
 .ex-layer {
-  transition:
-    transform 260ms var(--ease-out),
-    opacity 200ms ease-out;
+    transition:
+        transform 260ms var(--ease-out),
+        opacity 200ms ease-out;
 }
 
 .ex-layer :is(.ex-name, .ex-leader) {
-  transition:
-    fill 150ms ease-out,
-    stroke 150ms ease-out;
+    transition:
+        fill 150ms ease-out,
+        stroke 150ms ease-out;
 }
 
 .ex[data-hot] .ex-layer {
-  opacity: 0.35;
+    opacity: 0.35;
 }
 
-.ex[data-hot="waaier"] [data-layer="waaier"],
-.ex[data-hot="kearn"] [data-layer="kearn"],
-.ex[data-hot="kiekje"] [data-layer="kiekje"],
-.ex[data-hot="phonedrop"] [data-layer="phonedrop"],
-.ex[data-hot="epicctl"] [data-layer="epicctl"] {
-  opacity: 1;
-  transform: translateY(-12px);
+.ex[data-hot='waaier'] [data-layer='waaier'],
+.ex[data-hot='kearn'] [data-layer='kearn'],
+.ex[data-hot='kiekje'] [data-layer='kiekje'],
+.ex[data-hot='phonedrop'] [data-layer='phonedrop'],
+.ex[data-hot='epicctl'] [data-layer='epicctl'] {
+    opacity: 1;
+    transform: translateY(-12px);
 }
 
-.ex[data-hot="waaier"] [data-layer="waaier"] :is(.ex-name, .ex-leader),
-.ex[data-hot="kearn"] [data-layer="kearn"] :is(.ex-name, .ex-leader),
-.ex[data-hot="kiekje"] [data-layer="kiekje"] :is(.ex-name, .ex-leader),
-.ex[data-hot="phonedrop"] [data-layer="phonedrop"] :is(.ex-name, .ex-leader),
-.ex[data-hot="epicctl"] [data-layer="epicctl"] :is(.ex-name, .ex-leader) {
-  fill: var(--hot);
-  stroke: var(--hot);
+.ex[data-hot='waaier'] [data-layer='waaier'] :is(.ex-name, .ex-leader),
+.ex[data-hot='kearn'] [data-layer='kearn'] :is(.ex-name, .ex-leader),
+.ex[data-hot='kiekje'] [data-layer='kiekje'] :is(.ex-name, .ex-leader),
+.ex[data-hot='phonedrop'] [data-layer='phonedrop'] :is(.ex-name, .ex-leader),
+.ex[data-hot='epicctl'] [data-layer='epicctl'] :is(.ex-name, .ex-leader) {
+    fill: var(--hot);
+    stroke: var(--hot);
 }
 
 .ex-leader {
-  fill: none !important;
+    fill: none !important;
 }
 
 .ex-spin {
-  transform-box: view-box;
-  transform-origin: 0 0;
-  animation: wb-spin 1.2s linear infinite;
+    transform-box: view-box;
+    transform-origin: 0 0;
+    animation: wb-spin 1.2s linear infinite;
 }
 
-.ex[data-hot="waaier"] .ex-spin {
-  animation-duration: 0.35s !important;
+.ex[data-hot='waaier'] .ex-spin {
+    animation-duration: 0.35s !important;
 }
 
 .ex-curve {
-  stroke-dasharray: 220;
-  --loop: ex-curve 4.8s var(--ease-out) 1700ms infinite;
+    stroke-dasharray: 220;
+    --loop: ex-curve 4.8s var(--ease-out) 1700ms infinite;
 }
 
 @keyframes ex-curve {
-  0% {
-    stroke-dashoffset: 220;
-  }
-  40%,
-  100% {
-    stroke-dashoffset: 0;
-  }
+    0% {
+        stroke-dashoffset: 220;
+    }
+    40%,
+    100% {
+        stroke-dashoffset: 0;
+    }
 }
 
 .ex-press {
-  transform-box: fill-box;
-  transform-origin: center;
-  --loop: ex-press 2.4s var(--ease-out) 1700ms infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+    --loop: ex-press 2.4s var(--ease-out) 1700ms infinite;
 }
 
 .ex-meta {
-  stroke-dasharray: 2 2;
+    stroke-dasharray: 2 2;
 }
 
 @keyframes ex-press {
-  0%,
-  80%,
-  100% {
-    transform: none;
-  }
-  86% {
-    transform: scale(0.8);
-  }
+    0%,
+    80%,
+    100% {
+        transform: none;
+    }
+    86% {
+        transform: scale(0.8);
+    }
 }
 
 .ex-remap {
-  stroke-dasharray: 3 3;
-  --loop: wb-ants 0.8s linear infinite;
+    stroke-dasharray: 3 3;
+    --loop: wb-ants 0.8s linear infinite;
 }
 
 .ex-select {
-  transform-box: fill-box;
-  transform-origin: 0 0;
-  animation: ex-select 4s var(--ease-out) 1500ms infinite both;
+    transform-box: fill-box;
+    transform-origin: 0 0;
+    animation: ex-select 4s var(--ease-out) 1500ms infinite both;
 }
 
 .ex-ants {
-  --loop: wb-ants 0.8s linear infinite;
+    --loop: wb-ants 0.8s linear infinite;
 }
 
 @keyframes ex-select {
-  0% {
-    transform: scale(0.1);
-    opacity: 0;
-  }
-  8% {
-    opacity: 1;
-  }
-  40%,
-  88% {
-    transform: none;
-    opacity: 1;
-  }
-  100% {
-    transform: none;
-    opacity: 0;
-  }
+    0% {
+        transform: scale(0.1);
+        opacity: 0;
+    }
+    8% {
+        opacity: 1;
+    }
+    40%,
+    88% {
+        transform: none;
+        opacity: 1;
+    }
+    100% {
+        transform: none;
+        opacity: 0;
+    }
 }
 
 .ex-frame {
-  stroke: var(--ink);
-  fill: var(--color-page-bg);
-  animation: ex-frame 1.8s linear infinite;
+    stroke: var(--ink);
+    fill: var(--color-page-bg);
+    animation: ex-frame 1.8s linear infinite;
 }
 
 @keyframes ex-frame {
-  0% {
-    transform: translateX(0);
-    opacity: 0;
-  }
-  15%,
-  80% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(58px);
-    opacity: 0;
-  }
+    0% {
+        transform: translateX(0);
+        opacity: 0;
+    }
+    15%,
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(58px);
+        opacity: 0;
+    }
 }
 
 .ex-node {
-  fill: var(--hot);
-  stroke: none;
-  opacity: 0;
-  animation: ex-node 2.8s steps(1) infinite;
+    fill: var(--hot);
+    stroke: none;
+    opacity: 0;
+    animation: ex-node 2.8s steps(1) infinite;
 }
 
-.ex[data-draw="on"] .ex-node {
-  animation:
-    psx-fade 1ms 1100ms forwards,
-    ex-node 2.8s steps(1) 1100ms infinite;
+.ex[data-draw='on'] .ex-node {
+    animation:
+        psx-fade 1ms 1100ms forwards,
+        ex-node 2.8s steps(1) 1100ms infinite;
 }
 
 @keyframes ex-node {
-  0%,
-  25% {
-    opacity: 1;
-  }
-  26%,
-  100% {
-    opacity: 0.12;
-  }
+    0%,
+    25% {
+        opacity: 1;
+    }
+    26%,
+    100% {
+        opacity: 0.12;
+    }
 }
 
 .ex-flash {
-  stroke: var(--hot);
-  stroke-width: 1.6;
-  opacity: 0;
-  animation: ex-flash 6s var(--ease-out) 1600ms infinite;
+    stroke: var(--hot);
+    stroke-width: 1.6;
+    opacity: 0;
+    animation: ex-flash 6s var(--ease-out) 1600ms infinite;
 }
 
 @keyframes ex-flash {
-  0% {
-    opacity: 0.95;
-  }
-  14%,
-  100% {
-    opacity: 0;
-  }
+    0% {
+        opacity: 0.95;
+    }
+    14%,
+    100% {
+        opacity: 0;
+    }
 }
 
 .ex-bead {
-  fill: var(--hot);
-  stroke: none;
-  animation: ex-bead 6s linear 1600ms infinite !important;
+    fill: var(--hot);
+    stroke: none;
+    animation: ex-bead 6s linear 1600ms infinite !important;
 }
 
 @keyframes ex-bead {
-  0% {
-    transform: translateY(0);
-    opacity: 0;
-  }
-  3% {
-    opacity: 1;
-  }
-  80% {
-    transform: translateY(-216px);
-    opacity: 1;
-  }
-  90%,
-  100% {
-    transform: translateY(-216px);
-    opacity: 0;
-  }
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+    3% {
+        opacity: 1;
+    }
+    80% {
+        transform: translateY(-216px);
+        opacity: 1;
+    }
+    90%,
+    100% {
+        transform: translateY(-216px);
+        opacity: 0;
+    }
 }
 
-.ex[data-live="false"] * {
-  animation-play-state: paused !important;
+.ex[data-live='false'] * {
+    animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ex * {
-    animation: none !important;
-  }
-  .ex-flash,
-  .ex-bead {
-    opacity: 0;
-  }
-  .ex-node {
-    opacity: 1;
-  }
+    .ex * {
+        animation: none !important;
+    }
+    .ex-flash,
+    .ex-bead {
+        opacity: 0;
+    }
+    .ex-node {
+        opacity: 1;
+    }
 }

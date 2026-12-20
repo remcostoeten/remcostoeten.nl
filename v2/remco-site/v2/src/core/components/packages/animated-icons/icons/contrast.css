@@ -1,49 +1,49 @@
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="contrast"] mask > * {
-    animation-duration: 1100ms;
-  }
+    &[data-icon='contrast'] mask > * {
+        animation-duration: 1100ms;
+    }
 
-  &[data-icon="contrast"] [data-part="half"] {
-    animation-name: icon-contrast-half;
-    animation-timing-function: step-end;
-  }
+    &[data-icon='contrast'] [data-part='half'] {
+        animation-name: icon-contrast-half;
+        animation-timing-function: step-end;
+    }
 
-  &[data-icon="contrast"] [data-part="terminator"] {
-    animation-name: icon-contrast-terminator, icon-contrast-shade;
-  }
+    &[data-icon='contrast'] [data-part='terminator'] {
+        animation-name: icon-contrast-terminator, icon-contrast-shade;
+    }
 }
 
 @keyframes icon-contrast-half {
-  0%,
-  75% {
-    x: 12px;
-  }
-  25% {
-    x: 0;
-  }
+    0%,
+    75% {
+        x: 12px;
+    }
+    25% {
+        x: 0;
+    }
 }
 
 @keyframes icon-contrast-terminator {
-  0%,
-  50%,
-  100% {
-    rx: 0.01px;
-    animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1);
-  }
-  25%,
-  75% {
-    rx: 9.1px;
-    animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0);
-  }
+    0%,
+    50%,
+    100% {
+        rx: 0.01px;
+        animation-timing-function: cubic-bezier(0.61, 1, 0.88, 1);
+    }
+    25%,
+    75% {
+        rx: 9.1px;
+        animation-timing-function: cubic-bezier(0.12, 0, 0.39, 0);
+    }
 }
 
 @keyframes icon-contrast-shade {
-  0% {
-    fill: #000;
-    animation-timing-function: step-end;
-  }
-  50%,
-  100% {
-    fill: #fff;
-  }
+    0% {
+        fill: #000;
+        animation-timing-function: step-end;
+    }
+    50%,
+    100% {
+        fill: #fff;
+    }
 }

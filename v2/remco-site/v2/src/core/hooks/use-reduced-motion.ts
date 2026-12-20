@@ -1,13 +1,13 @@
-"use client";
+'use client'
 
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore } from 'react'
 
-const query = "(prefers-reduced-motion: reduce)";
+const query = '(prefers-reduced-motion: reduce)'
 
 function subscribe(onChange: () => void) {
-  const media = matchMedia(query);
-  media.addEventListener("change", onChange);
-  return () => media.removeEventListener("change", onChange);
+    const media = matchMedia(query)
+    media.addEventListener('change', onChange)
+    return () => media.removeEventListener('change', onChange)
 }
 
 /**
@@ -16,9 +16,9 @@ function subscribe(onChange: () => void) {
  * @example const still = useReducedMotion();
  */
 export function useReducedMotion() {
-  return useSyncExternalStore(
-    subscribe,
-    () => matchMedia(query).matches,
-    () => false,
-  );
+    return useSyncExternalStore(
+        subscribe,
+        () => matchMedia(query).matches,
+        () => false
+    )
 }

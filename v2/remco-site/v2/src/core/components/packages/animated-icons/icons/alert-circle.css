@@ -1,26 +1,26 @@
-.animated-icon[data-icon="alert-circle"] [data-part="wave"] {
-  opacity: 0;
+.animated-icon[data-icon='alert-circle'] [data-part='wave'] {
+    opacity: 0;
 }
 
 :is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {
-  &[data-icon="alert-circle"] [data-part="wave"] {
-    --icon-stagger: 260ms;
-    animation-name: icon-alert-circle-wave;
-    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
-  }
+    &[data-icon='alert-circle'] [data-part='wave'] {
+        --icon-stagger: 260ms;
+        animation-name: icon-alert-circle-wave;
+        animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+    }
 }
 
 @keyframes icon-alert-circle-wave {
-  0% {
-    r: 10px;
-    opacity: 0;
-  }
-  16% {
-    r: 10.8px;
-    opacity: 0.9;
-  }
-  100% {
-    r: 14px;
-    opacity: 0;
-  }
+    0% {
+        r: 10px;
+        opacity: 0;
+    }
+    16% {
+        r: 10.8px;
+        opacity: 0.9;
+    }
+    100% {
+        r: 14px;
+        opacity: 0;
+    }
 }

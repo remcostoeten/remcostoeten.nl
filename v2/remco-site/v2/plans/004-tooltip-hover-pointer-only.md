@@ -13,19 +13,19 @@ On touch screens a tap triggers `:hover`. After tapping an icon button the toolt
 
 ```css
 /* src/core/components/tools/components/tool-panel.css — after plan 002 */
-  [data-tip]:is(:hover, :focus-visible)::after {
+[data-tip]:is(:hover, :focus-visible)::after {
     opacity: 1;
     filter: none;
     translate: -50% 0;
     transition:
-      opacity 150ms var(--ease-out-quint) 350ms,
-      translate 150ms var(--ease-out-quint) 350ms,
-      filter 150ms var(--ease-out-quint) 350ms;
-  }
+        opacity 150ms var(--ease-out-quint) 350ms,
+        translate 150ms var(--ease-out-quint) 350ms,
+        filter 150ms var(--ease-out-quint) 350ms;
+}
 
-  [data-tip][data-tip-align]:is(:hover, :focus-visible)::after {
+[data-tip][data-tip-align]:is(:hover, :focus-visible)::after {
     translate: 0 0;
-  }
+}
 ```
 
 ## Target
@@ -33,35 +33,35 @@ On touch screens a tap triggers `:hover`. After tapping an icon button the toolt
 Keyboard focus shows the tooltip everywhere; hover only shows it with a mouse or trackpad.
 
 ```css
-  [data-tip]:focus-visible::after {
+[data-tip]:focus-visible::after {
     opacity: 1;
     filter: none;
     translate: -50% 0;
     transition:
-      opacity 150ms var(--ease-out-quint) 350ms,
-      translate 150ms var(--ease-out-quint) 350ms,
-      filter 150ms var(--ease-out-quint) 350ms;
-  }
-
-  [data-tip][data-tip-align]:focus-visible::after {
-    translate: 0 0;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    [data-tip]:hover::after {
-      opacity: 1;
-      filter: none;
-      translate: -50% 0;
-      transition:
         opacity 150ms var(--ease-out-quint) 350ms,
         translate 150ms var(--ease-out-quint) 350ms,
         filter 150ms var(--ease-out-quint) 350ms;
+}
+
+[data-tip][data-tip-align]:focus-visible::after {
+    translate: 0 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    [data-tip]:hover::after {
+        opacity: 1;
+        filter: none;
+        translate: -50% 0;
+        transition:
+            opacity 150ms var(--ease-out-quint) 350ms,
+            translate 150ms var(--ease-out-quint) 350ms,
+            filter 150ms var(--ease-out-quint) 350ms;
     }
 
     [data-tip][data-tip-align]:hover::after {
-      translate: 0 0;
+        translate: 0 0;
     }
-  }
+}
 ```
 
 The warm rule from plan 003 keeps its `:is(:hover, :focus-visible)` selector; on touch it only sets `transition: none` on a hidden tooltip, which is harmless. Place the media block before the warm rule so the warm rule still wins on source order.
@@ -85,6 +85,6 @@ The warm rule from plan 003 keeps its `:is(:hover, :focus-visible)` selector; on
 
 - **Mechanical**: the production build passes.
 - **Feel check**:
-  - Desktop: hover and Tab both still show tooltips with the same timing.
-  - DevTools device toolbar with a touch device (reload after switching): tapping an icon button runs its action and no tooltip stays on screen.
+    - Desktop: hover and Tab both still show tooltips with the same timing.
+    - DevTools device toolbar with a touch device (reload after switching): tapping an icon button runs its action and no tooltip stays on screen.
 - **Done when**: tooltips never stick after a tap and desktop behaviour is unchanged.
