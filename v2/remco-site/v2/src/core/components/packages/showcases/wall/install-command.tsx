@@ -20,7 +20,7 @@ export function InstallCommand({ command, explanation }: Props) {
     <button
       aria-describedby={tooltipId}
       aria-label={status ?? `Copy the install command: ${command}`}
-      className="group relative flex h-11 w-full cursor-copy items-center gap-3 border-y border-(--color-border-subtle) px-6 text-left font-mono text-[11px] text-muted-foreground outline-none transition-colors duration-150 ease-out hover:bg-foreground/3 hover:text-foreground focus-visible:bg-foreground/5 focus-visible:text-foreground active:bg-foreground/5"
+      className="group relative flex h-11 min-w-0 flex-[1_1_22rem] cursor-copy items-center gap-3 px-6 text-left font-mono text-[11px] text-muted-foreground outline-none transition-colors duration-150 ease-out hover:bg-foreground/3 hover:text-foreground focus-visible:bg-foreground/5 focus-visible:text-foreground active:bg-foreground/5"
       onClick={() => void copy()}
       type="button"
     >
