@@ -7,7 +7,7 @@ import { Input } from '@/core/components/tools/ui/input'
 import { toast } from '@/core/components/tools/ui/toast'
 
 import type { FindReplaceStore } from '../hooks/use-find-replace-store'
-import type { ReplaceMode } from '../utils/search'
+import type { ReplaceMode } from '../types'
 
 type AdvancedMode = 'nth' | 'after' | 'fromLast' | 'allExcept'
 
@@ -27,7 +27,7 @@ export function AdvancedReplace({ store }: Props) {
     const [number, setNumber] = useState('1')
     const [exclude, setExclude] = useState('')
 
-    function run() {
+    async function run() {
         if (store.workspace.search === '') {
             toast.error('Enter a find pattern first')
             return
@@ -61,7 +61,7 @@ export function AdvancedReplace({ store }: Props) {
             }
         }
 
-        const result = store.replaceAdvanced(replaceMode, label)
+        const result = await store.replaceAdvanced(replaceMode, label)
         if (!result.ok) {
             toast.error(result.error)
             return

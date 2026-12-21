@@ -1,5 +1,7 @@
 'use client'
 
+import { useId } from 'react'
+
 import { cn } from '@/core/utils/cn'
 
 import { CodePane } from './code-pane'
@@ -27,7 +29,8 @@ type Props = {
 const textButton =
     'cursor-pointer font-mono text-[11px] outline-none transition-colors duration-150 ease-out hover:text-foreground focus-visible:text-foreground after:absolute after:-inset-x-2 after:-inset-y-3.5'
 
-const slideClass = 'transition-[translate] duration-400 ease-(--ease-out-quint) delay-100'
+const slideClass =
+    'transition-[translate] duration-400 ease-(--ease-out-quint) delay-100 motion-reduce:transition-none'
 
 /**
  * @name DetailFrame
@@ -52,6 +55,7 @@ export function DetailFrame({
     previewRef,
     children
 }: Props) {
+    const editorId = useId()
     const codeLeft = side === 'right'
     const slide = !still && slideClass
 
@@ -91,7 +95,7 @@ export function DetailFrame({
                     </div>
                     <div className='flex h-11 shrink-0 items-center gap-5 border-t border-(--color-border-subtle) px-5'>
                         <button
-                            aria-controls='prop-editor'
+                            aria-controls={editorId}
                             aria-expanded={editing}
                             className={cn(
                                 'relative flex items-center gap-2.5',
@@ -115,7 +119,11 @@ export function DetailFrame({
                         ) : null}
                     </div>
                 </div>
-                {editing ? <div className='min-w-0 sm:order-3 sm:col-span-2'>{editor}</div> : null}
+                {editing ? (
+                    <div className='min-w-0 sm:order-3 sm:col-span-2' id={editorId}>
+                        {editor}
+                    </div>
+                ) : null}
                 <CodePane
                     className={cn(
                         'max-sm:border-t',

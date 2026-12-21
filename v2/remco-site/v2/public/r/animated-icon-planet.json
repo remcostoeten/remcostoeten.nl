@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-planet/icons/planet.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/planet.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/planet.tsx",
-			"content": "import { useId } from \"react\";\nimport { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./planet.css\";\n\nconst orbit = \"M21.135 7.933A10 3.2-24 0 1 2.865 16.067A10 3.2-24 0 1 21.135 7.933\";\n\nexport function AnimatedPlanetIcon(props: AnimatedIconProps) {\n  const mask = useId();\n  return (\n    <AnimatedIconFrame name=\"planet\" {...props}>\n      <mask id={mask} maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"32\" height=\"32\">\n        <rect x=\"-4\" y=\"-4\" width=\"32\" height=\"32\" fill=\"#fff\" stroke=\"none\" />\n        <circle cx=\"12\" cy=\"12\" r=\"5.75\" fill=\"#000\" stroke=\"none\" />\n        <path d=\"M30.27 3.87L-6.27 20.13L1.86 38.4L38.4 22.14z\" fill=\"#fff\" stroke=\"none\" />\n      </mask>\n      <circle cx=\"12\" cy=\"12\" r=\"5\" />\n      <path d=\"M7.106 10.977A10 3.2-24 0 0 2.865 16.067A10 3.2-24 0 0 21.135 7.933A10 3.2-24 0 0 14.514 7.679\" />\n      <g mask={`url(#${mask})`}>\n        <path data-part=\"moon\" pathLength={1} strokeWidth={3.2} strokeDasharray=\"0 2\" d={orbit} />\n      </g>\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { useId } from 'react'\n\nimport { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './planet.css'\n\nconst orbit = 'M21.135 7.933A10 3.2-24 0 1 2.865 16.067A10 3.2-24 0 1 21.135 7.933'\n\nexport function AnimatedPlanetIcon(props: AnimatedIconProps) {\n    const mask = useId()\n    return (\n        <AnimatedIconFrame name='planet' {...props}>\n            <mask id={mask} maskUnits='userSpaceOnUse' x='-4' y='-4' width='32' height='32'>\n                <rect x='-4' y='-4' width='32' height='32' fill='#fff' stroke='none' />\n                <circle cx='12' cy='12' r='5.75' fill='#000' stroke='none' />\n                <path d='M30.27 3.87L-6.27 20.13L1.86 38.4L38.4 22.14z' fill='#fff' stroke='none' />\n            </mask>\n            <circle cx='12' cy='12' r='5' />\n            <path d='M7.106 10.977A10 3.2-24 0 0 2.865 16.067A10 3.2-24 0 0 21.135 7.933A10 3.2-24 0 0 14.514 7.679' />\n            <g mask={`url(#${mask})`}>\n                <path\n                    data-part='moon'\n                    pathLength={1}\n                    strokeWidth={3.2}\n                    strokeDasharray='0 2'\n                    d={orbit}\n                />\n            </g>\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-planet/icons/planet.css",
+			"path": "src/core/components/packages/animated-icons/icons/planet.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/planet.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"planet\"] [data-part=\"moon\"] {\n    animation-name: icon-planet-orbit;\n    animation-duration: 1400ms;\n    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);\n  }\n}\n\n@keyframes icon-planet-orbit {\n  to {\n    stroke-dashoffset: -1;\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='planet'] [data-part='moon'] {\n        animation-name: icon-planet-orbit;\n        animation-duration: 1400ms;\n        animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);\n    }\n}\n\n@keyframes icon-planet-orbit {\n    to {\n        stroke-dashoffset: -1;\n    }\n}\n"
 		}
 	]
 }

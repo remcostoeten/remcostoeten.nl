@@ -19,12 +19,13 @@ const placement: Record<RowState, string> = {
 export function WallRow({ id, below, order, state, children }: Props) {
     return (
         <div
-            className={cn('min-w-0 overflow-hidden', placement[state])}
+            className={cn('min-w-0 overflow-hidden outline-none', placement[state])}
             data-below={below}
             data-state={state}
             data-wall-row={id}
             inert={state !== 'open'}
             style={{ order }}
+            tabIndex={state === 'open' ? -1 : undefined}
         >
             <div className='overflow-hidden'>
                 <div>{children}</div>

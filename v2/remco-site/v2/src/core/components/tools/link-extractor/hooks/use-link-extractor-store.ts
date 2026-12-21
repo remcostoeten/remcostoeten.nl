@@ -2,6 +2,8 @@
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 
+import { toast } from '@/core/components/tools/ui/toast'
+
 import { DEFAULT_OPTIONS, MAX_INPUT_CHARS } from '../constants'
 import type { ExtractorOptions, PersistedState } from '../types'
 import { runPipeline } from '../utils/pipeline'
@@ -46,6 +48,11 @@ export function useLinkExtractorStore() {
     )
 
     const setInput = useCallback((input: string) => {
+        if (input.length > MAX_INPUT_CHARS) {
+            toast.warning(
+                `Input was cut to the first ${MAX_INPUT_CHARS.toLocaleString('en-US')} characters`
+            )
+        }
         setState((previous) => ({
             ...previous,
             input: input.slice(0, MAX_INPUT_CHARS)

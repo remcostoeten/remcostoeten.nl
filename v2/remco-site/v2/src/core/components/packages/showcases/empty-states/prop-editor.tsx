@@ -82,7 +82,7 @@ export function PropEditor({ framework, entry, values, onChange }: Props) {
     const id = useId()
 
     return (
-        <div className={editorClass} id='prop-editor'>
+        <div className={editorClass}>
             {textFields(entry, values).map(({ key, label }) => (
                 <div className={rowClass} key={key}>
                     <label className='text-muted-foreground' htmlFor={`${id}-${key}`}>

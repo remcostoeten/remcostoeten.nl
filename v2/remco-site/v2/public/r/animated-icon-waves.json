@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-waves/icons/waves.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/waves.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/waves.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./waves.css\";\n\nfunction wave(y: number) {\n  return `M-6 ${y}q2.25-3 4.5 0t4.5 0t4.5 0t4.5 0t4.5 0t4.5 0`;\n}\n\nexport function AnimatedWavesIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"waves\" {...props}>\n      <g data-part=\"waves\" data-stagger=\"\">\n        <path pathLength={3} strokeDasharray=\"2 3\" strokeDashoffset={-1} d={wave(6.5)} />\n        <path pathLength={3} strokeDasharray=\"2 3\" strokeDashoffset={-1} d={wave(12)} />\n        <path pathLength={3} strokeDasharray=\"2 3\" strokeDashoffset={-1} d={wave(17.5)} />\n      </g>\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './waves.css'\n\nfunction wave(y: number) {\n    return `M-6 ${y}q2.25-3 4.5 0t4.5 0t4.5 0t4.5 0t4.5 0t4.5 0`\n}\n\nexport function AnimatedWavesIcon(props: AnimatedIconProps) {\n    return (\n        <AnimatedIconFrame name='waves' {...props}>\n            <g data-part='waves' data-stagger=''>\n                <path pathLength={3} strokeDasharray='2 3' strokeDashoffset={-1} d={wave(6.5)} />\n                <path pathLength={3} strokeDasharray='2 3' strokeDashoffset={-1} d={wave(12)} />\n                <path pathLength={3} strokeDasharray='2 3' strokeDashoffset={-1} d={wave(17.5)} />\n            </g>\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-waves/icons/waves.css",
+			"path": "src/core/components/packages/animated-icons/icons/waves.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/waves.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"waves\"] [data-part=\"waves\"] > path {\n    --icon-stagger: 110ms;\n    animation-name: icon-waves-roll;\n    animation-duration: 1100ms;\n    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);\n  }\n}\n\n@keyframes icon-waves-roll {\n  to {\n    stroke-dashoffset: 0;\n    transform: translateX(9px);\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='waves'] [data-part='waves'] > path {\n        --icon-stagger: 110ms;\n        animation-name: icon-waves-roll;\n        animation-duration: 1100ms;\n        animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);\n    }\n}\n\n@keyframes icon-waves-roll {\n    to {\n        stroke-dashoffset: 0;\n        transform: translateX(9px);\n    }\n}\n"
 		}
 	]
 }

@@ -2,6 +2,8 @@
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 
+import { toast } from '@/core/components/tools/ui/toast'
+
 import { MAX_INPUT_CHARS } from '../constants'
 import type { Conversion, Indent, JsonToolOptions, PersistedState } from '../types'
 import { toCsv, toTypeScript, toYaml } from '../utils/convert'
@@ -72,6 +74,11 @@ export function useJsonToolStore() {
     }, [parsed, value, deferredInput, deferredOptions])
 
     const setInput = useCallback((input: string) => {
+        if (input.length > MAX_INPUT_CHARS) {
+            toast.warning(
+                `Input was cut to the first ${MAX_INPUT_CHARS.toLocaleString('en-US')} characters`
+            )
+        }
         setState((previous) => ({
             ...previous,
             input: input.slice(0, MAX_INPUT_CHARS)

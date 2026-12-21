@@ -5,6 +5,7 @@ import { requirePackage } from '@/core/components/packages/data/packages'
 import {
     gpuiApi,
     gpuiFaq,
+    gpuiIllustrations,
     gpuiLinks,
     gpuiPage,
     gpuiSteps
@@ -14,6 +15,7 @@ import { GpuiFaq } from '@/core/components/packages/showcases/gpui/gpui-faq'
 import {
     cargoToml,
     fullExample,
+    gpuiVersions,
     installRoute,
     themeExample
 } from '@/core/components/packages/showcases/gpui/states'
@@ -42,7 +44,7 @@ export const metadata = pageSEO({
         url: gpuiPage.image,
         width: 1200,
         height: 630,
-        alt: 'GPUI Empty States — 41 Rust empty state illustrations for GPUI apps'
+        alt: `GPUI Empty States: ${gpuiIllustrations.length} Rust empty state illustrations for GPUI apps`
     }
 })
 
@@ -129,8 +131,8 @@ export default function GpuiEmptyStatesPage() {
             <Section id='install' title='Install the crate' meta='cargo add'>
                 <p className='ps-lead'>
                     Add <code>gpui-empty-states</code> next to GPUI in <code>Cargo.toml</code>. The
-                    crate depends on <code>gpui-pre</code> 0.3.10, the GPUI release that{' '}
-                    <code>gpui-kit</code> and <code>gpui-component</code> 0.8 use.
+                    crate depends on <code>gpui-pre</code> {gpuiVersions.gpui}, the GPUI release
+                    that <code>gpui-kit</code> and <code>gpui-component</code> 0.8 use.
                 </p>
                 <StaticCode contents={cargoToml} lang='toml' name='Cargo.toml' />
                 <p className='ps-lead'>

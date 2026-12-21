@@ -1,14 +1,13 @@
+import type { MediaJobConfig } from '../hooks/use-media-job'
 import type { GifFps, GifPreset, PersistedOptions } from './types'
 
 export const STORAGE_KEY = 'tools:sendable-video:v1'
 
-export const MAX_INPUT_MB = 900
+export const MAX_INPUT_MB = 500
 
 export const ACCEPTED_INPUT = 'video/*,.mkv,.mov,.m4v,.webm,.avi'
 
-export const FFMPEG_CORE_BASE_URL = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd'
-
-export const INPUT_NAME = 'input_video'
+export const INPUT_DIR = '/sendable_input'
 
 export const OUTPUT_MP4 = 'sendable_output.mp4'
 
@@ -30,4 +29,17 @@ export const DEFAULT_OPTIONS: PersistedOptions = {
     version: 1,
     muteAudio: false,
     gifFps: '12'
+}
+
+export const MEDIA_CONFIG: MediaJobConfig = {
+    toolKey: STORAGE_KEY,
+    inputDir: INPUT_DIR,
+    accept: ACCEPTED_INPUT,
+    maxInputMb: MAX_INPUT_MB,
+    noun: 'source',
+    idleMessage: 'Select a video to get started.',
+    loadedMessage: 'Video loaded. Trim if you want, then export.',
+    rejectMessage: 'That file is not a video. Pick an MP4, MOV, MKV, WEBM or AVI file.',
+    failureLabel: 'Export failed',
+    memoryHint: 'Try a shorter or smaller video.'
 }

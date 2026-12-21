@@ -1,5 +1,6 @@
 import { cacheLife } from 'next/cache'
 
+import { reportUpstream, upstreamFailureLife } from '@/core/utils/upstream'
 import type { LemmerWeather } from '@/types/semantics'
 
 type Forecast = {
@@ -22,6 +23,8 @@ const current = [
 ].join(',')
 
 const endpoint = `https://api.open-meteo.com/v1/forecast?latitude=52.8436&longitude=5.7106&current=${current}&daily=temperature_2m_max&past_days=3&forecast_days=1&timezone=Europe%2FAmsterdam`
+
+const weatherLife = { stale: 300, revalidate: 900, expire: 3600 }
 
 function read(source: Forecast['current'], key: string) {
     const value = source?.[key]
@@ -57,22 +60,25 @@ export function toLemmerWeather(forecast: Forecast): LemmerWeather | null {
     }
 }
 
+async function loadWeather() {
+    const response = await fetch(endpoint, { signal: AbortSignal.timeout(5000) })
+    if (!response.ok) throw new Error(`forecast request failed with ${response.status}`)
+    const forecast: Forecast = await response.json()
+    const weather = toLemmerWeather(forecast)
+    if (!weather) throw new Error('forecast response has no current temperature')
+    return weather
+}
+
 /**
  * @name getLemmerWeather
- * @description Fetches the current weather in Lemmer from Open-Meteo, cached for fifteen minutes so visitors never hit the weather service themselves. Returns null when the service is unreachable.
+ * @description Fetches the current weather in Lemmer from Open-Meteo, cached for fifteen minutes so visitors never hit the weather service themselves, or one minute after a failure, which is logged. Returns null when the service is unreachable.
  * @example
  * const weather = await getLemmerWeather();
  */
 export async function getLemmerWeather(): Promise<LemmerWeather | null> {
     'use cache'
-    cacheLife({ stale: 300, revalidate: 900, expire: 3600 })
 
-    try {
-        const response = await fetch(endpoint)
-        if (!response.ok) return null
-        const forecast: Forecast = await response.json()
-        return toLemmerWeather(forecast)
-    } catch {
-        return null
-    }
+    const weather = await loadWeather().catch((error) => reportUpstream('open-meteo', error))
+    cacheLife(weather ? weatherLife : upstreamFailureLife)
+    return weather
 }

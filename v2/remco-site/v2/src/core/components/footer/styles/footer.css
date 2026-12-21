@@ -5,6 +5,10 @@
     clip-path: inset(0);
 }
 
+body:has([data-own-footer]) .lm-space {
+    display: none;
+}
+
 .lm-space::before {
     content: '';
     position: absolute;

@@ -90,7 +90,8 @@ function clampOnline(value: number) {
 
 export function SpoarPreview() {
     const ref = useRef<HTMLDivElement>(null)
-    const isInView = useInView(ref, { rootMargin: '0px 0px -20% 0px', once: true })
+    const entered = useInView(ref, { rootMargin: '0px 0px -20% 0px', once: true })
+    const isInView = useInView(ref, { rootMargin: '0px 0px -20% 0px' })
     const [tab, setTab] = useState<Tab>('logs')
     const [rows, setRows] = useState(seed)
     const [online, setOnline] = useState(3)
@@ -151,7 +152,7 @@ export function SpoarPreview() {
             <div
                 className={cn(
                     'absolute inset-x-[6%] top-[10%] bottom-0 flex flex-col border-x border-t border-(--color-border-subtle) bg-(--color-card-bg) font-mono text-[10px] transition-[translate] duration-500 ease-(--pk-ease-drawer) motion-reduce:transition-[opacity] motion-reduce:duration-200 motion-reduce:ease-[ease]',
-                    isInView
+                    entered
                         ? 'translate-y-0 opacity-100'
                         : 'translate-y-full motion-reduce:translate-y-0 motion-reduce:opacity-0'
                 )}

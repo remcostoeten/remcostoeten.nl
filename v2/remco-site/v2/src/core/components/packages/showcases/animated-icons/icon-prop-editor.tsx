@@ -10,7 +10,7 @@ type Props = {
 
 export function IconPropEditor({ entry, values, onChange }: Props) {
     return (
-        <div className={editorClass} id='prop-editor'>
+        <div className={editorClass}>
             <Choice
                 label='Plays on'
                 onChange={(value) => onChange({ trigger: parseTrigger(value) })}

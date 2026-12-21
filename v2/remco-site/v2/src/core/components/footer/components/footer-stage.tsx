@@ -20,7 +20,7 @@ const CLOCK_SLOTS = [
 ] as const
 
 export function FooterStage({ children, summary, weather }: Props) {
-    const [local, setLocal] = useState(true)
+    const [local, setLocal] = useState(false)
     const spaceRef = useRef<HTMLElement>(null)
     const footRef = useRef<HTMLDivElement>(null)
     const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -44,21 +44,23 @@ export function FooterStage({ children, summary, weather }: Props) {
             (entries) => {
                 if (!entries.some((entry) => entry.isIntersecting)) return
                 near.disconnect()
-                void import('../scene/lemmer-host').then(async ({ mountLemmerScene }) => {
-                    const renderer = local ? await import('../scene/lemmer-scene') : null
-                    if (cancelled) return
-                    destroy = mountLemmerScene({
-                        renderer,
-                        onFailure: () => setLocal(true),
-                        space,
-                        foot,
-                        canvas,
-                        inner,
-                        clock,
-                        readout,
-                        weather
+                import('../scene/lemmer-host')
+                    .then(async ({ mountLemmerScene }) => {
+                        const renderer = local ? await import('../scene/lemmer-scene') : null
+                        if (cancelled) return
+                        destroy = mountLemmerScene({
+                            renderer,
+                            onFailure: () => setLocal(true),
+                            space,
+                            foot,
+                            canvas,
+                            inner,
+                            clock,
+                            readout,
+                            weather
+                        })
                     })
-                })
+                    .catch(() => setLocal(true))
             },
             { rootMargin: '600px 0px' }
         )

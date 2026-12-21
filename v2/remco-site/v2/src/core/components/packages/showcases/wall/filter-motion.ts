@@ -1,4 +1,7 @@
-import { easeOut } from '@/core/components/packages/empty-state/illustration-motion'
+import {
+    easeOut,
+    prefersReducedMotion
+} from '@/core/components/packages/empty-state/illustration-motion'
 
 import { aroundGrid, stopMotion, track } from './row-motion'
 import { holdLoops } from './tile-motion'
@@ -96,6 +99,7 @@ export function snapshotFilter(grid: HTMLElement): FilterSnapshot {
  */
 export function playFilter(grid: HTMLElement, { items, around }: FilterSnapshot) {
     stopMotion()
+    if (prefersReducedMotion()) return
     holdLoops(moveMs)
 
     const shown = new Map(itemsIn(grid).map((item) => [item, placeOf(item)]))

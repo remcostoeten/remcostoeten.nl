@@ -1,3 +1,5 @@
+import { prefersReducedMotion } from '@/core/components/packages/empty-state/illustration-motion'
+
 const settleMs = 150
 
 const tiles = new Set<HTMLElement>()
@@ -12,8 +14,9 @@ let syncFrame = 0
 function syncNext() {
     syncFrame = 0
     if (held) return
+    const still = prefersReducedMotion()
     for (const tile of tiles) {
-        const shown = visible.has(tile)
+        const shown = !still && visible.has(tile)
         if (shown === 'loop' in tile.dataset) continue
         if (shown) tile.dataset.loop = 'float'
         else delete tile.dataset.loop

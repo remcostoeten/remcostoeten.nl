@@ -14,7 +14,8 @@ export const DEFAULT_OPTIONS: FindOptions = {
 }
 
 export const MAX_UNDO_STEPS = 50
-export const MAX_SNAPSHOTS = 50
+export const MAX_SNAPSHOTS = 20
+export const MAX_SNAPSHOT_CHARS = 500_000
 export const MAX_WORKSPACES = 20
 
 export const MATCH_LIMIT = 5000

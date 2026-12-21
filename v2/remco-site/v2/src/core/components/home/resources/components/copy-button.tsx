@@ -1,44 +1,22 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useCopy } from '@/core/components/packages/hooks/use-copy'
 
 type Props = {
     command: string
     label: string
 }
 
-type Status = 'idle' | 'done' | 'failed'
-
-const announcements: Record<Status, string> = {
-    idle: '',
-    done: 'Copied',
-    failed: 'Copy failed'
-}
-
 export function CopyButton({ command, label }: Props) {
-    const [status, setStatus] = useState<Status>('idle')
-    const resetRef = useRef(0)
-
-    useEffect(() => () => clearTimeout(resetRef.current), [])
-
-    async function copy() {
-        try {
-            await navigator.clipboard.writeText(command)
-            setStatus('done')
-        } catch {
-            setStatus('failed')
-        }
-        clearTimeout(resetRef.current)
-        resetRef.current = window.setTimeout(() => setStatus('idle'), 1400)
-    }
+    const { status, copy } = useCopy(command)
 
     return (
         <>
             <button
                 type='button'
                 className='rs-copy'
-                data-done={status === 'done' ? '' : undefined}
-                aria-label={announcements[status] || label}
+                data-done={status === 'Copied' ? '' : undefined}
+                aria-label={status ?? label}
                 onClick={() => void copy()}
             >
                 <svg
@@ -58,7 +36,7 @@ export function CopyButton({ command, label }: Props) {
                 </svg>
             </button>
             <span className='sr-only' aria-live='polite'>
-                {announcements[status]}
+                {status}
             </span>
         </>
     )

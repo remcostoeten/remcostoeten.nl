@@ -9,7 +9,7 @@ import type { Props as StageProps } from './shared'
 import Signoff from './signoff'
 
 import '@/core/components/footer/styles/footer.css'
-import './picker.css'
+import '../_harness/picker.css'
 
 const layouts = [
     { name: 'Rail', caption: 'Astra 6.3 low', View: Rail },

@@ -28,7 +28,7 @@
     font: 400 9px/12px var(--font-jetbrains_mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #878787;
+    color: var(--muted-foreground);
 }
 
 .pj-rows {
@@ -98,7 +98,7 @@
 
 .pj-row .n {
     font: 400 10px/1 var(--font-jetbrains_mono);
-    color: #878787;
+    color: var(--muted-foreground);
 }
 
 .pj-row .nm {
@@ -122,7 +122,7 @@
     font: 400 9px/14px var(--font-jetbrains_mono);
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: #878787;
+    color: var(--muted-foreground);
 }
 
 .pj-row .lk {
@@ -136,7 +136,7 @@
     width: 26px;
     height: 26px;
     border-radius: 4px;
-    color: #878787;
+    color: var(--muted-foreground);
     outline: none;
     transition:
         color 150ms ease,

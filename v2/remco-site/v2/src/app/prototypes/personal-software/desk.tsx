@@ -393,11 +393,30 @@ export function Desk() {
         surface.addEventListener('pointercancel', up)
         const sizes = new ResizeObserver(resize)
         sizes.observe(surface)
-        const timer = calm ? 0 : window.setInterval(() => setTick((value) => value + 1), 900)
+        let visible = false
+        let timer = 0
+
+        function schedule() {
+            const run = !calm && visible && !document.hidden
+            if (run && !timer) timer = window.setInterval(() => setTick((value) => value + 1), 900)
+            if (!run && timer) {
+                clearInterval(timer)
+                timer = 0
+            }
+        }
+
+        const views = new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting
+            schedule()
+        })
+        views.observe(surface)
+        document.addEventListener('visibilitychange', schedule)
 
         return () => {
             cancelAnimationFrame(frame)
             clearInterval(timer)
+            views.disconnect()
+            document.removeEventListener('visibilitychange', schedule)
             sizes.disconnect()
             surface.removeEventListener('pointerdown', down)
             surface.removeEventListener('pointermove', move)

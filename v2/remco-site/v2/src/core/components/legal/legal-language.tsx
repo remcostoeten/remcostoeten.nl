@@ -1,17 +1,19 @@
 'use client'
 
-import { useEffect, useSyncExternalStore } from 'react'
+import { createContext, use, useEffect, useSyncExternalStore } from 'react'
 
-type Language = 'en' | 'nl'
+export type Language = 'en' | 'nl'
 
 type Props = {
     en: React.ReactNode
     nl: React.ReactNode
+    initial?: Language
 }
 
 const STORAGE_KEY = 'legal-lang'
 const listeners = new Set<() => void>()
-let current: Language = 'en'
+const InitialLanguage = createContext<Language>('en')
+let current: Language | null = null
 
 function subscribe(listener: () => void) {
     listeners.add(listener)
@@ -20,12 +22,10 @@ function subscribe(listener: () => void) {
     }
 }
 
-function getLanguage() {
-    return current
-}
-
-function getServerLanguage(): Language {
-    return 'en'
+function getLanguage(): Language {
+    current ??=
+        parseLanguage(new URLSearchParams(window.location.search).get('lang')) ?? readStored()
+    return current ?? 'en'
 }
 
 function parseLanguage(value: string | null): Language | null {
@@ -66,7 +66,8 @@ function setLanguage(language: Language, syncUrl: boolean) {
  * @example <LegalLanguageSwitch />
  */
 export function LegalLanguageSwitch() {
-    const language = useSyncExternalStore(subscribe, getLanguage, getServerLanguage)
+    const initial = use(InitialLanguage)
+    const language = useSyncExternalStore(subscribe, getLanguage, () => initial)
 
     return (
         <span aria-label='Language' className='inline-flex gap-1' role='group'>
@@ -87,26 +88,26 @@ export function LegalLanguageSwitch() {
 
 /**
  * @name LegalVersions
- * @description Shows the English or Dutch version of a legal page, following ?lang= or the session choice.
- * @example <LegalVersions en={<Privacy copy={en} />} nl={<Privacy copy={nl} />} />
+ * @description Shows the English or Dutch version of a legal page, following ?lang= or the session choice. `initial` is the language the server picked from ?lang=.
+ * @example <LegalVersions en={<Privacy copy={en} />} initial='nl' nl={<Privacy copy={nl} />} />
  */
-export function LegalVersions({ en, nl }: Props) {
-    const language = useSyncExternalStore(subscribe, getLanguage, getServerLanguage)
+export function LegalVersions({ en, nl, initial = 'en' }: Props) {
+    const language = useSyncExternalStore(subscribe, getLanguage, () => initial)
 
     useEffect(() => {
         const fromUrl = parseLanguage(new URLSearchParams(window.location.search).get('lang'))
         const next = fromUrl ?? readStored()
-        if (next && next !== current) setLanguage(next, false)
+        if (next) setLanguage(next, false)
     }, [])
 
     return (
-        <>
+        <InitialLanguage value={initial}>
             <div hidden={language !== 'en'} lang='en'>
                 {en}
             </div>
             <div hidden={language !== 'nl'} lang='nl'>
                 {nl}
             </div>
-        </>
+        </InitialLanguage>
     )
 }

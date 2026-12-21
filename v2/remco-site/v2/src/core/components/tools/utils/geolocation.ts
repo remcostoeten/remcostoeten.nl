@@ -12,8 +12,11 @@ type Fix = {
 }
 
 export function geolocationErrorMessage(cause: unknown): string {
-    const code = (cause as GeolocationPositionError)?.code
-    return GEOLOCATION_ERRORS[code] ?? 'Could not determine your location.'
+    if (cause instanceof GeolocationPositionError) {
+        return GEOLOCATION_ERRORS[cause.code] ?? cause.message
+    }
+    if (cause instanceof Error && cause.message) return cause.message
+    return 'Could not determine your location.'
 }
 
 /**

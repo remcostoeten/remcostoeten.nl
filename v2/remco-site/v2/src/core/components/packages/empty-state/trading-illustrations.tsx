@@ -3,10 +3,19 @@ import type { ReactNode } from 'react'
 import type { IllustrationProps } from './illustrations'
 
 const frame = 'h-30 w-50 text-current [&>svg]:size-full [&>svg]:overflow-visible'
-const lift = 'in-data-loop:animate-[esi-lift_3s_cubic-bezier(0.77,0,0.175,1)_infinite]'
-const march = 'in-data-loop:animate-[esi-march_1.6s_linear_infinite]'
+const lift = 'motion-safe:in-data-loop:animate-[esi-lift_3s_cubic-bezier(0.77,0,0.175,1)_infinite]'
+const march = 'motion-safe:in-data-loop:animate-[esi-march_1.6s_linear_infinite]'
 const keyframes =
     '@keyframes esi-march{to{stroke-dashoffset:-8}}@keyframes esi-lift{50%{translate:0 -3px}}@keyframes esi-dot{50%{opacity:0.32}}@keyframes esi-fade{50%{opacity:0.3}}'
+
+function Keyframes() {
+    return (
+        <style href='esi-trading-keyframes' precedence='default'>
+            {keyframes}
+        </style>
+    )
+}
+
 const shadeTop = 'fill-[color-mix(in_srgb,currentColor_9%,var(--es-surface,transparent))]'
 const shadeLeft = 'fill-[color-mix(in_srgb,currentColor_5%,var(--es-surface,transparent))]'
 const shadeRight = 'fill-[color-mix(in_srgb,currentColor_2%,var(--es-surface,transparent))]'
@@ -66,8 +75,8 @@ export function CandlesIllustration({ loop = false, className = '', ...props }: 
             data-loop={loop === true ? 'float' : loop || undefined}
             aria-hidden='true'
         >
+            <Keyframes />
             <svg viewBox='0 0 160 96' fill='none' stroke='currentColor' strokeLinejoin='round'>
-                <style>{keyframes}</style>
                 <IsoBox x={-2} y={-32} z={-20} w={3} d={64} h={40} />
                 <g transform='matrix(1 -.5 0 1 49 44.5)'>
                     <path
@@ -98,7 +107,7 @@ export function CandlesIllustration({ loop = false, className = '', ...props }: 
                         </g>
                     ))}
                     <g
-                        className='in-data-loop:animate-[esi-fade_2.4s_cubic-bezier(0.77,0,0.175,1)_infinite,esi-march_1.6s_linear_infinite]'
+                        className='motion-safe:in-data-loop:animate-[esi-fade_2.4s_cubic-bezier(0.77,0,0.175,1)_infinite,esi-march_1.6s_linear_infinite]'
                         strokeOpacity='0.45'
                         strokeWidth='0.7'
                         strokeDasharray='2 2'
@@ -179,6 +188,7 @@ export function CoinsIllustration({ loop = false, className = '', ...props }: Il
             data-loop={loop === true ? 'float' : loop || undefined}
             aria-hidden='true'
         >
+            <Keyframes />
             <svg
                 viewBox='0 0 160 96'
                 fill='none'
@@ -186,7 +196,6 @@ export function CoinsIllustration({ loop = false, className = '', ...props }: Il
                 strokeLinecap='round'
                 strokeLinejoin='round'
             >
-                <style>{keyframes}</style>
                 <CoinStack y={-28} count={6} ghost />
                 <g className={lift} style={{ animationDelay: '200ms' }}>
                     <CoinStack y={0} count={4}>
@@ -227,6 +236,7 @@ export function OrderBookIllustration({
             data-loop={loop === true ? 'float' : loop || undefined}
             aria-hidden='true'
         >
+            <Keyframes />
             <svg
                 viewBox='0 0 160 96'
                 fill='none'
@@ -234,7 +244,6 @@ export function OrderBookIllustration({
                 strokeLinecap='round'
                 strokeLinejoin='round'
             >
-                <style>{keyframes}</style>
                 {depthRows
                     .filter((row) => row.side === 'ask')
                     .map((row, index) => (
@@ -254,7 +263,7 @@ export function OrderBookIllustration({
                     strokeDasharray='2 2'
                 />
                 <circle
-                    className='in-data-loop:animate-[esi-dot_2.4s_cubic-bezier(0.77,0,0.175,1)_infinite]'
+                    className='motion-safe:in-data-loop:animate-[esi-dot_2.4s_cubic-bezier(0.77,0,0.175,1)_infinite]'
                     cx={80 + 34 + 1}
                     cy={48 + (34 - 1) / 2 - 1}
                     r='1.6'

@@ -1,3 +1,6 @@
+import { gpuiVersions } from '@/core/components/packages/showcases/gpui/states'
+import { site } from '@/core/configs/site-config'
+
 import { shadcnStep } from './build-prompt'
 
 export const collections = {
@@ -8,8 +11,7 @@ export const collections = {
 
 export type Collection = keyof typeof collections
 
-export const gpuiRequirement =
-    'Inspect the target crate and workspace Cargo.toml. The examples use gpui-empty-states 0.2.0 with gpui-pre pinned to 0.3.10 under the name gpui. If the project uses an incompatible GPUI version, explain the mismatch before changing dependencies.'
+export const gpuiRequirement = `Inspect the target crate and workspace Cargo.toml. The examples use gpui-empty-states ${gpuiVersions.crate} with gpui-pre pinned to ${gpuiVersions.gpui} under the name gpui. If the project uses an incompatible GPUI version, explain the mismatch before changing dependencies.`
 
 /**
  * @name setupPrompt
@@ -23,7 +25,7 @@ export function setupPrompt(
 ) {
     const icons = slug === 'animated-icons'
     const gpui = slug === 'gpui-empty-states'
-    const catalogue = 'https://www.remcostoeten.nl/r'
+    const catalogue = `${site.url}/r`
     return [
         `Set up the full “${collections[slug]}” collection by Remco Stoeten in this project. Make all ${entries.length} ${icons ? 'icons' : 'empty states'} available for later use. Leave existing views unchanged and skip demo pages.`,
         '',

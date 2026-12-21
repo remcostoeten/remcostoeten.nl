@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/v1/shared/lib/cn";
+import { cn } from "@/core/utils/cn";
 import { AnimatedPlusIcon } from "@/v1/components/animated-icons/icons/plus";
 import * as m from "motion/react-m";
 import { useMotionValueEvent, useScroll, useSpring, useTransform } from "motion/react";

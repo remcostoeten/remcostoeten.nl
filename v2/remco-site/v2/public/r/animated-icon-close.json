@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-close/icons/close.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/close.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/close.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./close.css\";\n\nexport function AnimatedCloseIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"close\" {...props}>\n      <path data-part=\"down\" pathLength={1} d=\"M6 6l12 12\" />\n      <path data-part=\"up\" pathLength={1} d=\"M6 18L18 6\" />\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './close.css'\n\nexport function AnimatedCloseIcon(props: AnimatedIconProps) {\n    return (\n        <AnimatedIconFrame name='close' {...props}>\n            <path data-part='down' pathLength={1} d='M6 6l12 12' />\n            <path data-part='up' pathLength={1} d='M6 18L18 6' />\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-close/icons/close.css",
+			"path": "src/core/components/packages/animated-icons/icons/close.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/close.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"close\"] [data-part] {\n    animation-name: icon-close-strike;\n  }\n\n  &[data-icon=\"close\"] [data-part=\"up\"] {\n    --icon-delay: 160ms;\n  }\n}\n\n@keyframes icon-close-strike {\n  from {\n    stroke-dasharray: 1 0.42;\n    stroke-dashoffset: 0;\n  }\n  to {\n    stroke-dasharray: 1 0.42;\n    stroke-dashoffset: -1.42;\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='close'] [data-part] {\n        animation-name: icon-close-strike;\n    }\n\n    &[data-icon='close'] [data-part='up'] {\n        --icon-delay: 160ms;\n    }\n}\n\n@keyframes icon-close-strike {\n    from {\n        stroke-dasharray: 1 0.42;\n        stroke-dashoffset: 0;\n    }\n    to {\n        stroke-dasharray: 1 0.42;\n        stroke-dashoffset: -1.42;\n    }\n}\n"
 		}
 	]
 }

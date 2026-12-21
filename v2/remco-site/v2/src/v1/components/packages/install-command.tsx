@@ -5,7 +5,7 @@ import { playIcon } from "@/v1/components/animated-icons/icon-frame";
 import { AnimatedCheckIcon } from "@/v1/components/animated-icons/icons/check";
 import { AnimatedCopyIcon } from "@/v1/components/animated-icons/icons/copy";
 import { HighlightedCommand } from "@/v1/components/packages/package-code";
-import { cn } from "@/v1/shared/lib/cn";
+import { cn } from "@/core/utils/cn";
 
 type Props = {
   command: string;

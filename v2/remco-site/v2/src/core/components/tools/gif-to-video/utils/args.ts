@@ -1,4 +1,4 @@
-import { INPUT_NAME, OUTPUT_NAMES } from '../constants'
+import { OUTPUT_NAMES } from '../constants'
 import type { PersistedOptions, VideoQuality } from '../types'
 
 const X264_CRF: Record<VideoQuality, string> = {
@@ -16,13 +16,13 @@ const VP9_CRF: Record<VideoQuality, string> = {
 /**
  * @name convertArgs
  * @description GIF → video encode. H.264 needs even dimensions, hence the trunc scale; VP9 runs in realtime deadline because wasm VP9 is slow otherwise.
- * @example convertArgs(options)
+ * @example convertArgs(options, input)
  */
-export function convertArgs(options: PersistedOptions): string[] {
+export function convertArgs(options: PersistedOptions, input: string): string[] {
     if (options.format === 'mp4') {
         return [
             '-i',
-            INPUT_NAME,
+            input,
             '-vf',
             'scale=trunc(iw/2)*2:trunc(ih/2)*2:flags=lanczos',
             '-c:v',
@@ -42,7 +42,7 @@ export function convertArgs(options: PersistedOptions): string[] {
 
     return [
         '-i',
-        INPUT_NAME,
+        input,
         '-c:v',
         'libvpx-vp9',
         '-crf',

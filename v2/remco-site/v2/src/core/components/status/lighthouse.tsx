@@ -40,7 +40,7 @@ export function Lighthouse({ label, lit, storm }: Props) {
         if (!canvas || !context) return
 
         let paint: ReturnType<typeof createLighthouse> | null = null
-        let frame = 0
+        let timer: ReturnType<typeof setTimeout> | undefined
         let last = 0
         let time = 0
         let glow = litRef.current ? 1 : 0
@@ -53,20 +53,22 @@ export function Lighthouse({ label, lit, storm }: Props) {
             paint?.(context, { time, glow: Math.max(glow, flicker) })
         }
 
-        function step(now: number) {
-            frame = requestAnimationFrame(step)
-            if (now - last < frameMs) return
+        function step() {
+            const now = performance.now()
             const elapsed = Math.min(0.1, (now - last) / 1000)
             const change = elapsed / fadeSeconds
             last = now
             time += elapsed
             glow = litRef.current ? Math.min(1, glow + change) : Math.max(0, glow - change)
             draw()
+            timer = setTimeout(step, frameMs)
         }
 
         function play() {
-            cancelAnimationFrame(frame)
-            if (visible && !document.hidden && !still) frame = requestAnimationFrame(step)
+            clearTimeout(timer)
+            if (!visible || document.hidden || still) return
+            last = performance.now()
+            timer = setTimeout(step, frameMs)
         }
 
         function build() {
@@ -97,7 +99,7 @@ export function Lighthouse({ label, lit, storm }: Props) {
         document.addEventListener('visibilitychange', play)
 
         return () => {
-            cancelAnimationFrame(frame)
+            clearTimeout(timer)
             repaint.current = null
             resize.disconnect()
             theme.disconnect()

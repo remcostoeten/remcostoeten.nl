@@ -13,7 +13,22 @@ export default defineConfig({
         assets: {
             htmlHandling: 'none',
             notFoundHandling: 'none',
-            runWorkerFirst: ['/*', '!/_next/static/*', '!/fonts/*', '!/projects/*']
+            runWorkerFirst: [
+                '/*',
+                '!/_next/static/*',
+                '!/about/*',
+                '!/gpui-empty-states/*',
+                '!/kiekje/*',
+                '!/logos/*',
+                '!/projects/*',
+                '!/v1-assets/*',
+                '!/*.mp4',
+                '!/*.webm',
+                '!/*.webp',
+                '!/*.pdf',
+                '!/icon-*.png',
+                '!/favicon.ico'
+            ]
         },
         env: {
             ASSETS: bindings.assets(),

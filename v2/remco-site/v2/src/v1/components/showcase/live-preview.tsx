@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { cn } from "@/v1/shared/lib/cn";
+import { cn } from "@/core/utils/cn";
 import { PeekFrame } from "./peek-frame";
 
 type Props = {

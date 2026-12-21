@@ -1,4 +1,4 @@
-import type { Href, PublicCommit, SoundtrackEntry, Track } from '@/types/semantics'
+import type { Href, RepoActivity, SoundtrackEntry, Track } from '@/types/semantics'
 
 const momentFormat = new Intl.DateTimeFormat('en-GB', {
     month: 'short',
@@ -10,16 +10,16 @@ const momentFormat = new Intl.DateTimeFormat('en-GB', {
 
 /**
  * @name pairSoundtrack
- * @description Pairs each commit with a track in order, cycling through the tracks when there are fewer tracks than commits.
+ * @description Pairs each activity with a track in order, cycling through the tracks when there are fewer tracks than activities.
  * @example
- * const entries = pairSoundtrack(commits, listening.tracks);
+ * const entries = pairSoundtrack(activities, listening.tracks);
  */
 export function pairSoundtrack(
-    commits: readonly PublicCommit[],
+    activities: readonly RepoActivity[],
     tracks: readonly Track[]
 ): SoundtrackEntry[] {
     if (tracks.length === 0) return []
-    return commits.map((commit, index) => ({ commit, track: tracks[index % tracks.length] }))
+    return activities.map((activity, index) => ({ activity, track: tracks[index % tracks.length] }))
 }
 
 /**

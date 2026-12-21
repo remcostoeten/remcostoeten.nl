@@ -62,7 +62,7 @@ export const viewport: Viewport = {
     colorScheme: 'dark'
 }
 
-const themeScript = `try{if(localStorage.getItem("theme")==="light"){var d=document.documentElement;d.classList.remove("dark");d.style.colorScheme="light"}}catch(e){document.documentElement.classList.add("dark")}`
+const themeScript = `try{if(localStorage.getItem("theme")==="light"){var d=document.documentElement;d.classList.remove("dark");d.style.colorScheme="light";document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content="#ffffff"})})}}catch(e){document.documentElement.classList.add("dark")}`
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
     return (

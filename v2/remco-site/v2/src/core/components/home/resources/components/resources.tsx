@@ -61,11 +61,10 @@ export function Resources() {
             </header>
             <div className='ps-body'>
                 <p className='ps-lead'>
-                    Components I built for my own projects, published as a shadcn registry. One
-                    command copies the source into your codebase, so you can edit it like any other
-                    file. Nothing lands in <code>node_modules</code>. Building a native app in Rust?
-                    The empty states are also available as a{' '}
-                    <IntentLink href='/components/gpui-empty-states'>GPUI crate</IntentLink>.
+                    Components from my own projects. One shadcn command copies the source into your
+                    codebase, so you can change anything. The empty states also come as a{' '}
+                    <IntentLink href='/components/gpui-empty-states'>GPUI crate</IntentLink> for
+                    Rust apps.
                 </p>
                 <div className='rs-grid'>
                     <ResourceCard

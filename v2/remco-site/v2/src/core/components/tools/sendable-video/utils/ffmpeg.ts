@@ -1,17 +1,7 @@
 import type { TrimRange } from '../../types/media'
-import { INPUT_NAME, OUTPUT_GIF, OUTPUT_MP4 } from '../constants'
+import { seekArgs } from '../../utils/ffmpeg-args'
+import { OUTPUT_GIF, OUTPUT_MP4 } from '../constants'
 import type { GifPreset } from '../types'
-
-function seekArgs(range: TrimRange | null): {
-    before: string[]
-    after: string[]
-} {
-    if (!range) return { before: [], after: [] }
-    return {
-        before: range.start > 0.01 ? ['-ss', range.start.toFixed(3)] : [],
-        after: ['-to', (range.end - range.start).toFixed(3)]
-    }
-}
 
 /**
  * @name isRemuxCompatible
@@ -27,14 +17,14 @@ export function isRemuxCompatible(probe: string): boolean {
 /**
  * @name remuxArgs
  * @description Lossless remux into MP4 with a faststart header, the quick path when the source codecs are already chat-app compatible.
- * @example remuxArgs(range)
+ * @example remuxArgs(input, range)
  */
-export function remuxArgs(range: TrimRange | null): string[] {
+export function remuxArgs(input: string, range: TrimRange | null): string[] {
     const seek = seekArgs(range)
     return [
         ...seek.before,
         '-i',
-        INPUT_NAME,
+        input,
         ...seek.after,
         '-map',
         '0:v:0?',
@@ -51,14 +41,14 @@ export function remuxArgs(range: TrimRange | null): string[] {
 /**
  * @name encodeArgs
  * @description Compatibility re-encode: H.264 baseline yuv420p capped at 1280px/30fps with AAC audio, the profile WhatsApp Web reliably accepts.
- * @example encodeArgs(range, muteAudio)
+ * @example encodeArgs(input, range, muteAudio)
  */
-export function encodeArgs(range: TrimRange | null, muteAudio: boolean): string[] {
+export function encodeArgs(input: string, range: TrimRange | null, muteAudio: boolean): string[] {
     const seek = seekArgs(range)
     return [
         ...seek.before,
         '-i',
-        INPUT_NAME,
+        input,
         ...seek.after,
         '-c:v',
         'libx264',
@@ -86,14 +76,14 @@ export function encodeArgs(range: TrimRange | null, muteAudio: boolean): string[
 /**
  * @name gifArgs
  * @description Two-pass palette GIF encode (palettegen + paletteuse) at the preset's fps and max width.
- * @example gifArgs(range, preset)
+ * @example gifArgs(input, range, preset)
  */
-export function gifArgs(range: TrimRange | null, preset: GifPreset): string[] {
+export function gifArgs(input: string, range: TrimRange | null, preset: GifPreset): string[] {
     const seek = seekArgs(range)
     return [
         ...seek.before,
         '-i',
-        INPUT_NAME,
+        input,
         ...seek.after,
         '-filter_complex',
         `fps=${preset.fps},scale='min(${preset.maxWidth},iw)':-1:flags=lanczos,split[s0][s1];[s0]palettegen=stats_mode=diff[p];[s1][p]paletteuse=dither=sierra2_4a`,

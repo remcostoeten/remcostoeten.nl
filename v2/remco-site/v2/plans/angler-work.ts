@@ -68,7 +68,7 @@ G.requestAnimationFrame = (callback: any) => {
 }
 G.cancelAnimationFrame = () => {}
 
-const { mountAngler } = await import('../src/app/prototypes/404/angler/motion')
+const { mountAngler } = await import('../src/core/components/status/angler/motion')
 const art = canvas()
 await mountAngler(art, 'monospace')
 const stored = surfaces.reduce((sum, node) => sum + node.width * node.height, 0)

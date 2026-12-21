@@ -4,7 +4,7 @@ import { useState, memo, useMemo, lazy, Suspense } from "react";
 import type { IProject } from "../types";
 import { FeaturedProject } from "./featured-project";
 import { ToggleGlyph } from "@/v1/components/ui/micro-glyphs";
-import { cn } from "@/v1/shared/lib/cn";
+import { cn } from "@/core/utils/cn";
 
 const ProjectRow = lazy(() => import("./project-row").then((m) => ({ default: m.ProjectRow })));
 

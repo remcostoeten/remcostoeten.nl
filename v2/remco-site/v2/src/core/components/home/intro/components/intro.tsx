@@ -32,32 +32,30 @@ export function Intro() {
                             </p>
                         </div>
                     </div>
-                    <p className='font-jetbrains_mono text-[10px] leading-4 text-[#878787] max-[480px]:hidden'>
+                    <p className='font-jetbrains_mono text-[10px] leading-4 text-muted-foreground max-[480px]:hidden'>
                         52.84° N, 5.71° E
                     </p>
                 </div>
                 <div className='mt-6 flex flex-col gap-3 text-sm leading-6 text-muted-foreground'>
                     <p className='text-[15px] leading-[1.6] text-foreground/85'>
-                        A Dutch software engineer with a degree in graphic design. Front-end for
-                        SaaS, agencies, gov tech and e-learning, now doing whatever the automotive
-                        business needs.
+                        I'm a software engineer with a degree in graphic design. I spent ten years
+                        on the front end of webshops, government platforms and e-learning. Now I
+                        work full-stack at an automotive company.
                     </p>
                     <p>
-                        I hate ugly websites, so I obsess over UX and{' '}
-                        <span className='text-foreground'>keyboard accessibility</span>, and I like
-                        being part of the architecture talk. I'm also a big advocate of{' '}
-                        <span className='text-foreground'>open source</span>.
+                        I care about how software looks, how fast it responds and whether you can
+                        use it without a mouse.
                     </p>
                     <p>
-                        After hours I work on&nbsp;
+                        After hours I build&nbsp;
                         <ProjectFan>
                             <ChromaText>personal software</ChromaText>
                         </ProjectFan>
-                        . I can't stand slow software, so I dogfood my own work.{' '}
+                        : the tools I want to use myself. Most of it is open source, and{' '}
                         <a className={inlineLinkClass} href='#projects'>
-                            Here
-                        </a>{' '}
-                        you'll find a handful of examples.
+                            you'll find it below
+                        </a>
+                        .
                     </p>
                 </div>
                 <div className='mt-6 flex flex-wrap gap-2'>

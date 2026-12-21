@@ -43,11 +43,19 @@ A screenshot app for Linux. It grabs the screen the moment you press the key, sh
 
 It's on the AUR now, as an alpha. One KDE machine has run it in daily use: mine.
 
+<KiekjeTrigger />
+
 ### remcorder
 
 A screen recorder. A Go daemon does the recording through gpu-screen-recorder, and a small Qt window, a tray icon and a command line client all control that same recording. Closing the window doesn't stop it, and a keyboard shortcut can pause it from anywhere.
 
 It can keep the last 15 to 120 seconds in memory, so I can save something after it happened. It also shows keystrokes, lets me draw on screen and trims a recording into a copy without touching the original.
+
+### Kuizer
+
+Building 150 tools leaves a mess behind. Every Rust project grows a `target` folder, every web project a `node_modules`, and my disk kept filling up. Kuizer is the cleaner I wrote for that, with a command line, a terminal UI and a desktop app. It finds build output, caches, old toolchains, unused Docker images, large files and duplicates, and it can put a trashed item back if I change my mind.
+
+It keeps a history of what it removed. Since October that adds up to 2.9 TiB, on a disk that holds less than one. This week it also removed the `node_modules` of the site you're reading this on, while I was working on this post.
 
 ### todo and alarms
 

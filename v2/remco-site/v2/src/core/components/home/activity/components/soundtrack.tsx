@@ -5,6 +5,7 @@ import { type FocusEvent, useEffect, useRef, useState } from 'react'
 
 import { useInView } from '@/core/hooks/use-in-view'
 import { useNowPlaying } from '@/core/hooks/use-now-playing'
+import { useReducedMotion } from '@/core/hooks/use-reduced-motion'
 import { cn } from '@/core/utils/cn'
 import { easeOutQuint } from '@/core/utils/easing'
 import type { SoundtrackEntry } from '@/types/semantics'
@@ -38,6 +39,7 @@ export function Soundtrack({ entries: recent }: Props) {
     const visible = useInView(ref, { threshold: 0.2 })
     const now = useMinute()
     const live = useNowPlaying(visible)
+    const still = useReducedMotion()
     const entries = live
         ? recent.map((item, row) => (row === 0 ? { ...item, track: live.track } : item))
         : recent
@@ -51,6 +53,7 @@ export function Soundtrack({ entries: recent }: Props) {
         const forward = (next - index + entries.length) % entries.length
         const direction = forward <= entries.length / 2 ? 1 : -1
         setIndex(next)
+        if (still) return
         recordRef.current?.animate(
             [{ transform: `translateX(${direction * -28}px)` }, { transform: 'none' }],
             {

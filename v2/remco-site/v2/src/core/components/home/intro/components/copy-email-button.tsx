@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { MailGlyph } from './intro-icons'
 import { RollLabel } from './roll-label'
@@ -12,22 +12,29 @@ type Props = {
 
 type CopyState = 'idle' | 'copied' | 'failed'
 
+const resetMs: Record<CopyState, number> = { idle: 0, copied: 2400, failed: 8000 }
+
 export function CopyEmailButton({ user, domain }: Props) {
     const [state, setState] = useState<CopyState>('idle')
+    const timerRef = useRef(0)
+    const address = [user, domain].join('@')
     const spelled = `${user}[at]${domain.replace('.', '[dot]')}`
     const labels: Record<CopyState, string> = {
         idle: 'Copy email',
         copied: spelled,
-        failed: 'Copy failed'
+        failed: address
     }
 
+    useEffect(() => () => clearTimeout(timerRef.current), [])
+
     async function handleClick() {
-        try {
-            await navigator.clipboard.writeText([user, domain].join('@'))
-            setState('copied')
-        } catch {
-            setState('failed')
-        }
+        const next = await navigator.clipboard.writeText(address).then(
+            (): CopyState => 'copied',
+            (): CopyState => 'failed'
+        )
+        setState(next)
+        clearTimeout(timerRef.current)
+        timerRef.current = window.setTimeout(() => setState('idle'), resetMs[next])
     }
 
     return (
@@ -35,7 +42,13 @@ export function CopyEmailButton({ user, domain }: Props) {
             className='group/glyph btn overflow-hidden rounded-md px-3 py-1 whitespace-nowrap [perspective:400px]'
             data-copied={state === 'copied' ? '' : undefined}
             onClick={handleClick}
-            title={state === 'copied' ? 'Copied to clipboard' : undefined}
+            title={
+                state === 'copied'
+                    ? 'Copied to clipboard'
+                    : state === 'failed'
+                      ? 'Copy failed, the address is shown instead'
+                      : undefined
+            }
             type='button'
         >
             <MailGlyph />

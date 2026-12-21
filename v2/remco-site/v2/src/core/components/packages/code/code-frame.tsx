@@ -9,7 +9,7 @@ type Props = {
 }
 
 export const codeClass =
-    'px-4 py-3.5 font-mono text-xs leading-5.5 text-[hsl(var(--sh-faint))] outline-none [font-variant-ligatures:none]'
+    'px-4 py-3.5 font-mono text-xs leading-5.5 text-[hsl(var(--sh-faint))] transition-colors duration-150 ease-out outline-none [font-variant-ligatures:none] focus-visible:bg-foreground/4'
 
 export function CodeFrame({ title, text, className, children }: Props) {
     return (

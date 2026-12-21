@@ -1,5 +1,12 @@
-import { MATCH_LIMIT } from '../constants'
-import type { FindOptions, Match, ReplaceResult, SearchResult } from '../types'
+import { LIVE_PREVIEW_CHAR_LIMIT, MATCH_LIMIT } from '../constants'
+import type {
+    FindOptions,
+    LiveComputation,
+    Match,
+    ReplaceMode,
+    ReplaceResult,
+    SearchResult
+} from '../types'
 
 function escapeRegExp(value: string): string {
     return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
@@ -26,7 +33,7 @@ export function buildSearchRegex(search: string, options: FindOptions): BuiltPat
     } catch (error) {
         return {
             ok: false,
-            error: error instanceof Error ? error.message : 'Invalid expression'
+            error: `Invalid pattern: ${error instanceof Error ? error.message : 'Invalid expression'}`
         }
     }
 }
@@ -91,15 +98,6 @@ function trimOutput(text: string): string {
         .join('\n')
         .replace(/^\n+|\n+$/g, '')
 }
-
-export type ReplaceMode =
-    | 'all'
-    | 'first'
-    | 'last'
-    | { nth: number }
-    | { after: number }
-    | { fromLast: number }
-    | { allExcept: string }
 
 function countMatches(regex: RegExp, text: string): number {
     const counter = new RegExp(regex.source, regex.flags)
@@ -173,6 +171,25 @@ export function applyReplacement(
     const output = options.extract ? extracted.join('\n') : result
     const finalText = options.trimWhitespace ? trimOutput(output) : output
     return { ok: true, text: finalText, count }
+}
+
+/**
+ * @name computeLive
+ * @description Runs the live search and the live replace preview for the editor in one pass. The preview is null when there is no search, the text is over the preview limit, or the pattern is invalid.
+ * @example computeLive(input, search, replace, options)
+ */
+export function computeLive(
+    text: string,
+    search: string,
+    replaceValue: string,
+    options: FindOptions
+): LiveComputation {
+    const result = findMatches(text, search, options)
+    if (!result.ok || search === '' || text.length > LIVE_PREVIEW_CHAR_LIMIT) {
+        return { search: result, preview: null }
+    }
+    const preview = applyReplacement(text, search, replaceValue, options, 'all')
+    return { search: result, preview: preview.ok ? preview : null }
 }
 
 export function getLineAndColumn(text: string, offset: number): { line: number; column: number } {

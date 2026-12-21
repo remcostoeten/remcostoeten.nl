@@ -1,7 +1,7 @@
 import type { ComponentType, ReactNode } from "react";
 import type { Route } from "next";
 import Link from "@/v1/components/ui/hard-link";
-import { cn } from "@/v1/shared/lib/cn";
+import { cn } from "@/core/utils/cn";
 import { TechStack } from "./tech-stack";
 
 export type FeaturedLink = {

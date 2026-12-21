@@ -1,7 +1,6 @@
 import {
     BRIGHTNESS,
     BUST_WIDTH,
-    COMMANDS,
     CORAL,
     GOLD,
     HEIGHT,
@@ -11,17 +10,29 @@ import {
     LIGHTS
 } from '../../data/portrait-scene'
 import type { Engraving } from './engraving'
-import { clamp, smooth } from './math'
+import { clamp, smooth, TAU } from './math'
 import type { Pen } from './pen'
 import type { Scene } from './scene'
+import {
+    BEATS,
+    KUIZER,
+    REC_START,
+    REC_STOP,
+    REMCORDER,
+    type Story,
+    SWEEP_SECONDS,
+    SWEEP_START
+} from './story'
+
+const RECORD = '#ff4a30'
 
 const { abs, atan, cos, floor, max, min, sin } = Math
 
 /**
  * @name createFace
- * @description Draws the living part of the portrait on its own canvas: the three eyes, the pulses through the nerves and the command typed across the forehead.
+ * @description Draws the living part of the portrait on its own canvas: the three eyes, the pulses through the nerves and the command typed across the forehead. While Remcorder records, the third eye turns into a lens and the forehead shows the running time.
  * @example const face = createFace(scene, pen, engraving)
- * face.draw(time, 0, 1.2, 0.5)
+ * face.draw(time, story, 0.5)
  */
 export function createFace(scene: Scene, pen: Pen, { bust, nerves, keys, cap, irises }: Engraving) {
     const { begin, paint, dot, glow, star, lettering } = pen
@@ -40,7 +51,8 @@ export function createFace(scene: Scene, pen: Pen, { bust, nerves, keys, cap, ir
         dx: number,
         dy: number,
         index: number,
-        t: number
+        t: number,
+        recording: number
     ) {
         pen.g.save()
         pen.g.translate(x, y)
@@ -61,7 +73,8 @@ export function createFace(scene: Scene, pen: Pen, { bust, nerves, keys, cap, ir
         dot(0, 0, 8.2 + 1.15 * sin(t * 1.78), INK)
         dot(-5, -6, 3.6, '#fff9e8')
         dot(5, 5, 1.42, IVORY)
-        if (index) star(0, 0, 6, IVORY, 0.97)
+        if (recording) lens(t, recording)
+        else if (index) star(0, 0, 6, IVORY, 0.97)
         pen.g.restore()
         pen.g.scale(1, open)
         paint(upperLid, INK, 1.1, 1, INK)
@@ -69,19 +82,43 @@ export function createFace(scene: Scene, pen: Pen, { bust, nerves, keys, cap, ir
         pen.g.restore()
     }
 
-    function command(index: number, age: number) {
-        const s = COMMANDS[index]
+    function lens(t: number, recording: number) {
+        const beat = 0.5 + 0.5 * cos(t * 4.4)
+        dot(0, 0, 8 + 5.5 * recording, INK)
+        for (let i = 0; i < 9; i++) {
+            const a = (i * TAU) / 9 + t * 0.8
+            pen.segment(cos(a) * 13, sin(a) * 13, cos(a + 1.1) * 8.4, sin(a + 1.1) * 8.4, GOLD, 1)
+        }
+        glow(0, 0, 26, CORAL, recording * (0.45 + 0.5 * beat))
+        dot(0, 0, (6.4 + 1.2 * beat) * recording, RECORD)
+        dot(-2.2, -2.4, 1.5 * recording, IVORY, 0.9)
+    }
+
+    function caption({ index, age }: Story) {
+        if (index === REMCORDER && age > REC_START + 0.1) {
+            if (age > REC_STOP) return 'saved'
+            return `00:0${floor(age - REC_START)}`
+        }
+        if (index === KUIZER && age > SWEEP_START + SWEEP_SECONDS) return 'all clean'
+        return ''
+    }
+
+    function command(story: Story) {
+        const { index, age } = story
+        const s = BEATS[index].command
         const count = min(s.length, floor(clamp((age - 0.18) / 1.44) * (s.length + 1)))
-        const text = '> ' + s.substring(0, count)
-        const advance = min(10.3, 147 / (s.length + 3))
+        const note = caption(story)
+        const text = note || '> ' + s.substring(0, count)
+        const advance = note ? 10.3 : min(10.3, 147 / (s.length + 3))
         const active = s[count - 1]
         for (let i = 0; i < keys.length; i++) {
             const k = keys[i]
             if (i === scene.highlight || (active && k.ch === active.toUpperCase() && age < 1.78))
                 cap(k, 1)
         }
-        for (let i = 0; i <= text.length; i++) {
-            const x = (i - text.length / 2) * advance
+        const length = note ? text.length - 1 : text.length
+        for (let i = 0; i <= length; i++) {
+            const x = (i - length / 2) * advance
             pen.g.save()
             pen.g.translate(x, 169 - 0.00312 * x * x)
             pen.g.rotate(atan(-0.00624 * x))
@@ -95,7 +132,7 @@ export function createFace(scene: Scene, pen: Pen, { bust, nerves, keys, cap, ir
                     0,
                     0,
                     min(16.7, advance * 1.66),
-                    i === 0 || scene.focused ? JADE : IVORY
+                    note || i === 0 || scene.focused ? (story.recording ? GOLD : JADE) : IVORY
                 )
             pen.g.restore()
         }
@@ -118,7 +155,8 @@ export function createFace(scene: Scene, pen: Pen, { bust, nerves, keys, cap, ir
         pen.g.restore()
     }
 
-    function draw(t: number, index: number, age: number, power: number) {
+    function draw(t: number, story: Story, power: number) {
+        const { index, recording } = story
         begin(head)
         pen.blit(bust, true)
         electrical(t, power)
@@ -129,10 +167,10 @@ export function createFace(scene: Scene, pen: Pen, { bust, nerves, keys, cap, ir
         )
         const glance = scene.tracking ? scene.focusX : sin(t * 1.89) * 0.4 + 0.12 * sin(4 * t)
         const lift = scene.tracking ? scene.focusY : cos(t * 1.66) * 0.31
-        eye(-62, 234, 0.09, 1, blink, glance * 13, lift * 7, 0, t)
-        eye(62, 234, -0.09, 1, blink, glance * 13, lift * 7, 0, t)
-        eye(0, 117, 0, 1.16, 0.94 + 0.06 * sin(t * 2.2), glance * 9, lift * 6, 1, t)
-        command(index, age)
+        eye(-62, 234, 0.09, 1, blink, glance * 13, lift * 7, 0, t, 0)
+        eye(62, 234, -0.09, 1, blink, glance * 13, lift * 7, 0, t, 0)
+        eye(0, 117, 0, 1.16, 0.94 + 0.06 * sin(t * 2.2), glance * 9, lift * 6, 1, t, recording)
+        command(story)
         pen.g.globalCompositeOperation = 'lighter'
         glow(0, 117, 57, CORAL, 0.09 + 0.17 * power)
         glow(0, 202, 29, JADE, 0.14 + 0.26 * power)

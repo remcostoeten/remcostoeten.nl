@@ -36,6 +36,8 @@ export function MediaTrimPanel({
 }: Props) {
     const videoRef = useRef<HTMLVideoElement>(null)
     const [previewing, setPreviewing] = useState(false)
+    const [failedUrl, setFailedUrl] = useState<string | null>(null)
+    const previewFailed = failedUrl === fileUrl
 
     const leftPct = duration > 0 ? (trim.start / duration) * 100 : 0
     const keepPct = duration > 0 ? ((trim.end - trim.start) / duration) * 100 : 100
@@ -86,6 +88,7 @@ export function MediaTrimPanel({
                 controls
                 className='max-h-80 w-full bg-black/40'
                 onLoadedMetadata={(event) => onMetadata(event.currentTarget.duration)}
+                onError={() => setFailedUrl(fileUrl)}
                 onPause={() => setPreviewing(false)}
                 onTimeUpdate={(event) => {
                     const video = event.currentTarget
@@ -143,11 +146,13 @@ export function MediaTrimPanel({
             </div>
 
             <p aria-live='polite' className='text-xs text-muted-foreground'>
-                {duration <= 0
-                    ? 'The browser cannot preview this codec, so trimming is unavailable. Converting still processes the whole clip.'
-                    : isFullSelection
-                      ? 'Full clip selected. The whole video will be processed.'
-                      : `Keeps ${formatRange(trim.start, trim.end)} - ${formatSeconds(selectedLength)} (${((selectedLength / duration) * 100).toFixed(0)}% of source).`}
+                {previewFailed
+                    ? 'Preview unavailable, export still works.'
+                    : duration <= 0
+                      ? 'The browser cannot preview this codec, so trimming is unavailable. Converting still processes the whole clip.'
+                      : isFullSelection
+                        ? 'Full clip selected. The whole video will be processed.'
+                        : `Keeps ${formatRange(trim.start, trim.end)} - ${formatSeconds(selectedLength)} (${((selectedLength / duration) * 100).toFixed(0)}% of source).`}
             </p>
 
             <div className='flex flex-wrap items-center gap-2'>

@@ -158,14 +158,18 @@ export default function AboutPage() {
                             </Spec>
                             <Spec label='Day job'>NextGen Automotive Group</Spec>
                             <Spec label='Arrow functions'>
-                                Against. See{' '}
+                                Against.
                                 {arrowPost ? (
-                                    <Link
-                                        className='underline decoration-foreground/25 underline-offset-3 transition-colors hover:decoration-foreground'
-                                        href={`/blog/${arrowPost.slug}`}
-                                    >
-                                        the post
-                                    </Link>
+                                    <>
+                                        {' '}
+                                        See{' '}
+                                        <Link
+                                            className='underline decoration-foreground/25 underline-offset-3 transition-colors hover:decoration-foreground'
+                                            href={`/blog/${arrowPost.slug}`}
+                                        >
+                                            the post
+                                        </Link>
+                                    </>
                                 ) : null}
                             </Spec>
                         </dl>

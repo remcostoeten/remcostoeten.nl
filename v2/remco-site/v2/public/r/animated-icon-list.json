@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-list/icons/list.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/list.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/list.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./list.css\";\n\nexport function AnimatedListIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"list\" {...props}>\n      <path d=\"M4 6h.01M4 12h.01M4 18h.01\" />\n      <g data-part=\"lines\" data-stagger=\"\">\n        <path strokeDasharray=\"12 30\" d=\"M8 6h15\" />\n        <path strokeDasharray=\"12 30\" d=\"M8 12h15\" />\n        <path strokeDasharray=\"12 30\" d=\"M8 18h15\" />\n      </g>\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './list.css'\n\nexport function AnimatedListIcon(props: AnimatedIconProps) {\n    return (\n        <AnimatedIconFrame name='list' {...props}>\n            <path d='M4 6h.01M4 12h.01M4 18h.01' />\n            <g data-part='lines' data-stagger=''>\n                <path strokeDasharray='12 30' d='M8 6h15' />\n                <path strokeDasharray='12 30' d='M8 12h15' />\n                <path strokeDasharray='12 30' d='M8 18h15' />\n            </g>\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-list/icons/list.css",
+			"path": "src/core/components/packages/animated-icons/icons/list.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/list.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"list\"] [data-part=\"lines\"] > path {\n    --icon-stagger: 110ms;\n    animation-name: icon-list-write;\n  }\n}\n\n@keyframes icon-list-write {\n  38% {\n    stroke-dasharray: 4 30;\n  }\n  82% {\n    stroke-dasharray: 12.8 30;\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='list'] [data-part='lines'] > path {\n        --icon-stagger: 110ms;\n        animation-name: icon-list-write;\n    }\n}\n\n@keyframes icon-list-write {\n    38% {\n        stroke-dasharray: 4 30;\n    }\n    82% {\n        stroke-dasharray: 12.8 30;\n    }\n}\n"
 		}
 	]
 }

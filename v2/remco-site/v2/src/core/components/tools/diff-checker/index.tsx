@@ -14,10 +14,22 @@ import { DiffOutput } from './components/diff-output'
 import { TextPanel } from './components/text-panel'
 import { readDiffHandoff } from './utils/handoff'
 
+const PERSIST_DELAY_MS = 400
+
 export default function DiffCheckerTool() {
     const resize = useResizableHeight()
-    const [left, setLeft, leftHydrated] = useLocalStorage('misc-tools:diff-checker:left', '')
-    const [right, setRight, rightHydrated] = useLocalStorage('misc-tools:diff-checker:right', '')
+    const [left, setLeft, leftHydrated] = useLocalStorage(
+        'misc-tools:diff-checker:left',
+        '',
+        undefined,
+        PERSIST_DELAY_MS
+    )
+    const [right, setRight, rightHydrated] = useLocalStorage(
+        'misc-tools:diff-checker:right',
+        '',
+        undefined,
+        PERSIST_DELAY_MS
+    )
     const [labels, setLabels] = useState({ left: 'Original', right: 'Changed' })
     const consumedHandoff = useRef(false)
 

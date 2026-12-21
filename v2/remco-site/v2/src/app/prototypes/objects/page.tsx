@@ -41,6 +41,7 @@ export default function Page() {
                 </header>
                 <div className='grid grid-cols-2 gap-px bg-(--color-border-subtle) max-sm:grid-cols-1'>
                     {projects.map((project) => {
+                        if (!(project.slug in scenes)) return null
                         const entry = scenes[project.slug]
                         const data = stats.projects.find((item) => item.slug === project.slug)
                         return (

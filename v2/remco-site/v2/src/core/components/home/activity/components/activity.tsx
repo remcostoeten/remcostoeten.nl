@@ -2,12 +2,12 @@ import { Suspense } from 'react'
 
 import { tracks } from '@/core/components/home/intro/data/tracks'
 import { RevealSection } from '@/core/components/ui/reveal-section'
-import { getContributionCalendar, getRecentCommits } from '@/core/services/github'
+import { getContributionCalendar, getRecentActivity } from '@/core/services/github'
 import { getListening } from '@/core/services/spotify'
 import type { ContributionCalendar } from '@/types/semantics'
 
 import { contributionDate, formatContributionMonth } from '../utils/contributions'
-import { pickCommits } from '../utils/pick-commits'
+import { pickActivity } from '../utils/pick-activity'
 import { pairSoundtrack } from '../utils/soundtrack'
 import { ContributionCard } from './contribution-card'
 import { ListeningCard } from './listening-card'
@@ -76,29 +76,43 @@ function Contributions({ calendar }: Props) {
     )
 }
 
-function ContributionsFallback() {
+type PlaceholderProps = {
+    label: string
+    note?: string
+}
+
+function ContributionsPlaceholder({ label, note }: PlaceholderProps) {
     return (
-        <article className='group ps-card' inert>
+        <article className='group ps-card'>
             <i className='ps-marks' aria-hidden='true' />
-            <ContributionCard
-                days={emptyDays}
-                start={fallbackStart}
-                label='Loading GitHub contributions'
-                weeks={53}
-                months={<div className='ac-months' />}
-                legend={
-                    <div className='ac-legend'>
-                        <span>&nbsp;</span>
-                    </div>
-                }
-            />
+            {note && <p className='sr-only'>{note}</p>}
+            <div inert>
+                <ContributionCard
+                    days={emptyDays}
+                    start={fallbackStart}
+                    label={label}
+                    weeks={53}
+                    months={<div className='ac-months' />}
+                    legend={
+                        <div className='ac-legend'>
+                            <span>{note ?? '\u00a0'}</span>
+                        </div>
+                    }
+                />
+            </div>
         </article>
     )
 }
 
 async function GitHubContributions() {
     const calendar = await getContributionCalendar()
-    return calendar && <Contributions calendar={calendar} />
+    if (calendar) return <Contributions calendar={calendar} />
+    return (
+        <ContributionsPlaceholder
+            label='GitHub contributions'
+            note='GitHub contributions are unavailable right now.'
+        />
+    )
 }
 
 function SoundtrackFallback() {
@@ -111,9 +125,9 @@ function SoundtrackFallback() {
 }
 
 async function Listening() {
-    const [commits, listening] = await Promise.all([getRecentCommits(), getListening(7)])
+    const [activity, listening] = await Promise.all([getRecentActivity(), getListening(7)])
     const recentTracks = listening?.tracks ?? []
-    const entries = pairSoundtrack(pickCommits(commits ?? [], 5), recentTracks)
+    const entries = pairSoundtrack(pickActivity(activity ?? [], 5), recentTracks)
 
     if (entries.length > 0) return <Soundtrack entries={entries} />
     return (
@@ -133,13 +147,9 @@ export function Activity() {
                 <span className='ps-meta'>GitHub and Spotify</span>
             </header>
             <div className='ps-body'>
-                <p className='ps-lead'>
-                    Besides my professional work, I also build a lot of open source. Primarily
-                    I&apos;ve been working on <a href='https://skriuw.com/app'>Skriuw</a>, a
-                    Notion-like desktop application, and <a href='https://doradb.app/app'>DoraDB</a>
-                    , both currently in beta.
-                </p>
-                <Suspense fallback={<ContributionsFallback />}>
+                <Suspense
+                    fallback={<ContributionsPlaceholder label='Loading GitHub contributions' />}
+                >
                     <GitHubContributions />
                 </Suspense>
                 <Suspense fallback={<SoundtrackFallback />}>

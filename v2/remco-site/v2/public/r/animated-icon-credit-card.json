@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-credit-card/icons/credit-card.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/credit-card.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/credit-card.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./credit-card.css\";\n\nexport function AnimatedCreditCardIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"credit-card\" {...props}>\n      <rect x=\"2.5\" y=\"5\" width=\"19\" height=\"14\" rx=\"3\" />\n      <path d=\"M2.5 10h19\" />\n      <path data-part=\"number\" strokeDasharray=\"3.5 30\" d=\"M6.5 15h11\" />\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './credit-card.css'\n\nexport function AnimatedCreditCardIcon(props: AnimatedIconProps) {\n    return (\n        <AnimatedIconFrame name='credit-card' {...props}>\n            <rect x='2.5' y='5' width='19' height='14' rx='3' />\n            <path d='M2.5 10h19' />\n            <path data-part='number' strokeDasharray='3.5 30' d='M6.5 15h11' />\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-credit-card/icons/credit-card.css",
+			"path": "src/core/components/packages/animated-icons/icons/credit-card.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/credit-card.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"credit-card\"] [data-part=\"number\"] {\n    animation-name: icon-credit-card-number;\n    animation-duration: 900ms;\n  }\n}\n\n@keyframes icon-credit-card-number {\n  48%,\n  58% {\n    stroke-dasharray: 11 30;\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='credit-card'] [data-part='number'] {\n        animation-name: icon-credit-card-number;\n        animation-duration: 900ms;\n    }\n}\n\n@keyframes icon-credit-card-number {\n    48%,\n    58% {\n        stroke-dasharray: 11 30;\n    }\n}\n"
 		}
 	]
 }

@@ -1,13 +1,27 @@
-import { LegalDocument, type LegalCopy } from '@/core/components/legal/legal-document'
-import { LegalVersions } from '@/core/components/legal/legal-language'
+import type { Metadata } from 'next'
+
+import type { LegalCopy } from '@/core/components/legal/legal-document'
+import {
+    LegalPage,
+    readLegalLanguage,
+    type LegalSearchParams
+} from '@/core/components/legal/legal-page'
 import { pageSEO } from '@/core/seo/metadata'
 
-export const metadata = pageSEO({
-    title: 'Privacy policy',
-    description:
-        'What remcostoeten.nl processes when you visit: no accounts, analytics or tracking cookies, only hosting logs, browser storage for the tools and a few third-party map and media services. Available in English and Dutch.',
-    path: '/privacy'
-})
+type Props = {
+    searchParams: LegalSearchParams
+}
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+    const language = await readLegalLanguage(searchParams)
+    return pageSEO({
+        title: 'Privacy policy',
+        description:
+            'What remcostoeten.nl processes when you visit: no accounts, analytics or tracking cookies, only hosting logs, browser storage for the tools and a few third-party map and media services. Available in English and Dutch.',
+        path: language === 'nl' ? '/privacy?lang=nl' : '/privacy',
+        languages: { en: '/privacy', nl: '/privacy?lang=nl', 'x-default': '/privacy' }
+    })
+}
 
 const EMAIL = 'stoetenremco [dot] rs [at] gmail [dot] com'
 
@@ -15,7 +29,7 @@ const en: LegalCopy = {
     path: '/privacy',
     title: 'Privacy policy',
     updatedLabel: 'Updated',
-    updated: 'December 10, 2026',
+    updated: 'December 20, 2026',
     lead: 'This site has no accounts, no analytics, no contact form and no tracking cookies. This page lists the little that is still processed when you visit remcostoeten.nl, and by whom.',
     related: {
         href: '/terms',
@@ -62,7 +76,8 @@ const en: LegalCopy = {
                         'Last.fm image servers: album covers on the home page.',
                         'Esri and OpenStreetMap: map tiles from Esri and place search through OpenStreetMap in the map tools.',
                         'PDOK (Dutch government): address search in the Hemelsbreed tool.',
-                        'unpkg: the video engine for the video tools, loaded only when you use them.'
+                        'unpkg: the video engine for the video tools, loaded only when you use them.',
+                        'jsDelivr: the text recognition engine and its English language data, loaded only when you copy text from a Kiekje screenshot.'
                     ],
                     after: [
                         "Links to GitHub, LinkedIn, Google Maps and other sites follow those sites' own policies."
@@ -99,7 +114,7 @@ const nl: LegalCopy = {
     path: '/privacy',
     title: 'Privacyverklaring',
     updatedLabel: 'Bijgewerkt',
-    updated: '10 december 2026',
+    updated: '20 december 2026',
     lead: 'Deze site heeft geen accounts, geen bezoekstatistieken, geen contactformulier en geen trackingcookies. Hier staat het weinige dat nog wel wordt verwerkt als je remcostoeten.nl bezoekt, en door wie.',
     related: {
         href: '/terms',
@@ -146,7 +161,8 @@ const nl: LegalCopy = {
                         'Beeldservers van Last.fm: albumhoezen op de homepage.',
                         'Esri en OpenStreetMap: kaarttegels van Esri en plaatsen zoeken via OpenStreetMap in de kaarttools.',
                         'PDOK (Rijksoverheid): adressen zoeken in de tool Hemelsbreed.',
-                        'unpkg: de video-engine van de videotools, alleen geladen als je ze gebruikt.'
+                        'unpkg: de video-engine van de videotools, alleen geladen als je ze gebruikt.',
+                        'jsDelivr: de tekstherkenning en de Engelse taaldata, alleen geladen als je tekst uit een Kiekje-screenshot kopieert.'
                     ],
                     after: [
                         'Links naar GitHub, LinkedIn, Google Maps en andere sites vallen onder het beleid van die sites.'
@@ -179,6 +195,6 @@ const nl: LegalCopy = {
     ]
 }
 
-export default function PrivacyPage() {
-    return <LegalVersions en={<LegalDocument copy={en} />} nl={<LegalDocument copy={nl} />} />
+export default function PrivacyPage({ searchParams }: Props) {
+    return <LegalPage en={en} nl={nl} searchParams={searchParams} />
 }

@@ -1,3 +1,5 @@
+import { LazyKiekjeTrigger as KiekjeTrigger } from '@/core/components/kiekje/components/lazy-trigger'
+
 import type { Project } from '../../data/projects-data'
 
 type Props = {
@@ -8,6 +10,11 @@ export function ProjectPanel({ project }: Props) {
     return (
         <div className='flex h-full flex-col p-6'>
             <p className='text-[14px]/6 text-foreground'>{project.description}</p>
+            {project.slug === 'kiekje' && (
+                <div className='mt-4'>
+                    <KiekjeTrigger />
+                </div>
+            )}
             <ul className='mt-3.5 grid gap-y-1 text-[13px]/5 text-muted-foreground'>
                 {project.highlights.map((highlight) => (
                     <li className='flex gap-2.5' key={highlight}>

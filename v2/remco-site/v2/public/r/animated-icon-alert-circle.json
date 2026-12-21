@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-alert-circle/icons/alert-circle.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/alert-circle.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/alert-circle.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps, dotPath } from \"../icon-frame\";\nimport \"./alert-circle.css\";\n\nexport function AnimatedAlertCircleIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"alert-circle\" {...props}>\n      <g data-part=\"waves\" data-stagger=\"\">\n        <g>\n          <circle data-part=\"wave\" cx=\"12\" cy=\"12\" r=\"10\" />\n        </g>\n        <g>\n          <circle data-part=\"wave\" cx=\"12\" cy=\"12\" r=\"10\" />\n        </g>\n      </g>\n      <circle cx=\"12\" cy=\"12\" r=\"10\" />\n      <path data-part=\"bar\" d=\"M12 8v4\" />\n      <path data-part=\"dot\" d={dotPath(12, 15.75)} />\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps, dotPath } from '../icon-frame'\n\nimport './alert-circle.css'\n\nexport function AnimatedAlertCircleIcon(props: AnimatedIconProps) {\n    return (\n        <AnimatedIconFrame name='alert-circle' {...props}>\n            <g data-part='waves' data-stagger=''>\n                <g>\n                    <circle data-part='wave' cx='12' cy='12' r='10' />\n                </g>\n                <g>\n                    <circle data-part='wave' cx='12' cy='12' r='10' />\n                </g>\n            </g>\n            <circle cx='12' cy='12' r='10' />\n            <path data-part='bar' d='M12 8v4' />\n            <path data-part='dot' d={dotPath(12, 15.75)} />\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-alert-circle/icons/alert-circle.css",
+			"path": "src/core/components/packages/animated-icons/icons/alert-circle.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/alert-circle.css",
-			"content": ".animated-icon[data-icon=\"alert-circle\"] [data-part=\"wave\"] {\n  opacity: 0;\n}\n\n:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"alert-circle\"] [data-part=\"wave\"] {\n    --icon-stagger: 260ms;\n    animation-name: icon-alert-circle-wave;\n    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);\n  }\n}\n\n@keyframes icon-alert-circle-wave {\n  0% {\n    r: 10px;\n    opacity: 0;\n  }\n  16% {\n    r: 10.8px;\n    opacity: 0.9;\n  }\n  100% {\n    r: 14px;\n    opacity: 0;\n  }\n}\n"
+			"content": ".animated-icon[data-icon='alert-circle'] [data-part='wave'] {\n    opacity: 0;\n}\n\n:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='alert-circle'] [data-part='wave'] {\n        --icon-stagger: 260ms;\n        animation-name: icon-alert-circle-wave;\n        animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);\n    }\n}\n\n@keyframes icon-alert-circle-wave {\n    0% {\n        r: 10px;\n        opacity: 0;\n    }\n    16% {\n        r: 10.8px;\n        opacity: 0.9;\n    }\n    100% {\n        r: 14px;\n        opacity: 0;\n    }\n}\n"
 		}
 	]
 }

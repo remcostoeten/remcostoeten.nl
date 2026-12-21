@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+import { prefersReducedMotion } from '@/core/components/packages/empty-state/illustration-motion'
 import { cn } from '@/core/utils/cn'
 
 export type WallDocs = {
@@ -79,9 +80,10 @@ export function MoreBelow({ docs, gridRef, openId }: Props) {
     }, [])
 
     function showNext() {
-        if (hidden) document.getElementById(docs.id)?.scrollIntoView({ behavior: 'smooth' })
+        const behavior = prefersReducedMotion() ? 'instant' : 'smooth'
+        if (hidden) document.getElementById(docs.id)?.scrollIntoView({ behavior })
         else if (gridRef.current)
-            tilesBelow(gridRef.current)[0]?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+            tilesBelow(gridRef.current)[0]?.scrollIntoView({ behavior, block: 'center' })
     }
 
     return (

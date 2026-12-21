@@ -3,10 +3,10 @@
 import { type ReactNode, type RefObject, useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import { usePointerNear } from '@/core/hooks/use-pointer-near'
-import type { CommitInfo, SoundtrackEntry, TrackInfo } from '@/types/semantics'
+import type { ActivityInfo, SoundtrackEntry, TrackInfo } from '@/types/semantics'
 
-import { loadCommitInfo, loadTrackInfo } from '../utils/note-info'
-import { ArtistNote, CommitNote, RepoNote, TrackNote } from './soundtrack-note-cards'
+import { loadActivityInfo, loadTrackInfo } from '../utils/note-info'
+import { ArtistNote, ActivityNote, RepoNote, TrackNote } from './soundtrack-note-cards'
 
 const loadDistance = 160
 const openDelay = 140
@@ -25,7 +25,7 @@ function hoveredLine(anchor: HTMLElement, pointerY: number | null) {
 
 function prefersAbove(anchor: HTMLElement, line: DOMRect) {
     const sentence = anchor.parentElement
-    if (!sentence || anchor.dataset.note === 'commit') return false
+    if (!sentence || anchor.dataset.note === 'activity') return false
     return line.top - sentence.getBoundingClientRect().top < line.height / 2
 }
 
@@ -134,15 +134,15 @@ function useInfo<T>(
 
 function noteContent(
     name: string | undefined,
-    { commit, track }: SoundtrackEntry,
+    { activity, track }: SoundtrackEntry,
     trackInfo: TrackInfo | null,
-    commitInfo: CommitInfo | null,
+    activityInfo: ActivityInfo | null,
     now: number | null
 ): ReactNode {
-    if (name === 'commit') return <CommitNote commit={commit} info={commitInfo} />
+    if (name === 'activity') return <ActivityNote activity={activity} info={activityInfo} />
     if (name === 'repo') {
-        if (!commitInfo?.repo || now === null) return null
-        return <RepoNote name={commit.repo} now={now} repo={commitInfo.repo} />
+        if (!activityInfo?.repo || now === null) return null
+        return <RepoNote name={activity.repo} now={now} repo={activityInfo.repo} />
     }
     if (name === 'track')
         return track.details && <TrackNote album={trackInfo?.album ?? null} track={track} />
@@ -159,14 +159,14 @@ type Props = {
 
 export function SoundtrackNotes({ cardRef, entry, active, now }: Props) {
     const ref = useRef<HTMLSpanElement>(null)
-    const { commit, track } = entry
+    const { activity, track } = entry
     const near = usePointerNear(cardRef, { active, distance: loadDistance })
-    const { anchor, pointerY } = useAnchor(cardRef, `${commit.url} ${track.id}`)
+    const { anchor, pointerY } = useAnchor(cardRef, `${activity.id} ${track.id}`)
     const wanted = near || anchor !== null
     const trackInfo = useInfo(track.id, wanted, loadTrackInfo)
-    const commitInfo = useInfo(commit.url, wanted, loadCommitInfo)
+    const activityInfo = useInfo(activity.id, wanted, loadActivityInfo)
     const name = anchor?.dataset.note
-    const content = anchor && noteContent(name, entry, trackInfo, commitInfo, now)
+    const content = anchor && noteContent(name, entry, trackInfo, activityInfo, now)
     const open = Boolean(content)
 
     useLayoutEffect(() => {
@@ -192,7 +192,7 @@ export function SoundtrackNotes({ cardRef, entry, active, now }: Props) {
             card.removeEventListener('transitionend', update)
             removeEventListener('resize', update)
         }
-    }, [anchor, cardRef, open, pointerY, trackInfo, commitInfo])
+    }, [anchor, cardRef, open, pointerY, trackInfo, activityInfo])
 
     return (
         <span

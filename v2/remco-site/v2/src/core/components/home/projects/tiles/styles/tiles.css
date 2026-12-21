@@ -746,4 +746,9 @@
     .odo-strip {
         animation: none;
     }
+
+    /* Inline animation shorthands in the scenes reset play-state, so this needs !important */
+    .ob * {
+        animation-play-state: paused !important;
+    }
 }

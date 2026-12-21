@@ -1,4 +1,4 @@
-import { cn } from "@/v1/shared/lib/cn";
+import { cn } from "@/core/utils/cn";
 
 export function DrawArrow({ className }: { className?: string }) {
   return (

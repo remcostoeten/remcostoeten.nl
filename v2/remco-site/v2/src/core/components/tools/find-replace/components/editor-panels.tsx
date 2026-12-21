@@ -12,6 +12,7 @@ import { cn } from '@/core/utils/cn'
 
 import { CopyButton, PasteButton } from '../../components/clipboard-buttons'
 import { ResizeHandle, useResizableHeight } from '../../components/resize-handle'
+import { useClipboard } from '../../hooks/use-clipboard'
 import { ACCEPT_ATTRIBUTE, HIGHLIGHT_CHAR_LIMIT } from '../constants'
 import { readTextFile, useFileDrop } from '../hooks/use-file-drop'
 import type { FindReplaceStore } from '../hooks/use-find-replace-store'
@@ -57,15 +58,6 @@ function countLines(text: string): number {
     return lines
 }
 
-async function copyToClipboard(text: string, subject: string) {
-    try {
-        await navigator.clipboard.writeText(text)
-        toast.success(`${subject} copied to clipboard`)
-    } catch {
-        toast.error('Clipboard access was denied')
-    }
-}
-
 type Props = {
     store: FindReplaceStore
 }
@@ -74,6 +66,7 @@ export function EditorPanels({ store }: Props) {
     const {
         workspace,
         matches,
+        matchedInput,
         currentMatchIndex,
         displayedOutput,
         setInput,
@@ -89,6 +82,7 @@ export function EditorPanels({ store }: Props) {
     const [splitPercent, setSplitPercent] = useState(50)
 
     const resize = useResizableHeight()
+    const clipboard = useClipboard()
     const hasInput = workspace.input !== ''
     const [settled, setSettled] = useState(false)
     const [previousHasInput, setPreviousHasInput] = useState(hasInput)
@@ -102,7 +96,7 @@ export function EditorPanels({ store }: Props) {
     useEffect(() => {
         if (store.hydrated) setSettled(true)
     }, [store.hydrated])
-    const highlightingEnabled = workspace.input.length <= HIGHLIGHT_CHAR_LIMIT && matches.length > 0
+    const highlightingEnabled = matchedInput.length <= HIGHLIGHT_CHAR_LIMIT && matches.length > 0
 
     const handleFileResult = useCallback(
         (result: Awaited<ReturnType<typeof readTextFile>>) => {
@@ -124,7 +118,7 @@ export function EditorPanels({ store }: Props) {
         let cursor = 0
         matches.forEach((match, index) => {
             if (match.start > cursor) {
-                nodes.push(workspace.input.slice(cursor, match.start))
+                nodes.push(matchedInput.slice(cursor, match.start))
             }
             const isCurrent = index === currentMatchIndex
             nodes.push(
@@ -136,16 +130,16 @@ export function EditorPanels({ store }: Props) {
                         isCurrent && 'bg-brand-400/70'
                     )}
                 >
-                    {workspace.input.slice(match.start, match.end) || '​'}
+                    {matchedInput.slice(match.start, match.end) || '​'}
                 </mark>
             )
             cursor = match.end
         })
-        if (cursor < workspace.input.length) {
-            nodes.push(workspace.input.slice(cursor))
+        if (cursor < matchedInput.length) {
+            nodes.push(matchedInput.slice(cursor))
         }
         return nodes
-    }, [highlightingEnabled, workspace.input, matches, currentMatchIndex])
+    }, [highlightingEnabled, matchedInput, matches, currentMatchIndex])
 
     useEffect(() => {
         const mark = currentMarkRef.current
@@ -169,7 +163,7 @@ export function EditorPanels({ store }: Props) {
         const target = event.currentTarget
         if (target.selectionStart !== target.selectionEnd) return
         event.preventDefault()
-        void copyToClipboard(displayedOutput, 'Output')
+        void clipboard.copy(displayedOutput, 'output', 'Output copied to clipboard')
     }
 
     function startDividerDrag(event: PointerEvent<HTMLDivElement>) {
@@ -360,7 +354,10 @@ export function EditorPanels({ store }: Props) {
                                     <PanelAction
                                         label='Print output'
                                         disabled={displayedOutput === ''}
-                                        onClick={() => printText('Output', displayedOutput)}
+                                        onClick={() => {
+                                            if (!printText('Output', displayedOutput))
+                                                toast.error('Allow pop-ups for this site to print')
+                                        }}
                                     >
                                         <Printer aria-hidden className='size-3.5' />
                                     </PanelAction>

@@ -8,8 +8,9 @@ import { Button } from '@/core/components/tools/ui/button'
 import { Input } from '@/core/components/tools/ui/input'
 import { toast } from '@/core/components/tools/ui/toast'
 
+import { SegmentedControl } from '../../components/segmented-control'
+import { ToggleChip } from '../../components/toggle-chip'
 import { writeDiffHandoff } from '../../diff-checker/utils/handoff'
-import { Segmented, ToggleChip } from '../../link-extractor/components/segmented'
 import type { JsonToolStore } from '../hooks/use-json-tool-store'
 import type { Indent, OutputMode } from '../types'
 
@@ -62,18 +63,18 @@ export function Toolbar({ store }: Props) {
             aria-label='Output options'
             className='tool-panel flex flex-wrap items-center gap-2 p-3'
         >
-            <Segmented
+            <SegmentedControl
                 label='Output format'
                 value={options.mode}
-                options={MODES}
+                segments={MODES}
                 onChange={(value) => setOption('mode', value)}
             />
 
             {options.mode === 'formatted' && (
-                <Segmented
+                <SegmentedControl
                     label='Indentation'
                     value={options.indent}
-                    options={INDENTS}
+                    segments={INDENTS}
                     onChange={(value) => setOption('indent', value)}
                 />
             )}

@@ -70,14 +70,19 @@ export function parseImportedWorkspaces(raw: string): Workspace[] {
     return sanitizeWorkspaces(Array.isArray(parsed) ? parsed : parsed.workspaces)
 }
 
-export function printText(title: string, content: string): void {
-    const printWindow = window.open('', '_blank', 'noopener,noreferrer')
-    if (!printWindow) return
-    const escaped = content.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+function escapeHtml(value: string): string {
+    return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+}
+
+export function printText(title: string, content: string): boolean {
+    const printWindow = window.open('', '_blank')
+    if (!printWindow) return false
+    printWindow.opener = null
     printWindow.document.write(
-        `<!doctype html><html><head><title>${title}</title><style>body{font-family:ui-monospace,monospace;font-size:12px;white-space:pre-wrap;word-break:break-word;margin:2rem}</style></head><body>${escaped}</body></html>`
+        `<!doctype html><html><head><title>${escapeHtml(title)}</title><style>body{font-family:ui-monospace,monospace;font-size:12px;white-space:pre-wrap;word-break:break-word;margin:2rem}</style></head><body>${escapeHtml(content)}</body></html>`
     )
     printWindow.document.close()
     printWindow.focus()
     printWindow.print()
+    return true
 }

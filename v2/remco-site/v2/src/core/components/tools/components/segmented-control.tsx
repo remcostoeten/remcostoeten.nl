@@ -18,6 +18,7 @@ type Props<T extends string> = {
     onChange: (value: T) => void
     mode?: 'radio' | 'tab'
     idPrefix?: string
+    disabled?: boolean
     className?: string
 }
 
@@ -39,6 +40,7 @@ export function SegmentedControl<T extends string>({
     onChange,
     mode = 'radio',
     idPrefix,
+    disabled,
     className
 }: Props<T>) {
     const tabs = mode === 'tab'
@@ -72,6 +74,7 @@ export function SegmentedControl<T extends string>({
             aria-label={label}
             className={cn(
                 'relative inline-flex h-8 items-center gap-0.5 rounded-sm border border-(--color-border-subtle) bg-(--color-card-bg) p-0.5',
+                disabled && 'opacity-60',
                 className
             )}
         >
@@ -108,9 +111,10 @@ export function SegmentedControl<T extends string>({
                                   ? 'end'
                                   : undefined
                         }
+                        disabled={disabled}
                         onClick={() => onChange(segment.value)}
                         className={cn(
-                            'relative inline-flex h-full cursor-pointer items-center rounded-[3px] px-2.5 font-mono text-[11px] outline-none',
+                            'relative inline-flex h-full cursor-pointer items-center rounded-[3px] px-2.5 font-mono text-[11px] outline-none disabled:cursor-not-allowed',
                             PRESS_CLASSES,
                             active
                                 ? 'text-foreground'

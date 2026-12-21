@@ -1,6 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 
-import { easeOut } from '@/core/components/packages/empty-state/illustration-motion'
+import {
+    easeOut,
+    prefersReducedMotion
+} from '@/core/components/packages/empty-state/illustration-motion'
 
 import { holdLoops } from './tile-motion'
 
@@ -45,7 +48,7 @@ export function useClippedHeight() {
         measure()
         const from = fromRef.current
         fromRef.current = null
-        if (from !== null) {
+        if (from !== null && !prefersReducedMotion()) {
             const heights = [from, frame.offsetHeight].map((height) => `${height}px`)
             const animation = frame.animate(
                 { height: heights },

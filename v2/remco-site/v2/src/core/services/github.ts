@@ -7,7 +7,7 @@ import type {
     Href,
     IsoDate,
     IsoDateTime,
-    PublicCommit
+    RepoActivity
 } from '@/types/semantics'
 
 type CalendarResponse = {
@@ -22,19 +22,46 @@ type CalendarResponse = {
     }
 }
 
-type CommitSearchResponse = {
-    items?: {
-        html_url: Href
-        repository: { name: string; private: boolean }
-        commit: { message: string; author: { date: string } }
-    }[]
+type Project = {
+    name: string
+    defaultBranchRef: {
+        target: {
+            history?: {
+                nodes: { oid: string; message: string; authoredDate: IsoDateTime; url: Href }[]
+            }
+        }
+    } | null
+    releases: {
+        nodes: {
+            id: string
+            tagName: string
+            isDraft: boolean
+            publishedAt: IsoDateTime | null
+            url: Href
+        }[]
+    }
+    issues: { nodes: { id: string; title: string; createdAt: IsoDateTime; url: Href }[] }
+    pullRequests: {
+        nodes: {
+            id: string
+            title: string
+            createdAt: IsoDateTime
+            url: Href
+            author: { login: string } | null
+        }[]
+    }
+}
+
+type ProjectsResponse = {
+    data?: { user?: { repositories?: { nodes: Project[] } } }
 }
 
 const user = 'remcostoeten'
+const userId = 'MDQ6VXNlcjU3NjgzMzc4'
 const calendarQuery = `query { user(login: "${user}") { contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } } }`
+const projectsQuery = `query { user(login: "${user}") { repositories(first: 10, privacy: PUBLIC, ownerAffiliations: OWNER, orderBy: { field: PUSHED_AT, direction: DESC }) { nodes { name defaultBranchRef { target { ... on Commit { history(first: 10, author: { id: "${userId}" }) { nodes { oid message authoredDate url } } } } } releases(first: 5, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { id tagName isDraft publishedAt url } } issues(first: 5, filterBy: { createdBy: "${user}" }, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { id title createdAt url } } pullRequests(first: 5, states: OPEN, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { id title createdAt url author { login } } } } } } }`
 const contributionsLife = { stale: 300, revalidate: 3600, expire: 86400 }
-const commitsLife = { stale: 300, revalidate: 900, expire: 86400 }
-const commitCount = 100
+const activityLife = { stale: 300, revalidate: 900, expire: 86400 }
 
 /**
  * @name githubHeaders
@@ -68,30 +95,68 @@ async function loadCalendar(init: Record<string, string>): Promise<ContributionC
     return { start: days[0].date, days: days.map((day) => day.contributionCount) }
 }
 
-async function loadCommits(init: Record<string, string>): Promise<PublicCommit[] | null> {
-    const query = new URLSearchParams({
-        q: `author:${user} is:public`,
-        sort: 'author-date',
-        order: 'desc',
-        per_page: String(commitCount)
-    })
-    const response = await fetch(`https://api.github.com/search/commits?${query}`, {
+function projectActivity(project: Project): RepoActivity[] {
+    const repo = project.name
+    const commits = project.defaultBranchRef?.target.history?.nodes ?? []
+    return [
+        ...commits.map(({ authoredDate, message, oid, url }) => ({
+            id: oid,
+            kind: 'commit' as const,
+            repo,
+            message: message.split('\n')[0],
+            happenedAt: authoredDate,
+            url
+        })),
+        ...project.releases.nodes.flatMap(({ id, isDraft, publishedAt, tagName, url }) =>
+            isDraft || !publishedAt
+                ? []
+                : [
+                      {
+                          id,
+                          kind: 'release' as const,
+                          repo,
+                          message: tagName,
+                          happenedAt: publishedAt,
+                          url
+                      }
+                  ]
+        ),
+        ...project.issues.nodes.map(({ createdAt, id, title, url }) => ({
+            id,
+            kind: 'issue' as const,
+            repo,
+            message: title,
+            happenedAt: createdAt,
+            url
+        })),
+        ...project.pullRequests.nodes
+            .filter(({ author }) => author?.login === user)
+            .map(({ createdAt, id, title, url }) => ({
+                id,
+                kind: 'pull' as const,
+                repo,
+                message: title,
+                happenedAt: createdAt,
+                url
+            }))
+    ]
+}
+
+async function loadActivity(init: Record<string, string>): Promise<RepoActivity[] | null> {
+    const response = await fetch('https://api.github.com/graphql', {
+        method: 'POST',
         headers: init,
+        body: JSON.stringify({ query: projectsQuery }),
         signal: AbortSignal.timeout(5000)
     })
-    if (!response.ok) throw new Error(`commit search failed with ${response.status}`)
-    const body: CommitSearchResponse = await response.json()
-    if (!Array.isArray(body.items)) throw new Error('commit search response has no items')
-    const commits = body.items
-        .filter((item) => !item.repository.private)
-        .map((item) => ({
-            repo: item.repository.name,
-            message: item.commit.message.split('\n')[0],
-            date: item.commit.author.date.slice(0, 10) as IsoDate,
-            committedAt: item.commit.author.date as IsoDateTime,
-            url: item.html_url
-        }))
-    return commits.length > 0 ? commits : null
+    if (!response.ok) throw new Error(`projects request failed with ${response.status}`)
+    const body: ProjectsResponse = await response.json()
+    const projects = body.data?.user?.repositories?.nodes
+    if (!Array.isArray(projects)) throw new Error('projects response has no repositories')
+    const activity = projects
+        .flatMap(projectActivity)
+        .sort((a, b) => Date.parse(b.happenedAt) - Date.parse(a.happenedAt))
+    return activity.length > 0 ? activity : null
 }
 
 /**
@@ -116,22 +181,22 @@ export async function getContributionCalendar(): Promise<ContributionCalendar | 
 }
 
 /**
- * @name getRecentCommits
- * @description Fetches the latest 100 commits authored in public repositories, newest first, with only the subject line of each message. Cached for fifteen minutes, or one minute after a failure, which is logged. Returns null without a token or when GitHub is unreachable.
+ * @name getRecentActivity
+ * @description Fetches the latest commits, releases, issues and open pull requests from the ten most recently pushed public repositories, newest first, with only the title of each. Cached for fifteen minutes, or one minute after a failure, which is logged. Returns null without a token or when GitHub is unreachable.
  * @example
- * const commits = await getRecentCommits();
+ * const activity = await getRecentActivity();
  */
-export async function getRecentCommits(): Promise<PublicCommit[] | null> {
+export async function getRecentActivity(): Promise<RepoActivity[] | null> {
     'use cache'
 
     const init = githubHeaders()
     if (!init) {
-        cacheLife(commitsLife)
+        cacheLife(activityLife)
         return reportUpstream('github', 'GITHUB_TOKEN is not set')
     }
-    const commits = await edgeCached('github-commits', commitsLife.revalidate, () =>
-        loadCommits(init)
+    const activity = await edgeCached('github-activity', activityLife.revalidate, () =>
+        loadActivity(init)
     ).catch((error) => reportUpstream('github', error))
-    cacheLife(commits ? commitsLife : upstreamFailureLife)
-    return commits
+    cacheLife(activity ? activityLife : upstreamFailureLife)
+    return activity
 }

@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-plus/icons/plus.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/plus.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/plus.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./plus.css\";\n\nexport function AnimatedPlusIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"plus\" {...props}>\n      <g data-part=\"cross\">\n        <path d=\"M12.001 5v14.002\" />\n        <path d=\"M19.002 12.002H5\" />\n      </g>\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './plus.css'\n\nexport function AnimatedPlusIcon(props: AnimatedIconProps) {\n    return (\n        <AnimatedIconFrame name='plus' {...props}>\n            <g data-part='cross'>\n                <path d='M12.001 5v14.002' />\n                <path d='M19.002 12.002H5' />\n            </g>\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-plus/icons/plus.css",
+			"path": "src/core/components/packages/animated-icons/icons/plus.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/plus.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"plus\"] [data-part=\"cross\"] {\n    animation-name: icon-plus-turn;\n  }\n}\n\n@keyframes icon-plus-turn {\n  38% {\n    transform: rotate(36deg) scale(0.74);\n  }\n  76% {\n    transform: rotate(98deg) scale(1.06);\n  }\n  100% {\n    transform: rotate(90deg);\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='plus'] [data-part='cross'] {\n        animation-name: icon-plus-turn;\n    }\n}\n\n@keyframes icon-plus-turn {\n    38% {\n        transform: rotate(36deg) scale(0.74);\n    }\n    76% {\n        transform: rotate(98deg) scale(1.06);\n    }\n    100% {\n        transform: rotate(90deg);\n    }\n}\n"
 		}
 	]
 }

@@ -9,7 +9,7 @@ import { toast } from '@/core/components/tools/ui/toast'
 import { cn } from '@/core/utils/cn'
 
 import type { ResizableHeight } from '../../components/resize-handle'
-import { useCopyToClipboard } from '../../hooks/use-copy-to-clipboard'
+import { useClipboard } from '../../hooks/use-clipboard'
 import { INITIAL_VISIBLE_LINES, VISIBLE_LINES_STEP } from '../constants'
 import type { LinkExtractorStore } from '../hooks/use-link-extractor-store'
 import type { Line } from '../types'
@@ -71,7 +71,7 @@ type Props = {
 
 export function OutputPanel({ store, resize }: Props) {
     const { result, outputText, urls, openedUrls, markOpened, pending } = store
-    const { copy, copiedKey } = useCopyToClipboard()
+    const { copy, copiedKey } = useClipboard()
     const [visible, setVisible] = useState(INITIAL_VISIBLE_LINES)
     const [shownLines, setShownLines] = useState(result.lines)
 

@@ -11,6 +11,7 @@ import { CodeHover } from './code-hover'
 import { CopyLabel } from './copy-label'
 import { CopyMark } from './copy-mark'
 import type { SymbolDoc } from './hover-card'
+import { isTyping } from './is-typing'
 import { KeyCap } from './key-cap'
 import { useClippedHeight } from './use-clipped-height'
 
@@ -95,8 +96,9 @@ const CodeLines = memo(function CodeLines({
     )
 })
 
-function isTyping(target: EventTarget | null) {
-    return target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)
+function hasFocusInside(pane: HTMLElement | null, target: EventTarget | null) {
+    const panel = pane?.closest('[data-wall-row]') ?? pane
+    return target instanceof Node && panel?.contains(target) === true
 }
 
 export function CodePane({ code, prompt, docs, language, switched = false, className }: Props) {
@@ -110,7 +112,7 @@ export function CodePane({ code, prompt, docs, language, switched = false, class
     useEffect(() => {
         function onKeyDown(event: KeyboardEvent) {
             if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return
-            if (isTyping(event.target) || ref.current?.closest('[inert]')) return
+            if (isTyping(event.target) || !hasFocusInside(ref.current, event.target)) return
             if (event.key.toLowerCase() === 'c') void copy()
             if (event.key.toLowerCase() === 'p') void copyPrompt()
         }
@@ -122,7 +124,7 @@ export function CodePane({ code, prompt, docs, language, switched = false, class
         if (!canToggle) return
         function onKeyDown(event: KeyboardEvent) {
             if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return
-            if (isTyping(event.target) || ref.current?.closest('[inert]')) return
+            if (isTyping(event.target) || !hasFocusInside(ref.current, event.target)) return
             if (event.key.toLowerCase() === 'v') toggleCode()
         }
         addEventListener('keydown', onKeyDown)
@@ -164,7 +166,7 @@ export function CodePane({ code, prompt, docs, language, switched = false, class
                     <CodeHover
                         key={language}
                         className={cn(
-                            'flex-1 pt-4 pr-4 pb-5 pl-5 font-mono text-[11.5px] leading-5.5 text-[hsl(var(--sh-faint))] transition-opacity duration-200 ease-out outline-none [font-variant-ligatures:none]',
+                            'flex-1 pt-4 pr-4 pb-5 pl-5 font-mono text-[11.5px] leading-5.5 text-[hsl(var(--sh-faint))] transition-[opacity,background-color] duration-200 ease-out outline-none [font-variant-ligatures:none] focus-visible:bg-foreground/4',
                             switched && 'starting:opacity-0'
                         )}
                         docs={docs}

@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useId, useState } from 'react'
+import { useId, useState, useSyncExternalStore } from 'react'
 
 import { CodeFrame, codeClass } from '@/core/components/packages/code/code-frame'
 import { CodeLines } from '@/core/components/packages/code/code-lines'
+import { noop } from '@/core/utils/noop'
 
 type FieldProps = {
     label: string
@@ -16,6 +17,14 @@ type FieldProps = {
 }
 
 const FALLBACK_REDIRECT = 'http://127.0.0.1:3000/api/spotify/callback'
+
+function subscribe() {
+    return noop
+}
+
+function localRedirect() {
+    return `${window.location.origin}/api/spotify/callback`
+}
 
 function Field({ label, value, onChange, placeholder, valid, error, type = 'text' }: FieldProps) {
     const id = useId()
@@ -53,11 +62,7 @@ export function SpotifyEnvGenerator() {
     const [clientId, setClientId] = useState('')
     const [clientSecret, setClientSecret] = useState('')
     const [refreshToken, setRefreshToken] = useState('')
-    const [redirectUri, setRedirectUri] = useState(FALLBACK_REDIRECT)
-
-    useEffect(() => {
-        setRedirectUri(`${window.location.origin}/api/spotify/callback`)
-    }, [])
+    const redirectUri = useSyncExternalStore(subscribe, localRedirect, () => FALLBACK_REDIRECT)
 
     const idValid = clientId.length === 32
     const secretValid = clientSecret.length === 32

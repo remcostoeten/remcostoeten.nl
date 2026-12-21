@@ -43,6 +43,14 @@ export function TileGrid({ items }: Props) {
     const gridRef = useRef<HTMLDivElement>(null)
     const before = useRef<Snapshot | null>(null)
     const running = useRef<Animation[]>([])
+    const panelRef = useRef<HTMLDivElement>(null)
+    const focusPanel = useRef(false)
+
+    useEffect(() => {
+        if (!focusPanel.current) return
+        focusPanel.current = false
+        panelRef.current?.focus({ preventScroll: true })
+    }, [open])
 
     useEffect(() => {
         const grid = gridRef.current
@@ -144,6 +152,7 @@ export function TileGrid({ items }: Props) {
         before.current = { ...measure(grid), anchor }
         for (const animation of running.current) animation.cancel()
         running.current = []
+        focusPanel.current = true
         setOpen(slug)
     }
 
@@ -165,7 +174,7 @@ export function TileGrid({ items }: Props) {
                             {isOpen ? null : (
                                 <button
                                     aria-label={`More about ${item.title}`}
-                                    className='absolute inset-0 cursor-pointer outline-none focus-visible:bg-foreground/3'
+                                    className='absolute inset-0 cursor-pointer outline-none focus-visible:bg-foreground/6'
                                     onClick={(event) =>
                                         choose(item.slug, event.currentTarget.closest('article'))
                                     }
@@ -174,7 +183,13 @@ export function TileGrid({ items }: Props) {
                             )}
                         </div>
                         {isOpen ? (
-                            <div className='relative min-w-0 grow border-l border-(--color-border-subtle) max-sm:border-t max-sm:border-l-0'>
+                            <div
+                                aria-label={item.title}
+                                className='relative min-w-0 grow border-l border-(--color-border-subtle) outline-none focus-visible:border-(--tile-accent) max-sm:border-t max-sm:border-l-0'
+                                ref={panelRef}
+                                role='region'
+                                tabIndex={-1}
+                            >
                                 <div
                                     className='h-full starting:-translate-x-6 starting:opacity-0'
                                     style={{

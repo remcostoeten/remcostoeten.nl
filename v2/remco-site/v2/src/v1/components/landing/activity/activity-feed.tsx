@@ -480,7 +480,7 @@ export function ActivityFeed({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-  const [elapsedTime, setElapsedTime] = useState(0);
+  const remainingTime = useRef(rotationInterval);
 
   const [transitionType, setTransitionType] = useState<"auto" | "manual">("auto");
 
@@ -543,7 +543,6 @@ export function ActivityFeed({
     setTransitionType("auto");
     setDirection(1);
     setCurrentIndex((prev) => (prev + 1) % pairedContent.length);
-    setElapsedTime(0);
   }, [pairedContent.length, isPaused]);
 
   const goToNextSlide = useCallback(() => {
@@ -551,7 +550,6 @@ export function ActivityFeed({
     setTransitionType("manual");
     setDirection(1);
     setCurrentIndex((prev) => (prev + 1) % pairedContent.length);
-    setElapsedTime(0);
   }, [pairedContent.length]);
 
   const goToPrevSlide = useCallback(() => {
@@ -559,7 +557,6 @@ export function ActivityFeed({
     setTransitionType("manual");
     setDirection(-1);
     setCurrentIndex((prev) => (prev - 1 + pairedContent.length) % pairedContent.length);
-    setElapsedTime(0);
   }, [pairedContent.length]);
 
   const handleDragEnd = (info: PanInfo) => {
@@ -577,27 +574,23 @@ export function ActivityFeed({
   };
 
   useEffect(() => {
-    if (pairedContent.length === 0 || !inView) return;
-
-    const interval = setInterval(() => {
-      if (!isPaused) {
-        setElapsedTime((prev) => {
-          const newTime = prev + 100;
-          if (newTime >= rotationInterval) {
-            rotateActivity();
-            return 0;
-          }
-          return newTime;
-        });
-      }
-    }, 100);
-
-    return () => clearInterval(interval);
-  }, [pairedContent.length, inView, isPaused, rotationInterval, rotateActivity]);
+    remainingTime.current = rotationInterval;
+  }, [currentIndex, rotationInterval]);
 
   useEffect(() => {
-    setElapsedTime(0);
-  }, [currentIndex]);
+    if (pairedContent.length === 0 || !inView || isPaused) return;
+
+    const started = performance.now();
+    const timer = setTimeout(rotateActivity, remainingTime.current);
+
+    return () => {
+      clearTimeout(timer);
+      remainingTime.current = Math.max(
+        0,
+        remainingTime.current - (performance.now() - started),
+      );
+    };
+  }, [currentIndex, pairedContent.length, inView, isPaused, rotationInterval, rotateActivity]);
 
   const totalSlides = pairedContent.length;
 
@@ -655,12 +648,13 @@ export function ActivityFeed({
       <div className="absolute inset-0 bg-gradient-to-r from-primary/[0.02] via-transparent to-primary/[0.02] pointer-events-none" />
 
       <div className="absolute top-0 left-0 w-full h-px bg-border/10">
-        <m.div
-          className="h-full bg-foreground/20"
-          animate={{
-            width: `${(elapsedTime / rotationInterval) * 100}%`,
+        <div
+          key={currentIndex}
+          className="activity-progress h-full w-full bg-foreground/20"
+          style={{
+            animationDuration: `${rotationInterval}ms`,
+            animationPlayState: isPaused || !inView ? "paused" : "running",
           }}
-          transition={{ duration: 0.1, ease: "linear" }}
         />
       </div>
 

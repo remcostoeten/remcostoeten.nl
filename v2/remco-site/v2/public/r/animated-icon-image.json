@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-image/icons/image.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/image.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/image.tsx",
-			"content": "import { useId } from \"react\";\nimport { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./image.css\";\n\nexport function AnimatedImageIcon(props: AnimatedIconProps) {\n  const sky = useId();\n  return (\n    <AnimatedIconFrame name=\"image\" {...props}>\n      <clipPath id={sky}>\n        <path d=\"M3 3h18v11.6l-2.9-2.9a2.2 2.2 0 0 0-3.1 0L5.7 21H3z\" />\n      </clipPath>\n      <g clipPath={`url(#${sky})`}>\n        <circle data-part=\"sun\" cx=\"8.5\" cy=\"8.5\" r=\"1.75\" />\n      </g>\n      <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"4\" />\n      <path d=\"M21 14.6l-2.9-2.9a2.2 2.2 0 0 0-3.1 0L5.8 20.9\" />\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { useId } from 'react'\n\nimport { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './image.css'\n\nexport function AnimatedImageIcon(props: AnimatedIconProps) {\n    const sky = useId()\n    return (\n        <AnimatedIconFrame name='image' {...props}>\n            <clipPath id={sky}>\n                <path d='M3 3h18v11.6l-2.9-2.9a2.2 2.2 0 0 0-3.1 0L5.7 21H3z' />\n            </clipPath>\n            <g clipPath={`url(#${sky})`}>\n                <circle data-part='sun' cx='8.5' cy='8.5' r='1.75' />\n            </g>\n            <rect x='3' y='3' width='18' height='18' rx='4' />\n            <path d='M21 14.6l-2.9-2.9a2.2 2.2 0 0 0-3.1 0L5.8 20.9' />\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-image/icons/image.css",
+			"path": "src/core/components/packages/animated-icons/icons/image.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/image.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"image\"] [data-part=\"sun\"] {\n    transform-origin: 12px 19px;\n    animation-name: icon-image-day;\n    animation-duration: 1100ms;\n  }\n}\n\n@keyframes icon-image-day {\n  0% {\n    transform: rotate(0deg);\n    animation-timing-function: cubic-bezier(0.37, 0, 0.75, 0.6);\n  }\n  52% {\n    transform: rotate(82deg);\n    animation-timing-function: step-end;\n  }\n  54% {\n    transform: rotate(294deg);\n    animation-timing-function: cubic-bezier(0.2, 0.5, 0.3, 1);\n  }\n  100% {\n    transform: rotate(360deg);\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='image'] [data-part='sun'] {\n        transform-origin: 12px 19px;\n        animation-name: icon-image-day;\n        animation-duration: 1100ms;\n    }\n}\n\n@keyframes icon-image-day {\n    0% {\n        transform: rotate(0deg);\n        animation-timing-function: cubic-bezier(0.37, 0, 0.75, 0.6);\n    }\n    52% {\n        transform: rotate(82deg);\n        animation-timing-function: step-end;\n    }\n    54% {\n        transform: rotate(294deg);\n        animation-timing-function: cubic-bezier(0.2, 0.5, 0.3, 1);\n    }\n    100% {\n        transform: rotate(360deg);\n    }\n}\n"
 		}
 	]
 }

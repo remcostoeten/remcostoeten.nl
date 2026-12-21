@@ -49,9 +49,20 @@ export function MediaDropzone({
     onSelect
 }: Props) {
     const [dragging, setDragging] = useState(false)
+    const [notice, setNotice] = useState<string | null>(null)
     const inputRef = useRef<HTMLInputElement>(null)
 
     useEffect(() => installIconHover(), [])
+
+    function select(files: FileList) {
+        const ignored = multiple ? 0 : files.length - 1
+        setNotice(
+            ignored > 0
+                ? `Only the first file is used, ${ignored} other ${ignored === 1 ? 'file was' : 'files were'} ignored.`
+                : null
+        )
+        onSelect(files)
+    }
 
     function openPicker() {
         if (!disabled) inputRef.current?.click()
@@ -72,7 +83,7 @@ export function MediaDropzone({
         event.preventDefault()
         setDragging(false)
         if (disabled || event.dataTransfer.files.length === 0) return
-        onSelect(event.dataTransfer.files)
+        select(event.dataTransfer.files)
     }
 
     const input = (
@@ -86,12 +97,17 @@ export function MediaDropzone({
             className='sr-only'
             tabIndex={-1}
             onChange={(event) => {
-                if (event.target.files && event.target.files.length > 0)
-                    onSelect(event.target.files)
+                if (event.target.files && event.target.files.length > 0) select(event.target.files)
                 event.target.value = ''
             }}
         />
     )
+
+    const noticeLine = notice ? (
+        <p role='status' className='px-3.5 pb-3 font-mono text-[11px] text-muted-foreground'>
+            {notice}
+        </p>
+    ) : null
 
     if (selection) {
         return (
@@ -127,6 +143,7 @@ export function MediaDropzone({
                         Replace
                     </button>
                 </div>
+                {noticeLine}
             </div>
         )
     }
@@ -163,6 +180,7 @@ export function MediaDropzone({
                     className='min-h-80'
                     style={{ fontFamily: 'inherit' }}
                 />
+                {noticeLine}
             </div>
         </div>
     )

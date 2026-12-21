@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-search/icons/search.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/search.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/search.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./search.css\";\n\nexport function AnimatedSearchIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"search\" {...props}>\n      <circle cx=\"10.5\" cy=\"10.5\" r=\"8\" />\n      <path d=\"M16.4 16.4L21 21\" />\n      <circle\n        data-part=\"glint\"\n        pathLength={100}\n        strokeDasharray=\"20 80\"\n        strokeDashoffset={-52.5}\n        cx=\"10.5\"\n        cy=\"10.5\"\n        r=\"4.4\"\n      />\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './search.css'\n\nexport function AnimatedSearchIcon(props: AnimatedIconProps) {\n    return (\n        <AnimatedIconFrame name='search' {...props}>\n            <circle cx='10.5' cy='10.5' r='8' />\n            <path d='M16.4 16.4L21 21' />\n            <circle\n                data-part='glint'\n                pathLength={100}\n                strokeDasharray='20 80'\n                strokeDashoffset={-52.5}\n                cx='10.5'\n                cy='10.5'\n                r='4.4'\n            />\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-search/icons/search.css",
+			"path": "src/core/components/packages/animated-icons/icons/search.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/search.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"search\"] [data-part=\"glint\"] {\n    animation-name: icon-search-glint;\n    animation-duration: var(--icon-duration-long);\n    animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);\n  }\n}\n\n@keyframes icon-search-glint {\n  to {\n    stroke-dashoffset: -152.5;\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='search'] [data-part='glint'] {\n        animation-name: icon-search-glint;\n        animation-duration: var(--icon-duration-long);\n        animation-timing-function: cubic-bezier(0.45, 0, 0.15, 1);\n    }\n}\n\n@keyframes icon-search-glint {\n    to {\n        stroke-dashoffset: -152.5;\n    }\n}\n"
 		}
 	]
 }

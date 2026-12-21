@@ -1,4 +1,6 @@
-import { DEFAULT_OPTIONS, STORAGE_KEY, STORAGE_VERSION } from '../constants'
+import { toast } from '@/core/components/tools/ui/toast'
+
+import { DEFAULT_OPTIONS, MAX_SNAPSHOTS, STORAGE_KEY, STORAGE_VERSION } from '../constants'
 import type { FindOptions, PersistedState, Workspace } from '../types'
 
 export function createId(): string {
@@ -77,14 +79,16 @@ function sanitizeWorkspace(value: unknown): Workspace | null {
         replace: typeof source.replace === 'string' ? source.replace : '',
         options: sanitizeOptions(source.options),
         snapshots: Array.isArray(source.snapshots)
-            ? source.snapshots.filter(
-                  (snapshot) =>
-                      typeof snapshot === 'object' &&
-                      snapshot !== null &&
-                      typeof snapshot.id === 'string' &&
-                      typeof snapshot.input === 'string' &&
-                      typeof snapshot.output === 'string'
-              )
+            ? source.snapshots
+                  .filter(
+                      (snapshot) =>
+                          typeof snapshot === 'object' &&
+                          snapshot !== null &&
+                          typeof snapshot.id === 'string' &&
+                          typeof snapshot.input === 'string' &&
+                          typeof snapshot.output === 'string'
+                  )
+                  .slice(0, MAX_SNAPSHOTS)
             : []
     }
 }
@@ -115,10 +119,18 @@ export function loadPersistedState(): PersistedState {
     }
 }
 
+let saveFailed = false
+
 export function savePersistedState(state: PersistedState): void {
     try {
         window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
+        saveFailed = false
     } catch (error) {
         console.warn('Could not persist find & replace state', error)
+        if (saveFailed) return
+        saveFailed = true
+        toast.error('Could not save your work in this browser', {
+            description: 'Storage is full. Delete some snapshots or workspaces to keep changes.'
+        })
     }
 }

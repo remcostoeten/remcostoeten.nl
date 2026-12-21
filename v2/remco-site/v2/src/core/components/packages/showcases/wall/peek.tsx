@@ -1,8 +1,11 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import { cn } from '@/core/utils/cn'
+
+const focusable = 'a[href], button, input, select, textarea, [tabindex]'
+const maskedHeight = 40
 
 type Props = {
     more: string
@@ -18,7 +21,21 @@ type Props = {
  */
 export function Peek({ more, className, children }: Props) {
     const ref = useRef<HTMLDivElement>(null)
+    const clipRef = useRef<HTMLDivElement>(null)
     const [open, setOpen] = useState(false)
+
+    useEffect(() => {
+        const clip = clipRef.current
+        if (open || !clip) return
+        const cut = clip.getBoundingClientRect().bottom - maskedHeight
+        const hidden = [...clip.querySelectorAll<HTMLElement>(focusable)].filter(
+            (element) => element.getBoundingClientRect().top >= cut
+        )
+        for (const element of hidden) element.inert = true
+        return () => {
+            for (const element of hidden) element.inert = false
+        }
+    }, [open])
 
     function toggle() {
         if (open) ref.current?.scrollIntoView({ block: 'nearest' })
@@ -35,6 +52,7 @@ export function Peek({ more, className, children }: Props) {
                         : 'h-100 mask-b-from-[calc(100%-11rem)] mask-b-to-[calc(100%-2.5rem)]'
                 )}
                 data-cut={open ? undefined : ''}
+                ref={clipRef}
             >
                 {children}
             </div>

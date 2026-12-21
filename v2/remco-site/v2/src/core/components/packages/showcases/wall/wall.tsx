@@ -1,12 +1,13 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 
 import { cn } from '@/core/utils/cn'
 
 import { FavoriteButton } from './favorite-button'
-import { FavoriteToast, type FavoriteEvent } from './favorite-toast'
+import type { FavoriteEvent } from './favorite-toast'
 import { playFilter, snapshotFilter, type FilterSnapshot } from './filter-motion'
 import { InstallCommand } from './install-command'
 import { isTyping } from './is-typing'
@@ -29,6 +30,10 @@ import { WallRow, type RowState } from './wall-row'
 import { WallSearch } from './wall-search'
 import { WallSteps } from './wall-steps'
 import { WallTile } from './wall-tile'
+
+const FavoriteToast = dynamic(() =>
+    import('./favorite-toast').then((module) => module.FavoriteToast)
+)
 
 export type WallDetailProps<Entry extends WallEntry> = {
     entry: Entry
@@ -197,6 +202,8 @@ export function Wall<Entry extends WallEntry>({
                 return
             }
             if (event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target)) return
+            const row = gridRef.current?.querySelector(`[data-wall-row="${openId}"]`)
+            if (!(event.target instanceof Node) || !row?.contains(event.target)) return
             if (event.key.toLowerCase() === 'e') setEditing((current) => !current)
         }
         addEventListener('keydown', onKeyDown)
@@ -341,7 +348,7 @@ export function Wall<Entry extends WallEntry>({
                 </button>
                 <MoreBelow docs={docs} gridRef={gridRef} openId={openId} />
             </div>
-            {favorites ? (
+            {favorites && lastFavorite ? (
                 <FavoriteToast
                     isFavorite={(id) => favorites.ids.includes(id)}
                     last={lastFavorite}

@@ -15,11 +15,12 @@ export function openUrls(urls: readonly string[]): OpenReport {
     let blocked = 0
 
     for (const url of urls) {
-        const tab = window.open(toHref(url), '_blank', 'noopener,noreferrer')
+        const tab = window.open(toHref(url), '_blank')
         if (tab === null) {
             blocked += 1
             continue
         }
+        tab.opener = null
         opened.push(url)
     }
 

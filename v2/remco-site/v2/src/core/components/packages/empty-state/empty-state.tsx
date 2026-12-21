@@ -1,6 +1,7 @@
 'use client'
 
 import {
+    useEffect,
     useId,
     useRef,
     type ComponentPropsWithoutRef,
@@ -61,9 +62,9 @@ export type EmptyStateProps = Omit<ComponentPropsWithoutRef<'section'>, 'title'>
 const root =
     'group/es box-border flex w-full min-w-0 flex-col items-center justify-center text-center font-[family-name:var(--font-geist,Geist),ui-sans-serif,system-ui,sans-serif] text-(color:--es-foreground) **:box-border [--es-background:var(--background,#fafafa)] [--es-border:var(--border,#d9d9d9)] [--es-ease-out:cubic-bezier(0.23,1,0.32,1)] [--es-foreground:var(--foreground,#0a0a0a)] [--es-muted:var(--muted-foreground,#6b6b6b)] [--es-surface:var(--es-background)] dark:[--es-background:var(--background,#0a0a0a)] dark:[--es-border:var(--border,#262626)] dark:[--es-foreground:var(--foreground,#ededed)] dark:[--es-muted:var(--muted-foreground,#8a8a8a)] data-[theme=light]:[--es-background:#fafafa] data-[theme=light]:[--es-border:#d9d9d9] data-[theme=light]:[--es-foreground:#0a0a0a] data-[theme=light]:[--es-muted:#6b6b6b] data-[theme=dark]:[--es-background:#0a0a0a] data-[theme=dark]:[--es-border:#262626] data-[theme=dark]:[--es-foreground:#ededed] data-[theme=dark]:[--es-muted:#8a8a8a] data-[animated=fade]:[--es-enter-distance:0px] data-[animated=blur]:[--es-enter-blur:4px] [&_:is(button,a):focus-visible]:outline-3 [&_:is(button,a):focus-visible]:outline-offset-2 [&_:is(button,a):focus-visible]:outline-(color:--es-foreground)/25'
 const entrance =
-    'group-data-animated/es:transition-[opacity,translate,filter] group-data-animated/es:duration-(--es-enter-duration,220ms) group-data-animated/es:ease-(--es-ease-out) starting:group-data-animated/es:opacity-0 starting:group-data-animated/es:translate-y-(--es-enter-distance,6px) starting:group-data-animated/es:blur-(--es-enter-blur,0px)'
+    'motion-safe:group-data-animated/es:transition-[opacity,translate,filter] group-data-animated/es:duration-(--es-enter-duration,220ms) group-data-animated/es:ease-(--es-ease-out) starting:group-data-animated/es:opacity-0 starting:group-data-animated/es:translate-y-(--es-enter-distance,6px) starting:group-data-animated/es:blur-(--es-enter-blur,0px)'
 const follow =
-    'transition-transform duration-500 ease-(--es-ease-out) group-data-[pointer=tilt]/es:transform-[perspective(600px)_rotateX(calc(var(--es-py,0)*-10deg))_rotateY(calc(var(--es-px,0)*12deg))] group-data-[pointer=parallax]/es:transform-[translate3d(calc(var(--es-px,0)*10px),calc(var(--es-py,0)*8px),0)]'
+    'transition-transform duration-500 ease-(--es-ease-out) motion-safe:group-data-[pointer=tilt]/es:transform-[perspective(600px)_rotateX(calc(var(--es-py,0)*-10deg))_rotateY(calc(var(--es-px,0)*12deg))] motion-safe:group-data-[pointer=parallax]/es:transform-[translate3d(calc(var(--es-px,0)*10px),calc(var(--es-py,0)*8px),0)]'
 const sizes = {
     md: {
         root: 'min-h-[300px] gap-10 px-6 py-12 max-[480px]:px-4 max-[480px]:py-10',
@@ -189,6 +190,7 @@ export function EmptyState({
     className = '',
     style,
     children,
+    onPointerEnter,
     onPointerMove,
     onPointerLeave,
     ...props
@@ -196,17 +198,33 @@ export function EmptyState({
     const titleId = useId()
     const descriptionId = useId()
     const followRef = useRef<HTMLDivElement>(null)
+    const boundsRef = useRef<DOMRect | null>(null)
+    const pointRef = useRef({ x: 0, y: 0 })
+    const frameRef = useRef(0)
     const scale = sizes[size]
 
+    useEffect(() => () => cancelAnimationFrame(frameRef.current), [])
+
     function moveFollow(x: number, y: number) {
-        followRef.current?.style.setProperty('--es-px', x.toFixed(3))
-        followRef.current?.style.setProperty('--es-py', y.toFixed(3))
+        pointRef.current = { x, y }
+        if (frameRef.current) return
+        frameRef.current = requestAnimationFrame(() => {
+            frameRef.current = 0
+            followRef.current?.style.setProperty('--es-px', pointRef.current.x.toFixed(3))
+            followRef.current?.style.setProperty('--es-py', pointRef.current.y.toFixed(3))
+        })
+    }
+
+    function handlePointerEnter(event: PointerEvent<HTMLElement>) {
+        onPointerEnter?.(event)
+        if (pointer) boundsRef.current = event.currentTarget.getBoundingClientRect()
     }
 
     function handlePointerMove(event: PointerEvent<HTMLElement>) {
         onPointerMove?.(event)
         if (!pointer || event.pointerType !== 'mouse') return
-        const bounds = event.currentTarget.getBoundingClientRect()
+        boundsRef.current ??= event.currentTarget.getBoundingClientRect()
+        const bounds = boundsRef.current
         moveFollow(
             ((event.clientX - bounds.left) / bounds.width) * 2 - 1,
             ((event.clientY - bounds.top) / bounds.height) * 2 - 1
@@ -215,6 +233,7 @@ export function EmptyState({
 
     function handlePointerLeave(event: PointerEvent<HTMLElement>) {
         onPointerLeave?.(event)
+        boundsRef.current = null
         if (pointer) moveFollow(0, 0)
     }
 
@@ -228,6 +247,7 @@ export function EmptyState({
             data-animated={animated === true ? 'rise' : animated || undefined}
             data-loop={loop === true ? 'float' : loop || undefined}
             data-pointer={pointer === true ? 'tilt' : pointer || undefined}
+            onPointerEnter={handlePointerEnter}
             onPointerMove={handlePointerMove}
             onPointerLeave={handlePointerLeave}
             data-theme={theme === 'system' ? undefined : theme}

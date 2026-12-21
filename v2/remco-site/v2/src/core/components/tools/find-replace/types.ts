@@ -50,4 +50,39 @@ export type SearchResult =
     | { ok: true; matches: Match[]; truncated: boolean }
     | { ok: false; error: string }
 
-export type ReplaceResult = { ok: true; text: string; count: number } | { ok: false; error: string }
+export type ReplaceSuccess = { ok: true; text: string; count: number }
+
+export type ReplaceResult = ReplaceSuccess | { ok: false; error: string }
+
+export type ReplaceMode =
+    | 'all'
+    | 'first'
+    | 'last'
+    | { nth: number }
+    | { after: number }
+    | { fromLast: number }
+    | { allExcept: string }
+
+export type LiveComputation = {
+    search: SearchResult
+    preview: ReplaceSuccess | null
+}
+
+export type SearchJob =
+    | { kind: 'live'; text: string; search: string; replace: string; options: FindOptions }
+    | {
+          kind: 'replace'
+          text: string
+          search: string
+          replace: string
+          options: FindOptions
+          mode: ReplaceMode
+      }
+
+export type SearchResponse =
+    | { kind: 'live'; live: LiveComputation }
+    | { kind: 'replace'; result: ReplaceResult }
+
+export type SearchRequest = { id: number; job: SearchJob }
+
+export type SearchReply = { id: number; response: SearchResponse }

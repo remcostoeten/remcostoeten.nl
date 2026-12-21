@@ -1,13 +1,27 @@
-import { LegalDocument, type LegalCopy } from '@/core/components/legal/legal-document'
-import { LegalVersions } from '@/core/components/legal/legal-language'
+import type { Metadata } from 'next'
+
+import type { LegalCopy } from '@/core/components/legal/legal-document'
+import {
+    LegalPage,
+    readLegalLanguage,
+    type LegalSearchParams
+} from '@/core/components/legal/legal-page'
 import { pageSEO } from '@/core/seo/metadata'
 
-export const metadata = pageSEO({
-    title: 'Terms of service',
-    description:
-        'The terms for using remcostoeten.nl: MIT licensed content and code samples, fair use, disclaimers and liability. Available in English and Dutch.',
-    path: '/terms'
-})
+type Props = {
+    searchParams: LegalSearchParams
+}
+
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+    const language = await readLegalLanguage(searchParams)
+    return pageSEO({
+        title: 'Terms of service',
+        description:
+            'The terms for using remcostoeten.nl: MIT licensed content and code samples, fair use, disclaimers and liability. Available in English and Dutch.',
+        path: language === 'nl' ? '/terms?lang=nl' : '/terms',
+        languages: { en: '/terms', nl: '/terms?lang=nl', 'x-default': '/terms' }
+    })
+}
 
 const EMAIL = 'stoetenremco [dot] rs [at] gmail [dot] com'
 
@@ -371,6 +385,6 @@ const nl: LegalCopy = {
     ]
 }
 
-export default function TermsPage() {
-    return <LegalVersions en={<LegalDocument copy={en} />} nl={<LegalDocument copy={nl} />} />
+export default function TermsPage({ searchParams }: Props) {
+    return <LegalPage en={en} nl={nl} searchParams={searchParams} />
 }

@@ -51,21 +51,26 @@ async function coverTint(src: string) {
     return data ? vividColor(data) : grey
 }
 
-function fitCanvas(canvas: HTMLCanvasElement) {
+type Surface = {
+    context: CanvasRenderingContext2D
+    width: number
+    height: number
+}
+
+function fitCanvas(canvas: HTMLCanvasElement, width: number, height: number): Surface | null {
     const ratio = Math.min(devicePixelRatio, 2)
-    const width = canvas.clientWidth
-    const height = canvas.clientHeight
     canvas.width = Math.round(width * ratio)
     canvas.height = Math.round(height * ratio)
     const context = canvas.getContext('2d')
-    context?.setTransform(ratio, 0, 0, ratio, 0, 0)
+    if (!context) return null
+    context.setTransform(ratio, 0, 0, ratio, 0, 0)
     return { context, width, height }
 }
 
-function paint(canvas: HTMLCanvasElement, [r, g, b]: Rgb, progress: number) {
-    const { context, width, height } = fitCanvas(canvas)
+function paint({ context, width, height }: Surface, [r, g, b]: Rgb, progress: number) {
+    context.clearRect(0, 0, width, height)
     const radius = Math.min(width * 0.7, 480) * progress
-    if (!context || radius <= 0) return
+    if (radius <= 0) return
     context.fillStyle = `rgb(${r} ${g} ${b} / 0.5)`
     const firstColumn = Math.max(0, Math.floor((width - radius) / cell))
     const firstRow = Math.max(0, Math.floor((height - radius) / cell))
@@ -90,22 +95,25 @@ export function SoundtrackDither({ image }: Props) {
         let frame = 0
         let cancelled = false
         let tint: Rgb | null = null
+        let surface: Surface | null = null
         const still = matchMedia('(prefers-reduced-motion: reduce)').matches
 
-        function grow(node: HTMLCanvasElement, color: Rgb) {
+        function grow(color: Rgb) {
             const start = performance.now()
             function draw(now: number) {
                 const elapsed = still ? 1 : Math.min(Math.max((now - start) / growMs, 0), 1)
-                paint(node, color, 1 - (1 - elapsed) ** 3)
+                if (surface) paint(surface, color, 1 - (1 - elapsed) ** 3)
                 if (elapsed < 1) frame = requestAnimationFrame(draw)
             }
             draw(start)
         }
 
-        const observer = new ResizeObserver(() => {
-            if (!tint) return
+        const observer = new ResizeObserver(([entry]) => {
+            const { width, height } = entry.contentRect
+            surface = fitCanvas(canvas, width, height)
+            if (!tint || !surface) return
             cancelAnimationFrame(frame)
-            paint(canvas, tint, 1)
+            paint(surface, tint, 1)
         })
         observer.observe(canvas)
 
@@ -114,7 +122,7 @@ export function SoundtrackDither({ image }: Props) {
             .then((color) => {
                 if (cancelled) return
                 tint = color
-                grow(canvas, color)
+                grow(color)
             })
 
         return () => {

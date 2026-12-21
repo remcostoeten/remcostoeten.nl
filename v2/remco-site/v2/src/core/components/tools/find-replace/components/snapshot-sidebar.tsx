@@ -21,6 +21,7 @@ import { Input } from '@/core/components/tools/ui/input'
 import { toast } from '@/core/components/tools/ui/toast'
 import { cn } from '@/core/utils/cn'
 
+import { useClipboard } from '../../hooks/use-clipboard'
 import type { FindReplaceStore } from '../hooks/use-find-replace-store'
 import type { Snapshot } from '../types'
 import {
@@ -43,15 +44,6 @@ function formatTime(timestamp: number): string {
     })
 }
 
-async function copyText(text: string, subject: string) {
-    try {
-        await navigator.clipboard.writeText(text)
-        toast.success(`${subject} copied`)
-    } catch {
-        toast.error('Clipboard access was denied')
-    }
-}
-
 function SnapshotItem({
     snapshot,
     store,
@@ -63,6 +55,7 @@ function SnapshotItem({
 }) {
     const [renaming, setRenaming] = useState(false)
     const [draftLabel, setDraftLabel] = useState(snapshot.label)
+    const clipboard = useClipboard()
 
     function commitRename() {
         if (draftLabel.trim() !== '') {
@@ -181,7 +174,9 @@ function SnapshotItem({
                     size='sm'
                     className='h-6 px-1.5 text-[11px] text-muted-foreground hover:text-foreground'
                     data-tip="Copy the snapshot's original text"
-                    onClick={() => void copyText(snapshot.input, 'Snapshot original')}
+                    onClick={() =>
+                        void clipboard.copy(snapshot.input, 'input', 'Snapshot original copied')
+                    }
                 >
                     In
                 </Button>
@@ -190,7 +185,9 @@ function SnapshotItem({
                     size='sm'
                     className='h-6 px-1.5 text-[11px] text-muted-foreground hover:text-foreground'
                     data-tip="Copy the snapshot's output text"
-                    onClick={() => void copyText(snapshot.output, 'Snapshot output')}
+                    onClick={() =>
+                        void clipboard.copy(snapshot.output, 'output', 'Snapshot output copied')
+                    }
                 >
                     Out
                 </Button>

@@ -23,15 +23,14 @@ function Tag({ dot, children }: TagProps) {
 function StackLead() {
     return (
         <>
-            At work that's <Tag dot='bg-violet-400'>Preact</Tag>, <Tag dot='bg-sky-300'>React</Tag>,{' '}
+            At work I use <Tag dot='bg-violet-400'>Preact</Tag>, <Tag dot='bg-sky-300'>React</Tag>,{' '}
             <Tag dot='bg-indigo-300'>PHP / Symfony</Tag> and <Tag dot='bg-purple-400'>Elixir</Tag>.
-            For desktop tools I reach for <Tag dot='bg-orange-500'>Rust</Tag> with{' '}
-            <Tag dot='bg-amber-300'>Tauri</Tag> or <Tag dot='bg-lime-400'>GTK</Tag>, and on the web
-            it's mostly <Tag dot='bg-blue-500'>TypeScript</Tag> with{' '}
-            <Tag dot='bg-amber-100'>Bun</Tag> and <Tag dot='bg-blue-400'>Postgres</Tag>. Everything
-            ships through CI/CD, with <Tag dot='bg-zinc-300'>GitHub Actions</Tag> and{' '}
-            <Tag dot='bg-sky-500'>Docker</Tag> doing the boring parts. I pick what fits the problem
-            and learn the rest along the way.
+            My desktop apps are written in <Tag dot='bg-orange-500'>Rust</Tag>, with{' '}
+            <Tag dot='bg-amber-300'>Tauri</Tag> or <Tag dot='bg-lime-400'>GTK</Tag>. For my own web
+            projects I use <Tag dot='bg-blue-500'>TypeScript</Tag>,{' '}
+            <Tag dot='bg-amber-100'>Bun</Tag> and <Tag dot='bg-blue-400'>Postgres</Tag>.{' '}
+            <Tag dot='bg-zinc-300'>GitHub Actions</Tag> and <Tag dot='bg-sky-500'>Docker</Tag>{' '}
+            handle the builds and deploys.
         </>
     )
 }
@@ -46,7 +45,7 @@ export function Stack() {
                 <ToolSwap swaps={toolSwaps} />
                 <ToolsDisclosure lead={<StackLead />}>
                     <span className='mb-3 inline-flex text-sm text-muted-foreground'>
-                        These are the tools I know best, but I'm not tied to them:
+                        Everything I've worked with:
                     </span>
                     <div>
                         {toolGroups.map((group) => (

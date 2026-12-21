@@ -2,7 +2,13 @@
 
 import { useEffect, useState } from 'react'
 
-import { AnimatePresence, motion, useDragControls, type Transition } from 'motion/react'
+import {
+    AnimatePresence,
+    motion,
+    MotionConfig,
+    useDragControls,
+    type Transition
+} from 'motion/react'
 
 import { AnimatedHeartIcon } from '@/core/components/packages/animated-icons/icons/heart'
 
@@ -30,7 +36,7 @@ const thanksStay = 1600
 
 /**
  * @name FavoriteToast
- * @description Island toast after a favorite: rises from the bottom with a spring, asks for a note, morphs into a thank-you pill after sending and leaves downward. Swipe it down or press Escape to close.
+ * @description Island toast after a favorite: rises from the bottom with a spring, asks for a note that is kept in this browser, morphs into a confirmation pill after saving and leaves downward. Swipe it down or press Escape to close. With reduced motion it fades instead of moving.
  * @example
  * <FavoriteToast isFavorite={has} last={last} noteFor={noteOf} onNote={save} />
  */
@@ -68,121 +74,126 @@ export function FavoriteToast({ last, isFavorite, noteFor, onNote }: Props) {
     }
 
     return (
-        <AnimatePresence>
-            {shown ? (
-                <motion.div
-                    animate={{ y: 0, opacity: 1, scale: 1, filter: 'blur(0px)' }}
-                    aria-live='polite'
-                    className='fixed bottom-6 left-1/2 z-40 origin-bottom touch-none'
-                    drag='y'
-                    dragConstraints={{ top: 0, bottom: 0 }}
-                    dragControls={drag}
-                    dragElastic={{ top: 0.08, bottom: 0.7 }}
-                    dragListener={false}
-                    exit={{
-                        y: 24,
-                        opacity: 0,
-                        scale: 0.98,
-                        filter: 'blur(2px)',
-                        transition: { duration: 0.2, ease: easeOut }
-                    }}
-                    initial={{ y: '100%', opacity: 0, scale: 0.96, filter: 'blur(2px)' }}
-                    key='favorite-toast'
-                    onDragEnd={(_, info) => {
-                        if (info.offset.y > 48 || (info.offset.y > 8 && info.velocity.y > 110))
-                            close()
-                    }}
-                    onInput={() => setTouched(true)}
-                    onKeyDown={(event) => {
-                        if (event.key !== 'Escape') return
-                        event.stopPropagation()
-                        close()
-                    }}
-                    onPointerEnter={() => setHeld(true)}
-                    onPointerLeave={() => setHeld(false)}
-                    style={{ x: '-50%' }}
-                    transition={alive}
-                >
+        <MotionConfig reducedMotion='user'>
+            <AnimatePresence>
+                {shown ? (
                     <motion.div
-                        className='overflow-hidden border border-(--color-border-subtle) bg-(--color-card-bg)'
-                        layout
-                        style={{ borderRadius: 8, boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.2)' }}
-                        transition={morph}
+                        animate={{ y: 0, opacity: 1, scale: 1, filter: 'blur(0px)' }}
+                        aria-live='polite'
+                        className='fixed bottom-6 left-1/2 z-40 origin-bottom touch-none'
+                        drag='y'
+                        dragConstraints={{ top: 0, bottom: 0 }}
+                        dragControls={drag}
+                        dragElastic={{ top: 0.08, bottom: 0.7 }}
+                        dragListener={false}
+                        exit={{
+                            y: 24,
+                            opacity: 0,
+                            scale: 0.98,
+                            filter: 'blur(2px)',
+                            transition: { duration: 0.2, ease: easeOut }
+                        }}
+                        initial={{ y: '100%', opacity: 0, scale: 0.96, filter: 'blur(2px)' }}
+                        key='favorite-toast'
+                        onDragEnd={(_, info) => {
+                            if (info.offset.y > 48 || (info.offset.y > 8 && info.velocity.y > 110))
+                                close()
+                        }}
+                        onInput={() => setTouched(true)}
+                        onKeyDown={(event) => {
+                            if (event.key !== 'Escape') return
+                            event.stopPropagation()
+                            close()
+                        }}
+                        onPointerEnter={() => setHeld(true)}
+                        onPointerLeave={() => setHeld(false)}
+                        style={{ x: '-50%' }}
+                        transition={alive}
                     >
-                        <AnimatePresence initial={false} mode='popLayout'>
-                            {sent ? (
-                                <motion.p
-                                    animate={{ opacity: 1, filter: 'blur(0px)' }}
-                                    className='flex h-10 items-center gap-2 px-4 text-sm whitespace-nowrap text-foreground'
-                                    initial={{ opacity: 0, filter: 'blur(2px)' }}
-                                    key='thanks'
-                                    layout='position'
-                                    transition={{ duration: 0.25, ease: easeOut, delay: 0.08 }}
-                                >
-                                    <AnimatedHeartIcon
-                                        className='text-foreground'
-                                        filled
-                                        size={16}
-                                    />
-                                    Thanks, noted
-                                </motion.p>
-                            ) : (
-                                <motion.div
-                                    className='w-[min(400px,calc(100vw-32px))]'
-                                    exit={{
-                                        opacity: 0,
-                                        filter: 'blur(2px)',
-                                        transition: { duration: 0.12 }
-                                    }}
-                                    key='note'
-                                    layout='position'
-                                >
-                                    <div
-                                        className='flex h-10 cursor-grab items-center gap-2.5 pr-1 pl-3 whitespace-nowrap active:cursor-grabbing'
-                                        onPointerDown={(event) => drag.start(event)}
+                        <motion.div
+                            className='overflow-hidden border border-(--color-border-subtle) bg-(--color-card-bg)'
+                            layout
+                            style={{
+                                borderRadius: 8,
+                                boxShadow: '0 10px 15px -3px rgb(0 0 0 / 0.2)'
+                            }}
+                            transition={morph}
+                        >
+                            <AnimatePresence initial={false} mode='popLayout'>
+                                {sent ? (
+                                    <motion.p
+                                        animate={{ opacity: 1, filter: 'blur(0px)' }}
+                                        className='flex h-10 items-center gap-2 px-4 text-sm whitespace-nowrap text-foreground'
+                                        initial={{ opacity: 0, filter: 'blur(2px)' }}
+                                        key='thanks'
+                                        layout='position'
+                                        transition={{ duration: 0.25, ease: easeOut, delay: 0.08 }}
                                     >
                                         <AnimatedHeartIcon
-                                            className='shrink-0 text-foreground'
+                                            className='text-foreground'
                                             filled
                                             size={16}
                                         />
-                                        <span
-                                            className='min-w-0 truncate text-sm text-foreground transition-[opacity,translate,filter] duration-300 ease-(--ease-out-quint) starting:translate-y-1 starting:opacity-0 starting:blur-[2px]'
-                                            key={item.key}
-                                        >
-                                            {item.name}
-                                        </span>
-                                        <button
-                                            className='ml-auto flex h-8 cursor-pointer items-center gap-2 rounded-sm px-2.5 text-sm text-foreground transition-[background-color,scale] duration-150 ease-out outline-none hover:bg-foreground/8 focus-visible:bg-foreground/10 active:scale-[0.97]'
-                                            onClick={close}
-                                            onPointerDown={(event) => event.stopPropagation()}
-                                            type='button'
-                                        >
-                                            Close
-                                            <KeyCap>Esc</KeyCap>
-                                        </button>
-                                    </div>
-                                    <div className='border-t border-(--color-border-subtle) p-3'>
+                                        Saved in this browser
+                                    </motion.p>
+                                ) : (
+                                    <motion.div
+                                        className='w-[min(400px,calc(100vw-32px))]'
+                                        exit={{
+                                            opacity: 0,
+                                            filter: 'blur(2px)',
+                                            transition: { duration: 0.12 }
+                                        }}
+                                        key='note'
+                                        layout='position'
+                                    >
                                         <div
-                                            className='transition-[opacity,filter] duration-200 ease-(--ease-out-quint) starting:opacity-0 starting:blur-[2px]'
-                                            key={item.key}
+                                            className='flex h-10 cursor-grab items-center gap-2.5 pr-1 pl-3 whitespace-nowrap active:cursor-grabbing'
+                                            onPointerDown={(event) => drag.start(event)}
                                         >
-                                            <FavoriteNote
-                                                initial={noteFor(item.id)}
-                                                label={`What do you like about ${item.name}?`}
-                                                onSend={(message) => {
-                                                    onNote(item.id, message)
-                                                    setSentFor(item.key)
-                                                }}
+                                            <AnimatedHeartIcon
+                                                className='shrink-0 text-foreground'
+                                                filled
+                                                size={16}
                                             />
+                                            <span
+                                                className='min-w-0 truncate text-sm text-foreground transition-[opacity,translate,filter] duration-300 ease-(--ease-out-quint) starting:translate-y-1 starting:opacity-0 starting:blur-[2px]'
+                                                key={item.key}
+                                            >
+                                                {item.name}
+                                            </span>
+                                            <button
+                                                className='ml-auto flex h-8 cursor-pointer items-center gap-2 rounded-sm px-2.5 text-sm text-foreground transition-[background-color,scale] duration-150 ease-out outline-none hover:bg-foreground/8 focus-visible:bg-foreground/10 active:scale-[0.97]'
+                                                onClick={close}
+                                                onPointerDown={(event) => event.stopPropagation()}
+                                                type='button'
+                                            >
+                                                Close
+                                                <KeyCap>Esc</KeyCap>
+                                            </button>
                                         </div>
-                                    </div>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
+                                        <div className='border-t border-(--color-border-subtle) p-3'>
+                                            <div
+                                                className='transition-[opacity,filter] duration-200 ease-(--ease-out-quint) starting:opacity-0 starting:blur-[2px]'
+                                                key={item.key}
+                                            >
+                                                <FavoriteNote
+                                                    initial={noteFor(item.id)}
+                                                    label={`What do you like about ${item.name}?`}
+                                                    onSend={(message) => {
+                                                        onNote(item.id, message)
+                                                        setSentFor(item.key)
+                                                    }}
+                                                />
+                                            </div>
+                                        </div>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+                        </motion.div>
                     </motion.div>
-                </motion.div>
-            ) : null}
-        </AnimatePresence>
+                ) : null}
+            </AnimatePresence>
+        </MotionConfig>
     )
 }

@@ -2,6 +2,7 @@ import { PostList } from '@/core/components/blog/components/post-list'
 import { getPosts } from '@/core/components/blog/data/posts'
 import { BackLink } from '@/core/components/status/back-link'
 import { StatusPage } from '@/core/components/status/status-page'
+import { TornBook } from '@/core/components/status/torn-book/torn-book'
 import { IntentLink } from '@/core/components/ui/intent-link'
 import { notFoundMetadata } from '@/core/seo/metadata'
 
@@ -13,9 +14,9 @@ export default function BlogNotFound() {
     return (
         <StatusPage
             action={<BackLink href='/blog' label='Back to blog' />}
+            art={<TornBook />}
             crumb='Not found'
             lead="This post or topic doesn't exist, or it is no longer published."
-            meta='404'
             parents={[{ href: '/blog', label: 'Blog' }]}
             title='Post not found'
         >

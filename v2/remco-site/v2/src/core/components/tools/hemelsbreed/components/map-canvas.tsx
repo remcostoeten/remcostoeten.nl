@@ -11,8 +11,6 @@ import type { RadiusCircle, Spot } from '../types'
 import { bearing, circleContains, compass, formatKm, haversineKm } from '../utils/geo'
 import type { TrilaterationEstimate } from '../utils/trilateration'
 
-import 'leaflet/dist/leaflet.css'
-
 type Focus = { lat: number; lng: number; radiusKm: number; nonce: number }
 
 type Props = {
@@ -90,6 +88,7 @@ export function MapCanvas({
     const spotsRef = useRef<L.LayerGroup | null>(null)
     const readyRef = useRef(false)
     const rafRef = useRef<number | null>(null)
+    const heatAnchorRef = useRef<L.LatLng | null>(null)
 
     const circlesRef = useRef(circles)
     circlesRef.current = circles
@@ -117,7 +116,7 @@ export function MapCanvas({
     useEffect(() => {
         let cancelled = false
 
-        import('leaflet').then((mod) => {
+        Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]).then(([mod]) => {
             if (cancelled || !containerRef.current || mapRef.current) return
             const leaflet = mod.default ?? mod
             leafletRef.current = leaflet
@@ -141,7 +140,9 @@ export function MapCanvas({
                 onAddRef.current(event.latlng.lat, event.latlng.lng)
             })
 
-            map.on('move zoom moveend zoomend resize', requestHeat)
+            map.on('move', shiftHeat)
+            map.on('zoomstart', hideHeat)
+            map.on('moveend zoomend resize', requestHeat)
 
             mapRef.current = map
             readyRef.current = true
@@ -165,8 +166,11 @@ export function MapCanvas({
 
     useEffect(() => {
         syncLayers()
-        requestHeat()
     }, [circles, selectedId, hoveredId, editable])
+
+    useEffect(() => {
+        requestHeat()
+    }, [circles])
 
     useEffect(() => {
         syncEstimate()
@@ -207,11 +211,29 @@ export function MapCanvas({
         })
     }
 
+    function shiftHeat() {
+        const map = mapRef.current
+        const canvas = heatRef.current
+        const anchor = heatAnchorRef.current
+        if (!map || !canvas || !anchor) return
+        const offset = map.latLngToContainerPoint(anchor)
+        canvas.style.transform = `translate(${offset.x}px, ${offset.y}px)`
+    }
+
+    function hideHeat() {
+        const canvas = heatRef.current
+        if (canvas) canvas.style.visibility = 'hidden'
+    }
+
     function paintHeat() {
         const map = mapRef.current
         const leaflet = leafletRef.current
         const canvas = heatRef.current
         if (!map || !leaflet || !canvas || !readyRef.current) return
+
+        heatAnchorRef.current = map.containerPointToLatLng([0, 0])
+        canvas.style.transform = ''
+        canvas.style.visibility = ''
 
         const size = map.getSize()
         const dpr = window.devicePixelRatio || 1

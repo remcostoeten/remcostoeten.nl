@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-home/icons/home.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/home.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/home.tsx",
-			"content": "import { useId } from \"react\";\nimport { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./home.css\";\n\nexport function AnimatedHomeIcon(props: AnimatedIconProps) {\n  const clip = useId();\n  return (\n    <AnimatedIconFrame name=\"home\" {...props}>\n      <clipPath id={clip}>\n        <path d=\"M0-4h24v24.5H0z\" />\n      </clipPath>\n      <g clipPath={`url(#${clip})`}>\n        <path data-part=\"door\" d=\"M9.5 24v-8a2.5 2.5 0 0 1 5 0v8\" />\n      </g>\n      <path data-part=\"wall\" d=\"M12 20.5H8A2.5 2.5 0 0 1 5.5 18V8\" strokeDasharray=\"16.4 30\" />\n      <path data-part=\"wall\" d=\"M12 20.5h4a2.5 2.5 0 0 0 2.5-2.5V8\" strokeDasharray=\"16.4 30\" />\n      <path data-part=\"roof\" d=\"M3 11.2l7.2-6.3a2.7 2.7 0 0 1 3.6 0l7.2 6.3\" />\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { useId } from 'react'\n\nimport { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './home.css'\n\nexport function AnimatedHomeIcon(props: AnimatedIconProps) {\n    const clip = useId()\n    return (\n        <AnimatedIconFrame name='home' {...props}>\n            <clipPath id={clip}>\n                <path d='M0-4h24v24.5H0z' />\n            </clipPath>\n            <g clipPath={`url(#${clip})`}>\n                <path data-part='door' d='M9.5 24v-8a2.5 2.5 0 0 1 5 0v8' />\n            </g>\n            <path\n                data-part='wall'\n                d='M12 20.5H8A2.5 2.5 0 0 1 5.5 18V8'\n                strokeDasharray='16.4 30'\n            />\n            <path\n                data-part='wall'\n                d='M12 20.5h4a2.5 2.5 0 0 0 2.5-2.5V8'\n                strokeDasharray='16.4 30'\n            />\n            <path data-part='roof' d='M3 11.2l7.2-6.3a2.7 2.7 0 0 1 3.6 0l7.2 6.3' />\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-home/icons/home.css",
+			"path": "src/core/components/packages/animated-icons/icons/home.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/home.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"home\"] [data-part] {\n    animation-duration: var(--icon-duration-long);\n  }\n\n  &[data-icon=\"home\"] [data-part=\"roof\"] {\n    --icon-y: 6.5px;\n    animation-name: icon-home-fold;\n  }\n\n  &[data-icon=\"home\"] [data-part=\"door\"] {\n    --icon-y: 5px;\n    animation-name: icon-home-fold;\n  }\n\n  &[data-icon=\"home\"] [data-part=\"wall\"] {\n    animation-name: icon-home-wall;\n  }\n}\n\n@keyframes icon-home-fold {\n  36%,\n  46% {\n    transform: translateY(var(--icon-y));\n  }\n  76% {\n    transform: translateY(calc(var(--icon-y) * -0.16));\n  }\n}\n\n@keyframes icon-home-wall {\n  36%,\n  46% {\n    stroke-dasharray: 9.9 30;\n  }\n  76% {\n    stroke-dasharray: 17.4 30;\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='home'] [data-part] {\n        animation-duration: var(--icon-duration-long);\n    }\n\n    &[data-icon='home'] [data-part='roof'] {\n        --icon-y: 6.5px;\n        animation-name: icon-home-fold;\n    }\n\n    &[data-icon='home'] [data-part='door'] {\n        --icon-y: 5px;\n        animation-name: icon-home-fold;\n    }\n\n    &[data-icon='home'] [data-part='wall'] {\n        animation-name: icon-home-wall;\n    }\n}\n\n@keyframes icon-home-fold {\n    36%,\n    46% {\n        transform: translateY(var(--icon-y));\n    }\n    76% {\n        transform: translateY(calc(var(--icon-y) * -0.16));\n    }\n}\n\n@keyframes icon-home-wall {\n    36%,\n    46% {\n        stroke-dasharray: 9.9 30;\n    }\n    76% {\n        stroke-dasharray: 17.4 30;\n    }\n}\n"
 		}
 	]
 }

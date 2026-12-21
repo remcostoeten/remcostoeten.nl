@@ -5,11 +5,12 @@ import { useEffect, useRef, useState, useCallback } from 'react'
 import type * as L from 'leaflet'
 import { MapPin, Trash2, Layers, Loader2, LocateFixed, Search, Check } from 'lucide-react'
 
-import { noop } from '@/core/components/tools/shared/noop'
+import { confirmStep } from '@/core/components/tools/shared/confirm-step'
 import { toast } from '@/core/components/tools/ui/toast'
 
 import { PasteButton } from '../components/clipboard-buttons'
 import { SendToTool } from '../components/send-to-tool'
+import { useClipboard } from '../hooks/use-clipboard'
 import { geolocationErrorMessage, locate } from '../utils/geolocation'
 import { consumeLocations } from '../utils/location-handoff'
 import {
@@ -23,14 +24,16 @@ import {
 import { addDarkBaseTiles } from '../utils/map-tiles'
 import { reverseGeocode } from '../utils/reverse-geocode'
 
-import 'leaflet/dist/leaflet.css'
-
 type SearchResult = {
     place_id: number
     lat: string
     lon: string
     display_name: string
 }
+
+type CopyText = (value: string) => Promise<boolean>
+
+const MIN_QUERY_LENGTH = 3
 
 type SavedPoint = SavedLocation & {
     loading?: boolean
@@ -111,15 +114,19 @@ function popupHtml(p: SavedPoint): string {
   </div>`
 }
 
-function handlePopupCopyClick(event: Event) {
+async function handlePopupCopyClick(event: Event, copyText: CopyText) {
     const trigger = (event.target as HTMLElement).closest?.('[data-copy]') as HTMLElement | null
     if (!trigger) return
     const value = trigger.getAttribute('data-copy')
     if (!value) return
-    navigator.clipboard.writeText(value).then(() => {
-        trigger.setAttribute('data-copied', '')
-        window.setTimeout(() => trigger.removeAttribute('data-copied'), 1200)
-    }, noop)
+    if (!(await copyText(value))) return
+    trigger.setAttribute('data-copied', '')
+    window.setTimeout(() => trigger.removeAttribute('data-copied'), 1200)
+}
+
+function searchErrorMessage(status: number): string {
+    if (status === 429) return 'Search is busy. Try again in a moment.'
+    return 'Search failed. Try again.'
 }
 
 export default function CoordinateMarkerTool() {
@@ -132,11 +139,14 @@ export default function CoordinateMarkerTool() {
     const [addMode, setAddMode] = useState(false)
     const addModeRef = useRef(false)
     const [query, setQuery] = useState('')
+    const [searchedQuery, setSearchedQuery] = useState<string | null>(null)
     const [suggestions, setSuggestions] = useState<SearchResult[]>([])
     const [searching, setSearching] = useState(false)
+    const [searchError, setSearchError] = useState<string | null>(null)
     const [showSuggestions, setShowSuggestions] = useState(false)
-    const [copied, setCopied] = useState<string | null>(null)
+    const searchRef = useRef<AbortController | null>(null)
     const [locating, setLocating] = useState(false)
+    const { copy, copiedKey } = useClipboard(1200)
 
     addModeRef.current = addMode
 
@@ -202,18 +212,6 @@ export default function CoordinateMarkerTool() {
         }
     }, [resolveAddress])
 
-    const copyToClipboard = useCallback(async (value: string, key: string) => {
-        try {
-            await navigator.clipboard.writeText(value)
-            setCopied(key)
-            window.setTimeout(() => {
-                setCopied((prev) => (prev === key ? null : prev))
-            }, 1200)
-        } catch {
-            noop()
-        }
-    }, [])
-
     const addMyLocation = useCallback(async () => {
         setLocating(true)
         try {
@@ -232,8 +230,9 @@ export default function CoordinateMarkerTool() {
         if (!ready || !containerRef.current || mapRef.current) return
 
         let cancelled = false
+        const onPopupClick = (event: Event) => void handlePopupCopyClick(event, copy)
 
-        import('leaflet').then((mod) => {
+        Promise.all([import('leaflet'), import('leaflet/dist/leaflet.css')]).then(([mod]) => {
             if (cancelled || !containerRef.current || mapRef.current) return
             const leaflet = mod.default ?? mod
             leafletRef.current = leaflet
@@ -252,7 +251,7 @@ export default function CoordinateMarkerTool() {
             })
 
             map.on('popupopen', (e: L.PopupEvent) => {
-                e.popup.getElement()?.addEventListener('click', handlePopupCopyClick)
+                e.popup.getElement()?.addEventListener('click', onPopupClick)
             })
 
             mapRef.current = map
@@ -315,6 +314,13 @@ export default function CoordinateMarkerTool() {
 
     const clearAll = useCallback(() => {
         if (points.length === 0) return
+        if (
+            !confirmStep(
+                'clear-pins',
+                'Clear all pins? They are also removed from My location and Hemelsbreed.'
+            )
+        )
+            return
         setPoints([])
         savePoints([])
     }, [points.length])
@@ -328,36 +334,44 @@ export default function CoordinateMarkerTool() {
         marker?.openPopup()
     }, [])
 
-    useEffect(() => {
-        const q = query.trim()
-        if (q.length < 3) {
+    useEffect(() => () => searchRef.current?.abort(), [])
+
+    async function runSearch(value: string) {
+        const q = value.trim()
+        setShowSuggestions(true)
+        if (q.length < MIN_QUERY_LENGTH) {
+            setSearchedQuery(q)
             setSuggestions([])
-            setSearching(false)
+            setSearchError(`Type at least ${MIN_QUERY_LENGTH} characters to search.`)
             return
         }
-        setSearching(true)
+        searchRef.current?.abort()
         const ctrl = new AbortController()
-        const t = window.setTimeout(async () => {
-            try {
-                const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=10&q=${encodeURIComponent(q)}`
-                const res = await fetch(url, {
-                    headers: { Accept: 'application/json' },
-                    signal: ctrl.signal
-                })
-                if (!res.ok) return
-                const data: SearchResult[] = await res.json()
-                setSuggestions(data)
-            } catch {
-                noop()
-            } finally {
-                setSearching(false)
+        searchRef.current = ctrl
+        setSearchedQuery(q)
+        setSuggestions([])
+        setSearchError(null)
+        setSearching(true)
+        try {
+            const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=10&q=${encodeURIComponent(q)}`
+            const res = await fetch(url, {
+                headers: { Accept: 'application/json' },
+                signal: ctrl.signal
+            })
+            if (!res.ok) {
+                setSearchError(searchErrorMessage(res.status))
+                return
             }
-        }, 350)
-        return () => {
-            ctrl.abort()
-            window.clearTimeout(t)
+            const data: SearchResult[] = await res.json()
+            setSuggestions(data)
+        } catch (error) {
+            if (ctrl.signal.aborted) return
+            console.warn('Place search failed', error)
+            setSearchError('Search failed. Check your connection and try again.')
+        } finally {
+            if (searchRef.current === ctrl) setSearching(false)
         }
-    }, [query])
+    }
 
     const pickSuggestion = useCallback(
         (s: SearchResult) => {
@@ -366,6 +380,7 @@ export default function CoordinateMarkerTool() {
             addPoint(lat, lng)
             mapRef.current?.setView([lat, lng], 14, { animate: true })
             setQuery('')
+            setSearchedQuery(null)
             setSuggestions([])
             setShowSuggestions(false)
         },
@@ -443,8 +458,13 @@ export default function CoordinateMarkerTool() {
 			`}</style>
             <div className='grid gap-4 @5xl:grid-cols-[1fr_360px]'>
                 <div className='flex flex-col gap-3'>
-                    <div
+                    <form
+                        role='search'
                         className='relative'
+                        onSubmit={(e) => {
+                            e.preventDefault()
+                            void runSearch(query)
+                        }}
                         onBlur={(e) => {
                             if (e.currentTarget.contains(e.relatedTarget)) return
                             window.setTimeout(() => setShowSuggestions(false), 150)
@@ -453,22 +473,23 @@ export default function CoordinateMarkerTool() {
                             if (e.key === 'Escape') setShowSuggestions(false)
                         }}
                     >
-                        <Search
-                            aria-hidden
-                            className='pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground'
-                        />
+                        <button
+                            type='submit'
+                            aria-label='Search'
+                            disabled={searching}
+                            className='absolute top-1/2 left-1.5 flex size-7 -translate-y-1/2 items-center justify-center rounded text-muted-foreground transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:outline-none'
+                        >
+                            <Search aria-hidden className='size-4' />
+                        </button>
                         <input
                             type='search'
                             name='place'
                             aria-label='Search for an address, city or place'
                             autoComplete='off'
                             value={query}
-                            onChange={(e) => {
-                                setQuery(e.target.value)
-                                setShowSuggestions(true)
-                            }}
-                            onFocus={() => setShowSuggestions(true)}
-                            placeholder='Search for an address, city or place…'
+                            onChange={(e) => setQuery(e.target.value)}
+                            onFocus={() => setShowSuggestions(searchedQuery !== null)}
+                            placeholder='Search for an address, city or place, then press Enter'
                             className='h-10 w-full rounded-md border border-(--color-border-subtle) bg-(--color-card-bg) pr-9 pl-9 text-sm placeholder:text-muted-foreground focus:border-(--color-border-subtle) focus:border-foreground/45 focus:outline-none focus-visible:outline-none'
                         />
                         {searching ? (
@@ -480,22 +501,28 @@ export default function CoordinateMarkerTool() {
                                 className='absolute top-1/2 right-1.5 -translate-y-1/2'
                                 onPaste={(text) => {
                                     setQuery(text.trim())
-                                    setShowSuggestions(true)
+                                    void runSearch(text)
                                 }}
                             />
                         )}
-                        {showSuggestions && query.trim().length >= 3 ? (
+                        {showSuggestions && searchedQuery !== null ? (
                             <div className='absolute right-0 left-0 z-[2000] mt-1.5 overflow-hidden rounded-md border border-(--color-border-subtle) bg-(--color-card-bg) shadow-2xl shadow-black/60'>
                                 <div className='flex items-center justify-between border-b border-(--color-border-subtle) bg-(--color-button-bg) px-3 py-1.5 font-mono text-[11px] text-muted-foreground'>
                                     <span>
                                         {searching
                                             ? 'Searching…'
-                                            : `${suggestions.length} result${suggestions.length === 1 ? '' : 's'}`}
+                                            : searchError
+                                              ? 'No results'
+                                              : `${suggestions.length} result${suggestions.length === 1 ? '' : 's'}`}
                                     </span>
                                 </div>
-                                {suggestions.length === 0 && !searching ? (
+                                {searchError ? (
+                                    <div role='alert' className='px-3 py-4 text-xs text-red-400'>
+                                        {searchError}
+                                    </div>
+                                ) : suggestions.length === 0 && !searching ? (
                                     <div className='px-3 py-4 text-xs text-muted-foreground italic'>
-                                        No matches for “{query}”.
+                                        No matches for “{searchedQuery}”.
                                     </div>
                                 ) : (
                                     <ul className='max-h-[360px] divide-y divide-(--color-border-subtle) overflow-y-auto'>
@@ -539,7 +566,7 @@ export default function CoordinateMarkerTool() {
                                 )}
                             </div>
                         ) : null}
-                    </div>
+                    </form>
 
                     <div className='ps-card'>
                         <div
@@ -685,12 +712,9 @@ export default function CoordinateMarkerTool() {
                                                     <dd>
                                                         <CopyValue
                                                             value={cityLine}
-                                                            copied={copied === `${p.id}:city`}
+                                                            copied={copiedKey === `${p.id}:city`}
                                                             onCopy={() =>
-                                                                copyToClipboard(
-                                                                    cityLine,
-                                                                    `${p.id}:city`
-                                                                )
+                                                                copy(cityLine, `${p.id}:city`)
                                                             }
                                                         />
                                                     </dd>
@@ -713,12 +737,9 @@ export default function CoordinateMarkerTool() {
                                                 <CopyValue
                                                     value={p.lat.toFixed(6)}
                                                     mono
-                                                    copied={copied === `${p.id}:lat`}
+                                                    copied={copiedKey === `${p.id}:lat`}
                                                     onCopy={() =>
-                                                        copyToClipboard(
-                                                            p.lat.toFixed(6),
-                                                            `${p.id}:lat`
-                                                        )
+                                                        copy(p.lat.toFixed(6), `${p.id}:lat`)
                                                     }
                                                 />
                                             </dd>
@@ -729,12 +750,9 @@ export default function CoordinateMarkerTool() {
                                                 <CopyValue
                                                     value={p.lng.toFixed(6)}
                                                     mono
-                                                    copied={copied === `${p.id}:lng`}
+                                                    copied={copiedKey === `${p.id}:lng`}
                                                     onCopy={() =>
-                                                        copyToClipboard(
-                                                            p.lng.toFixed(6),
-                                                            `${p.id}:lng`
-                                                        )
+                                                        copy(p.lng.toFixed(6), `${p.id}:lng`)
                                                     }
                                                 />
                                             </dd>

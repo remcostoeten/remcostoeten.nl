@@ -1,5 +1,5 @@
 import type { TrimRange } from '../../types/media'
-import { INPUT_NAME } from '../constants'
+import { seekArgs } from '../../utils/ffmpeg-args'
 import type { PersistedOptions } from '../types'
 
 const QUALITY_FILTERS = {
@@ -24,24 +24,14 @@ function gifFilter(options: PersistedOptions): string {
     return `fps=${options.fps}${scale},split[s0][s1];[s0]${quality.palettegen}[p];[s1][p]${quality.paletteuse}`
 }
 
-function seekArgs(range: TrimRange | null): {
-    before: string[]
-    after: string[]
-} {
-    if (!range) return { before: [], after: [] }
-    return {
-        before: range.start > 0.01 ? ['-ss', range.start.toFixed(3)] : [],
-        after: ['-to', (range.end - range.start).toFixed(3)]
-    }
-}
-
 /**
  * @name convertArgs
  * @description Trimmed clip → palette-optimized looping GIF at the chosen fps/width/quality.
- * @example convertArgs(options, range, outputName)
+ * @example convertArgs(options, input, range, outputName)
  */
 export function convertArgs(
     options: PersistedOptions,
+    input: string,
     range: TrimRange | null,
     outputName: string
 ): string[] {
@@ -49,7 +39,7 @@ export function convertArgs(
     return [
         ...seek.before,
         '-i',
-        INPUT_NAME,
+        input,
         ...seek.after,
         '-filter_complex',
         gifFilter(options),
@@ -62,10 +52,11 @@ export function convertArgs(
 /**
  * @name previewArgs
  * @description Same encode limited to the first few seconds of the selection, a fast sample to judge settings and extrapolate the full file size from.
- * @example previewArgs(options, range, seconds, outputName)
+ * @example previewArgs(options, input, range, seconds, outputName)
  */
 export function previewArgs(
     options: PersistedOptions,
+    input: string,
     range: TrimRange | null,
     seconds: number,
     outputName: string
@@ -74,7 +65,7 @@ export function previewArgs(
     return [
         ...(start !== null ? ['-ss', start.toFixed(3)] : []),
         '-i',
-        INPUT_NAME,
+        input,
         '-t',
         seconds.toFixed(2),
         '-filter_complex',

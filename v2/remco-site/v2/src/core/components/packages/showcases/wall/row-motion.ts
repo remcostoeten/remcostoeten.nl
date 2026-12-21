@@ -1,4 +1,7 @@
-import { easeOut } from '@/core/components/packages/empty-state/illustration-motion'
+import {
+    easeOut,
+    prefersReducedMotion
+} from '@/core/components/packages/empty-state/illustration-motion'
 
 import { holdLoops } from './tile-motion'
 
@@ -141,6 +144,11 @@ export function playWall(
 
     const shift = edgesOf(anchor).top - (edges.get(anchor)?.top ?? 0)
     if (Math.abs(shift) >= 1) scrollBy({ top: shift, behavior: 'instant' })
+
+    if (prefersReducedMotion()) {
+        for (const row of rows) if (row.inert) onClosed(row.dataset.wallRow ?? '')
+        return
+    }
 
     const duration = rows.some((row) => !row.inert) ? openMs : closeMs
     const heights = rows.map((row) => row.offsetHeight)

@@ -50,6 +50,7 @@ export function OpenLinks({ store }: Props) {
     )
 
     const batchSize = Math.min(Math.max(openBatchSize, 1), MAX_OPEN_AT_ONCE)
+    const capped = urls.length > MAX_OPEN_AT_ONCE
 
     return (
         <div className='flex flex-wrap items-center gap-1.5'>
@@ -79,11 +80,15 @@ export function OpenLinks({ store }: Props) {
                 size='sm'
                 className='h-7 gap-1.5 px-2 text-xs text-muted-foreground hover:text-foreground'
                 disabled={urls.length === 0}
-                title='Open every link in the output'
-                onClick={() => run([...urls])}
+                title={
+                    capped
+                        ? `Open the first ${MAX_OPEN_AT_ONCE} links in the output`
+                        : 'Open every link in the output'
+                }
+                onClick={() => run(urls.slice(0, MAX_OPEN_AT_ONCE))}
             >
                 <ExternalLink aria-hidden className='size-3.5' />
-                Open all {urls.length}
+                {capped ? `Open first ${MAX_OPEN_AT_ONCE}` : `Open all ${urls.length}`}
             </Button>
             <Button
                 variant='ghost'

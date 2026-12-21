@@ -42,11 +42,14 @@ export type ContributionCalendar = {
     days: readonly number[]
 }
 
-export type PublicCommit = {
+export type ActivityKind = 'commit' | 'release' | 'issue' | 'pull'
+
+export type RepoActivity = {
+    id: string
+    kind: ActivityKind
     repo: string
     message: string
-    date: IsoDate
-    committedAt: IsoDateTime
+    happenedAt: IsoDateTime
     url: Href
 }
 
@@ -57,11 +60,9 @@ export type RepoInfo = {
     languages: readonly { name: string; share: number }[]
 }
 
-export type CommitInfo = {
+export type ActivityInfo = {
     body: string | null
-    additions: number
-    deletions: number
-    files: number
+    changes: { additions: number; deletions: number; files: number } | null
     repo: RepoInfo | null
 }
 
@@ -118,6 +119,6 @@ export type NowPlaying = {
 }
 
 export type SoundtrackEntry = {
-    commit: PublicCommit
+    activity: RepoActivity
     track: Track
 }

@@ -3,8 +3,10 @@ import { isValidElement } from 'react'
 
 import type { MDXComponents } from 'mdx/types'
 
+import { KiekjeTrigger } from '@/core/components/kiekje/components/trigger'
 import { CodeFrame } from '@/core/components/packages/code/code-frame'
 
+import { MdxVideo } from './mdx-video'
 import { Notice } from './notice'
 import { SpotifyEnvGenerator } from './spotify-env-generator'
 
@@ -14,8 +16,6 @@ type PreProps = React.ComponentProps<'pre'> & {
     'data-title'?: string
     'data-language'?: string
 }
-
-type VideoProps = React.ComponentProps<'video'>
 
 type NoticeShortcutProps = {
     title?: string
@@ -88,20 +88,6 @@ function MdxImage({ alt = '', ...props }: React.ComponentProps<'img'>) {
     return <img alt={alt} decoding='async' loading='lazy' {...props} />
 }
 
-function Video({ className: _className, width, height, ...props }: VideoProps) {
-    return (
-        <video
-            className='blog-video'
-            controls
-            height={height}
-            playsInline
-            preload='metadata'
-            width={width}
-            {...props}
-        />
-    )
-}
-
 function NoticeInfo({ title, children }: NoticeShortcutProps) {
     return (
         <Notice title={title} tone='info'>
@@ -119,13 +105,14 @@ function NoticeWarning({ title, children }: NoticeShortcutProps) {
 }
 
 export const mdxComponents: MDXComponents = {
+    KiekjeTrigger,
     h2: createHeading('h2'),
     h3: createHeading('h3'),
     h4: createHeading('h4'),
     a: MdxLink,
     pre: MdxPre,
     img: MdxImage,
-    Video,
+    Video: MdxVideo,
     Notice,
     NoticeInfo,
     NoticeWarning,

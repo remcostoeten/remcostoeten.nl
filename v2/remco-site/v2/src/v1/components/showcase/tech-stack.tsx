@@ -17,7 +17,7 @@ import {
   SiWebassembly,
   SiZig,
 } from "react-icons/si";
-import { cn } from "@/v1/shared/lib/cn";
+import { cn } from "@/core/utils/cn";
 import { ElysiaIcon } from "./elysia-icon";
 
 type TechIcon = {

@@ -129,4 +129,4 @@ By default it renders in dev mode, and it also supports database adapters for te
 
 `bun install btwfyi` to try it.
 
-<Video src="/blog/fyidemo.webm" height="450" loop muted autoPlay className="my-8" />
+<Video src="/blog/fyidemo.webm" width="1280" height="920" loop muted autoPlay className="my-8" />

@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, memo, lazy, Suspense } from "react";
 import { ExternalLink, Eye, Play, ImageIcon } from "lucide-react";
 import { Github } from "@/v1/components/ui/brand-icons";
-import { cn } from "@/v1/shared/lib/cn";
+import { cn } from "@/core/utils/cn";
 import { formatShortDate } from "@/v1/shared/lib/date";
 import type { IProject, TPreview } from "../types";
 import { GitInfo } from "./git-info";

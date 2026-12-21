@@ -252,10 +252,11 @@ export function ContributionCard({ days, start, label, weeks, months, legend }: 
         const center = canvas.offsetLeft + Math.floor(index / 7) * (cellWidth + GAP) + cellWidth / 2
         const y = canvas.offsetTop + (index % 7) * (cellHeight + GAP)
         const right = card.clientWidth - 4
-        tip.replaceChildren(amount, ` contribution${count === 1 ? '' : 's'} · ${date}`)
+        const noun = count === 1 ? 'contribution' : 'contributions'
+        tip.replaceChildren(amount, ` ${noun} · ${date}`)
         tip.style.transform = `translate(clamp(4px, calc(${center}px - 50%), calc(${right}px - 100%)), calc(${y - 6}px - 100%))`
         tip.setAttribute('data-show', '')
-        return `${count || 'No'} contributions on ${date}`
+        return `${count || 'No'} ${noun} on ${date}`
     }
 
     function hideTip() {
@@ -286,7 +287,8 @@ export function ContributionCard({ days, start, label, weeks, months, legend }: 
                 ref={gridRef}
                 className='ac-grid'
                 tabIndex={0}
-                role='img'
+                role='application'
+                aria-roledescription='contribution graph'
                 aria-label={label}
                 style={{ aspectRatio: `${weeks} / 7` }}
                 onPointerMove={onPointerMove}

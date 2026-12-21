@@ -6,8 +6,9 @@ import type { ReactNode } from 'react'
 import { Check, ClipboardPaste, Copy } from 'lucide-react'
 
 import { Button } from '@/core/components/tools/ui/button'
-import { toast } from '@/core/components/tools/ui/toast'
 import { cn } from '@/core/utils/cn'
+
+import { useClipboard } from '../hooks/use-clipboard'
 
 const CONFIRM_MS = 1200
 
@@ -85,15 +86,11 @@ export function CopyButton({
     className,
     iconClassName = 'size-3.5'
 }: CopyProps) {
-    const [confirmed, confirm] = useConfirm()
+    const { copy: write, copiedKey } = useClipboard(CONFIRM_MS)
+    const confirmed = copiedKey !== null
 
     async function copy() {
-        try {
-            await navigator.clipboard.writeText(typeof text === 'function' ? text() : text)
-            confirm()
-        } catch {
-            toast.error('Clipboard access was denied')
-        }
+        await write(typeof text === 'function' ? text() : text)
     }
 
     return (
@@ -133,19 +130,13 @@ export function PasteButton({
     iconClassName = 'size-3.5'
 }: PasteProps) {
     const [confirmed, confirm] = useConfirm()
+    const { paste: read } = useClipboard()
 
     async function paste() {
-        try {
-            const text = await navigator.clipboard.readText()
-            if (text === '') {
-                toast.info('Clipboard is empty')
-                return
-            }
-            onPaste(text)
-            confirm()
-        } catch {
-            toast.error('Clipboard access was denied')
-        }
+        const text = await read()
+        if (text === null) return
+        onPaste(text)
+        confirm()
     }
 
     return (

@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-voice/icons/voice.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/voice.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/voice.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./voice.css\";\n\nconst bars = [\n  { x: 4, size: \"low\", dash: \"0.22 2\", offset: -0.39 },\n  { x: 8, size: \"mid\", dash: \"0.56 2\", offset: -0.22 },\n  { x: 12, size: \"high\", dash: \"0.89 2\", offset: -0.055 },\n  { x: 16, size: \"mid\", dash: \"0.56 2\", offset: -0.22 },\n  { x: 20, size: \"low\", dash: \"0.22 2\", offset: -0.39 },\n];\n\nexport function AnimatedVoiceIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"voice\" {...props}>\n      <g data-part=\"bars\" data-stagger=\"\">\n        {bars.map((bar) => (\n          <path\n            key={bar.x}\n            data-bar={bar.size}\n            pathLength={1}\n            strokeDasharray={bar.dash}\n            strokeDashoffset={bar.offset}\n            d={`M${bar.x} 3v18`}\n          />\n        ))}\n      </g>\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './voice.css'\n\nconst bars = [\n    { x: 4, size: 'low', dash: '0.22 2', offset: -0.39 },\n    { x: 8, size: 'mid', dash: '0.56 2', offset: -0.22 },\n    { x: 12, size: 'high', dash: '0.89 2', offset: -0.055 },\n    { x: 16, size: 'mid', dash: '0.56 2', offset: -0.22 },\n    { x: 20, size: 'low', dash: '0.22 2', offset: -0.39 }\n]\n\nexport function AnimatedVoiceIcon(props: AnimatedIconProps) {\n    return (\n        <AnimatedIconFrame name='voice' {...props}>\n            <g data-part='bars' data-stagger=''>\n                {bars.map((bar) => (\n                    <path\n                        key={bar.x}\n                        data-bar={bar.size}\n                        pathLength={1}\n                        strokeDasharray={bar.dash}\n                        strokeDashoffset={bar.offset}\n                        d={`M${bar.x} 3v18`}\n                    />\n                ))}\n            </g>\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-voice/icons/voice.css",
+			"path": "src/core/components/packages/animated-icons/icons/voice.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/voice.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"voice\"] [data-bar] {\n    --icon-stagger: 90ms;\n    animation-name: icon-voice-low;\n    animation-duration: 800ms;\n  }\n\n  &[data-icon=\"voice\"] [data-bar=\"mid\"] {\n    animation-name: icon-voice-mid;\n  }\n\n  &[data-icon=\"voice\"] [data-bar=\"high\"] {\n    animation-name: icon-voice-high;\n  }\n}\n\n@keyframes icon-voice-low {\n  42% {\n    stroke-dasharray: 0.56 2;\n    stroke-dashoffset: -0.22;\n  }\n}\n\n@keyframes icon-voice-mid {\n  42% {\n    stroke-dasharray: 0.26 2;\n    stroke-dashoffset: -0.37;\n  }\n}\n\n@keyframes icon-voice-high {\n  42% {\n    stroke-dasharray: 0.48 2;\n    stroke-dashoffset: -0.26;\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='voice'] [data-bar] {\n        --icon-stagger: 90ms;\n        animation-name: icon-voice-low;\n        animation-duration: 800ms;\n    }\n\n    &[data-icon='voice'] [data-bar='mid'] {\n        animation-name: icon-voice-mid;\n    }\n\n    &[data-icon='voice'] [data-bar='high'] {\n        animation-name: icon-voice-high;\n    }\n}\n\n@keyframes icon-voice-low {\n    42% {\n        stroke-dasharray: 0.56 2;\n        stroke-dashoffset: -0.22;\n    }\n}\n\n@keyframes icon-voice-mid {\n    42% {\n        stroke-dasharray: 0.26 2;\n        stroke-dashoffset: -0.37;\n    }\n}\n\n@keyframes icon-voice-high {\n    42% {\n        stroke-dasharray: 0.48 2;\n        stroke-dashoffset: -0.26;\n    }\n}\n"
 		}
 	]
 }

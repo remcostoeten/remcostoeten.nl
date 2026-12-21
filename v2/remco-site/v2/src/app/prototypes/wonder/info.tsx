@@ -9,11 +9,13 @@ const lines: Record<string, string> = {
     kiekje: 'Freeze your Linux screen, select, annotate, save.'
 }
 
-export const items = projects.map((project) => ({
-    project,
-    line: lines[project.slug],
-    downloads: stats.projects.find((entry) => entry.slug === project.slug)?.downloads ?? 0
-}))
+export const items = projects
+    .filter((project) => project.slug in lines)
+    .map((project) => ({
+        project,
+        line: lines[project.slug],
+        downloads: stats.projects.find((entry) => entry.slug === project.slug)?.downloads ?? 0
+    }))
 
 export type Item = (typeof items)[number]
 

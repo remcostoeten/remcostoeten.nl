@@ -3,8 +3,8 @@
 import { Download, Eye, Loader2, Wand2 } from 'lucide-react'
 
 import { Button } from '@/core/components/tools/ui/button'
-import { cn } from '@/core/utils/cn'
 
+import { MediaJobStatus } from '../../components/media-job-status'
 import { bytesToHuman } from '../../utils/format'
 import type { VideoToGifStore } from '../hooks/use-video-to-gif-store'
 
@@ -81,36 +81,13 @@ export function ConvertPanel({ store }: Props) {
                 </figure>
             ) : null}
 
-            {busy ? (
-                <div
-                    role='progressbar'
-                    aria-label='Conversion progress'
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={Math.round(progress)}
-                    className='h-1 w-full overflow-hidden rounded-sm bg-muted/60'
-                >
-                    <div
-                        className='h-full origin-left bg-foreground transition-transform duration-200'
-                        style={{ transform: `scaleX(${progress / 100})` }}
-                    />
-                </div>
-            ) : null}
-
-            <p
-                aria-live='polite'
-                role={status.mode === 'error' ? 'alert' : undefined}
-                className={cn(
-                    'text-xs',
-                    status.mode === 'error'
-                        ? 'text-red-400'
-                        : status.mode === 'success'
-                          ? 'text-foreground'
-                          : 'text-muted-foreground'
-                )}
-            >
-                {status.message}
-            </p>
+            <MediaJobStatus
+                busy={busy}
+                progress={progress}
+                status={status}
+                progressLabel='Conversion progress'
+                onCancel={store.cancel}
+            />
         </section>
     )
 }

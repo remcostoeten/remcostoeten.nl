@@ -76,18 +76,13 @@ function Job({ job, index, last }: Props) {
                 </div>
                 <h3 className='text-sm font-medium'>{job.company}</h3>
                 {job.award ? <Award label={job.award} /> : null}
+                {job.link ? <LinkChip targetId={jobId(job.link.to)} text={job.link.text} /> : null}
             </div>
             <div className='relative ml-3.5 pt-2'>
                 <div className='relative pb-6 pl-6'>
                     <div className='pointer-events-none absolute -top-2 left-0 size-4.5 rounded-bl-md border-b-2 border-l-2 border-(--color-border-subtle)' />
                     <div className='ml-0.5 min-w-0 flex-1'>
-                        <RoleTrigger index={index}>
-                            <div className='flex items-center gap-2'>
-                                <h4 className='text-sm font-medium'>{job.role}</h4>
-                                <span className='flex text-muted-foreground/60 transition-colors duration-150 group-hover:text-foreground group-focus-visible:text-foreground'>
-                                    <ToggleIcon />
-                                </span>
-                            </div>
+                        <RoleTrigger index={index} title={job.role} icon={<ToggleIcon />}>
                             <p className='text-xs text-muted-foreground'>
                                 <time dateTime={String(job.from)}>{job.from}</time> -{' '}
                                 {job.to === 'Present' ? (
@@ -99,9 +94,6 @@ function Job({ job, index, last }: Props) {
                                 {job.kind}
                             </p>
                         </RoleTrigger>
-                        {job.link ? (
-                            <LinkChip targetId={jobId(job.link.to)} text={job.link.text} />
-                        ) : null}
                         <RolePanel index={index}>
                             <div className='mt-4 ml-4'>
                                 <ul className='ml-2 list-disc space-y-2 text-sm font-light text-muted-foreground'>

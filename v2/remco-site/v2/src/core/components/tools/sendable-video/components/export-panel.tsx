@@ -3,9 +3,10 @@
 import { Download, Film, Image as ImageIcon, Loader2 } from 'lucide-react'
 
 import { Button } from '@/core/components/tools/ui/button'
-import { cn } from '@/core/utils/cn'
 
-import { Segmented, ToggleChip } from '../../link-extractor/components/segmented'
+import { MediaJobStatus } from '../../components/media-job-status'
+import { SegmentedControl } from '../../components/segmented-control'
+import { ToggleChip } from '../../components/toggle-chip'
 import { bytesToHuman } from '../../utils/format'
 import { GIF_FPS_OPTIONS } from '../constants'
 import type { SendableVideoStore } from '../hooks/use-sendable-video-store'
@@ -27,10 +28,10 @@ export function ExportPanel({ store }: Props) {
                     hint='Strip the audio track from the MP4 export'
                     onToggle={() => store.setMuteAudio(!options.muteAudio)}
                 />
-                <Segmented
+                <SegmentedControl
                     label='GIF framerate'
                     value={options.gifFps}
-                    options={GIF_FPS_OPTIONS}
+                    segments={GIF_FPS_OPTIONS}
                     onChange={(value) => store.setGifFps(value)}
                 />
             </div>
@@ -68,7 +69,7 @@ export function ExportPanel({ store }: Props) {
                             </a>
                         </Button>
                         <div className='basis-full' />
-                        {output.kind === 'gif' ? (
+                        {output.mime === 'image/gif' ? (
                             <figure className='flex flex-col gap-1'>
                                 <img
                                     src={output.url}
@@ -93,36 +94,13 @@ export function ExportPanel({ store }: Props) {
                 ) : null}
             </div>
 
-            {busy ? (
-                <div
-                    role='progressbar'
-                    aria-label='Export progress'
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={Math.round(progress)}
-                    className='h-1 w-full overflow-hidden rounded-sm bg-muted/60'
-                >
-                    <div
-                        className='h-full origin-left bg-foreground transition-transform duration-200'
-                        style={{ transform: `scaleX(${progress / 100})` }}
-                    />
-                </div>
-            ) : null}
-
-            <p
-                aria-live='polite'
-                role={status.mode === 'error' ? 'alert' : undefined}
-                className={cn(
-                    'text-xs',
-                    status.mode === 'error'
-                        ? 'text-red-400'
-                        : status.mode === 'success'
-                          ? 'text-foreground'
-                          : 'text-muted-foreground'
-                )}
-            >
-                {status.message}
-            </p>
+            <MediaJobStatus
+                busy={busy}
+                progress={progress}
+                status={status}
+                progressLabel='Export progress'
+                onCancel={store.cancel}
+            />
         </section>
     )
 }

@@ -12,7 +12,7 @@ draft: true
 
 gh-select is now a Go program, and the install is one command: `gh extension install remcostoeten/gh-select`. It no longer needs `fzf` or `jq`, and it does a lot more than the Bash script it replaces.
 
-<Video src="/blog/gh-select-demo.mp4" loop muted autoPlay playsInline className="my-8" />
+<Video src="/blog/gh-select-demo.mp4" width="1200" height="680" loop muted autoPlay playsInline className="my-8" />
 
 ## Why I built it
 

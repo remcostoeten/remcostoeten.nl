@@ -6,6 +6,18 @@ export const easeOut = 'cubic-bezier(0.23, 1, 0.32, 1)'
 export const easeInOut = 'cubic-bezier(0.77, 0, 0.175, 1)'
 
 /**
+ * @name prefersReducedMotion
+ * @description Tells whether the visitor asked for reduced motion, so a loop, a scripted
+ * animation or a smooth scroll can be skipped. Call it in the browser only.
+ *
+ * @example
+ * if (prefersReducedMotion()) return;
+ */
+export function prefersReducedMotion() {
+    return matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+/**
  * @name useIllustrationMotion
  * @description Runs a looping motion on an illustration while it, or the EmptyState around it,
  * has a loop. Stops and returns the drawing to rest when the loop is turned off.
@@ -31,7 +43,7 @@ export function useIllustrationMotion(motion: IllustrationMotion) {
 
         function sync() {
             const active = node?.closest('[data-loop]')
-            if (active && node) stop ??= start(node)
+            if (active && node && !prefersReducedMotion()) stop ??= start(node)
             else {
                 stop?.()
                 stop = null

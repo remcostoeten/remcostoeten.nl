@@ -12,6 +12,7 @@ const EQ_STEPS = 16
 const EQ_ATTACK = 0.14
 const EQ_REACH = 10
 const EQ_OPACITY = 0.3
+const EQ_IDLE_MS = 1500
 const RAILS_QUERY = '(min-width: 776px)'
 
 function pad(value: number, length = 2) {
@@ -41,6 +42,15 @@ function equalizerLevel(band: number, progress: number) {
         Math.sin(time / 330 + band * 0.2)
     const envelope = smoothstep(progress / EQ_ATTACK) * smoothstep((1 - progress) / (1 - EQ_ATTACK))
     return smoothstep(0.5 + noise / 5) * envelope
+}
+
+function whenIdle(callback: () => void) {
+    if ('requestIdleCallback' in window) {
+        const id = requestIdleCallback(callback, { timeout: EQ_IDLE_MS })
+        return () => cancelIdleCallback(id)
+    }
+    const id = setTimeout(callback, 0)
+    return () => clearTimeout(id)
 }
 
 function playBar(rail: HTMLElement, top: number, band: number) {
@@ -90,10 +100,6 @@ export function ShellChrome() {
             bounds = column.getBoundingClientRect()
             origin = bounds.top + scrollY
             const next = Math.max(0, Math.floor((bounds.height - 33) / MARK_STEP))
-            column.style.setProperty(
-                '--edge-travel',
-                `${document.documentElement.scrollHeight - 180}px`
-            )
             if (!media.matches || next === marks) return
             let markup = ''
             for (let i = Math.max(marks, 0) + 1; i <= next; i++) {
@@ -166,11 +172,9 @@ export function ShellChrome() {
 
         syncRails()
         media.addEventListener('change', syncRails)
-        addEventListener('resize', layoutRails)
         return () => {
             resize.disconnect()
             media.removeEventListener('change', syncRails)
-            removeEventListener('resize', layoutRails)
             detach()
         }
     }, [])
@@ -180,16 +184,23 @@ export function ShellChrome() {
         const right = railRightRef.current
         const column = left?.parentElement
         if (reduced || !column || !left || !right) return
-        if (document.hidden || !matchMedia(RAILS_QUERY).matches) return
-        const box = column.getBoundingClientRect()
-        const from = Math.max(EQ_STRIDE, Math.ceil(-box.top / EQ_STRIDE) * EQ_STRIDE)
-        const to = Math.min(column.offsetHeight, innerHeight - box.top)
         const bars: Animation[] = []
-        for (let top = from; top < to; top += EQ_STRIDE) {
-            const band = top / TICK_STEP
-            bars.push(playBar(left, top, band), playBar(right, top, band + 50))
+
+        function play() {
+            if (!column || !left || !right) return
+            if (document.hidden || !matchMedia(RAILS_QUERY).matches) return
+            const box = column.getBoundingClientRect()
+            const from = Math.max(EQ_STRIDE, Math.ceil(-box.top / EQ_STRIDE) * EQ_STRIDE)
+            const to = Math.min(column.offsetHeight, innerHeight - box.top)
+            for (let top = from; top < to; top += EQ_STRIDE) {
+                const band = top / TICK_STEP
+                bars.push(playBar(left, top, band), playBar(right, top, band + 50))
+            }
         }
+
+        const cancel = whenIdle(play)
         return () => {
+            cancel()
             for (const bar of bars) bar.cancel()
         }
     }, [reduced])

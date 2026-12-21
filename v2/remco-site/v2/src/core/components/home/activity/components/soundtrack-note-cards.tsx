@@ -4,13 +4,13 @@ import { Fragment, type ReactNode } from 'react'
 import type {
     AlbumInfo,
     ArtistInfo,
-    CommitInfo,
-    PublicCommit,
+    ActivityInfo,
+    RepoActivity,
     RepoInfo,
     Track
 } from '@/types/semantics'
 
-import { commitSubject } from '../utils/commit-phrase'
+import { activitySubject } from '../utils/activity-phrase'
 import { formatAgo, formatDuration, formatMoment } from '../utils/soundtrack'
 
 type Portion = {
@@ -96,7 +96,7 @@ function DotTile({ portions }: { portions: readonly Portion[] }) {
 type NoteProps = {
     visual: ReactNode
     title: ReactNode
-    meta: readonly (string | null | false)[]
+    meta: readonly (string | null | undefined | false)[]
     children?: ReactNode
 }
 
@@ -210,28 +210,29 @@ export function RepoNote({ name, repo, now }: RepoNoteProps) {
     )
 }
 
-type CommitNoteProps = {
-    commit: PublicCommit
-    info: CommitInfo | null
+type ActivityNoteProps = {
+    activity: RepoActivity
+    info: ActivityInfo | null
 }
 
-export function CommitNote({ commit, info }: CommitNoteProps) {
-    const changed = info ? info.additions + info.deletions : 0
+export function ActivityNote({ activity, info }: ActivityNoteProps) {
+    const changes = info?.changes
+    const changed = changes ? changes.additions + changes.deletions : 0
     return (
         <Note
             meta={[
-                info && `+${info.additions} −${info.deletions}`,
-                info && `${info.files} ${info.files === 1 ? 'file' : 'files'}`,
-                formatMoment(commit.committedAt)
+                changes && `+${changes.additions} −${changes.deletions}`,
+                changes && `${changes.files} ${changes.files === 1 ? 'file' : 'files'}`,
+                formatMoment(activity.happenedAt)
             ]}
-            title={commitSubject(commit.message)}
+            title={activitySubject(activity)}
             visual={
                 <DotTile
                     portions={
-                        info && changed > 0
+                        changes && changed > 0
                             ? [
-                                  { share: info.additions / changed, opacity: 0.95 },
-                                  { share: info.deletions / changed, opacity: 0.35 }
+                                  { share: changes.additions / changed, opacity: 0.95 },
+                                  { share: changes.deletions / changed, opacity: 0.35 }
                               ]
                             : []
                     }

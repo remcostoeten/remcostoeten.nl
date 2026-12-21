@@ -23,6 +23,7 @@ import { toast } from '@/core/components/tools/ui/toast'
 import { cn } from '@/core/utils/cn'
 
 import { SendToTool } from '../components/send-to-tool'
+import { useClipboard } from '../hooks/use-clipboard'
 import { useLocalStorage } from '../hooks/use-local-storage'
 import { geolocationErrorMessage, locate } from '../utils/geolocation'
 import { consumeLocations, type LocationPoint } from '../utils/location-handoff'
@@ -87,6 +88,7 @@ export default function HemelsbreedTool() {
     const [expanded, setExpanded] = useState(false)
     const [eHeld, setEHeld] = useState(false)
     const [locating, setLocating] = useState(false)
+    const { copy } = useClipboard()
     const nonceRef = useRef(0)
     const nameRef = useRef(0)
     const handoffRef = useRef(false)
@@ -303,12 +305,7 @@ export default function HemelsbreedTool() {
     async function copyEstimate() {
         if (!estimate) return
         const text = `${estimate.lat.toFixed(5)}, ${estimate.lng.toFixed(5)}`
-        try {
-            await navigator.clipboard.writeText(text)
-            toast.success(`Copied ${text}`)
-        } catch {
-            toast.error('Copy failed')
-        }
+        await copy(text, 'estimate', `Copied ${text}`)
     }
 
     function saveAsNewMap() {

@@ -3,6 +3,7 @@ title: 'Building a draft system for markdown files in Next.js'
 publishedAt: '2025-12-16'
 summary: "Running a blog through filesystem is great, although accidental commits of unfinished posts are bound to happen sooner or later. Here's how I implemented a draft system using MDX frontmatter"
 tags: ['Engineering', 'Next.js', 'Guide', 'Frontmatter']
+slug: 'draft-system-implementation'
 updatedAt: '2026-12-18'
 draft: false
 ---
@@ -15,7 +16,7 @@ Once you start writing more often, unfinished posts start piling up in the repo.
 
 Here's what the final experience looks like: the admin can toggle between viewing all posts (including drafts) or just the published ones:
 
-<Video src="/blog/draft-demo.mp4" width="800" height="450" loop muted className="my-8" />
+<Video src="/blog/draft-demo.mp4" width="684" height="988" loop muted className="my-8" />
 
 I already had GitHub OAuth in place for a private admin area, plus a server-side admin check based on role and email. That made the draft flow fairly small to implement.
 
@@ -163,7 +164,7 @@ The final system is small, but it covers the whole flow:
 - admins can preview unfinished work in production-like conditions
 - direct links to draft posts stay private
 
-![Draft system implementation](/blog/draft.webp)
+<img src="/blog/draft.webp" alt="Draft system implementation" width="732" height="185" />
 
 I also added a visible draft badge in the blog listing so I can immediately tell which entries are still private when browsing as admin.
 

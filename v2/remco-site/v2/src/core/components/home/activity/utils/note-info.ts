@@ -1,7 +1,7 @@
-import type { CommitInfo, TrackInfo } from '@/types/semantics'
+import type { ActivityInfo, TrackInfo } from '@/types/semantics'
 
 const tracks = new Map<string, Promise<TrackInfo | null>>()
-const commits = new Map<string, Promise<CommitInfo | null>>()
+const activities = new Map<string, Promise<ActivityInfo | null>>()
 
 function once<T>(known: Map<string, Promise<T | null>>, url: string) {
     const loading =
@@ -36,11 +36,11 @@ export async function loadTrackInfo(id: string) {
 }
 
 /**
- * @name loadCommitInfo
- * @description Loads the size of a commit and a summary of its repository once per page visit. Takes the commit URL. A failed request is forgotten, so the next call tries again.
+ * @name loadActivityInfo
+ * @description Loads the description and size of an activity and a summary of its repository once per page visit. A failed request is forgotten, so the next call tries again.
  * @example
- * const info = await loadCommitInfo(commit.url);
+ * const info = await loadActivityInfo(activity.id);
  */
-export function loadCommitInfo(url: string) {
-    return once(commits, `/api/commit-info/${url.split('/').at(-1)}`)
+export function loadActivityInfo(id: string) {
+    return once(activities, `/api/activity-info/${encodeURIComponent(id)}`)
 }

@@ -11,7 +11,7 @@ import {
     getPosts,
     topicSlug
 } from '@/core/components/blog/data/posts'
-import { blogPostingJsonLd } from '@/core/components/blog/utils/structured-data'
+import { blogPostingJsonLd, postImagePath } from '@/core/components/blog/utils/structured-data'
 import { IntentLink } from '@/core/components/ui/intent-link'
 import { PageHeader } from '@/core/components/ui/page-header'
 import { SectionBand } from '@/core/components/ui/section-band'
@@ -41,6 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: post.title,
         description: post.summary,
         path: `/blog/${post.slug}`,
+        image: { url: postImagePath(post.slug), alt: post.title },
         article: {
             publishedTime: post.publishedAt,
             modifiedTime: post.updatedAt,

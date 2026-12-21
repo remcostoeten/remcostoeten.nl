@@ -1,7 +1,5 @@
 import type { NextConfig } from 'next'
 
-import createMDX from '@next/mdx'
-
 const root = import.meta.dirname
 const exposeTestingApi = process.env.EXPOSE_TESTING_API === '1'
 
@@ -13,7 +11,6 @@ const allowedDevOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? '')
     .filter(Boolean)
 
 const nextConfig: NextConfig = {
-    pageExtensions: ['ts', 'tsx', 'js', 'jsx', 'mdx'],
     turbopack: {
         root,
         rules: {
@@ -76,6 +73,11 @@ const nextConfig: NextConfig = {
                 permanent: true
             },
             {
+                source: '/blog/engineering/draft-system-implementation',
+                destination: '/blog/draft-system-implementation',
+                permanent: true
+            },
+            {
                 source: '/blog/categories/:topic',
                 destination: '/blog/topics/:topic',
                 permanent: true
@@ -96,11 +98,4 @@ const nextConfig: NextConfig = {
     }
 }
 
-const withMDX = createMDX({
-    options: {
-        remarkPlugins: ['remark-gfm'],
-        rehypePlugins: [['@shikijs/rehype', { theme: 'github-dark' }]]
-    }
-})
-
-export default withMDX(nextConfig)
+export default nextConfig

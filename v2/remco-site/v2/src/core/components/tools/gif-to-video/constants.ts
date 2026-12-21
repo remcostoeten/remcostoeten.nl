@@ -1,3 +1,4 @@
+import type { MediaJobConfig } from '../hooks/use-media-job'
 import type { PersistedOptions, VideoFormat, VideoQuality } from './types'
 
 export const STORAGE_KEY = 'tools:gif-to-video:v1'
@@ -6,7 +7,7 @@ export const MAX_INPUT_MB = 300
 
 export const ACCEPTED_INPUT = 'image/gif,.gif'
 
-export const INPUT_NAME = 'g2v_input.gif'
+export const INPUT_DIR = '/g2v_input'
 
 export const OUTPUT_NAMES: Record<VideoFormat, string> = {
     mp4: 'g2v_output.mp4',
@@ -45,4 +46,17 @@ export const DEFAULT_OPTIONS: PersistedOptions = {
     version: 1,
     format: 'mp4',
     quality: 'balanced'
+}
+
+export const MEDIA_CONFIG: MediaJobConfig = {
+    toolKey: STORAGE_KEY,
+    inputDir: INPUT_DIR,
+    accept: ACCEPTED_INPUT,
+    maxInputMb: MAX_INPUT_MB,
+    noun: 'GIF',
+    idleMessage: 'Select a GIF to get started.',
+    loadedMessage: 'GIF loaded. Pick a format and convert.',
+    rejectMessage: 'That file is not a GIF. Pick an animated .gif file.',
+    failureLabel: 'Conversion failed',
+    memoryHint: 'Try a smaller GIF.'
 }

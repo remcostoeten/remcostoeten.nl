@@ -1,12 +1,14 @@
+export const gpuiVersions = { crate: '0.2.0', gpui: '0.3.10' } as const
+
 export const cargoToml = `[dependencies]
-gpui-empty-states = "0.2.0"
-gpui = { package = "gpui-pre", version = "=0.3.10" }`
+gpui-empty-states = "${gpuiVersions.crate}"
+gpui = { package = "gpui-pre", version = "=${gpuiVersions.gpui}" }`
 
 export const installRoute = `cargo new empty-demo
 cd empty-demo
 cargo add gpui-empty-states
-cargo add gpui-pre@=0.3.10 --rename gpui --no-default-features
-cargo add gpui-pre-platform@=0.3.10 --rename gpui_platform \\
+cargo add gpui-pre@=${gpuiVersions.gpui} --rename gpui --no-default-features
+cargo add gpui-pre-platform@=${gpuiVersions.gpui} --rename gpui_platform \\
     --features font-kit,x11,wayland,runtime_shaders`
 
 export const fullExample = `use gpui::{Context, IntoElement, ParentElement, Render, Styled, Window, div};
@@ -56,24 +58,4 @@ fn themed() -> EmptyState {
     EmptyState::new("inbox", "You're all caught up")
         .illustration(Illustration::Inbox)
         .colors(colors)
-}`
-
-export const animationExample = `use std::time::Duration;
-
-use gpui::{
-    Animation, AnimationExt, IntoElement, Styled, Transformation, point, px, svg,
-};
-
-fn floating_sheet() -> impl IntoElement {
-    svg()
-        .path("illustrations/sheet.svg")
-        .size(px(120.))
-        .with_animation(
-            "sheet-float",
-            Animation::new(Duration::from_millis(3600)).repeat(),
-            |sheet, delta| {
-                let lift = (delta * std::f32::consts::TAU).sin() * -3.;
-                sheet.with_transformation(Transformation::translate(point(px(0.), px(lift))))
-            },
-        )
 }`

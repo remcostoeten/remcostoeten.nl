@@ -202,6 +202,21 @@
   }
 }
 
+@keyframes activity-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.activity-progress {
+  transform-origin: left;
+  animation: activity-progress linear forwards;
+}
+
 @keyframes enter {
   0% {
     opacity: 0;

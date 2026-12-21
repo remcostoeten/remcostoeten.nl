@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 import { setupPrompt } from '@/core/components/packages/showcases/wall/setup'
 import { SetupButton } from '@/core/components/packages/showcases/wall/setup-button'
 import { PageHeader } from '@/core/components/ui/page-header'
@@ -33,7 +35,7 @@ export default function CataloguePage() {
                 >
                     <header className='mb-4 flex flex-wrap items-center justify-between gap-x-4'>
                         <h2 className='font-reckless text-2xl'>
-                            <a href={`/components/${slug}`}>{name}</a>{' '}
+                            <Link href={`/components/${slug}`}>{name}</Link>{' '}
                             <span className='font-mono text-xs text-muted-foreground'>
                                 {items.length}
                             </span>
@@ -43,7 +45,7 @@ export default function CataloguePage() {
                     <ul className='grid gap-x-6 sm:grid-cols-2 lg:grid-cols-3'>
                         {items.map((item) => (
                             <li key={item.id} className='border-t border-(--color-border-subtle)'>
-                                <a
+                                <Link
                                     className='group block py-3 text-sm hover:underline focus-visible:underline'
                                     href={`/components/${slug}?component=${item.id}`}
                                 >
@@ -51,7 +53,7 @@ export default function CataloguePage() {
                                     <span className='block text-xs text-muted-foreground'>
                                         {item.summary}
                                     </span>
-                                </a>
+                                </Link>
                             </li>
                         ))}
                     </ul>

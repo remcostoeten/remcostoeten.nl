@@ -16,6 +16,7 @@ type PageSEO = {
     description: string
     path: `/${string}`
     image?: SEOImage
+    languages?: Record<string, `/${string}`>
     article?: {
         publishedTime: string
         modifiedTime?: string
@@ -44,7 +45,14 @@ function resolveImage(image: SEOImage | undefined, fallbackAlt: string) {
     }
 }
 
-export function pageSEO({ title, description, path, image, article }: PageSEO): Metadata {
+export function pageSEO({
+    title,
+    description,
+    path,
+    image,
+    languages,
+    article
+}: PageSEO): Metadata {
     const url = new URL(path, site.url).toString()
     const socialTitle = `${title} | ${site.name}`
 
@@ -53,9 +61,18 @@ export function pageSEO({ title, description, path, image, article }: PageSEO): 
         description,
         alternates: {
             canonical: url,
+            languages: languages
+                ? Object.fromEntries(
+                      Object.entries(languages).map(([language, href]) => [
+                          language,
+                          new URL(href, site.url).toString()
+                      ])
+                  )
+                : undefined,
             types: { 'application/rss+xml': '/rss' }
         },
         openGraph: {
+            locale: 'en_US',
             siteName: site.name,
             title: socialTitle,
             description,

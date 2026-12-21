@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-check/icons/check.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/check.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/check.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./check.css\";\n\nexport function AnimatedCheckIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"check\" {...props}>\n      <path data-part=\"tick\" pathLength={1} d=\"m5 14l3.5 3.5L19 6.5\" />\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './check.css'\n\nexport function AnimatedCheckIcon(props: AnimatedIconProps) {\n    return (\n        <AnimatedIconFrame name='check' {...props}>\n            <path data-part='tick' pathLength={1} d='m5 14l3.5 3.5L19 6.5' />\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-check/icons/check.css",
+			"path": "src/core/components/packages/animated-icons/icons/check.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/check.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"check\"] [data-part=\"tick\"] {\n    animation-name: icon-check-gap;\n  }\n}\n\n@keyframes icon-check-gap {\n  from {\n    stroke-dasharray: 1 0.34;\n    stroke-dashoffset: 0;\n  }\n  to {\n    stroke-dasharray: 1 0.34;\n    stroke-dashoffset: -1.34;\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='check'] [data-part='tick'] {\n        animation-name: icon-check-gap;\n    }\n}\n\n@keyframes icon-check-gap {\n    from {\n        stroke-dasharray: 1 0.34;\n        stroke-dashoffset: 0;\n    }\n    to {\n        stroke-dasharray: 1 0.34;\n        stroke-dashoffset: -1.34;\n    }\n}\n"
 		}
 	]
 }

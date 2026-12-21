@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useMemo, useRef, useState } from 'react'
+import { Fragment, useDeferredValue, useMemo, useRef, useState } from 'react'
 
 import { ChevronDown, ChevronUp, Columns2, Rows3 } from 'lucide-react'
 
@@ -231,7 +231,18 @@ export function DiffOutput({ leftText, rightText, leftLabel, rightLabel }: Props
     const [activeHunk, setActiveHunk] = useState(0)
     const containerRef = useRef<HTMLDivElement>(null)
 
-    const lines = useMemo(() => diffLines(leftText, rightText), [leftText, rightText])
+    const deferredLeft = useDeferredValue(leftText)
+    const deferredRight = useDeferredValue(rightText)
+    const lines = useMemo(
+        () => diffLines(deferredLeft, deferredRight),
+        [deferredLeft, deferredRight]
+    )
+    const [linesForState, setLinesForState] = useState(lines)
+    if (linesForState !== lines) {
+        setLinesForState(lines)
+        setExpandedGroups(new Set())
+        setActiveHunk(0)
+    }
     const summary = useMemo(() => summarizeDiff(lines), [lines])
     const { rows, hunkCount } = useMemo(
         () => buildRows(lines, expandedGroups),

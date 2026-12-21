@@ -1,43 +1,47 @@
 'use client'
 
-import type { KeyboardEvent, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 
 import { useRoles } from './timeline-track'
 
-type Props = {
+type PanelProps = {
     index: number
     children: ReactNode
+}
+
+type TriggerProps = PanelProps & {
+    title: string
+    icon: ReactNode
 }
 
 function panelId(index: number) {
     return `role-panel-${index}`
 }
 
-export function RoleTrigger({ index, children }: Props) {
+export function RoleTrigger({ index, title, icon, children }: TriggerProps) {
     const { open, toggle } = useRoles()
 
-    function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-        if (event.key !== 'Enter' && event.key !== ' ') return
-        event.preventDefault()
-        toggle(index)
-    }
-
     return (
-        <div
-            role='button'
-            tabIndex={0}
-            aria-expanded={open === index}
-            aria-controls={panelId(index)}
-            onClick={() => toggle(index)}
-            onKeyDown={onKeyDown}
-            className='group cursor-pointer outline-none'
-        >
+        <div className='group/role cursor-pointer' onClick={() => toggle(index)}>
+            <h4 className='text-sm font-medium'>
+                <button
+                    aria-controls={panelId(index)}
+                    aria-expanded={open === index}
+                    className='group flex cursor-pointer items-center gap-2 text-left transition-colors duration-150 outline-none focus-visible:text-[rgb(var(--glare))]'
+                    type='button'
+                >
+                    {title}
+                    <span className='flex text-muted-foreground/60 transition-colors duration-150 group-hover/role:text-foreground group-focus-visible:text-[rgb(var(--glare))]'>
+                        {icon}
+                    </span>
+                </button>
+            </h4>
             {children}
         </div>
     )
 }
 
-export function RolePanel({ index, children }: Props) {
+export function RolePanel({ index, children }: PanelProps) {
     const { open } = useRoles()
     const expanded = open === index
 

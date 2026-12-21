@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useMemo, useRef, useState } from 'react'
 
 import {
     BookmarkPlus,
@@ -17,7 +17,7 @@ import { Button } from '@/core/components/tools/ui/button'
 import { toast } from '@/core/components/tools/ui/toast'
 
 import { SendToTool } from '../components/send-to-tool'
-import { useCopyToClipboard } from '../hooks/use-copy-to-clipboard'
+import { useClipboard } from '../hooks/use-clipboard'
 import { geolocationErrorMessage, locate } from '../utils/geolocation'
 import type { LocationPoint } from '../utils/location-handoff'
 import { appendSavedLocation, locationLabel } from '../utils/locations'
@@ -148,22 +148,27 @@ export default function MyLocationTool() {
     const [location, setLocation] = useState<CurrentLocation | null>(null)
     const [error, setError] = useState<string | null>(null)
     const [savedId, setSavedId] = useState<string | null>(null)
-    const { copy, copiedKey } = useCopyToClipboard()
+    const { copy, copiedKey } = useClipboard()
+    const requestRef = useRef(0)
 
     const detect = useCallback(async () => {
+        const request = ++requestRef.current
         setStatus('locating')
         setError(null)
         setSavedId(null)
 
         try {
             const fix = await locate()
+            if (request !== requestRef.current) return
 
             setLocation(fix)
             setStatus('ready')
 
             const address = await reverseGeocode(fix.lat, fix.lng)
+            if (request !== requestRef.current) return
             setLocation((previous) => (previous ? { ...previous, ...address } : previous))
         } catch (cause) {
+            if (request !== requestRef.current) return
             setStatus('error')
             setError(geolocationErrorMessage(cause))
         }

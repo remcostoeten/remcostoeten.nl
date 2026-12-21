@@ -6,7 +6,9 @@ import { flushSync } from 'react-dom'
 import { EmptyState as EmptyStateView } from '@/core/components/packages/empty-state/empty-state'
 import type { EmptyState, EmptyStateName } from '@/core/components/packages/empty-state/types'
 import { useInView } from '@/core/hooks/use-in-view'
+import { useReducedMotion } from '@/core/hooks/use-reduced-motion'
 import { easeOutQuint } from '@/core/utils/easing'
+import { noop } from '@/core/utils/noop'
 
 type Props = {
     first: EmptyState
@@ -66,12 +68,15 @@ export function EmptyStateCycle({ first, load, label, offset = 0 }: Props) {
     const indexRef = useRef(0)
     const decoratedRef = useRef(false)
     const inView = useInView(stageRef, { threshold: 0.2 })
+    const still = useReducedMotion()
     const [index, setIndex] = useState(0)
     const [state, setState] = useState<EmptyState>(first)
 
     useEffect(() => {
         const node = viewRef.current
-        if (!node || !inView) return
+        if (!node || !inView || still) return
+        let cancelled = false
+        let fade: Animation | null = null
         void load()
 
         if (decoratedRef.current)
@@ -83,14 +88,17 @@ export function EmptyStateCycle({ first, load, label, offset = 0 }: Props) {
 
         async function next() {
             if (!node) return
-            await node.animate(
+            fade = node.animate(
                 [
                     { opacity: 1, transform: 'none', filter: 'blur(0)' },
                     { opacity: 0, transform: 'translateY(-4px)', filter: 'blur(2px)' }
                 ],
                 { duration: 150, easing: easeOutQuint, fill: 'forwards' }
-            ).finished
+            )
+            await fade.finished.catch(noop)
+            if (cancelled) return
             const states = await load()
+            if (cancelled) return
             indexRef.current = (indexRef.current + 1) % states.length
             const upcoming = states[indexRef.current]
             flushSync(() => {
@@ -109,10 +117,12 @@ export function EmptyStateCycle({ first, load, label, offset = 0 }: Props) {
 
         let timer = setTimeout(tick, interval + offset)
         return () => {
+            cancelled = true
             clearTimeout(timer)
+            fade?.cancel()
             node.getAnimations({ subtree: true }).forEach((animation) => animation.pause())
         }
-    }, [inView, load, offset])
+    }, [inView, load, offset, still])
 
     return (
         <div
@@ -129,7 +139,7 @@ export function EmptyStateCycle({ first, load, label, offset = 0 }: Props) {
                     description={state.description}
                     illustration={<state.Illustration />}
                     headingLevel='p'
-                    loop={inView}
+                    loop={inView && !still}
                 />
             </div>
         </div>

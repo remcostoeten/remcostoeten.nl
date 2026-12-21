@@ -2,8 +2,8 @@
 
 import { useSyncExternalStore } from 'react'
 
-import { noop } from '@/core/components/tools/shared/noop'
 import { easeOutQuint } from '@/core/utils/easing'
+import { noop } from '@/core/utils/noop'
 
 const listeners = new Set<() => void>()
 
@@ -36,6 +36,8 @@ function applyTheme() {
     const dark = !isDark()
     document.documentElement.classList.toggle('dark', dark)
     document.documentElement.style.colorScheme = dark ? 'dark' : 'light'
+    for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'))
+        meta.content = dark ? '#111010' : '#ffffff'
     persistTheme(dark)
     for (const listener of listeners) listener()
 }

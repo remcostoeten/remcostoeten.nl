@@ -12,7 +12,7 @@ type Props = {
 
 /**
  * @name FavoriteNote
- * @description Note field of a favorite: focused on mount, sends with Ctrl or Cmd and Enter, and lights the modifier key while it is held.
+ * @description Note field of a favorite, kept in the visitor's browser: focused on mount, saves with Ctrl or Cmd and Enter, and lights the modifier key while it is held.
  * @example
  * <FavoriteNote initial="" label="What do you like about Backups?" onSend={save} />
  */
@@ -61,13 +61,14 @@ export function FavoriteNote({ label, initial, onSend }: Props) {
                 rows={3}
                 value={draft}
             />
-            <div className='mt-3 flex justify-end'>
+            <div className='mt-3 flex items-center justify-between gap-3'>
+                <p className='text-xs text-muted-foreground'>Only saved in this browser</p>
                 <button
                     className='flex h-8 cursor-pointer items-center gap-2 rounded-md border border-(--color-border-subtle) bg-(--color-button-bg) pr-1.5 pl-3 text-xs font-medium text-foreground transition-[opacity,scale,background-color] duration-150 ease-out outline-none hover:bg-(--color-button-bg-hover) focus-visible:bg-(--color-button-bg-hover) active:scale-[0.97] disabled:cursor-default disabled:opacity-40 disabled:hover:bg-(--color-button-bg)'
                     disabled={!ready}
                     type='submit'
                 >
-                    Send
+                    Save
                     <span className='flex gap-0.5'>
                         <KeyCap lit={held}>{mod}</KeyCap>
                         <KeyCap>↵</KeyCap>

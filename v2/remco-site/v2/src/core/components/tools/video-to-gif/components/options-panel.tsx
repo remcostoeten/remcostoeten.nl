@@ -1,6 +1,6 @@
 'use client'
 
-import { Segmented } from '../../link-extractor/components/segmented'
+import { SegmentedControl } from '../../components/segmented-control'
 import { FPS_OPTIONS, QUALITY_OPTIONS, WIDTH_OPTIONS } from '../constants'
 import type { VideoToGifStore } from '../hooks/use-video-to-gif-store'
 
@@ -9,7 +9,7 @@ type Props = {
 }
 
 export function OptionsPanel({ store }: Props) {
-    const { options } = store
+    const { busy, options } = store
 
     return (
         <section
@@ -18,28 +18,31 @@ export function OptionsPanel({ store }: Props) {
         >
             <div className='flex items-center gap-2'>
                 <span className='text-xs text-muted-foreground'>Framerate</span>
-                <Segmented
+                <SegmentedControl
                     label='Framerate'
                     value={options.fps}
-                    options={FPS_OPTIONS}
+                    segments={FPS_OPTIONS}
+                    disabled={busy}
                     onChange={(value) => store.setFps(value)}
                 />
             </div>
             <div className='flex items-center gap-2'>
                 <span className='text-xs text-muted-foreground'>Width</span>
-                <Segmented
+                <SegmentedControl
                     label='Width'
                     value={options.width}
-                    options={WIDTH_OPTIONS}
+                    segments={WIDTH_OPTIONS}
+                    disabled={busy}
                     onChange={(value) => store.setWidth(value)}
                 />
             </div>
             <div className='flex items-center gap-2'>
                 <span className='text-xs text-muted-foreground'>Quality</span>
-                <Segmented
+                <SegmentedControl
                     label='Quality'
                     value={options.quality}
-                    options={QUALITY_OPTIONS}
+                    segments={QUALITY_OPTIONS}
+                    disabled={busy}
                     onChange={(value) => store.setQuality(value)}
                 />
             </div>

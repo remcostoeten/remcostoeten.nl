@@ -1,5 +1,9 @@
 import { cacheLife, cacheTag } from 'next/cache'
 
+import { iconCount } from '@/core/components/packages/showcases/animated-icons/meta'
+import { stateCount } from '@/core/components/packages/showcases/empty-states/meta'
+import { gpuiIllustrations } from '@/core/components/packages/showcases/gpui/content'
+import { reportUpstream } from '@/core/utils/upstream'
 import type { Href } from '@/types/semantics'
 
 export type DeveloperPackage = {
@@ -688,8 +692,7 @@ upload.on('done', () => notify.update(id, { title: 'Uploaded', progress: 100 }))
         packageName: 'remcostoeten.nl/r/empty-state.json',
         tagline: 'Empty states with copy, actions and motion.',
         seoTitle: 'React Empty State Components and Blocks',
-        seoDescription:
-            '41 animated React empty state blocks for lists, searches, inboxes and uploads. Install them with shadcn or copy the JSX. Built with Tailwind v4.',
+        seoDescription: `${stateCount} animated React empty state blocks for lists, searches, inboxes and uploads. Install them with shadcn or copy the JSX. Built with Tailwind v4.`,
         description:
             'One React EmptyState component and a set of illustrations for empty lists, searches, inboxes, uploads and offline screens. Styled with Tailwind v4 and themed through CSS variables.',
         keywords: [
@@ -754,10 +757,8 @@ export function RecordsEmpty() {
         packageName: 'gpui-empty-states',
         tagline: 'Empty states for GPUI apps in Rust.',
         seoTitle: 'GPUI Empty State Component for Rust',
-        seoDescription:
-            'gpui-empty-states is a Rust crate with an empty state element for GPUI apps: 41 illustrations, actions, guides, themes and looping animation.',
-        description:
-            'A Rust crate with one EmptyState element for GPUI and 41 illustrations that are recolored from your theme and can loop.',
+        seoDescription: `gpui-empty-states is a Rust crate with an empty state element for GPUI apps: ${gpuiIllustrations.length} illustrations, actions, guides, themes and looping animation.`,
+        description: `A Rust crate with one EmptyState element for GPUI and ${gpuiIllustrations.length} illustrations that are recolored from your theme and can loop.`,
         keywords: [
             'GPUI',
             'GPUI components',
@@ -798,10 +799,8 @@ export function RecordsEmpty() {
         packageName: 'remcostoeten.nl/r/animated-icons.json',
         tagline: 'Stroke icons whose parts move on hover.',
         seoTitle: 'Animated SVG Icons for React',
-        seoDescription:
-            '71 animated React SVG icons whose parts move on hover, focus or state change. Plain CSS keyframes, no animation library, installed with shadcn.',
-        description:
-            '71 React stroke icons where each part has its own CSS keyframes. They play on hover or focus of a trigger, on a loop, or from code when state changes. No animation library.',
+        seoDescription: `${iconCount} animated React SVG icons whose parts move on hover, focus or state change. Plain CSS keyframes, no animation library, installed with shadcn.`,
+        description: `${iconCount} React stroke icons where each part has its own CSS keyframes. They play on hover or focus of a trigger, on a loop, or from code when state changes. No animation library.`,
         keywords: [
             'React animated icons',
             'animated SVG icons',
@@ -885,27 +884,31 @@ export type NpmPackage = {
     license?: string
 }
 
+const npmTimeoutMs = 5000
+
+async function fetchNpm(url: string) {
+    const response = await fetch(url, { signal: AbortSignal.timeout(npmTimeoutMs) })
+    if (!response.ok) throw new Error(`${url} answered ${response.status}`)
+    return response
+}
+
 /**
  * @name getNpmPackage
- * @description Fetches the latest published manifest of an npm package. Returns null when the registry is unreachable.
+ * @description Fetches the latest published manifest of an npm package. Returns null when the registry is unreachable, and keeps that failure for minutes instead of days.
  * @example const npm = await getNpmPackage('@remcostoeten/notifier')
  */
 export async function getNpmPackage(packageName: string): Promise<NpmPackage | null> {
     'use cache'
-    cacheLife('days')
     cacheTag(`npm:${packageName}`)
 
-    try {
-        const response = await fetch(
-            `https://registry.npmjs.org/${encodeURIComponent(packageName)}/latest`
-        )
-
-        if (!response.ok) return null
-        const manifest: NpmPackage = await response.json()
-        return manifest
-    } catch {
-        return null
-    }
+    const manifest: NpmPackage | null = await fetchNpm(
+        `https://registry.npmjs.org/${encodeURIComponent(packageName)}/latest`
+    )
+        .then((response) => response.json())
+        .catch((error) => reportUpstream('npm', error))
+    if (manifest) cacheLife('days')
+    else cacheLife('minutes')
+    return manifest
 }
 
 /**
@@ -924,27 +927,24 @@ type NpmDownloads = {
 /**
  * @name getWeeklyDownloads
  * @description Fetches the npm download count for a package over the last
- * seven days. Returns null when the registry is unreachable.
+ * seven days. Returns null when the registry is unreachable, and keeps that
+ * failure for minutes instead of days.
  *
  * @example
  * const downloads = await getWeeklyDownloads('@remcostoeten/use-shortcut')
  */
 export async function getWeeklyDownloads(packageName: string): Promise<number | null> {
     'use cache'
-    cacheLife('days')
     cacheTag(`npm-downloads:${packageName}`)
 
-    try {
-        const response = await fetch(
-            `https://api.npmjs.org/downloads/point/last-week/${packageName}`
-        )
-
-        if (!response.ok) return null
-        const data: NpmDownloads = await response.json()
-        return data.downloads
-    } catch {
-        return null
-    }
+    const data: NpmDownloads | null = await fetchNpm(
+        `https://api.npmjs.org/downloads/point/last-week/${packageName}`
+    )
+        .then((response) => response.json())
+        .catch((error) => reportUpstream('npm', error))
+    if (data) cacheLife('days')
+    else cacheLife('minutes')
+    return data?.downloads ?? null
 }
 
 /**

@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-database/icons/database.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/database.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/database.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./database.css\";\n\nexport function AnimatedDatabaseIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"database\" {...props}>\n      <path d=\"M4 5.5v13M20 5.5v13\" />\n      <ellipse cx=\"12\" cy=\"5.5\" rx=\"8\" ry=\"3\" />\n      <path data-part=\"peel\" d=\"M4 5.5c0 1.657 3.582 3 8 3s8-1.343 8-3\" />\n      <path data-part=\"row\" d=\"M4 12c0 1.657 3.582 3 8 3s8-1.343 8-3\" />\n      <path d=\"M4 18.5c0 1.657 3.582 3 8 3s8-1.343 8-3\" />\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './database.css'\n\nexport function AnimatedDatabaseIcon(props: AnimatedIconProps) {\n    return (\n        <AnimatedIconFrame name='database' {...props}>\n            <path d='M4 5.5v13M20 5.5v13' />\n            <ellipse cx='12' cy='5.5' rx='8' ry='3' />\n            <path data-part='peel' d='M4 5.5c0 1.657 3.582 3 8 3s8-1.343 8-3' />\n            <path data-part='row' d='M4 12c0 1.657 3.582 3 8 3s8-1.343 8-3' />\n            <path d='M4 18.5c0 1.657 3.582 3 8 3s8-1.343 8-3' />\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-database/icons/database.css",
+			"path": "src/core/components/packages/animated-icons/icons/database.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/database.css",
-			"content": ".animated-icon[data-icon=\"database\"] [data-part=\"peel\"] {\n  opacity: 0;\n}\n\n:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"database\"] :is([data-part=\"row\"], [data-part=\"peel\"]) {\n    animation-name: icon-database-row;\n    animation-duration: var(--icon-duration-long);\n  }\n\n  &[data-icon=\"database\"] [data-part=\"peel\"] {\n    animation-name: icon-database-peel;\n  }\n}\n\n@keyframes icon-database-row {\n  62%,\n  100% {\n    transform: translateY(6.5px);\n  }\n}\n\n@keyframes icon-database-peel {\n  0%,\n  18% {\n    opacity: 1;\n    transform: translateY(0);\n  }\n  82% {\n    transform: translateY(7.1px);\n  }\n  100% {\n    opacity: 1;\n    transform: translateY(6.5px);\n  }\n}\n"
+			"content": ".animated-icon[data-icon='database'] [data-part='peel'] {\n    opacity: 0;\n}\n\n:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='database'] :is([data-part='row'], [data-part='peel']) {\n        animation-name: icon-database-row;\n        animation-duration: var(--icon-duration-long);\n    }\n\n    &[data-icon='database'] [data-part='peel'] {\n        animation-name: icon-database-peel;\n    }\n}\n\n@keyframes icon-database-row {\n    62%,\n    100% {\n        transform: translateY(6.5px);\n    }\n}\n\n@keyframes icon-database-peel {\n    0%,\n    18% {\n        opacity: 1;\n        transform: translateY(0);\n    }\n    82% {\n        transform: translateY(7.1px);\n    }\n    100% {\n        opacity: 1;\n        transform: translateY(6.5px);\n    }\n}\n"
 		}
 	]
 }

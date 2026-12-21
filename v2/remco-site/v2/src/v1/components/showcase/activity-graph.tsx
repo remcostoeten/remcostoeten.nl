@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import NumberFlow, { NumberFlowGroup } from "@number-flow/react";
-import { cn } from "@/v1/shared/lib/cn";
+import { cn } from "@/core/utils/cn";
 import { useInViewOnce } from "@/v1/hooks/use-in-view-once";
 
 type Props = {

@@ -1,3 +1,4 @@
+import dynamic from 'next/dynamic'
 import type { ReactNode } from 'react'
 
 import { BookOpen, FileText, Kanban, LayoutTemplate, Plug, Plus, Timer, Upload } from 'lucide-react'
@@ -46,11 +47,24 @@ import {
     PlacesIllustration,
     RecordingsIllustration
 } from '@/core/components/packages/empty-state/scene-illustrations'
-import {
-    CandlesIllustration,
-    CoinsIllustration,
-    OrderBookIllustration
-} from '@/core/components/packages/empty-state/trading-illustrations'
+
+import { stateMeta, type StateId } from './meta'
+
+const CandlesIllustration = dynamic(() =>
+    import('@/core/components/packages/empty-state/trading-illustrations').then(
+        (module) => module.CandlesIllustration
+    )
+)
+const CoinsIllustration = dynamic(() =>
+    import('@/core/components/packages/empty-state/trading-illustrations').then(
+        (module) => module.CoinsIllustration
+    )
+)
+const OrderBookIllustration = dynamic(() =>
+    import('@/core/components/packages/empty-state/trading-illustrations').then(
+        (module) => module.OrderBookIllustration
+    )
+)
 
 export type DemoAction = {
     id: string
@@ -119,9 +133,7 @@ const baseValues = {
 } satisfies Partial<DemoValues>
 
 function simple(
-    id: string,
-    name: string,
-    summary: string,
+    id: StateId,
     illustrationName: string,
     illustration: ReactNode,
     action: DemoAction,
@@ -130,8 +142,7 @@ function simple(
 ): DemoEntry {
     return {
         id,
-        name,
-        summary,
+        ...stateMeta[id],
         imports: [illustrationName],
         illustration: () => illustration,
         illustrationCode: () => `<${illustrationName} />`,
@@ -154,21 +165,12 @@ function trading(...args: Parameters<typeof simple>): DemoEntry {
 }
 
 function keys(
-    id: string,
-    name: string,
+    id: StateId,
     variant: KeyIllustrationVariant,
     action: DemoAction,
     copy: Pick<DemoValues, 'title' | 'description' | 'primaryLabel'>
 ): DemoEntry {
-    const entry = simple(
-        id,
-        name,
-        'Nothing issued yet',
-        'KeyIllustration',
-        <KeyIllustration variant={variant} />,
-        action,
-        copy
-    )
+    const entry = simple(id, 'KeyIllustration', <KeyIllustration variant={variant} />, action, copy)
     if (variant === 'keyhole') return entry
     return { ...entry, illustrationCode: () => `<KeyIllustration variant="${variant}" />` }
 }
@@ -176,8 +178,6 @@ function keys(
 export const wallEntries: readonly DemoEntry[] = [
     scene(
         'backups',
-        'Backups',
-        'Never backed up',
         'BackupsIllustration',
         <BackupsIllustration />,
         { id: 'run', call: 'runBackup' },
@@ -189,8 +189,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     scene(
         'bookmarks',
-        'Bookmarks',
-        'Nothing saved',
         'BookmarksIllustration',
         <BookmarksIllustration />,
         { id: 'browse', call: 'browsePages' },
@@ -202,8 +200,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     scene(
         'cart',
-        'Cart',
-        'Nothing in the cart',
         'CartIllustration',
         <CartIllustration />,
         { id: 'shop', call: 'continueShopping' },
@@ -215,8 +211,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     scene(
         'domains',
-        'Domains',
-        'Nothing pointed here',
         'DomainsIllustration',
         <DomainsIllustration />,
         { id: 'add', call: 'addDomain' },
@@ -228,8 +222,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     scene(
         'integrations',
-        'Integrations',
-        'Nothing connected',
         'IntegrationsIllustration',
         <IntegrationsIllustration />,
         { id: 'browse', call: 'browseIntegrations' },
@@ -241,8 +233,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     scene(
         'invoices',
-        'Invoices',
-        'Nothing billed yet',
         'InvoicesIllustration',
         <InvoicesIllustration />,
         { id: 'billing', call: 'addBillingDetails' },
@@ -254,8 +244,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     scene(
         'members',
-        'Members',
-        'Nobody invited',
         'MembersIllustration',
         <MembersIllustration />,
         { id: 'invite', call: 'invitePeople' },
@@ -267,8 +255,7 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     {
         id: 'organizations',
-        name: 'Organizations',
-        summary: 'A feature to enable',
+        ...stateMeta.organizations,
         imports: ['IconStack', 'BuildingIcon'],
         illustration: () => <IconStack icon={<BuildingIcon />} />,
         illustrationCode: () => '<IconStack icon={<BuildingIcon />} />',
@@ -288,8 +275,6 @@ export const wallEntries: readonly DemoEntry[] = [
     },
     animated(
         'access-tokens',
-        'Access tokens',
-        'Nothing issued yet',
         'TokenIllustration',
         <TokenIllustration />,
         { id: 'create', call: 'createToken' },
@@ -301,8 +286,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     simple(
         'activity',
-        'Activity log',
-        'Nothing happened yet',
         'ActivityIllustration',
         <ActivityIllustration />,
         { id: 'refresh', call: 'refresh', variant: 'secondary' },
@@ -314,8 +297,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     simple(
         'analytics',
-        'Analytics',
-        'No data to chart',
         'ChartIllustration',
         <ChartIllustration />,
         { id: 'setup', call: 'openSetupGuide', variant: 'secondary' },
@@ -327,7 +308,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     keys(
         'api-keys',
-        'API keys',
         'keyhole',
         { id: 'create', call: 'createKey' },
         {
@@ -338,7 +318,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     keys(
         'ssh-keys',
-        'SSH keys',
         'ring',
         { id: 'add', call: 'addSshKey' },
         {
@@ -349,7 +328,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     keys(
         'encryption-keys',
-        'Encryption keys',
         'matrix',
         { id: 'generate', call: 'generateKey' },
         {
@@ -360,8 +338,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     simple(
         'calendar',
-        'Calendar',
-        'Nothing scheduled',
         'CalendarIllustration',
         <CalendarIllustration />,
         { id: 'create', call: 'createEvent' },
@@ -374,8 +350,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     simple(
         'comments',
-        'Comments',
-        'No discussion yet',
         'CommentsIllustration',
         <CommentsIllustration />,
         { id: 'comment', call: 'writeComment' },
@@ -387,8 +361,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     animated(
         'credentials',
-        'Credentials',
-        'Nothing saved yet',
         'KeyCardIllustration',
         <KeyCardIllustration />,
         { id: 'save', call: 'saveKey' },
@@ -400,8 +372,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     animated(
         'deployments',
-        'Deployments',
-        'No builds yet',
         'TerminalIllustration',
         <TerminalIllustration />,
         { id: 'docs', call: 'openDeployGuide', variant: 'secondary' },
@@ -413,8 +383,7 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     {
         id: 'file-sources',
-        name: 'File sources',
-        summary: 'Nothing linked yet',
+        ...stateMeta['file-sources'],
         imports: ['IconStack', 'FolderIcon'],
         illustration: () => <IconStack icon={<FolderIcon />} />,
         illustrationCode: () => '<IconStack icon={<FolderIcon />} />',
@@ -431,8 +400,6 @@ export const wallEntries: readonly DemoEntry[] = [
     },
     animated(
         'filters',
-        'Filtered list',
-        'Filters hide everything',
         'LensIllustration',
         <LensIllustration />,
         { id: 'clear', call: 'clearFilters', variant: 'secondary' },
@@ -444,8 +411,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     simple(
         'inbox',
-        'Inbox',
-        'All caught up',
         'InboxIllustration',
         <InboxIllustration />,
         { id: 'settings', call: 'openSettings', variant: 'secondary' },
@@ -457,8 +422,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     animated(
         'mail',
-        'Mail',
-        'Everything read',
         'EnvelopeIllustration',
         <EnvelopeIllustration />,
         { id: 'compose', call: 'composeMail' },
@@ -470,8 +433,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     animated(
         'messages',
-        'Messages',
-        'No one wrote yet',
         'TrayIllustration',
         <TrayIllustration />,
         { id: 'invite', call: 'inviteTeam', variant: 'secondary' },
@@ -483,8 +444,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     animated(
         'notifications',
-        'Notifications',
-        'Nothing to report',
         'ChimesIllustration',
         <ChimesIllustration />,
         { id: 'settings', call: 'openSettings', variant: 'secondary' },
@@ -496,8 +455,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     simple(
         'offline',
-        'Offline',
-        'Connection lost',
         'OfflineIllustration',
         <OfflineIllustration />,
         { id: 'retry', call: 'retry', variant: 'secondary' },
@@ -509,8 +466,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     scene(
         'photos',
-        'Photos',
-        'An empty album',
         'PhotosIllustration',
         <PhotosIllustration />,
         { id: 'add', call: 'addPhotos' },
@@ -522,8 +477,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     animated(
         'pipeline',
-        'Pipeline',
-        'No runs yet',
         'PipelineIllustration',
         <PipelineIllustration />,
         { id: 'run', call: 'runPipeline' },
@@ -535,8 +488,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     scene(
         'places',
-        'Places',
-        'No pins on the map',
         'PlacesIllustration',
         <PlacesIllustration />,
         { id: 'pin', call: 'dropPin' },
@@ -548,8 +499,7 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     {
         id: 'projects',
-        name: 'Projects',
-        summary: 'A workspace to start',
+        ...stateMeta.projects,
         imports: ['ProjectIllustration'],
         illustration: () => <ProjectIllustration />,
         illustrationCode: () => '<ProjectIllustration />',
@@ -596,8 +546,6 @@ export const wallEntries: readonly DemoEntry[] = [
     },
     animated(
         'query',
-        'Query',
-        'No rows returned',
         'QueryIllustration',
         <QueryIllustration />,
         { id: 'edit', call: 'editQuery', variant: 'secondary' },
@@ -609,8 +557,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     scene(
         'recordings',
-        'Recordings',
-        'Nothing recorded',
         'RecordingsIllustration',
         <RecordingsIllustration />,
         { id: 'record', call: 'startRecording' },
@@ -622,8 +568,7 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     {
         id: 'records',
-        name: 'Records',
-        summary: 'An empty collection',
+        ...stateMeta.records,
         imports: ['RecordIllustration'],
         illustration: () => <RecordIllustration />,
         illustrationCode: () => '<RecordIllustration />',
@@ -670,8 +615,6 @@ export const wallEntries: readonly DemoEntry[] = [
     },
     animated(
         'releases',
-        'Releases',
-        'Nothing shipped',
         'FlipBoardIllustration',
         <FlipBoardIllustration />,
         { id: 'draft', call: 'draftRelease' },
@@ -683,8 +626,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     simple(
         'search',
-        'Search results',
-        'Nothing matched',
         'SearchIllustration',
         <SearchIllustration />,
         { id: 'clear', call: 'clearSearch', variant: 'secondary' },
@@ -696,8 +637,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     animated(
         'secrets',
-        'Secrets',
-        'Nothing stored yet',
         'LockIllustration',
         <LockIllustration />,
         { id: 'add', call: 'addSecret' },
@@ -709,8 +648,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     simple(
         'trash',
-        'Trash',
-        'Nothing deleted',
         'TrashIllustration',
         <TrashIllustration />,
         { id: 'back', call: 'goBack', variant: 'secondary' },
@@ -722,8 +659,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     simple(
         'uploads',
-        'Uploads',
-        'A place to drop files',
         'UploadIllustration',
         <UploadIllustration />,
         { id: 'browse', call: 'openFilePicker', variant: 'primary' },
@@ -735,8 +670,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     animated(
         'workspace-search',
-        'Workspace search',
-        'A query without hits',
         'TilesIllustration',
         <TilesIllustration />,
         { id: 'all', call: 'searchEverywhere', variant: 'secondary' },
@@ -748,8 +681,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     trading(
         'positions',
-        'Positions',
-        'Nothing open',
         'CandlesIllustration',
         <CandlesIllustration />,
         { id: 'open', call: 'openPosition' },
@@ -761,8 +692,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     trading(
         'wallet',
-        'Wallet',
-        'No funds',
         'CoinsIllustration',
         <CoinsIllustration />,
         { id: 'deposit', call: 'depositFunds' },
@@ -774,8 +703,6 @@ export const wallEntries: readonly DemoEntry[] = [
     ),
     trading(
         'order-book',
-        'Order book',
-        'No open orders',
         'OrderBookIllustration',
         <OrderBookIllustration />,
         { id: 'order', call: 'placeOrder' },

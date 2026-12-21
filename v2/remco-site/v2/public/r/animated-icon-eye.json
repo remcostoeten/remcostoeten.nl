@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-eye/icons/eye.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/eye.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/eye.tsx",
-			"content": "import { useId } from \"react\";\nimport { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./eye.css\";\n\nconst eyePath =\n  \"M2.4 12.9a1.9 1.9 0 0 1 0-1.8C4.6 7.3 8 5 12 5s7.4 2.3 9.6 6.1a1.9 1.9 0 0 1 0 1.8C19.4 16.7 16 19 12 19s-7.4-2.3-9.6-6.1z\";\n\ntype Props = AnimatedIconProps & {\n  off?: boolean;\n};\n\nexport function AnimatedEyeIcon({ off = false, ...props }: Props) {\n  const clip = useId();\n  return (\n    <AnimatedIconFrame name=\"eye\" data-off={off ? \"\" : undefined} {...props}>\n      <clipPath id={clip}>\n        <path d={eyePath} />\n      </clipPath>\n      <g clipPath={`url(#${clip})`}>\n        <ellipse data-part=\"iris\" cx=\"12\" cy=\"12\" rx=\"3\" ry=\"3\" />\n      </g>\n      <path d={eyePath} />\n      <path data-part=\"slash\" pathLength={1} d=\"M4 4l16 16\" />\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { useId } from 'react'\n\nimport { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './eye.css'\n\nconst eyePath =\n    'M2.4 12.9a1.9 1.9 0 0 1 0-1.8C4.6 7.3 8 5 12 5s7.4 2.3 9.6 6.1a1.9 1.9 0 0 1 0 1.8C19.4 16.7 16 19 12 19s-7.4-2.3-9.6-6.1z'\n\ntype Props = AnimatedIconProps & {\n    off?: boolean\n}\n\nexport function AnimatedEyeIcon({ off = false, ...props }: Props) {\n    const clip = useId()\n    return (\n        <AnimatedIconFrame name='eye' data-off={off ? '' : undefined} {...props}>\n            <clipPath id={clip}>\n                <path d={eyePath} />\n            </clipPath>\n            <g clipPath={`url(#${clip})`}>\n                <ellipse data-part='iris' cx='12' cy='12' rx='3' ry='3' />\n            </g>\n            <path d={eyePath} />\n            <path data-part='slash' pathLength={1} d='M4 4l16 16' />\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-eye/icons/eye.css",
+			"path": "src/core/components/packages/animated-icons/icons/eye.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/eye.css",
-			"content": ".animated-icon[data-icon=\"eye\"] [data-part=\"slash\"] {\n  stroke-dasharray: 1;\n  stroke-dashoffset: 1;\n  opacity: 0;\n  transition:\n    stroke-dashoffset 320ms var(--ease-icon),\n    opacity 0ms linear 320ms;\n}\n\n.animated-icon[data-icon=\"eye\"][data-off] [data-part=\"slash\"] {\n  stroke-dashoffset: 0;\n  opacity: 1;\n  transition-delay: 0ms;\n}\n\n:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"eye\"] [data-part=\"iris\"] {\n    animation-name: icon-eye-look;\n    animation-duration: var(--icon-duration-long);\n  }\n}\n\n@keyframes icon-eye-look {\n  26%,\n  36% {\n    cx: 7.6px;\n    rx: 2.2px;\n  }\n  64%,\n  74% {\n    cx: 16.4px;\n    rx: 2.2px;\n  }\n}\n"
+			"content": ".animated-icon[data-icon='eye'] [data-part='slash'] {\n    stroke-dasharray: 1;\n    stroke-dashoffset: 1;\n    opacity: 0;\n    transition:\n        stroke-dashoffset 320ms var(--ease-icon),\n        opacity 0ms linear 320ms;\n}\n\n.animated-icon[data-icon='eye'][data-off] [data-part='slash'] {\n    stroke-dashoffset: 0;\n    opacity: 1;\n    transition-delay: 0ms;\n}\n\n:is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='eye'] [data-part='iris'] {\n        animation-name: icon-eye-look;\n        animation-duration: var(--icon-duration-long);\n    }\n}\n\n@keyframes icon-eye-look {\n    26%,\n    36% {\n        cx: 7.6px;\n        rx: 2.2px;\n    }\n    64%,\n    74% {\n        cx: 16.4px;\n        rx: 2.2px;\n    }\n}\n"
 		}
 	]
 }

@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-compass/icons/compass.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/compass.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/compass.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./compass.css\";\n\nexport function AnimatedCompassIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"compass\" {...props}>\n      <circle cx=\"12\" cy=\"12\" r=\"9.5\" />\n      <path data-part=\"needle\" d=\"M15.75 8.25l-2.1 5.4l-5.4 2.1l2.1-5.4z\" />\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './compass.css'\n\nexport function AnimatedCompassIcon(props: AnimatedIconProps) {\n    return (\n        <AnimatedIconFrame name='compass' {...props}>\n            <circle cx='12' cy='12' r='9.5' />\n            <path data-part='needle' d='M15.75 8.25l-2.1 5.4l-5.4 2.1l2.1-5.4z' />\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-compass/icons/compass.css",
+			"path": "src/core/components/packages/animated-icons/icons/compass.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/compass.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"compass\"] [data-part=\"needle\"] {\n    animation-name: icon-compass-seek;\n    animation-duration: 1500ms;\n  }\n}\n\n@keyframes icon-compass-seek {\n  0% {\n    transform: rotate(0deg);\n    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);\n  }\n  56% {\n    transform: rotate(384deg);\n  }\n  76% {\n    transform: rotate(350deg);\n  }\n  90% {\n    transform: rotate(364deg);\n  }\n  100% {\n    transform: rotate(360deg);\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='compass'] [data-part='needle'] {\n        animation-name: icon-compass-seek;\n        animation-duration: 1500ms;\n    }\n}\n\n@keyframes icon-compass-seek {\n    0% {\n        transform: rotate(0deg);\n        animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);\n    }\n    56% {\n        transform: rotate(384deg);\n    }\n    76% {\n        transform: rotate(350deg);\n    }\n    90% {\n        transform: rotate(364deg);\n    }\n    100% {\n        transform: rotate(360deg);\n    }\n}\n"
 		}
 	]
 }

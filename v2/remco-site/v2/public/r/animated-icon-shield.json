@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-shield/icons/shield.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/shield.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/shield.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./shield.css\";\n\nconst shieldPath =\n  \"M12 3c2.2 1.7 4.8 2.6 8 2.8v6c0 4.6-3.2 7.9-8 9.6c-4.8-1.7-8-5-8-9.6v-6c3.2-.2 5.8-1.1 8-2.8z\";\n\nexport function AnimatedShieldIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"shield\" {...props}>\n      <path d={shieldPath} />\n      <path data-part=\"pulse\" pathLength={1} d=\"M4 12h4l1.9-3.6l3.5 7l1.8-3.4H20\" />\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './shield.css'\n\nconst shieldPath =\n    'M12 3c2.2 1.7 4.8 2.6 8 2.8v6c0 4.6-3.2 7.9-8 9.6c-4.8-1.7-8-5-8-9.6v-6c3.2-.2 5.8-1.1 8-2.8z'\n\nexport function AnimatedShieldIcon(props: AnimatedIconProps) {\n    return (\n        <AnimatedIconFrame name='shield' {...props}>\n            <path d={shieldPath} />\n            <path data-part='pulse' pathLength={1} d='M4 12h4l1.9-3.6l3.5 7l1.8-3.4H20' />\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-shield/icons/shield.css",
+			"path": "src/core/components/packages/animated-icons/icons/shield.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/shield.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"shield\"] [data-part=\"pulse\"] {\n    animation-name: icon-shield-pulse;\n    animation-duration: 950ms;\n  }\n}\n\n@keyframes icon-shield-pulse {\n  from {\n    stroke-dasharray: 1 0.45;\n    stroke-dashoffset: 0;\n  }\n  to {\n    stroke-dasharray: 1 0.45;\n    stroke-dashoffset: -1.45;\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='shield'] [data-part='pulse'] {\n        animation-name: icon-shield-pulse;\n        animation-duration: 950ms;\n    }\n}\n\n@keyframes icon-shield-pulse {\n    from {\n        stroke-dasharray: 1 0.45;\n        stroke-dashoffset: 0;\n    }\n    to {\n        stroke-dasharray: 1 0.45;\n        stroke-dashoffset: -1.45;\n    }\n}\n"
 		}
 	]
 }

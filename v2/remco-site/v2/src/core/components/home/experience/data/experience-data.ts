@@ -49,8 +49,8 @@ export const story: StoryJob[] = [
         kind: 'Full-Time',
         award: 'Website of the Year, automotive category',
         points: [
-            'Building customer facing portals and internal tooling for the automotive business.',
-            'Working across the front end and the back end, and slowly into infrastructure and ops.'
+            'Customer portals and internal tools, front end and back end.',
+            'Moving into infrastructure too.'
         ],
         stack: ['Preact', 'React', 'GraphQL/REST', 'PHP/Symfony', 'Elixir']
     },
@@ -63,7 +63,7 @@ export const story: StoryJob[] = [
         to: 2026,
         place: 'Zwolle, hybrid',
         kind: 'Full-Time',
-        points: ['In-house on an e-learning platform for mbo students.']
+        points: ['Built an e-learning platform for mbo students, used by several schools.']
     },
     {
         key: 'pleio',
@@ -74,7 +74,10 @@ export const story: StoryJob[] = [
         to: 2025,
         place: 'Remote',
         kind: 'Full-Time',
-        points: ['In-house on platforms for government and non-profits.']
+        points: [
+            'Open-source platforms for Dutch ministries and municipalities.',
+            'Rebuilt the front end of the FSV fraud detection platform.'
+        ]
     },
     {
         key: 'lasaulec',
@@ -85,7 +88,9 @@ export const story: StoryJob[] = [
         to: 2023,
         place: 'Remote',
         kind: 'Full-Time',
-        points: ['In-house at a technical wholesaler.']
+        points: [
+            'Rebuilt the webshop front end and shipped internal React tools, from design to production.'
+        ]
     },
     {
         key: 'tickles',
@@ -96,7 +101,7 @@ export const story: StoryJob[] = [
         to: 2022,
         place: 'Lemmer / Joure',
         kind: 'Full-Time',
-        points: ['Agency work on Magento 2 e-commerce for B2B and B2C.']
+        points: ['Magento 2 webshops for B2B and B2C clients.']
     },
     {
         key: 'roc',
@@ -108,7 +113,7 @@ export const story: StoryJob[] = [
         place: 'Sneek',
         kind: 'Graduated',
         points: ['College, with my web internship at Tickles.'],
-        link: { to: 'tickles', text: 'Final internship at Tickles, ended in a job offer' }
+        link: { to: 'tickles', text: 'My internship at Tickles led to my first job' }
     }
 ]
 

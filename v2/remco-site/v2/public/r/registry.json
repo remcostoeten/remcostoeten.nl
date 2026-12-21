@@ -10,37 +10,37 @@
 			"description": "One React EmptyState component with illustrations, actions, guides, entrance and loop motion, and pointer tilt or parallax. Styled with Tailwind v4.",
 			"files": [
 				{
-					"path": "registry/empty-state/empty-state.tsx",
+					"path": "src/core/components/packages/empty-state/empty-state.tsx",
 					"type": "registry:component",
 					"target": "@components/empty-state/empty-state.tsx"
 				},
 				{
-					"path": "registry/empty-state/illustrations.tsx",
+					"path": "src/core/components/packages/empty-state/illustrations.tsx",
 					"type": "registry:component",
 					"target": "@components/empty-state/illustrations.tsx"
 				},
 				{
-					"path": "registry/empty-state/motion-illustrations.tsx",
+					"path": "src/core/components/packages/empty-state/motion-illustrations.tsx",
 					"type": "registry:component",
 					"target": "@components/empty-state/motion-illustrations.tsx"
 				},
 				{
-					"path": "registry/empty-state/illustration-motion.ts",
+					"path": "src/core/components/packages/empty-state/illustration-motion.ts",
 					"type": "registry:component",
 					"target": "@components/empty-state/illustration-motion.ts"
 				},
 				{
-					"path": "registry/empty-state/scene-illustrations.tsx",
+					"path": "src/core/components/packages/empty-state/scene-illustrations.tsx",
 					"type": "registry:component",
 					"target": "@components/empty-state/scene-illustrations.tsx"
 				},
 				{
-					"path": "registry/empty-state/scene-motion.ts",
+					"path": "src/core/components/packages/empty-state/scene-motion.ts",
 					"type": "registry:component",
 					"target": "@components/empty-state/scene-motion.ts"
 				},
 				{
-					"path": "registry/empty-state/trading-illustrations.tsx",
+					"path": "src/core/components/packages/empty-state/trading-illustrations.tsx",
 					"type": "registry:component",
 					"target": "@components/empty-state/trading-illustrations.tsx"
 				}
@@ -53,12 +53,12 @@
 			"description": "The frame, shared keyframes, hover wiring and playIcon() that every animated icon builds on. Installed with any icon.",
 			"files": [
 				{
-					"path": "registry/animated-icon-base/icon-frame.tsx",
+					"path": "src/core/components/packages/animated-icons/icon-frame.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icon-frame.tsx"
 				},
 				{
-					"path": "registry/animated-icon-base/animated-icons.css",
+					"path": "src/core/components/packages/animated-icons/animated-icons.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/animated-icons.css"
 				}
@@ -74,12 +74,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-alert/icons/alert.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/alert.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/alert.tsx"
 				},
 				{
-					"path": "registry/animated-icon-alert/icons/alert.css",
+					"path": "src/core/components/packages/animated-icons/icons/alert.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/alert.css"
 				}
@@ -95,12 +95,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-alert-circle/icons/alert-circle.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/alert-circle.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/alert-circle.tsx"
 				},
 				{
-					"path": "registry/animated-icon-alert-circle/icons/alert-circle.css",
+					"path": "src/core/components/packages/animated-icons/icons/alert-circle.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/alert-circle.css"
 				}
@@ -116,12 +116,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-aperture/icons/aperture.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/aperture.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/aperture.tsx"
 				},
 				{
-					"path": "registry/animated-icon-aperture/icons/aperture.css",
+					"path": "src/core/components/packages/animated-icons/icons/aperture.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/aperture.css"
 				}
@@ -137,12 +137,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-archive/icons/archive.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/archive.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/archive.tsx"
 				},
 				{
-					"path": "registry/animated-icon-archive/icons/archive.css",
+					"path": "src/core/components/packages/animated-icons/icons/archive.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/archive.css"
 				}
@@ -158,12 +158,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-arrow-right/icons/arrow-right.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/arrow-right.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/arrow-right.tsx"
 				},
 				{
-					"path": "registry/animated-icon-arrow-right/icons/arrow-right.css",
+					"path": "src/core/components/packages/animated-icons/icons/arrow-right.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/arrow-right.css"
 				}
@@ -179,12 +179,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-attachment/icons/attachment.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/attachment.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/attachment.tsx"
 				},
 				{
-					"path": "registry/animated-icon-attachment/icons/attachment.css",
+					"path": "src/core/components/packages/animated-icons/icons/attachment.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/attachment.css"
 				}
@@ -200,12 +200,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-bell/icons/bell.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/bell.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/bell.tsx"
 				},
 				{
-					"path": "registry/animated-icon-bell/icons/bell.css",
+					"path": "src/core/components/packages/animated-icons/icons/bell.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/bell.css"
 				}
@@ -221,12 +221,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-board/icons/board.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/board.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/board.tsx"
 				},
 				{
-					"path": "registry/animated-icon-board/icons/board.css",
+					"path": "src/core/components/packages/animated-icons/icons/board.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/board.css"
 				}
@@ -242,12 +242,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-bookmark/icons/bookmark.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/bookmark.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/bookmark.tsx"
 				},
 				{
-					"path": "registry/animated-icon-bookmark/icons/bookmark.css",
+					"path": "src/core/components/packages/animated-icons/icons/bookmark.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/bookmark.css"
 				}
@@ -263,12 +263,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-calendar/icons/calendar.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/calendar.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/calendar.tsx"
 				},
 				{
-					"path": "registry/animated-icon-calendar/icons/calendar.css",
+					"path": "src/core/components/packages/animated-icons/icons/calendar.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/calendar.css"
 				}
@@ -284,12 +284,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-check/icons/check.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/check.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/check.tsx"
 				},
 				{
-					"path": "registry/animated-icon-check/icons/check.css",
+					"path": "src/core/components/packages/animated-icons/icons/check.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/check.css"
 				}
@@ -305,12 +305,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-check-circle/icons/check-circle.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/check-circle.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/check-circle.tsx"
 				},
 				{
-					"path": "registry/animated-icon-check-circle/icons/check-circle.css",
+					"path": "src/core/components/packages/animated-icons/icons/check-circle.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/check-circle.css"
 				}
@@ -326,12 +326,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-clock/icons/clock.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/clock.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/clock.tsx"
 				},
 				{
-					"path": "registry/animated-icon-clock/icons/clock.css",
+					"path": "src/core/components/packages/animated-icons/icons/clock.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/clock.css"
 				}
@@ -347,12 +347,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-close/icons/close.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/close.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/close.tsx"
 				},
 				{
-					"path": "registry/animated-icon-close/icons/close.css",
+					"path": "src/core/components/packages/animated-icons/icons/close.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/close.css"
 				}
@@ -368,12 +368,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-coffee/icons/coffee.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/coffee.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/coffee.tsx"
 				},
 				{
-					"path": "registry/animated-icon-coffee/icons/coffee.css",
+					"path": "src/core/components/packages/animated-icons/icons/coffee.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/coffee.css"
 				}
@@ -389,12 +389,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-command/icons/command.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/command.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/command.tsx"
 				},
 				{
-					"path": "registry/animated-icon-command/icons/command.css",
+					"path": "src/core/components/packages/animated-icons/icons/command.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/command.css"
 				}
@@ -410,12 +410,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-comment/icons/comment.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/comment.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/comment.tsx"
 				},
 				{
-					"path": "registry/animated-icon-comment/icons/comment.css",
+					"path": "src/core/components/packages/animated-icons/icons/comment.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/comment.css"
 				}
@@ -431,12 +431,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-compass/icons/compass.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/compass.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/compass.tsx"
 				},
 				{
-					"path": "registry/animated-icon-compass/icons/compass.css",
+					"path": "src/core/components/packages/animated-icons/icons/compass.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/compass.css"
 				}
@@ -452,12 +452,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-contrast/icons/contrast.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/contrast.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/contrast.tsx"
 				},
 				{
-					"path": "registry/animated-icon-contrast/icons/contrast.css",
+					"path": "src/core/components/packages/animated-icons/icons/contrast.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/contrast.css"
 				}
@@ -473,12 +473,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-copy/icons/copy.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/copy.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/copy.tsx"
 				},
 				{
-					"path": "registry/animated-icon-copy/icons/copy.css",
+					"path": "src/core/components/packages/animated-icons/icons/copy.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/copy.css"
 				}
@@ -494,12 +494,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-cradle/icons/cradle.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/cradle.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/cradle.tsx"
 				},
 				{
-					"path": "registry/animated-icon-cradle/icons/cradle.css",
+					"path": "src/core/components/packages/animated-icons/icons/cradle.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/cradle.css"
 				}
@@ -515,12 +515,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-credit-card/icons/credit-card.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/credit-card.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/credit-card.tsx"
 				},
 				{
-					"path": "registry/animated-icon-credit-card/icons/credit-card.css",
+					"path": "src/core/components/packages/animated-icons/icons/credit-card.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/credit-card.css"
 				}
@@ -536,12 +536,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-dashboard/icons/dashboard.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/dashboard.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/dashboard.tsx"
 				},
 				{
-					"path": "registry/animated-icon-dashboard/icons/dashboard.css",
+					"path": "src/core/components/packages/animated-icons/icons/dashboard.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/dashboard.css"
 				}
@@ -557,12 +557,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-database/icons/database.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/database.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/database.tsx"
 				},
 				{
-					"path": "registry/animated-icon-database/icons/database.css",
+					"path": "src/core/components/packages/animated-icons/icons/database.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/database.css"
 				}
@@ -578,12 +578,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-detail-panel/icons/detail-panel.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/detail-panel.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/detail-panel.tsx"
 				},
 				{
-					"path": "registry/animated-icon-detail-panel/icons/detail-panel.css",
+					"path": "src/core/components/packages/animated-icons/icons/detail-panel.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/detail-panel.css"
 				}
@@ -599,12 +599,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-download/icons/download.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/download.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/download.tsx"
 				},
 				{
-					"path": "registry/animated-icon-download/icons/download.css",
+					"path": "src/core/components/packages/animated-icons/icons/download.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/download.css"
 				}
@@ -620,12 +620,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-edit/icons/edit.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/edit.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/edit.tsx"
 				},
 				{
-					"path": "registry/animated-icon-edit/icons/edit.css",
+					"path": "src/core/components/packages/animated-icons/icons/edit.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/edit.css"
 				}
@@ -641,12 +641,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-eye/icons/eye.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/eye.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/eye.tsx"
 				},
 				{
-					"path": "registry/animated-icon-eye/icons/eye.css",
+					"path": "src/core/components/packages/animated-icons/icons/eye.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/eye.css"
 				}
@@ -662,12 +662,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-filter/icons/filter.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/filter.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/filter.tsx"
 				},
 				{
-					"path": "registry/animated-icon-filter/icons/filter.css",
+					"path": "src/core/components/packages/animated-icons/icons/filter.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/filter.css"
 				}
@@ -683,12 +683,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-fingerprint/icons/fingerprint.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/fingerprint.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/fingerprint.tsx"
 				},
 				{
-					"path": "registry/animated-icon-fingerprint/icons/fingerprint.css",
+					"path": "src/core/components/packages/animated-icons/icons/fingerprint.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/fingerprint.css"
 				}
@@ -704,12 +704,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-flag/icons/flag.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/flag.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/flag.tsx"
 				},
 				{
-					"path": "registry/animated-icon-flag/icons/flag.css",
+					"path": "src/core/components/packages/animated-icons/icons/flag.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/flag.css"
 				}
@@ -725,12 +725,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-flask/icons/flask.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/flask.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/flask.tsx"
 				},
 				{
-					"path": "registry/animated-icon-flask/icons/flask.css",
+					"path": "src/core/components/packages/animated-icons/icons/flask.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/flask.css"
 				}
@@ -746,12 +746,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-git-branch/icons/git-branch.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/git-branch.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/git-branch.tsx"
 				},
 				{
-					"path": "registry/animated-icon-git-branch/icons/git-branch.css",
+					"path": "src/core/components/packages/animated-icons/icons/git-branch.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/git-branch.css"
 				}
@@ -767,12 +767,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-globe/icons/globe.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/globe.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/globe.tsx"
 				},
 				{
-					"path": "registry/animated-icon-globe/icons/globe.css",
+					"path": "src/core/components/packages/animated-icons/icons/globe.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/globe.css"
 				}
@@ -788,12 +788,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-heart/icons/heart.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/heart.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/heart.tsx"
 				},
 				{
-					"path": "registry/animated-icon-heart/icons/heart.css",
+					"path": "src/core/components/packages/animated-icons/icons/heart.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/heart.css"
 				}
@@ -809,12 +809,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-home/icons/home.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/home.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/home.tsx"
 				},
 				{
-					"path": "registry/animated-icon-home/icons/home.css",
+					"path": "src/core/components/packages/animated-icons/icons/home.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/home.css"
 				}
@@ -830,12 +830,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-hourglass/icons/hourglass.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/hourglass.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/hourglass.tsx"
 				},
 				{
-					"path": "registry/animated-icon-hourglass/icons/hourglass.css",
+					"path": "src/core/components/packages/animated-icons/icons/hourglass.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/hourglass.css"
 				}
@@ -851,12 +851,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-image/icons/image.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/image.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/image.tsx"
 				},
 				{
-					"path": "registry/animated-icon-image/icons/image.css",
+					"path": "src/core/components/packages/animated-icons/icons/image.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/image.css"
 				}
@@ -872,12 +872,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-inbox/icons/inbox.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/inbox.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/inbox.tsx"
 				},
 				{
-					"path": "registry/animated-icon-inbox/icons/inbox.css",
+					"path": "src/core/components/packages/animated-icons/icons/inbox.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/inbox.css"
 				}
@@ -893,12 +893,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-info/icons/info.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/info.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/info.tsx"
 				},
 				{
-					"path": "registry/animated-icon-info/icons/info.css",
+					"path": "src/core/components/packages/animated-icons/icons/info.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/info.css"
 				}
@@ -914,12 +914,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-key/icons/key.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/key.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/key.tsx"
 				},
 				{
-					"path": "registry/animated-icon-key/icons/key.css",
+					"path": "src/core/components/packages/animated-icons/icons/key.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/key.css"
 				}
@@ -935,12 +935,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-layers/icons/layers.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/layers.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/layers.tsx"
 				},
 				{
-					"path": "registry/animated-icon-layers/icons/layers.css",
+					"path": "src/core/components/packages/animated-icons/icons/layers.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/layers.css"
 				}
@@ -956,12 +956,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-link/icons/link.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/link.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/link.tsx"
 				},
 				{
-					"path": "registry/animated-icon-link/icons/link.css",
+					"path": "src/core/components/packages/animated-icons/icons/link.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/link.css"
 				}
@@ -977,12 +977,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-list/icons/list.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/list.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/list.tsx"
 				},
 				{
-					"path": "registry/animated-icon-list/icons/list.css",
+					"path": "src/core/components/packages/animated-icons/icons/list.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/list.css"
 				}
@@ -998,12 +998,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-loading/icons/loading.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/loading.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/loading.tsx"
 				},
 				{
-					"path": "registry/animated-icon-loading/icons/loading.css",
+					"path": "src/core/components/packages/animated-icons/icons/loading.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/loading.css"
 				}
@@ -1019,12 +1019,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-lock/icons/lock.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/lock.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/lock.tsx"
 				},
 				{
-					"path": "registry/animated-icon-lock/icons/lock.css",
+					"path": "src/core/components/packages/animated-icons/icons/lock.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/lock.css"
 				}
@@ -1040,12 +1040,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-mail/icons/mail.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/mail.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/mail.tsx"
 				},
 				{
-					"path": "registry/animated-icon-mail/icons/mail.css",
+					"path": "src/core/components/packages/animated-icons/icons/mail.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/mail.css"
 				}
@@ -1061,12 +1061,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-monitor/icons/monitor.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/monitor.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/monitor.tsx"
 				},
 				{
-					"path": "registry/animated-icon-monitor/icons/monitor.css",
+					"path": "src/core/components/packages/animated-icons/icons/monitor.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/monitor.css"
 				}
@@ -1082,12 +1082,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-more/icons/more.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/more.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/more.tsx"
 				},
 				{
-					"path": "registry/animated-icon-more/icons/more.css",
+					"path": "src/core/components/packages/animated-icons/icons/more.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/more.css"
 				}
@@ -1103,12 +1103,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-planet/icons/planet.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/planet.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/planet.tsx"
 				},
 				{
-					"path": "registry/animated-icon-planet/icons/planet.css",
+					"path": "src/core/components/packages/animated-icons/icons/planet.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/planet.css"
 				}
@@ -1124,12 +1124,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-plus/icons/plus.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/plus.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/plus.tsx"
 				},
 				{
-					"path": "registry/animated-icon-plus/icons/plus.css",
+					"path": "src/core/components/packages/animated-icons/icons/plus.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/plus.css"
 				}
@@ -1145,12 +1145,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-project/icons/project.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/project.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/project.tsx"
 				},
 				{
-					"path": "registry/animated-icon-project/icons/project.css",
+					"path": "src/core/components/packages/animated-icons/icons/project.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/project.css"
 				}
@@ -1166,12 +1166,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-refresh/icons/refresh.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/refresh.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/refresh.tsx"
 				},
 				{
-					"path": "registry/animated-icon-refresh/icons/refresh.css",
+					"path": "src/core/components/packages/animated-icons/icons/refresh.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/refresh.css"
 				}
@@ -1187,12 +1187,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-roadmap/icons/roadmap.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/roadmap.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/roadmap.tsx"
 				},
 				{
-					"path": "registry/animated-icon-roadmap/icons/roadmap.css",
+					"path": "src/core/components/packages/animated-icons/icons/roadmap.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/roadmap.css"
 				}
@@ -1208,12 +1208,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-route/icons/route.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/route.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/route.tsx"
 				},
 				{
-					"path": "registry/animated-icon-route/icons/route.css",
+					"path": "src/core/components/packages/animated-icons/icons/route.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/route.css"
 				}
@@ -1229,12 +1229,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-search/icons/search.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/search.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/search.tsx"
 				},
 				{
-					"path": "registry/animated-icon-search/icons/search.css",
+					"path": "src/core/components/packages/animated-icons/icons/search.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/search.css"
 				}
@@ -1250,12 +1250,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-send/icons/send.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/send.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/send.tsx"
 				},
 				{
-					"path": "registry/animated-icon-send/icons/send.css",
+					"path": "src/core/components/packages/animated-icons/icons/send.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/send.css"
 				}
@@ -1271,12 +1271,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-settings/icons/settings.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/settings.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/settings.tsx"
 				},
 				{
-					"path": "registry/animated-icon-settings/icons/settings.css",
+					"path": "src/core/components/packages/animated-icons/icons/settings.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/settings.css"
 				}
@@ -1292,12 +1292,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-shield/icons/shield.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/shield.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/shield.tsx"
 				},
 				{
-					"path": "registry/animated-icon-shield/icons/shield.css",
+					"path": "src/core/components/packages/animated-icons/icons/shield.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/shield.css"
 				}
@@ -1313,12 +1313,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-sidebar/icons/sidebar.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/sidebar.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/sidebar.tsx"
 				},
 				{
-					"path": "registry/animated-icon-sidebar/icons/sidebar.css",
+					"path": "src/core/components/packages/animated-icons/icons/sidebar.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/sidebar.css"
 				}
@@ -1334,12 +1334,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-star/icons/star.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/star.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/star.tsx"
 				},
 				{
-					"path": "registry/animated-icon-star/icons/star.css",
+					"path": "src/core/components/packages/animated-icons/icons/star.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/star.css"
 				}
@@ -1355,12 +1355,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-tag/icons/tag.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/tag.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/tag.tsx"
 				},
 				{
-					"path": "registry/animated-icon-tag/icons/tag.css",
+					"path": "src/core/components/packages/animated-icons/icons/tag.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/tag.css"
 				}
@@ -1376,12 +1376,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-terminal/icons/terminal.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/terminal.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/terminal.tsx"
 				},
 				{
-					"path": "registry/animated-icon-terminal/icons/terminal.css",
+					"path": "src/core/components/packages/animated-icons/icons/terminal.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/terminal.css"
 				}
@@ -1397,12 +1397,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-theme/icons/theme.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/theme.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/theme.tsx"
 				},
 				{
-					"path": "registry/animated-icon-theme/icons/theme.css",
+					"path": "src/core/components/packages/animated-icons/icons/theme.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/theme.css"
 				}
@@ -1418,12 +1418,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-toggle/icons/toggle.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/toggle.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/toggle.tsx"
 				},
 				{
-					"path": "registry/animated-icon-toggle/icons/toggle.css",
+					"path": "src/core/components/packages/animated-icons/icons/toggle.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/toggle.css"
 				}
@@ -1439,12 +1439,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-trash/icons/trash.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/trash.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/trash.tsx"
 				},
 				{
-					"path": "registry/animated-icon-trash/icons/trash.css",
+					"path": "src/core/components/packages/animated-icons/icons/trash.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/trash.css"
 				}
@@ -1460,12 +1460,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-upload/icons/upload.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/upload.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/upload.tsx"
 				},
 				{
-					"path": "registry/animated-icon-upload/icons/upload.css",
+					"path": "src/core/components/packages/animated-icons/icons/upload.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/upload.css"
 				}
@@ -1481,12 +1481,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-user/icons/user.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/user.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/user.tsx"
 				},
 				{
-					"path": "registry/animated-icon-user/icons/user.css",
+					"path": "src/core/components/packages/animated-icons/icons/user.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/user.css"
 				}
@@ -1502,12 +1502,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-voice/icons/voice.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/voice.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/voice.tsx"
 				},
 				{
-					"path": "registry/animated-icon-voice/icons/voice.css",
+					"path": "src/core/components/packages/animated-icons/icons/voice.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/voice.css"
 				}
@@ -1523,12 +1523,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-volume/icons/volume.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/volume.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/volume.tsx"
 				},
 				{
-					"path": "registry/animated-icon-volume/icons/volume.css",
+					"path": "src/core/components/packages/animated-icons/icons/volume.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/volume.css"
 				}
@@ -1544,12 +1544,12 @@
 			],
 			"files": [
 				{
-					"path": "registry/animated-icon-waves/icons/waves.tsx",
+					"path": "src/core/components/packages/animated-icons/icons/waves.tsx",
 					"type": "registry:component",
 					"target": "@components/animated-icons/icons/waves.tsx"
 				},
 				{
-					"path": "registry/animated-icon-waves/icons/waves.css",
+					"path": "src/core/components/packages/animated-icons/icons/waves.css",
 					"type": "registry:file",
 					"target": "@components/animated-icons/icons/waves.css"
 				}

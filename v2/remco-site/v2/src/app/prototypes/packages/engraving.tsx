@@ -20,6 +20,16 @@ type Frame = (x: number, y: number, action: number, time: number) => void
 type Props = { label: string; scene: (pen: Pen, layer: (draw: () => void) => () => void) => Frame }
 export type Scene = Props['scene']
 
+const MAX_PIXEL_RATIO = 2
+const WIDTH_STEP = 16
+const MIN_FRAME_MS = 15
+
+function sharpWidth(canvas: HTMLCanvasElement) {
+    const ratio = Math.min(devicePixelRatio, MAX_PIXEL_RATIO)
+    const pixels = Math.ceil((canvas.clientWidth * ratio) / WIDTH_STEP) * WIDTH_STEP
+    return clamp(pixels, WIDTH / 2, WIDTH * MAX_DENSITY)
+}
+
 /**
  * @name parcel
  * @description Draws a ribbon-bound shipping crate around a local origin.
@@ -47,11 +57,13 @@ export function Engraving({ label, scene }: Props) {
     useEffect(() => {
         const canvas = ref.current
         if (!canvas) return
+        canvas.width = sharpWidth(canvas)
+        canvas.height = Math.round((canvas.width / WIDTH) * HEIGHT)
         const p = createPen(canvas, 'monospace')
         function layer(draw: () => void) {
             const sheet = document.createElement('canvas')
-            sheet.width = WIDTH * MAX_DENSITY
-            sheet.height = HEIGHT * MAX_DENSITY
+            sheet.width = canvas!.width
+            sheet.height = canvas!.height
             p.begin(sheet)
             draw()
             p.begin(canvas!)
@@ -103,6 +115,10 @@ export function Engraving({ label, scene }: Props) {
         function tick(now: number) {
             frame = 0
             if (!visible || document.hidden) return
+            if (now - last < MIN_FRAME_MS) {
+                wake()
+                return
+            }
             const dt = Math.min(0.05, (now - last) / 1000)
             last = now
             const ease = motion.matches ? 1 : 1 - Math.exp(-dt * 8)
@@ -160,12 +176,7 @@ export function Engraving({ label, scene }: Props) {
             }}
             className='absolute top-0 left-1/2 w-full min-w-[530px] -translate-x-1/2 cursor-pointer touch-pan-y focus-visible:brightness-125'
         >
-            <canvas
-                ref={ref}
-                className='portrait-art w-full'
-                width={WIDTH * MAX_DENSITY}
-                height={HEIGHT * MAX_DENSITY}
-            />
+            <canvas ref={ref} className='portrait-art w-full' width={WIDTH} height={HEIGHT} />
         </button>
     )
 }

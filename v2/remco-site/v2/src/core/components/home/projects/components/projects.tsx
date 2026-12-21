@@ -13,6 +13,11 @@ export function Projects() {
                 <h2>Projects</h2>
                 <span className='ps-meta'>Built after hours</span>
             </header>
+            <p className='ps-lead px-6 pt-6'>
+                Most of my evenings go into <a href='https://skriuw.com/app'>Skriuw</a>, a notes
+                app, and <a href='https://doradb.app/app'>Dora</a>, a database client. Both are in
+                beta.
+            </p>
             <ProjectTiles />
             <div className='border-t border-(--color-border-subtle) px-6 pb-6'>
                 <MoreProjects offset={projects.length} />

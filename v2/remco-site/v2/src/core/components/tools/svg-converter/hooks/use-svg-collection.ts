@@ -3,6 +3,7 @@ import { startTransition, useCallback, useEffect, useMemo, useRef, useState } fr
 import type { ConversionSettings, SvgItem } from '../types'
 import { extractSvgs } from '../utils/extract-svgs'
 import { componentName, filenameFor, toKebabCase, uniqueName } from '../utils/format-name'
+import { mergeItems } from '../utils/merge-items'
 import { normalizeSources } from '../utils/normalize-svg'
 
 export function useSvgCollection() {
@@ -12,18 +13,34 @@ export function useSvgCollection() {
     const [focusedId, setFocusedId] = useState<string>()
     const [inputMessage, setInputMessage] = useState('')
     const immediateValue = useRef<string | undefined>(undefined)
+    const itemsRef = useRef<SvgItem[]>([])
+
+    useEffect(() => {
+        itemsRef.current = items
+    }, [items])
 
     const commit = useCallback((value: string, filenames?: (string | undefined)[]) => {
         const result = extractSvgs(value)
-        const normalized = normalizeSources(result.sources, filenames)
+        const previousIds = new Set(itemsRef.current.map((item) => item.id))
+        const normalized = mergeItems(itemsRef.current, normalizeSources(result.sources, filenames))
+        itemsRef.current = normalized
         startTransition(() => {
             setItems(normalized)
             setSelected(
-                new Set(
-                    normalized.filter((item) => item.state !== 'invalid').map((item) => item.id)
-                )
+                (current) =>
+                    new Set(
+                        normalized
+                            .filter(
+                                (item) =>
+                                    item.state !== 'invalid' &&
+                                    (!previousIds.has(item.id) || current.has(item.id))
+                            )
+                            .map((item) => item.id)
+                    )
             )
-            setFocusedId(normalized[0]?.id)
+            setFocusedId((current) =>
+                normalized.some((item) => item.id === current) ? current : normalized[0]?.id
+            )
             setInputMessage(
                 normalized.length === 0 && value.trim()
                     ? 'No complete SVG elements were found.'

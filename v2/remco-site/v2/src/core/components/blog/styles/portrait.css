@@ -8,3 +8,25 @@
 :root:not(.dark) .portrait-art {
     filter: invert(1) hue-rotate(180deg);
 }
+
+.portrait-art ~ h1 {
+    --title-glow: #ffd498;
+    --title-line: #d9502c;
+    color: transparent;
+    background:
+        linear-gradient(transparent 12%, var(--color-foreground) 74%),
+        repeating-radial-gradient(
+            ellipse 62% 150% at 50% -30%,
+            transparent 0 4px,
+            var(--title-line) 4.6px 5.4px,
+            transparent 6px
+        ),
+        var(--title-glow);
+    background-clip: text;
+    filter: drop-shadow(0 0 3px var(--color-page-bg));
+}
+
+:root:not(.dark) .portrait-art ~ h1 {
+    --title-glow: #5a3300;
+    --title-line: #c2410c;
+}

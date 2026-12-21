@@ -1,6 +1,6 @@
 # Animation plans
 
-Plans from `improve-animations` audits: 001 to 004 cover the tool tooltips (`src/core/components/tools/components/tool-panel.css` and `tip-warmth.tsx`), 005 and 006 cover the home page load entrance (`reveal-section.tsx`, `shell.css`, `experience.tsx`), 007 covers the Island like toast in the heart feedback prototype, and 008 to 010 cover the performance of the 404 anglerfish (`src/app/prototypes/404/angler`). `angler-work.ts` counts its canvas work for those three.
+Plans from `improve-animations` audits: 001 to 004 cover the tool tooltips (`src/core/components/tools/components/tool-panel.css` and `tip-warmth.tsx`), 005 and 006 cover the home page load entrance (`reveal-section.tsx`, `shell.css`, `experience.tsx`), 007 covers the Island like toast in the heart feedback prototype, and 008 to 010 cover the performance of the 404 anglerfish (`src/core/components/status/angler`). `angler-work.ts` counts its canvas work for those three.
 
 | #   | Plan                                                                                               | Severity | Status |
 | --- | -------------------------------------------------------------------------------------------------- | -------- | ------ |

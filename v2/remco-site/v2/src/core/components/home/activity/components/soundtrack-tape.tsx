@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 
+import { useInView } from '@/core/hooks/use-in-view'
 import type { LivePlayback } from '@/core/hooks/use-now-playing'
 import { cn } from '@/core/utils/cn'
 
@@ -87,22 +88,34 @@ type TapeProps = {
     live: LivePlayback
 }
 
+function wholeSeconds(ms: number) {
+    return Math.floor(ms / 1000) * 1000
+}
+
 export function Tape({ live }: TapeProps) {
     const { durationMs, progressMs, receivedAt } = live
-    const [elapsed, setElapsed] = useState(progressMs)
+    const ref = useRef<HTMLSpanElement>(null)
+    const visible = useInView(ref)
+    const [elapsed, setElapsed] = useState(wholeSeconds(progressMs))
     const [offset] = useState(progressMs)
 
     useEffect(() => {
+        if (!visible) return
         function tick() {
-            setElapsed(Math.min(durationMs, progressMs + performance.now() - receivedAt))
+            setElapsed(
+                wholeSeconds(Math.min(durationMs, progressMs + performance.now() - receivedAt))
+            )
         }
         tick()
         const timer = setInterval(tick, 250)
         return () => clearInterval(timer)
-    }, [durationMs, progressMs, receivedAt])
+    }, [durationMs, progressMs, receivedAt, visible])
 
     return (
-        <span className='flex flex-1 items-center gap-2.5 font-mono text-[10px] leading-[1.25] text-foreground tabular-nums'>
+        <span
+            ref={ref}
+            className='flex flex-1 items-center gap-2.5 font-mono text-[10px] leading-[1.25] text-foreground tabular-nums'
+        >
             <span className='flex items-center gap-1.5 uppercase'>
                 <i className='size-[5px] animate-[ac-pulse_1.6s_ease-in-out_infinite] rounded-full bg-[#1ed760] motion-reduce:animate-none' />
                 Live

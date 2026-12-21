@@ -1,0 +1,18 @@
+.angler-art {
+    mask-image:
+        linear-gradient(transparent, #000 9% 86%, transparent 99%),
+        linear-gradient(90deg, transparent, #000a 10%, #000 24% 76%, #000a 90%, transparent);
+    mask-composite: intersect;
+}
+
+:root:not(.dark) .angler-art {
+    filter: invert(1) hue-rotate(180deg);
+}
+
+.angler-art:focus-visible {
+    filter: brightness(1.3) saturate(1.25);
+}
+
+:root:not(.dark) .angler-art:focus-visible {
+    filter: invert(1) hue-rotate(180deg) brightness(0.8) saturate(1.25);
+}

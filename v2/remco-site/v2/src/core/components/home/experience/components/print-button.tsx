@@ -9,9 +9,10 @@ type Props = {
 export function PrintButton({ children }: Props) {
     function onClick(event: MouseEvent<HTMLButtonElement>) {
         const sheet = event.currentTarget.closest('.cv')
-        sheet?.setAttribute('data-print', '')
+        if (!sheet) return print()
+        sheet.setAttribute('data-print', '')
+        addEventListener('afterprint', () => sheet.removeAttribute('data-print'), { once: true })
         print()
-        sheet?.removeAttribute('data-print')
     }
 
     return (

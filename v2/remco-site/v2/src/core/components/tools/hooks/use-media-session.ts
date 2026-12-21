@@ -12,7 +12,7 @@ import {
     type PersistedSession
 } from '../utils/media-persistence'
 
-type RestoredMediaSession = PersistedSession & { file: File }
+export type RestoredMediaSession = PersistedSession & { file: File }
 
 function warn(error: unknown) {
     console.warn('Media session persistence failed', error)

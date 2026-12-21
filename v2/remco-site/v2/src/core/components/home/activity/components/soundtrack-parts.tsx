@@ -6,7 +6,7 @@ import { Fragment, type ReactNode } from 'react'
 import { cn } from '@/core/utils/cn'
 import type { SoundtrackEntry, Track } from '@/types/semantics'
 
-import { commitPhrase, commitSubject } from '../utils/commit-phrase'
+import { activityPhrase, activitySubject } from '../utils/activity-phrase'
 import { formatAgo, formatDuration, formatMoment, trackHref } from '../utils/soundtrack'
 
 type DiscProps = {
@@ -19,11 +19,10 @@ export function Disc({ image, size, spinning }: DiscProps) {
     const label = Math.round(size * 0.4)
     return (
         <span
-            className='relative grid shrink-0 place-items-center rounded-full bg-[repeating-radial-gradient(circle,#0b0b0b_0_1.5px,#1b1b1b_1.5px_3px)] shadow-[0_0_0_1px_#000]'
+            className='relative grid shrink-0 animate-[ac-spin_3.6s_linear_infinite] place-items-center rounded-full bg-[repeating-radial-gradient(circle,#0b0b0b_0_1.5px,#1b1b1b_1.5px_3px)] shadow-[0_0_0_1px_#000] motion-reduce:animate-none'
             style={{
                 width: size,
                 height: size,
-                animation: 'ac-spin 3.6s linear infinite',
                 animationPlayState: spinning ? 'running' : 'paused'
             }}
         >
@@ -72,6 +71,8 @@ export function Swap({ peek, main, alt }: SwapProps) {
     )
 }
 
+const happened = { commit: 'committed', release: 'released', issue: 'opened', pull: 'opened' }
+
 // Matches the pull request number GitHub adds to a squashed commit, such as " (#12)".
 const pullNumberPattern = /\s*\(#\d+\)$/
 
@@ -109,25 +110,25 @@ export function FlowLines({ entries, index, now }: FlowLinesProps) {
                 className='grid auto-rows-(--row) grid-cols-[minmax(0,1fr)] transition-transform duration-460 ease-(--ease-out-quint) motion-reduce:transition-none'
                 style={{ transform: `translateY(calc(${-index} * var(--row)))` }}
             >
-                {entries.map(({ commit, track }, row) => (
+                {entries.map(({ activity, track }, row) => (
                     <span
                         className={cn(
                             'grid min-w-0 content-start transition-opacity duration-300 ease-out sm:content-center',
                             row !== index && 'opacity-0'
                         )}
                         inert={row !== index}
-                        key={commit.url}
+                        key={activity.id}
                     >
                         <span className='line-clamp-3 font-(family-name:--font-reckless) text-lg leading-[23px] font-light tracking-[-0.01em] text-pretty text-muted-foreground sm:line-clamp-2'>
-                            {commitPhrase(commit.message)}{' '}
+                            {activityPhrase(activity)}{' '}
                             <a
                                 className={linkClass}
                                 data-note='repo'
-                                href={commit.url.replace(/\/commit\/.*$/, '')}
+                                href={activity.url.split('/').slice(0, 5).join('/')}
                                 rel='noopener'
                                 target='_blank'
                             >
-                                {commit.repo}
+                                {activity.repo}
                             </a>{' '}
                             whilst playing{' '}
                             <a
@@ -144,20 +145,20 @@ export function FlowLines({ entries, index, now }: FlowLinesProps) {
                         <span className='mt-1 flex min-w-0 text-[13px] leading-5 whitespace-nowrap'>
                             <a
                                 className='min-w-0 overflow-hidden mask-r-from-[calc(100%-1rem)] pr-4 text-foreground/60 transition-colors duration-150 outline-none hover:text-foreground focus-visible:text-foreground'
-                                data-note='commit'
-                                href={commit.url}
+                                data-note='activity'
+                                href={activity.url}
                                 rel='noopener'
                                 target='_blank'
                             >
-                                {commitSubject(commit.message).replace(pullNumberPattern, '')}
+                                {activitySubject(activity).replace(pullNumberPattern, '')}
                             </a>
                             <time
                                 className='shrink-0 text-foreground/50 tabular-nums'
-                                dateTime={commit.committedAt}
+                                dateTime={activity.happenedAt}
                             >
                                 {now === null
-                                    ? formatMoment(commit.committedAt)
-                                    : formatAgo(commit.committedAt, now)}
+                                    ? formatMoment(activity.happenedAt)
+                                    : formatAgo(activity.happenedAt, now)}
                             </time>
                         </span>
                     </span>
@@ -168,7 +169,7 @@ export function FlowLines({ entries, index, now }: FlowLinesProps) {
 }
 
 export function DetailLines({ entry }: { entry: SoundtrackEntry }) {
-    const { commit, track } = entry
+    const { activity, track } = entry
     const details = track.details
     if (!details) return null
     return (
@@ -191,7 +192,7 @@ export function DetailLines({ entry }: { entry: SoundtrackEntry }) {
                 </span>
                 <span className='truncate font-mono text-[10px] uppercase'>
                     {details.playedAt ? `Played ${formatMoment(details.playedAt)}` : 'Playing now'}{' '}
-                    · committed {formatMoment(commit.committedAt)}
+                    · {happened[activity.kind]} {formatMoment(activity.happenedAt)}
                 </span>
             </span>
         </>

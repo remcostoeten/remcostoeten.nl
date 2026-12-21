@@ -25,7 +25,6 @@ type DigitSlot = {
 }
 
 const DIGIT_H = 16
-const surfaces = new WeakMap<HTMLCanvasElement, OffscreenCanvas>()
 const workers = new WeakMap<HTMLCanvasElement, Worker>()
 
 function connect(canvas: HTMLCanvasElement, init: Extract<HostMessage, { type: 'init' }>) {
@@ -44,7 +43,7 @@ function connect(canvas: HTMLCanvasElement, init: Extract<HostMessage, { type: '
 
 /**
  * @name mountLemmerScene
- * @description Mounts the Lemmer footer. The scene draws in a worker on an OffscreenCanvas, so its frames cost the page nothing; this side keeps the clock reels, the weather readout and the reveal of the footer content, and forwards scroll, size, visibility and pointer input to the worker.
+ * @description Mounts the Lemmer footer. The scene draws in a worker on an OffscreenCanvas, so its frames cost the page nothing. When the worker cannot start or paints nothing within two seconds, `onFailure` asks the caller to remount with `renderer`, which draws the scene on the main thread. This side keeps the clock reels, the weather readout and the reveal of the footer content, and forwards scroll, size, visibility and pointer input to the worker.
  * @example
  * const destroy = mountLemmerScene({ renderer, onFailure, space, foot, canvas, inner, clock, readout, weather });
  * destroy();
@@ -81,7 +80,6 @@ export function mountLemmerScene({
         'transferControlToOffscreen' in canvas
     ) {
         const surface = canvas as unknown as OffscreenCanvas
-        surfaces.set(canvas, surface)
         scene = renderer.createLemmerScene({ canvas: surface, weather, reduced, post: receive })
     } else if (!renderer) {
         try {

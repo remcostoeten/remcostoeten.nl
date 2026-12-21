@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react'
 
-import { noop } from '@/core/components/tools/shared/noop'
 import { cn } from '@/core/utils/cn'
+import { noop } from '@/core/utils/noop'
 
 import { HEIGHT, WIDTH } from '../../data/portrait-scene'
 
@@ -33,13 +33,16 @@ export function PortraitHero() {
             if (!signal.aborted) setReady(true)
         }
 
-        if (ref.current) void start(ref.current)
+        if (ref.current)
+            start(ref.current).catch(() => {
+                if (!signal.aborted) setReady(true)
+            })
         return () => controller.abort()
     }, [])
 
     return (
         <canvas
-            aria-label='A three-eyed portrait with a keyboard in its brain that types commands for Kearn. Kiekje captures its eyes, remcorder replays them on film and Phonedrop streams the face to a row of phones. Press Enter to run the next command, or drag to capture a region.'
+            aria-label='A three-eyed portrait with a keyboard in its brain that types commands for Kearn. Kiekje captures its eyes, Phonedrop streams the face to a row of phones and Remcorder turns the third eye into a recording lens. Files pile up around the head until Kuizer, a crescent moon, sweeps them away. Press Enter to run the next command, or drag to capture a region.'
             className={cn(
                 'portrait-art absolute top-0 left-1/2 block h-auto w-full max-w-none min-w-[536px] -translate-x-1/2 cursor-crosshair touch-pan-y touch-pinch-zoom font-mono outline-none select-none',
                 'transition-opacity duration-700 ease-out',

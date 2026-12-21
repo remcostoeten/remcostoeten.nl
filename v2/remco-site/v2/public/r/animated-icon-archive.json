@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-archive/icons/archive.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/archive.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/archive.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./archive.css\";\n\nexport function AnimatedArchiveIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"archive\" {...props}>\n      <rect data-part=\"lid\" x=\"2.75\" y=\"4\" width=\"18.5\" height=\"5\" rx=\"1.6\" />\n      <path d=\"M4.75 9v8.5a3 3 0 0 0 3 3h8.5a3 3 0 0 0 3-3V9\" />\n      <path d=\"M10 13h4\" />\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './archive.css'\n\nexport function AnimatedArchiveIcon(props: AnimatedIconProps) {\n    return (\n        <AnimatedIconFrame name='archive' {...props}>\n            <rect data-part='lid' x='2.75' y='4' width='18.5' height='5' rx='1.6' />\n            <path d='M4.75 9v8.5a3 3 0 0 0 3 3h8.5a3 3 0 0 0 3-3V9' />\n            <path d='M10 13h4' />\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-archive/icons/archive.css",
+			"path": "src/core/components/packages/animated-icons/icons/archive.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/archive.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"archive\"] [data-part=\"lid\"] {\n    animation-name: icon-archive-lid;\n    animation-duration: 900ms;\n  }\n}\n\n@keyframes icon-archive-lid {\n  36%,\n  46% {\n    y: 2.2px;\n    height: 1.6px;\n  }\n  78% {\n    y: 4px;\n    height: 5.5px;\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='archive'] [data-part='lid'] {\n        animation-name: icon-archive-lid;\n        animation-duration: 900ms;\n    }\n}\n\n@keyframes icon-archive-lid {\n    36%,\n    46% {\n        y: 2.2px;\n        height: 1.6px;\n    }\n    78% {\n        y: 4px;\n        height: 5.5px;\n    }\n}\n"
 		}
 	]
 }

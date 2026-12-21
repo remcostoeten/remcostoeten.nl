@@ -46,8 +46,8 @@ export const FindControls = forwardRef<HTMLInputElement, Props>(function FindCon
     const currentMatch = matches[currentMatchIndex]
     const position = currentMatch ? getLineAndColumn(workspace.input, currentMatch.start) : null
 
-    function runReplaceAll() {
-        const result = replaceAll()
+    async function runReplaceAll() {
+        const result = await replaceAll()
         if (!result.ok) {
             toast.error(result.error)
             return
@@ -55,8 +55,8 @@ export const FindControls = forwardRef<HTMLInputElement, Props>(function FindCon
         toast.success(`Replaced ${result.count} occurrence${result.count === 1 ? '' : 's'}`)
     }
 
-    function runReplaceFirst() {
-        const result = replaceFirst()
+    async function runReplaceFirst() {
+        const result = await replaceFirst()
         if (!result.ok) {
             toast.error(result.error)
             return
@@ -64,8 +64,8 @@ export const FindControls = forwardRef<HTMLInputElement, Props>(function FindCon
         toast.success(result.count > 0 ? 'Replaced first occurrence' : 'Nothing to replace')
     }
 
-    function runReplaceCurrent() {
-        const result = replaceCurrent()
+    async function runReplaceCurrent() {
+        const result = await replaceCurrent()
         if (!result.ok) {
             toast.error(result.error)
             return
@@ -265,7 +265,7 @@ export const FindControls = forwardRef<HTMLInputElement, Props>(function FindCon
 
             {searchError !== null && (
                 <p id='find-error' role='alert' className='px-1 font-mono text-[11px] text-red-400'>
-                    Invalid pattern: {searchError}
+                    {searchError}
                 </p>
             )}
         </div>

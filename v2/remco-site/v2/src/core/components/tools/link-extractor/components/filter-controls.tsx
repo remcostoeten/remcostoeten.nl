@@ -5,9 +5,10 @@ import { RotateCcw } from 'lucide-react'
 import { Button } from '@/core/components/tools/ui/button'
 import { Input } from '@/core/components/tools/ui/input'
 
+import { SegmentedControl } from '../../components/segmented-control'
+import { ToggleChip } from '../../components/toggle-chip'
 import type { LinkExtractorStore } from '../hooks/use-link-extractor-store'
 import type { KeywordMode, LinkFilter, SortMode } from '../types'
-import { Segmented, ToggleChip } from './segmented'
 
 const KEYWORD_MODES: readonly {
     value: KeywordMode
@@ -71,10 +72,10 @@ export function FilterControls({ store }: Props) {
                     autoComplete='off'
                     className='h-7 w-full max-w-64 rounded-md text-xs'
                 />
-                <Segmented
+                <SegmentedControl
                     label='What to do with matching lines'
                     value={options.keywordMode}
-                    options={KEYWORD_MODES}
+                    segments={KEYWORD_MODES}
                     onChange={(value) => setOption('keywordMode', value)}
                 />
                 <ToggleChip
@@ -92,10 +93,10 @@ export function FilterControls({ store }: Props) {
             </div>
 
             <div className='flex flex-wrap items-center gap-2'>
-                <Segmented
+                <SegmentedControl
                     label='Link filter'
                     value={options.linkFilter}
-                    options={LINK_FILTERS}
+                    segments={LINK_FILTERS}
                     onChange={(value) => setOption('linkFilter', value)}
                 />
                 <ToggleChip
@@ -119,10 +120,10 @@ export function FilterControls({ store }: Props) {
             </div>
 
             <div className='flex flex-wrap items-center justify-between gap-2'>
-                <Segmented
+                <SegmentedControl
                     label='Sort'
                     value={options.sort}
-                    options={SORT_MODES}
+                    segments={SORT_MODES}
                     onChange={(value) => setOption('sort', value)}
                 />
                 <Button

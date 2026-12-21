@@ -2,13 +2,13 @@
 
 import { useMemo, useRef, useState } from 'react'
 
+import { useClipboard } from '../hooks/use-clipboard'
 import { CodeOutput } from './components/code-output'
 import { ExportMenu } from './components/export-menu'
 import { SvgDetail } from './components/svg-detail'
 import { SvgInput } from './components/svg-input'
 import { SvgList } from './components/svg-list'
 import { DEFAULT_SETTINGS } from './data/default-settings'
-import { useClipboard } from './hooks/use-clipboard'
 import { useSvgCollection } from './hooks/use-svg-collection'
 import type { ExportScope } from './types'
 import { generateCombined } from './utils/convert-collection'
@@ -20,6 +20,7 @@ import { downloadBlob, downloadText } from './utils/download-file'
 export default function SvgConverter() {
     const collection = useSvgCollection()
     const clipboard = useClipboard()
+    const [message, setMessage] = useState('')
     const [scope, setScope] = useState<ExportScope>('all')
     const [registry, setRegistry] = useState(false)
     const rootRef = useRef<HTMLDivElement>(null)
@@ -34,8 +35,12 @@ export default function SvgConverter() {
     const exportItems = scopedItems.filter((item) => item.state !== 'invalid')
 
     async function paste() {
-        const text = await clipboard.read()
-        if (text !== undefined) collection.processImmediately(text)
+        const text = await clipboard.paste()
+        if (text !== null) collection.processImmediately(text)
+    }
+
+    function copy(text: string) {
+        return clipboard.copy(text, 'output', 'Copied to clipboard')
     }
 
     function applyCurrent(targets: Iterable<string>) {
@@ -43,10 +48,10 @@ export default function SvgConverter() {
     }
 
     function copyCombined() {
-        void clipboard.copy(generateCombined(exportItems, registry))
+        void copy(generateCombined(exportItems, registry))
     }
     function copyRegistry() {
-        void clipboard.copy(createRegistry(exportItems))
+        void copy(createRegistry(exportItems))
     }
 
     return (
@@ -60,7 +65,7 @@ export default function SvgConverter() {
                         collection.updateSettings([collection.focused.id], {
                             format: true
                         })
-                    clipboard.setMessage('Output formatted.')
+                    setMessage('Output formatted.')
                 }
                 if (
                     (event.metaKey || event.ctrlKey) &&
@@ -69,7 +74,7 @@ export default function SvgConverter() {
                     individual
                 ) {
                     event.preventDefault()
-                    void clipboard.copy(individual)
+                    void copy(individual)
                 }
             }}
         >
@@ -80,8 +85,7 @@ export default function SvgConverter() {
                     aria-live='polite'
                     className='mb-4 font-mono text-[11px] text-muted-foreground'
                 >
-                    {clipboard.message ||
-                        'Nothing is uploaded. Source and exports stay in this browser.'}
+                    {message || 'Nothing is uploaded. Source and exports stay in this browser.'}
                 </p>
                 <div className='grid grid-cols-1 gap-4 @6xl:grid-cols-[minmax(300px,0.85fr)_minmax(340px,1fr)_minmax(420px,1.25fr)] @6xl:divide-x @6xl:divide-(--color-border-subtle)'>
                     <div className='min-w-0 @6xl:pr-4'>
@@ -151,7 +155,7 @@ export default function SvgConverter() {
                             items={exportItems}
                             individual={individual}
                             registry={registry}
-                            onCopy={clipboard.copy}
+                            onCopy={copy}
                             onDownload={downloadText}
                             onFormat={() =>
                                 collection.focused &&

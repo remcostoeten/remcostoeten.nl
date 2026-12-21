@@ -20,7 +20,7 @@ import {
 } from '../wall/guide-parts'
 import { LoopWhileVisible } from '../wall/loop-while-visible'
 import { EntrancePicker } from './entrance-picker'
-import { wallEntries } from './entries'
+import { stateCount } from './meta'
 
 type PartProps = {
     name: string
@@ -157,7 +157,7 @@ export function EmptyStatesGuide() {
                     <Part
                         name='illustration'
                         side='left'
-                        text={`One of the ${wallEntries.length}, or any React content.`}
+                        text={`One of the ${stateCount}, or any React content.`}
                     >
                         <div className='flex justify-center'>
                             <ProjectIllustration className='-mx-9 -my-1' />

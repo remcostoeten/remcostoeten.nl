@@ -1,4 +1,4 @@
-import { cn } from "@/v1/shared/lib/cn";
+import { cn } from "@/core/utils/cn";
 
 const tokenPattern =
   /(\/\/.*$)|('(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"|`(?:\\.|[^`\\])*`)|((?<=<\/?)[A-Za-z][\w.]*)|(\b[a-zA-Z][\w-]*(?==[^=>]))|(\b(?:import|from|export|default|function|return|const|let|if|else|await|async|new|type|as)\b)|(\b(?:\d+(?:\.\d+)?|true|false|null|undefined)\b)|(\b[A-Za-z_]\w*(?=(?:<[^<>()]*>)?\())|(\b[A-Z]\w*\b)/gm;

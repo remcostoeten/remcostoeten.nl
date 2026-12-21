@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import { ClipboardPaste, FileUp, Trash2 } from 'lucide-react'
 
 import { Button } from '@/core/components/tools/ui/button'
+import { toast } from '@/core/components/tools/ui/toast'
 
 import { extractSvgs } from '../utils/extract-svgs'
 
@@ -29,11 +30,24 @@ export function SvgInput({
     const fileRef = useRef<HTMLInputElement>(null)
 
     async function processFiles(files: FileList | File[]) {
-        const svgFiles = Array.from(files).filter((file) =>
-            file.name.toLowerCase().endsWith('.svg')
-        )
+        const all = Array.from(files)
+        const svgFiles = all.filter((file) => file.name.toLowerCase().endsWith('.svg'))
+        const rejected = all.length - svgFiles.length
+        if (rejected > 0) {
+            toast.warning(
+                rejected === 1
+                    ? `${all.find((file) => !svgFiles.includes(file))?.name} is not an .svg file and was skipped`
+                    : `${rejected} files are not .svg files and were skipped`
+            )
+        }
         if (!svgFiles.length) return
-        const texts = await Promise.all(svgFiles.map((file) => file.text()))
+        let texts: string[]
+        try {
+            texts = await Promise.all(svgFiles.map((file) => file.text()))
+        } catch {
+            toast.error('Could not read the selected files')
+            return
+        }
         const names = svgFiles.flatMap((file, index) =>
             extractSvgs(texts[index]).sources.map(() => file.name)
         )

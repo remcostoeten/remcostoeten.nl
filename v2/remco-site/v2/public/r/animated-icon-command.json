@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-command/icons/command.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/command.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/command.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./command.css\";\n\nexport function AnimatedCommandIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"command\" {...props}>\n      <path\n        data-part=\"knot\"\n        pathLength={2}\n        d=\"M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3z\"\n      />\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './command.css'\n\nexport function AnimatedCommandIcon(props: AnimatedIconProps) {\n    return (\n        <AnimatedIconFrame name='command' {...props}>\n            <path\n                data-part='knot'\n                pathLength={2}\n                d='M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3z'\n            />\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-command/icons/command.css",
+			"path": "src/core/components/packages/animated-icons/icons/command.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/command.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"command\"] [data-part=\"knot\"] {\n    animation-name: icon-command-run;\n    animation-duration: 1100ms;\n  }\n}\n\n@keyframes icon-command-run {\n  0% {\n    stroke-dasharray: 1 0;\n    stroke-dashoffset: 0;\n  }\n  35%,\n  65% {\n    stroke-dasharray: 0.78 0.22;\n  }\n  100% {\n    stroke-dasharray: 1 0;\n    stroke-dashoffset: -1;\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='command'] [data-part='knot'] {\n        animation-name: icon-command-run;\n        animation-duration: 1100ms;\n    }\n}\n\n@keyframes icon-command-run {\n    0% {\n        stroke-dasharray: 1 0;\n        stroke-dashoffset: 0;\n    }\n    35%,\n    65% {\n        stroke-dasharray: 0.78 0.22;\n    }\n    100% {\n        stroke-dasharray: 1 0;\n        stroke-dashoffset: -1;\n    }\n}\n"
 		}
 	]
 }

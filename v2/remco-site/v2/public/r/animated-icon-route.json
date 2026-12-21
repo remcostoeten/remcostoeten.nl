@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-route/icons/route.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/route.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/route.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps, dotPath } from \"../icon-frame\";\nimport \"./route.css\";\n\nexport function AnimatedRouteIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"route\" {...props}>\n      <path\n        data-part=\"dots\"\n        pathLength={17}\n        strokeDasharray=\"0 1\"\n        d=\"M7.25 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h9.75\"\n      />\n      <circle cx=\"5\" cy=\"19\" r=\"2.25\" />\n      <circle cx=\"19\" cy=\"5\" r=\"2.25\" />\n      <path d={dotPath(19, 5)} />\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps, dotPath } from '../icon-frame'\n\nimport './route.css'\n\nexport function AnimatedRouteIcon(props: AnimatedIconProps) {\n    return (\n        <AnimatedIconFrame name='route' {...props}>\n            <path\n                data-part='dots'\n                pathLength={17}\n                strokeDasharray='0 1'\n                d='M7.25 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h9.75'\n            />\n            <circle cx='5' cy='19' r='2.25' />\n            <circle cx='19' cy='5' r='2.25' />\n            <path d={dotPath(19, 5)} />\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-route/icons/route.css",
+			"path": "src/core/components/packages/animated-icons/icons/route.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/route.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"route\"] [data-part=\"dots\"] {\n    animation-name: icon-route-march;\n    animation-duration: 1300ms;\n    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);\n  }\n}\n\n@keyframes icon-route-march {\n  to {\n    stroke-dashoffset: -4;\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='route'] [data-part='dots'] {\n        animation-name: icon-route-march;\n        animation-duration: 1300ms;\n        animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);\n    }\n}\n\n@keyframes icon-route-march {\n    to {\n        stroke-dashoffset: -4;\n    }\n}\n"
 		}
 	]
 }

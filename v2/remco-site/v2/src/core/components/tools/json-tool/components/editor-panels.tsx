@@ -8,7 +8,7 @@ import { cn } from '@/core/utils/cn'
 
 import { PasteButton } from '../../components/clipboard-buttons'
 import { ResizeHandle, useResizableHeight } from '../../components/resize-handle'
-import { useCopyToClipboard } from '../../hooks/use-copy-to-clipboard'
+import { useClipboard } from '../../hooks/use-clipboard'
 import { SAMPLE_INPUT } from '../constants'
 import type { JsonToolStore } from '../hooks/use-json-tool-store'
 
@@ -42,7 +42,7 @@ type Props = {
 
 export function EditorPanels({ store }: Props) {
     const { input, setInput, clearInput, error, stats, output, options, pending } = store
-    const { copy, copiedKey } = useCopyToClipboard()
+    const { copy, copiedKey } = useClipboard()
     const resize = useResizableHeight()
 
     return (

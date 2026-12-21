@@ -1,22 +1,18 @@
-import {
-    COMMAND_SECONDS,
-    COMMANDS,
-    GOLD,
-    HEIGHT,
-    JADE,
-    MAX_DENSITY,
-    WIDTH
-} from '../../data/portrait-scene'
+import { GOLD, HEIGHT, JADE, MAX_DENSITY, WIDTH } from '../../data/portrait-scene'
 import { createAura } from './aura'
 import { createEngraving } from './engraving'
 import { createFace } from './face'
+import { createField } from './field'
 import { clamp } from './math'
 import { context, createPen } from './pen'
 import { createReel } from './reel'
 import { createScene, type Region, type Scene } from './scene'
+import { KUIZER, nextCommandTime, readStory, REMCORDER } from './story'
+import { createTools } from './tools'
 
-const { abs, ceil, exp, floor, hypot, max, min } = Math
+const { abs, ceil, exp, hypot, max, min } = Math
 
+const KIEKJE_SECONDS = 6.4
 const SAMPLE_SECONDS = 0.135
 const MIN_REGION = 9
 const MIN_FRAME_MS = 15
@@ -44,24 +40,28 @@ async function buildStage(scene: Scene, art: HTMLCanvasElement, font: string, wi
     const face = createFace(scene, pen, engraving)
     const aura = createAura(scene, pen)
     const reel = createReel(scene, pen, { art, head: face.head })
-    return { width, pen, engraving, face, aura, reel }
+    const tools = createTools(pen)
+    const field = await createField(engraving.sky, scene.time, readStory(scene.commandTime))
+    return { width, pen, engraving, face, aura, reel, tools, field }
 }
 
 /**
  * @name mountPortrait
- * @description Builds the animated portrait in short tasks at the resolution it is shown at, then runs it until the signal aborts. It pauses off screen.
+ * @description Builds the animated portrait in short tasks at the resolution it is shown at, then runs it until the signal aborts. It pauses off screen and, under reduced motion, draws one still frame that only redraws on input.
  * @example await mountPortrait(canvas, 'monospace', controller.signal)
  */
 export async function mountPortrait(art: HTMLCanvasElement, font: string, signal: AbortSignal) {
     const scene = createScene()
     const minFrame = matchMedia('(pointer: coarse)').matches ? MIN_TOUCH_FRAME_MS : MIN_FRAME_MS
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
     let stage = await buildStage(scene, art, font, sharpWidth(art))
-    if (signal.aborted) return
+    if (signal.aborted) return stage.field.stop()
     let building = false
     let visible = false
     let frame = 0
     let last = 0
     let sampled = -1
+    let snapping = true
 
     function show() {
         art.width = stage.width
@@ -75,8 +75,9 @@ export async function mountPortrait(art: HTMLCanvasElement, font: string, signal
         building = true
         const next = await buildStage(scene, art, font, sharpWidth(art))
         building = false
-        if (signal.aborted) return
+        if (signal.aborted) return next.field.stop()
         scene.press = null
+        stage.field.stop()
         stage = next
         show()
     }
@@ -96,20 +97,20 @@ export async function mountPortrait(art: HTMLCanvasElement, font: string, signal
 
     function draw() {
         const { time, press } = scene
-        const { pen, engraving, face, aura, reel } = stage
+        const { pen, engraving, face, aura, reel, tools, field } = stage
         if (press?.image) {
             pen.begin(art)
             pen.blit(press.image, true)
             reel.drawSelection(draggedRegion(press.x, press.y), time, 1, false)
             return
         }
-        const index = floor(scene.commandTime / COMMAND_SECONDS) % COMMANDS.length
-        const age = scene.commandTime % COMMAND_SECONDS
+        const story = readStory(scene.commandTime)
+        const { index, age } = story
         const power = max(
             exp(-(((age - 1.86) / 0.49) ** 2)),
             clamp(1 - (time - scene.boost) / 1.15)
         )
-        face.draw(time, index, age, power)
+        face.draw(time, story, power)
         if (sampled < 0) {
             reel.fill()
             sampled = time
@@ -118,13 +119,17 @@ export async function mountPortrait(art: HTMLCanvasElement, font: string, signal
             sampled = time
         }
         pen.begin(art)
-        pen.blit(engraving.sky, true)
+        field.draw(pen, time, story)
         aura.drawRadiance(time, power)
+        tools.drawClutter(time, story)
         reel.drawRibbon(time, index, age, -1)
         reel.drawRibbon(time, index, age, 1)
         aura.drawStreams(time, index, age)
+        tools.drawCrescent(time, story)
         pen.blit(face.head)
-        if (time - scene.flash > 1.43 || !scene.shot?.custom) reel.drawKiekje(time)
+        tools.drawViewfinder(time, story)
+        if (time % KIEKJE_SECONDS < 0.1) snapping = index !== REMCORDER && index !== KUIZER
+        if (snapping && (time - scene.flash > 1.43 || !scene.shot?.custom)) reel.drawKiekje(time)
         reel.drawPrint(time)
         if (scene.tracking) {
             pen.g.globalCompositeOperation = 'lighter'
@@ -138,7 +143,8 @@ export async function mountPortrait(art: HTMLCanvasElement, font: string, signal
         frame = 0
         if (!visible || document.hidden) return
         if (last && now - last < minFrame) return wake()
-        const seconds = last ? min(0.05, (now - last) / 1000) : 0
+        const still = reduceMotion.matches
+        const seconds = last && !still ? min(0.05, (now - last) / 1000) : 0
         last = now
         if (!scene.press?.image) {
             scene.time += seconds
@@ -148,7 +154,7 @@ export async function mountPortrait(art: HTMLCanvasElement, font: string, signal
             scene.focusY += (scene.targetY - scene.focusY) * follow
         }
         draw()
-        if (!scene.press?.image) wake()
+        if (!scene.press?.image && !still) wake()
     }
 
     function wake() {
@@ -163,8 +169,7 @@ export async function mountPortrait(art: HTMLCanvasElement, font: string, signal
     }
 
     function runCommand() {
-        const next = (floor(scene.commandTime / COMMAND_SECONDS) + 1) % COMMANDS.length
-        scene.commandTime = next * COMMAND_SECONDS + 1.74
+        scene.commandTime = nextCommandTime(scene.commandTime)
         scene.lastBlink = scene.time + 0.14
         scene.boost = scene.time
         wake()
@@ -260,6 +265,7 @@ export async function mountPortrait(art: HTMLCanvasElement, font: string, signal
     })
     views.observe(art)
     document.addEventListener('visibilitychange', sync, { signal })
+    reduceMotion.addEventListener('change', sync, { signal })
     window.addEventListener('resize', resize, { signal })
     art.addEventListener('contextrestored', rebuild, { signal })
     art.addEventListener('pointermove', move, { signal })
@@ -275,5 +281,6 @@ export async function mountPortrait(art: HTMLCanvasElement, font: string, signal
     signal.addEventListener('abort', () => {
         cancelAnimationFrame(frame)
         views.disconnect()
+        stage.field.stop()
     })
 }

@@ -151,8 +151,7 @@ export function startStory(list: StoryList) {
     live.observe(list)
 
     if (!loaded) addEventListener('load', onLoad, { once: true })
-    addEventListener('scroll', schedule, { passive: true })
-    paint()
+    schedule()
 
     function stop() {
         sizes.disconnect()

@@ -45,7 +45,7 @@ export function createPen(canvas: HTMLCanvasElement, font: string, density = can
         g.lineJoin = 'round'
     }
 
-    function blit(image: HTMLCanvasElement, replace = false) {
+    function blit(image: HTMLCanvasElement | ImageBitmap, replace = false) {
         g.save()
         g.setTransform(1, 0, 0, 1, 0, 0)
         if (replace) g.globalCompositeOperation = 'copy'

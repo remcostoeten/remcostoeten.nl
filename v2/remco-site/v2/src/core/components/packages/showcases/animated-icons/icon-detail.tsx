@@ -6,7 +6,9 @@ import {
     type AnimatedIconProps,
     playIcon
 } from '@/core/components/packages/animated-icons/icon-frame'
+import { prefersReducedMotion } from '@/core/components/packages/empty-state/illustration-motion'
 import { useCopy } from '@/core/components/packages/hooks/use-copy'
+import { useInView } from '@/core/hooks/use-in-view'
 import { cn } from '@/core/utils/cn'
 
 import { CopyMark } from '../wall/copy-mark'
@@ -56,6 +58,7 @@ function InstallButton({ entry, side }: InstallProps) {
 
 export function IconDetail({ entry, ...panel }: WallDetailProps<IconEntry>) {
     const stageRef = useRef<HTMLDivElement>(null)
+    const visible = useInView(stageRef)
     const [values, setValues] = useState(iconDefaults)
     const { trigger, on } = values
     const edited = JSON.stringify(values) !== JSON.stringify(iconDefaults)
@@ -70,10 +73,12 @@ export function IconDetail({ entry, ...panel }: WallDetailProps<IconEntry>) {
     }
 
     useEffect(() => {
-        if (trigger !== 'loop') return
-        const interval = setInterval(play, loopInterval)
+        if (trigger !== 'loop' || !visible || prefersReducedMotion()) return
+        const interval = setInterval(() => {
+            if (!stageRef.current?.closest('[inert]')) play()
+        }, loopInterval)
         return () => clearInterval(interval)
-    }, [trigger])
+    }, [trigger, visible])
 
     function press() {
         if (entry.state) setValues((current) => ({ ...current, on: !current.on }))

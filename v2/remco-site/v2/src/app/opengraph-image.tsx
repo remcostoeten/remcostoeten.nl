@@ -1,7 +1,7 @@
-import { cacheLife } from 'next/cache'
 import { ImageResponse } from 'next/og'
 
 import { site } from '@/core/configs/site-config'
+import { loadOgSerif } from '@/core/seo/og-font'
 
 export const alt = `${site.name}, ${site.jobTitle.toLowerCase()} from the Netherlands`
 export const size = { width: 1200, height: 630 }
@@ -9,25 +9,8 @@ export const contentType = 'image/png'
 
 const role = 'Software engineer · Front-end for SaaS, gov tech and automotive'
 
-async function loadSerif(text: string) {
-    'use cache'
-    cacheLife('max')
-    try {
-        const css = await fetch(
-            `https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@72,300&text=${encodeURIComponent(text)}`
-        ).then((response) => response.text())
-        // Picks the first ttf or otf file URL out of the Google Fonts stylesheet.
-        const url = css.match(/src: url\((.+?)\) format\('(?:opentype|truetype)'\)/)?.[1]
-        if (!url) return null
-        const response = await fetch(url)
-        return response.ok ? await response.arrayBuffer() : null
-    } catch {
-        return null
-    }
-}
-
 export default async function Image() {
-    const serif = await loadSerif(site.name)
+    const serif = await loadOgSerif(site.name)
 
     return new ImageResponse(
         <div

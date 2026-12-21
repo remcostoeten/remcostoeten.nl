@@ -43,9 +43,3 @@ export const projectFanPlacements: readonly FanPlacement[] = [
     { rotate: 0, x: 0, y: -6 },
     { rotate: 14, x: 46, y: 0 }
 ]
-
-export const musicFanPlacements: readonly FanPlacement[] = [
-    { rotate: -12, x: -42, y: 0 },
-    { rotate: 0, x: 0, y: -6 },
-    { rotate: 12, x: 42, y: 0 }
-]

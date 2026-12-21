@@ -67,8 +67,8 @@ export default function FindReplaceTool() {
         )
     )
 
-    const runReplaceAll = useCallback(() => {
-        const result = store.replaceAll()
+    const runReplaceAll = useCallback(async () => {
+        const result = await store.replaceAll()
         if (!result.ok) {
             toast.error(result.error)
             return

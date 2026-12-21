@@ -8,20 +8,61 @@ import { Button } from '@/core/components/tools/ui/button'
 import { cn } from '@/core/utils/cn'
 
 import { MediaDropzone } from '../components/media-dropzone'
-import { Segmented } from '../link-extractor/components/segmented'
+import { SegmentedControl } from '../components/segmented-control'
 import { bytesToHuman } from '../utils/format'
 import { ACCEPTED_INPUT, DEFAULT_QUALITY, FORMAT_OPTIONS, MAX_FILES } from './constants'
 import type { ConvertedImage, ImageFormat } from './types'
-import { outputMime, outputName, validateHeicFile } from './utils'
+import {
+    browserReadableType,
+    errorText,
+    failureReason,
+    outputMime,
+    outputName,
+    reencode,
+    validateHeicFile
+} from './utils'
 
 type Status = {
     mode: 'idle' | 'processing' | 'success' | 'error'
     message: string
 }
 
+type Failure = {
+    name: string
+    reason: string
+}
+
+const DOWNLOAD_STAGGER_MS = 300
+
 const IDLE_STATUS: Status = {
     mode: 'idle',
     message: 'Choose HEIC photos to get started.'
+}
+
+function finishedStatus(converted: number, failures: Failure[], total: number): Status {
+    if (failures.length === 0) {
+        return {
+            mode: 'success',
+            message:
+                converted === 1
+                    ? 'Done, your image is ready to download.'
+                    : `Done, ${converted} images are ready to download.`
+        }
+    }
+    const failed = failures.map((failure) => `${failure.name} (${failure.reason})`).join(', ')
+    if (converted === 0) {
+        return {
+            mode: 'error',
+            message:
+                total === 1
+                    ? `${failures[0].name} could not be converted: ${failures[0].reason}. Check that it is a valid HEIC or HEIF photo.`
+                    : `None of the photos could be converted: ${failed}.`
+        }
+    }
+    return {
+        mode: 'error',
+        message: `Converted ${total - failures.length} of ${total} photos. Not converted: ${failed}.`
+    }
 }
 
 function download(result: ConvertedImage) {
@@ -42,21 +83,38 @@ export default function HeicConverter() {
     const [busy, setBusy] = useState(false)
     const [completed, setCompleted] = useState(0)
     const resultsRef = useRef<ConvertedImage[]>([])
+    const cancelledRef = useRef(false)
+    const downloadTimersRef = useRef<number[]>([])
 
     useEffect(() => {
         resultsRef.current = results
     }, [results])
 
-    useEffect(
-        () => () => {
+    useEffect(() => {
+        cancelledRef.current = false
+        return () => {
+            cancelledRef.current = true
+            for (const timer of downloadTimersRef.current) window.clearTimeout(timer)
             for (const result of resultsRef.current) {
                 URL.revokeObjectURL(result.url)
             }
-        },
-        []
-    )
+        }
+    }, [])
+
+    function stopDownloads() {
+        for (const timer of downloadTimersRef.current) window.clearTimeout(timer)
+        downloadTimersRef.current = []
+    }
+
+    function downloadAll() {
+        stopDownloads()
+        downloadTimersRef.current = results.map((result, index) =>
+            window.setTimeout(() => download(result), index * DOWNLOAD_STAGGER_MS)
+        )
+    }
 
     function clearResults() {
+        stopDownloads()
         for (const result of resultsRef.current) URL.revokeObjectURL(result.url)
         resultsRef.current = []
         setResults([])
@@ -65,7 +123,9 @@ export default function HeicConverter() {
 
     function selectFiles(selected: FileList | File[]) {
         if (busy) return
-        const incoming = Array.from(selected).slice(0, MAX_FILES)
+        const all = Array.from(selected)
+        const incoming = all.slice(0, MAX_FILES)
+        const skipped = all.length - incoming.length
         const invalid = incoming
             .map(validateHeicFile)
             .find((message): message is string => message !== null)
@@ -83,12 +143,16 @@ export default function HeicConverter() {
         }
 
         setFiles(incoming)
+        const ready =
+            incoming.length === 1
+                ? 'Photo ready to convert.'
+                : `${incoming.length} photos ready to convert.`
         setStatus({
             mode: 'idle',
             message:
-                incoming.length === 1
-                    ? 'Photo ready to convert.'
-                    : `${incoming.length} photos ready to convert.`
+                skipped > 0
+                    ? `${ready} Only ${MAX_FILES} photos fit in one batch, so ${skipped} ${skipped === 1 ? 'was' : 'were'} left out.`
+                    : ready
         })
     }
 
@@ -110,77 +174,90 @@ export default function HeicConverter() {
         clearResults()
         setStatus({ mode: 'processing', message: 'Loading the HEIC decoder…' })
 
+        let heic2any: (typeof import('heic2any'))['default']
         try {
-            const { default: heic2any } = await import('heic2any')
-            const convertedResults: ConvertedImage[] = []
-
-            const sourceKeyMap = new Map<string, number>()
-            for (const file of files) {
-                const key = `${file.name}-${file.lastModified}`
-                sourceKeyMap.set(key, (sourceKeyMap.get(key) || 0) + 1)
-            }
-
-            const sourceKeyOccurrences = new Map<string, number>()
-
-            for (const [fileIndex, file] of files.entries()) {
-                setStatus({
-                    mode: 'processing',
-                    message: `Converting ${file.name} (${fileIndex + 1} of ${files.length})…`
-                })
-                const converted = await heic2any({
-                    blob: file,
-                    toType: outputMime(format),
-                    quality: format === 'jpeg' ? quality : undefined
-                })
-                const blobs = Array.isArray(converted) ? converted : [converted]
-
-                const sourceKey = `${file.name}-${file.lastModified}`
-                const isColliding = sourceKeyMap.get(sourceKey)! > 1
-                const batchDiscriminator = sourceKeyOccurrences.get(sourceKey) || 0
-                sourceKeyOccurrences.set(sourceKey, batchDiscriminator + 1)
-
-                for (const [imageIndex, blob] of blobs.entries()) {
-                    const hasMultipleImages = blobs.length > 1
-                    convertedResults.push({
-                        id: `${sourceKey}-${batchDiscriminator}-${imageIndex}`,
-                        name: outputName(
-                            file.name,
-                            format,
-                            hasMultipleImages ? imageIndex : undefined,
-                            isColliding ? batchDiscriminator : undefined
-                        ),
-                        url: URL.createObjectURL(blob),
-                        size: blob.size,
-                        sourceName: file.name
-                    })
-                    resultsRef.current = convertedResults
-                }
-                setCompleted(fileIndex + 1)
-            }
-
-            resultsRef.current = convertedResults
-            setResults(convertedResults)
-            setStatus({
-                mode: 'success',
-                message:
-                    convertedResults.length === 1
-                        ? 'Done, your image is ready to download.'
-                        : `Done, ${convertedResults.length} images are ready to download.`
-            })
-        } catch (error) {
-            for (const result of resultsRef.current) URL.revokeObjectURL(result.url)
-            resultsRef.current = []
-            setResults([])
+            heic2any = (await import('heic2any')).default
+        } catch {
+            if (cancelledRef.current) return
             setStatus({
                 mode: 'error',
                 message:
-                    error instanceof Error && error.message.toLowerCase().includes('memory')
-                        ? 'The browser ran out of memory. Try fewer or smaller photos.'
-                        : 'This file could not be decoded. Check that it is a valid HEIC or HEIF photo.'
+                    'The HEIC decoder could not be loaded. Check your connection and try again.'
             })
-        } finally {
             setBusy(false)
+            return
         }
+
+        const convertedResults: ConvertedImage[] = []
+        const failures: Failure[] = []
+        const mime = outputMime(format)
+        const jpegQuality = format === 'jpeg' ? quality : undefined
+
+        const sourceKeyMap = new Map<string, number>()
+        for (const file of files) {
+            const key = `${file.name}-${file.lastModified}`
+            sourceKeyMap.set(key, (sourceKeyMap.get(key) || 0) + 1)
+        }
+
+        const sourceKeyOccurrences = new Map<string, number>()
+
+        for (const [fileIndex, file] of files.entries()) {
+            if (cancelledRef.current) return
+            setStatus({
+                mode: 'processing',
+                message: `Converting ${file.name} (${fileIndex + 1} of ${files.length})…`
+            })
+
+            let blobs: Blob[]
+            try {
+                const converted = await heic2any({
+                    blob: file,
+                    toType: mime,
+                    quality: jpegQuality
+                })
+                blobs = Array.isArray(converted) ? converted : [converted]
+            } catch (error) {
+                const message = errorText(error)
+                const readableType = browserReadableType(message)
+                try {
+                    if (readableType === null) throw error
+                    blobs = [readableType === mime ? file : await reencode(file, mime, jpegQuality)]
+                } catch {
+                    if (cancelledRef.current) return
+                    failures.push({ name: file.name, reason: failureReason(message) })
+                    setCompleted(fileIndex + 1)
+                    continue
+                }
+            }
+            if (cancelledRef.current) return
+
+            const sourceKey = `${file.name}-${file.lastModified}`
+            const isColliding = (sourceKeyMap.get(sourceKey) ?? 0) > 1
+            const batchDiscriminator = sourceKeyOccurrences.get(sourceKey) || 0
+            sourceKeyOccurrences.set(sourceKey, batchDiscriminator + 1)
+
+            for (const [imageIndex, blob] of blobs.entries()) {
+                const hasMultipleImages = blobs.length > 1
+                convertedResults.push({
+                    id: `${sourceKey}-${batchDiscriminator}-${imageIndex}`,
+                    name: outputName(
+                        file.name,
+                        format,
+                        hasMultipleImages ? imageIndex : undefined,
+                        isColliding ? batchDiscriminator : undefined
+                    ),
+                    url: URL.createObjectURL(blob),
+                    size: blob.size,
+                    sourceName: file.name
+                })
+            }
+            resultsRef.current = [...convertedResults]
+            setResults(resultsRef.current)
+            setCompleted(fileIndex + 1)
+        }
+
+        setStatus(finishedStatus(convertedResults.length, failures, files.length))
+        setBusy(false)
     }
 
     const progress = files.length > 0 ? (completed / files.length) * 100 : 0
@@ -212,10 +289,10 @@ export default function HeicConverter() {
                 <div className='flex flex-wrap items-center gap-x-5 gap-y-3 p-3'>
                     <div className='flex items-center gap-2'>
                         <span className='text-xs text-muted-foreground'>Format</span>
-                        <Segmented
+                        <SegmentedControl
                             label='Output format'
                             value={format}
-                            options={FORMAT_OPTIONS}
+                            segments={FORMAT_OPTIONS}
                             onChange={changeFormat}
                         />
                     </div>
@@ -271,7 +348,7 @@ export default function HeicConverter() {
                                 size='sm'
                                 variant='outline'
                                 className='h-8 gap-1.5 text-xs'
-                                onClick={() => results.forEach(download)}
+                                onClick={downloadAll}
                             >
                                 <Download aria-hidden className='size-3.5' />
                                 Download all

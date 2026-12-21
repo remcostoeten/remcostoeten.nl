@@ -10,15 +10,21 @@ import {
     useState
 } from 'react'
 
-import {
-    LIVE_PREVIEW_CHAR_LIMIT,
-    MAX_SNAPSHOTS,
-    MAX_UNDO_STEPS,
-    MAX_WORKSPACES
-} from '../constants'
-import type { FindOptions, PersistedState, Snapshot, Workspace } from '../types'
-import { applyReplacement, findMatches } from '../utils/search'
-import type { ReplaceMode } from '../utils/search'
+import { toast } from '@/core/components/tools/ui/toast'
+
+import { MAX_SNAPSHOT_CHARS, MAX_SNAPSHOTS, MAX_UNDO_STEPS, MAX_WORKSPACES } from '../constants'
+import type {
+    FindOptions,
+    LiveComputation,
+    PersistedState,
+    ReplaceMode,
+    ReplaceResult,
+    Snapshot,
+    Workspace
+} from '../types'
+import { applyReplacement, computeLive } from '../utils/search'
+import { createSearchRunner, runOutcomeError } from '../utils/search-runner'
+import type { SearchRunner } from '../utils/search-runner'
 import {
     createId,
     createInitialState,
@@ -26,6 +32,19 @@ import {
     loadPersistedState,
     savePersistedState
 } from '../utils/storage'
+
+const LIVE_TIMEOUT_MS = 2000
+const ACTION_TIMEOUT_MS = 8000
+
+type LiveState = LiveComputation & {
+    text: string
+}
+
+const EMPTY_LIVE: LiveState = {
+    text: '',
+    search: { ok: true, matches: [], truncated: false },
+    preview: null
+}
 
 type State = {
     hydrated: boolean
@@ -82,7 +101,7 @@ function pushUndoState(state: State, previousInput: string): State {
 
 function capSnapshots(snapshots: Snapshot[]): Snapshot[] {
     if (snapshots.length <= MAX_SNAPSHOTS) return snapshots
-    const removable = snapshots.findIndex((snapshot) => !snapshot.pinned)
+    const removable = snapshots.findLastIndex((snapshot) => !snapshot.pinned)
     if (removable === -1) return snapshots.slice(0, MAX_SNAPSHOTS)
     return snapshots.filter((_, index) => index !== removable)
 }
@@ -331,31 +350,77 @@ export function useFindReplaceStore() {
     }, [state.hydrated, state.activeWorkspaceId, state.workspaces])
 
     const workspace = getActive(state)
+    const workspaceRef = useRef(workspace)
+    const liveRunner = useRef<SearchRunner | null>(null)
+    const actionRunner = useRef<SearchRunner | null>(null)
+
+    useEffect(() => {
+        workspaceRef.current = workspace
+    }, [workspace])
+
+    useEffect(() => {
+        const live = createSearchRunner(true)
+        const action = createSearchRunner(false)
+        liveRunner.current = live
+        actionRunner.current = action
+        return () => {
+            live.dispose()
+            action.dispose()
+            liveRunner.current = null
+            actionRunner.current = null
+        }
+    }, [])
 
     const deferredInput = useDeferredValue(workspace.input)
     const deferredSearch = useDeferredValue(workspace.search)
     const deferredOptions = useDeferredValue(workspace.options)
     const deferredReplace = useDeferredValue(workspace.replace)
+    const inWorker = deferredOptions.regex && deferredSearch !== ''
 
-    const searchResult = useMemo(
-        () => findMatches(deferredInput, deferredSearch, deferredOptions),
-        [deferredInput, deferredSearch, deferredOptions]
-    )
-
-    const livePreview = useMemo(() => {
-        if (deferredSearch === '' || deferredInput.length > LIVE_PREVIEW_CHAR_LIMIT) {
-            return null
+    const syncLive = useMemo<LiveState | null>(() => {
+        if (inWorker) return null
+        return {
+            text: deferredInput,
+            ...computeLive(deferredInput, deferredSearch, deferredReplace, deferredOptions)
         }
-        const result = applyReplacement(
-            deferredInput,
-            deferredSearch,
-            deferredReplace,
-            deferredOptions,
-            'all'
-        )
-        return result.ok ? result : null
-    }, [deferredInput, deferredSearch, deferredReplace, deferredOptions])
+    }, [inWorker, deferredInput, deferredSearch, deferredReplace, deferredOptions])
 
+    const [workerLive, setWorkerLive] = useState<LiveState>(EMPTY_LIVE)
+
+    useEffect(() => {
+        const runner = liveRunner.current
+        if (!inWorker || !runner) return
+        let current = true
+        const job = {
+            kind: 'live' as const,
+            text: deferredInput,
+            search: deferredSearch,
+            replace: deferredReplace,
+            options: deferredOptions
+        }
+        void runner.run(job, LIVE_TIMEOUT_MS).then((outcome) => {
+            if (!current || outcome.status === 'cancelled') return
+            if (outcome.status === 'done' && outcome.response.kind === 'live') {
+                setWorkerLive({ text: job.text, ...outcome.response.live })
+                return
+            }
+            setWorkerLive({
+                text: job.text,
+                search: {
+                    ok: false,
+                    error: runOutcomeError(outcome.status === 'done' ? 'failed' : outcome.status)
+                },
+                preview: null
+            })
+        })
+        return () => {
+            current = false
+        }
+    }, [inWorker, deferredInput, deferredSearch, deferredReplace, deferredOptions])
+
+    const live = syncLive ?? workerLive
+    const searchResult = live.search
+    const livePreview = live.preview
     const matches = searchResult.ok ? searchResult.matches : []
 
     useEffect(() => {
@@ -403,97 +468,103 @@ export function useFindReplaceStore() {
         dispatch({ type: 'patch-workspace', patch: { output } })
     }, [])
 
-    const makeSnapshot = useCallback(
-        (label: string, output: string, replacementCount: number): Snapshot => ({
-            id: createId(),
-            label,
-            createdAt: Date.now(),
-            pinned: false,
-            input: workspace.input,
-            output,
-            search: workspace.search,
-            replace: workspace.replace,
-            options: { ...workspace.options },
-            replacementCount
-        }),
+    const addSnapshot = useCallback(
+        (label: string, output: string, replacementCount: number) => {
+            if (workspace.input.length + output.length > MAX_SNAPSHOT_CHARS) {
+                toast.info('This text is too large to keep as a snapshot')
+                return
+            }
+            dispatch({
+                type: 'add-snapshot',
+                snapshot: {
+                    id: createId(),
+                    label,
+                    createdAt: Date.now(),
+                    pinned: false,
+                    input: workspace.input,
+                    output,
+                    search: workspace.search,
+                    replace: workspace.replace,
+                    options: { ...workspace.options },
+                    replacementCount
+                }
+            })
+        },
         [workspace]
     )
 
-    const replaceAll = useCallback(() => {
-        const result = applyReplacement(
-            workspace.input,
-            workspace.search,
-            workspace.replace,
-            workspace.options,
-            'all'
-        )
-        if (!result.ok) return result
-        dispatch({ type: 'patch-workspace', patch: { output: result.text } })
-        dispatch({
-            type: 'add-snapshot',
-            snapshot: makeSnapshot(
-                `Replace all · ${result.count} change${result.count === 1 ? '' : 's'}`,
-                result.text,
-                result.count
+    const runReplace = useCallback(
+        async (mode: ReplaceMode): Promise<ReplaceResult> => {
+            const { id, input, search, replace, options } = workspace
+            if (!options.regex || search === '') {
+                return applyReplacement(input, search, replace, options, mode)
+            }
+            const runner = actionRunner.current
+            if (!runner) return { ok: false, error: runOutcomeError('failed') }
+            const outcome = await runner.run(
+                { kind: 'replace', text: input, search, replace, options, mode },
+                ACTION_TIMEOUT_MS
             )
-        })
-        return result
-    }, [workspace, makeSnapshot])
+            if (outcome.status !== 'done' || outcome.response.kind !== 'replace') {
+                return {
+                    ok: false,
+                    error: runOutcomeError(outcome.status === 'done' ? 'failed' : outcome.status)
+                }
+            }
+            const latest = workspaceRef.current
+            if (latest.id !== id || latest.input !== input) {
+                return { ok: false, error: 'The text changed while replacing. Try again.' }
+            }
+            return outcome.response.result
+        },
+        [workspace]
+    )
 
-    const replaceFirst = useCallback(() => {
-        const result = applyReplacement(
-            workspace.input,
-            workspace.search,
-            workspace.replace,
-            workspace.options,
-            'first'
+    const replaceAll = useCallback(async () => {
+        const result = await runReplace('all')
+        if (!result.ok) return result
+        dispatch({ type: 'patch-workspace', patch: { output: result.text } })
+        addSnapshot(
+            `Replace all · ${result.count} change${result.count === 1 ? '' : 's'}`,
+            result.text,
+            result.count
         )
+        return result
+    }, [runReplace, addSnapshot])
+
+    const replaceFirst = useCallback(async () => {
+        const result = await runReplace('first')
         if (!result.ok) return result
         dispatch({ type: 'patch-workspace', patch: { output: result.text } })
         return result
-    }, [workspace])
+    }, [runReplace])
 
-    const replaceCurrent = useCallback(() => {
-        if (matches.length === 0) return { ok: true as const, count: 0 }
-        const result = applyReplacement(
-            workspace.input,
-            workspace.search,
-            workspace.replace,
-            workspace.options,
-            { nth: currentMatchIndex }
-        )
+    const replaceCurrent = useCallback(async (): Promise<ReplaceResult> => {
+        if (matches.length === 0) return { ok: true, text: workspace.input, count: 0 }
+        const result = await runReplace({ nth: currentMatchIndex })
         if (!result.ok) return result
         dispatch({ type: 'set-input', text: result.text, pushUndo: true })
         return result
-    }, [workspace, matches.length, currentMatchIndex])
+    }, [runReplace, workspace.input, matches.length, currentMatchIndex])
 
     const replaceAdvanced = useCallback(
-        (mode: ReplaceMode, label: string) => {
-            const result = applyReplacement(
-                workspace.input,
-                workspace.search,
-                workspace.replace,
-                workspace.options,
-                mode
-            )
+        async (mode: ReplaceMode, label: string) => {
+            const result = await runReplace(mode)
             if (!result.ok) return result
             dispatch({
                 type: 'patch-workspace',
                 patch: { output: result.text }
             })
             if (result.count > 0) {
-                dispatch({
-                    type: 'add-snapshot',
-                    snapshot: makeSnapshot(
-                        `${label} · ${result.count} change${result.count === 1 ? '' : 's'}`,
-                        result.text,
-                        result.count
-                    )
-                })
+                addSnapshot(
+                    `${label} · ${result.count} change${result.count === 1 ? '' : 's'}`,
+                    result.text,
+                    result.count
+                )
             }
             return result
         },
-        [workspace, makeSnapshot]
+        [runReplace, addSnapshot]
     )
 
     const nextMatch = useCallback(() => {
@@ -508,16 +579,13 @@ export function useFindReplaceStore() {
 
     const createSnapshot = useCallback(
         (label?: string) => {
-            dispatch({
-                type: 'add-snapshot',
-                snapshot: makeSnapshot(
-                    label ?? `Snapshot · ${new Date().toLocaleTimeString()}`,
-                    displayedOutput,
-                    livePreview?.count ?? 0
-                )
-            })
+            addSnapshot(
+                label ?? `Snapshot · ${new Date().toLocaleTimeString()}`,
+                displayedOutput,
+                livePreview?.count ?? 0
+            )
         },
-        [makeSnapshot, displayedOutput, livePreview]
+        [addSnapshot, displayedOutput, livePreview]
     )
 
     const swapPanels = useCallback(() => {
@@ -533,6 +601,7 @@ export function useFindReplaceStore() {
         workspaces: state.workspaces,
         workspace,
         matches,
+        matchedInput: live.text,
         searchError: searchResult.ok ? null : searchResult.error,
         matchesTruncated: searchResult.ok ? searchResult.truncated : false,
         currentMatchIndex,

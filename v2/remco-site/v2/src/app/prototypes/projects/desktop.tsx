@@ -26,6 +26,8 @@ const start: Record<string, Spot> = {
     kiekje: { x: 6, y: 45, width: 50 }
 }
 
+const placed = projects.filter((project) => project.slug in start)
+
 function clamp(value: number, min: number, max: number) {
     return Math.min(Math.max(value, min), max)
 }
@@ -37,7 +39,7 @@ export function Desktop() {
     const [order, setOrder] = useState(['spoar', 'kiekje', 'skriuw', 'dora'])
     const [large, setLarge] = useState<string | null>(null)
     const [dragging, setDragging] = useState(false)
-    const front = projects.find((project) => project.slug === order.at(-1)) ?? projects[0]
+    const front = placed.find((project) => project.slug === order.at(-1)) ?? placed[0]
 
     function raise(slug: string) {
         setOrder((current) => [...current.filter((item) => item !== slug), slug])
@@ -81,7 +83,7 @@ export function Desktop() {
                     ref={area}
                     style={{ userSelect: 'none' }}
                 >
-                    {projects.map((project) => {
+                    {placed.map((project) => {
                         const { slug } = project
                         const spot = large === slug ? { x: 0, y: 0, width: 100 } : spots[slug]
                         return (
@@ -145,7 +147,7 @@ export function Desktop() {
                     })}
                 </div>
                 <div className='flex h-9 items-stretch border-t border-(--color-border-subtle) bg-(--color-project-card-inner) px-1'>
-                    {projects.map((project) => (
+                    {placed.map((project) => (
                         <button
                             aria-pressed={project.slug === front.slug}
                             className='cursor-pointer px-3 text-xs text-muted-foreground transition-colors duration-150 outline-none hover:text-foreground focus-visible:text-foreground aria-pressed:text-foreground'

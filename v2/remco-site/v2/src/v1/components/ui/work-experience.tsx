@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/v1/shared/lib/cn";
+import { cn } from "@/core/utils/cn";
 import { useInViewOnce } from "@/v1/hooks/use-in-view-once";
 import * as m from "motion/react-m";
 import {

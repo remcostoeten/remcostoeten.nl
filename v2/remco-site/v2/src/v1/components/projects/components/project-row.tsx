@@ -3,7 +3,7 @@
 import { memo, lazy, Suspense } from "react";
 import { ExternalLink, Eye, ChevronDown } from "lucide-react";
 import { Github } from "@/v1/components/ui/brand-icons";
-import { cn } from "@/v1/shared/lib/cn";
+import { cn } from "@/core/utils/cn";
 import type { IProject, TPreview } from "../types";
 import { ProjectPreviewSkeleton } from "./project-preview-skeleton";
 

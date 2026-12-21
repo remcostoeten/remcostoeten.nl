@@ -9,16 +9,16 @@
 	],
 	"files": [
 		{
-			"path": "registry/animated-icon-link/icons/link.tsx",
+			"path": "src/core/components/packages/animated-icons/icons/link.tsx",
 			"type": "registry:component",
 			"target": "@components/animated-icons/icons/link.tsx",
-			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from \"../icon-frame\";\nimport \"./link.css\";\n\nexport function AnimatedLinkIcon(props: AnimatedIconProps) {\n  return (\n    <AnimatedIconFrame name=\"link\" {...props}>\n      <path\n        data-part=\"link\"\n        pathLength={40}\n        strokeDasharray=\"36.9 3.1\"\n        d=\"m9.143 10.691l.207-.207a5.067 5.067 0 1 1 7.166 7.166l-2.866 2.866a5.067 5.067 0 1 1-7.166-7.166z\"\n      />\n      <path\n        data-part=\"link\"\n        pathLength={40}\n        strokeDasharray=\"36.9 3.1\"\n        d=\"m14.857 13.309l-.207.207A5.067 5.067 0 1 1 7.484 6.35l2.866-2.866a5.067 5.067 0 1 1 7.166 7.166z\"\n      />\n    </AnimatedIconFrame>\n  );\n}\n"
+			"content": "import { AnimatedIconFrame, type AnimatedIconProps } from '../icon-frame'\n\nimport './link.css'\n\nexport function AnimatedLinkIcon(props: AnimatedIconProps) {\n    return (\n        <AnimatedIconFrame name='link' {...props}>\n            <path\n                data-part='link'\n                pathLength={40}\n                strokeDasharray='36.9 3.1'\n                d='m9.143 10.691l.207-.207a5.067 5.067 0 1 1 7.166 7.166l-2.866 2.866a5.067 5.067 0 1 1-7.166-7.166z'\n            />\n            <path\n                data-part='link'\n                pathLength={40}\n                strokeDasharray='36.9 3.1'\n                d='m14.857 13.309l-.207.207A5.067 5.067 0 1 1 7.484 6.35l2.866-2.866a5.067 5.067 0 1 1 7.166 7.166z'\n            />\n        </AnimatedIconFrame>\n    )\n}\n"
 		},
 		{
-			"path": "registry/animated-icon-link/icons/link.css",
+			"path": "src/core/components/packages/animated-icons/icons/link.css",
 			"type": "registry:file",
 			"target": "@components/animated-icons/icons/link.css",
-			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n  &[data-icon=\"link\"] [data-part=\"link\"] {\n    animation-name: icon-link-run;\n    animation-duration: 1100ms;\n  }\n}\n\n@keyframes icon-link-run {\n  to {\n    stroke-dashoffset: -40;\n  }\n}\n"
+			"content": ":is([data-icon-hover] .animated-icon, .animated-icon[data-icon-hover], .animated-icon[data-play]) {\n    &[data-icon='link'] [data-part='link'] {\n        animation-name: icon-link-run;\n        animation-duration: 1100ms;\n    }\n}\n\n@keyframes icon-link-run {\n    to {\n        stroke-dashoffset: -40;\n    }\n}\n"
 		}
 	]
 }

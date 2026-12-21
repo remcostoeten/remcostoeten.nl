@@ -256,6 +256,10 @@ export function Exploded() {
         let frame = 0
         let visible = true
 
+        function wake() {
+            if (!frame && visible && !calm) frame = requestAnimationFrame(loop)
+        }
+
         function loop(time: number) {
             if (!pointer) {
                 target.x = Math.sin(time / 2400) * 0.5
@@ -270,7 +274,9 @@ export function Exploded() {
                     `translate(${(now.x * depth * 9).toFixed(2)} ${(now.y * depth * 6).toFixed(2)})`
                 )
             }
-            frame = requestAnimationFrame(loop)
+            const settled =
+                pointer && Math.abs(target.x - now.x) + Math.abs(target.y - now.y) < 0.001
+            frame = settled ? 0 : requestAnimationFrame(loop)
         }
 
         function move(event: PointerEvent) {
@@ -279,17 +285,20 @@ export function Exploded() {
             target.x = ((event.clientX - rect.left) / rect.width - 0.5) * 2
             target.y = ((event.clientY - rect.top) / rect.height - 0.5) * 2
             pointer = true
+            wake()
         }
 
         function leave() {
             pointer = false
+            wake()
         }
 
         const views = new IntersectionObserver(([entry]) => {
             visible = entry.isIntersecting
             svg.dataset['live'] = String(visible)
             cancelAnimationFrame(frame)
-            if (visible && !calm) frame = requestAnimationFrame(loop)
+            frame = 0
+            wake()
         })
         views.observe(svg)
         const surface = svg.parentElement ?? document.body

@@ -26,16 +26,20 @@ type Props = {
     params: Promise<{ slug: string }>
 }
 
-const demos: Partial<Record<string, { name: DemoName; lead: string }>> = {
+const demos: Partial<Record<string, { name: DemoName; lead: string; height: string }>> = {
     'auth-drawer': {
         name: 'auth-drawer',
-        lead: 'The real drawer, running on this page against the mock adapter. Sign in, register, OAuth and password reset all work.'
+        lead: 'The real drawer, running on this page against the mock adapter. Sign in, register, OAuth and password reset all work.',
+        height: 'min-h-30 sm:min-h-26'
     },
     notifier: {
         name: 'notifier',
-        lead: 'Save the form to see one notification move from loading to success.'
+        lead: 'Save the form to see one notification move from loading to success.',
+        height: 'min-h-27 sm:min-h-15'
     }
 }
+
+export const instant = true
 
 export function generateStaticParams() {
     return npmPackages.map((pkg) => ({ slug: pkg.slug }))
@@ -43,7 +47,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const pkg = getDeveloperPackage((await params).slug)
-    return pkg?.npmUrl ? packageMetadata(pkg) : notFoundMetadata('Package not found')
+    return pkg?.npmUrl
+        ? packageMetadata(pkg, {
+              url: `/packages/${pkg.slug}/opengraph-image`,
+              alt: `${pkg.name}: ${pkg.tagline}`
+          })
+        : notFoundMetadata('Package not found')
 }
 
 function DemoSection({ pkg }: { pkg: DeveloperPackage }) {
@@ -59,7 +68,7 @@ function DemoSection({ pkg }: { pkg: DeveloperPackage }) {
                 </header>
                 <div className='ps-body'>
                     <p className='ps-lead'>{demo.lead}</p>
-                    <LazyDemo className='min-h-24' name={demo.name}>
+                    <LazyDemo className={demo.height} name={demo.name}>
                         <p className='font-mono text-[11px] text-muted-foreground'>Loading demo…</p>
                     </LazyDemo>
                 </div>

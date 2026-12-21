@@ -1,4 +1,4 @@
-import { CopyButton } from '@/core/components/home/resources/components/copy-button'
+import { CopyButton } from '@/core/components/packages/showcases/wall/copy-button'
 
 import { HighlightedCommand } from './highlight'
 
@@ -15,7 +15,9 @@ export function InstallLine({ command, label }: Props) {
             <code>
                 <HighlightedCommand command={command} />
             </code>
-            <CopyButton command={command} label={label} />
+            <span className='flex pr-1.5'>
+                <CopyButton label={label} text={command} />
+            </span>
         </div>
     )
 }

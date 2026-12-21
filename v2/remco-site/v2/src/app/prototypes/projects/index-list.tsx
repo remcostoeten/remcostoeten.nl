@@ -13,14 +13,16 @@ const crops: Record<string, string> = {
     kiekje: 'w-[178%] -translate-x-[10%] -translate-y-[37%]'
 }
 
+const listed = projects.filter((project) => project.slug in crops)
+
 export function Index() {
     const [active, setActive] = useState(0)
-    const project = projects[active]
+    const project = listed[active]
 
     return (
         <div className='mb-12 grid grid-cols-[176px_minmax(0,1fr)] gap-x-6 max-sm:grid-cols-1 max-sm:gap-y-5'>
             <ul className='flex flex-col max-sm:flex-row max-sm:flex-wrap max-sm:gap-x-5'>
-                {projects.map((item, index) => (
+                {listed.map((item, index) => (
                     <li key={item.slug}>
                         <button
                             aria-pressed={index === active}
@@ -43,7 +45,7 @@ export function Index() {
             </ul>
             <div>
                 <div className='relative aspect-[16/11] overflow-clip rounded-md border border-(--color-border-subtle) bg-(--color-project-card-inner)'>
-                    {projects.map((item, index) => (
+                    {listed.map((item, index) => (
                         <div
                             aria-hidden={index !== active}
                             className='absolute inset-0 opacity-0 transition-opacity duration-150 ease-out data-active:opacity-100'

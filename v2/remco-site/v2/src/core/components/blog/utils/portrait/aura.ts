@@ -3,7 +3,11 @@ import { TAU } from './math'
 import type { Pen } from './pen'
 import type { Scene } from './scene'
 
-const { PI, cos, sin } = Math
+const { PI, ceil, cos, sin } = Math
+
+const SPARKS = [JADE, PINK, GOLD, GOLD]
+const SPARK_COLORS = [JADE, PINK, GOLD]
+const LEVELS = 5
 
 /**
  * @name createAura
@@ -12,41 +16,46 @@ const { PI, cos, sin } = Math
  * aura.drawRadiance(time, 0.4)
  */
 export function createAura(scene: Scene, pen: Pen) {
-    const { arc, dot, glow, segment, star, stroke } = pen
+    const { arc, glow, star, stroke } = pen
+
+    function spark(t: number, power: number, color: string, level: number) {
+        const reach = 5 + power * 13
+        pen.g.beginPath()
+        for (let i = 0; i < 150; i++) {
+            if (SPARKS[i % 4] !== color) continue
+            const u = (t * 0.15 + i * 0.38196) % 1
+            if (ceil(sin(u * PI) * LEVELS) !== level) continue
+            const a = (TAU * i) / 150 + t * 0.027
+            const r = 163 + u * 196
+            const x = r * cos(a)
+            const y = r * sin(a)
+            pen.g.moveTo(x, y)
+            pen.g.lineTo(x + cos(a) * reach, y + sin(a) * reach)
+            pen.g.rect(x - 0.7, y - 0.7, 1.4, 1.4)
+            if (i % 7) continue
+            pen.g.moveTo(x - 3.2, y)
+            pen.g.lineTo(x + 3.2, y)
+            pen.g.moveTo(x, y - 4.3)
+            pen.g.lineTo(x, y + 4.3)
+        }
+        stroke(color, 1, (0.85 * level) / LEVELS)
+    }
 
     function drawRadiance(t: number, power: number) {
         pen.g.save()
         pen.g.globalCompositeOperation = 'lighter'
         pen.g.translate(scene.focusX * 7, 201 + scene.focusY * 6)
-        for (let i = 0; i < 150; i++) {
-            const a = (TAU * i) / 150 + t * 0.027
-            const u = (t * 0.15 + i * 0.38196) % 1
-            const r = 163 + u * 196
-            const intensity = sin(u * PI)
-            const c = i % 4 === 0 ? JADE : i % 4 === 1 ? PINK : GOLD
-            const x = r * cos(a),
-                y = r * sin(a)
-            segment(
-                x,
-                y,
-                x + cos(a) * (5 + power * 13),
-                y + sin(a) * (5 + power * 13),
-                c,
-                0.98,
-                0.66 * intensity
-            )
-            if (i % 7 === 0) star(x, y, 3.2, c, intensity)
-            else dot(x, y, 1.24, c, intensity)
-        }
+        for (const color of SPARK_COLORS)
+            for (let level = 1; level <= LEVELS; level++) spark(t, power, color, level)
         pen.g.rotate(0.034 * t + scene.focusX * 0.12)
         pen.g.lineCap = 'butt'
-        for (let j = 0; j < 4; j++) {
+        for (let j = 0; j < 4; j += 2) {
             const r = 160 + 18 * j + 3.4 * cos(t + j)
             pen.g.beginPath()
             pen.g.arc(0, 0, r, 0, TAU)
             pen.g.setLineDash([2.6, 2.4 + j * 1.4])
-            pen.g.lineDashOffset = t * (j % 2 ? -11 : 13)
-            stroke(j % 2 ? GOLD : JADE, 1.6, 0.78)
+            pen.g.lineDashOffset = t * (j ? -11 : 13)
+            stroke(j ? GOLD : JADE, 1.6, 0.78)
         }
         pen.g.setLineDash([])
         pen.g.lineCap = 'round'
