@@ -24,8 +24,7 @@ const newsreader = localFont({
     ],
     variable: '--font-newsreader',
     fallback: ['Georgia', 'serif'],
-    adjustFontFallback: 'Times New Roman',
-    preload: false
+    adjustFontFallback: 'Times New Roman'
 })
 
 export const metadata: Metadata = {

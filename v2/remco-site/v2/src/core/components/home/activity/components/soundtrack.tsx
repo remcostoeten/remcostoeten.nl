@@ -110,7 +110,7 @@ export function Soundtrack({ entries: recent }: Props) {
                             <span
                                 className={cn(
                                     'block transition-transform duration-300 ease-out',
-                                    peek && 'translate-x-4'
+                                    peek && 'motion-safe:translate-x-4'
                                 )}
                             >
                                 <Disc image={track.image} size={80} spinning={visible} />

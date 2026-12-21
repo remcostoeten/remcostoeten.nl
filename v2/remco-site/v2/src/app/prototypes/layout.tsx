@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation'
 
+import './prototypes.css'
+
 type Props = {
     children: React.ReactNode
 }
