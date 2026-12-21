@@ -2,9 +2,15 @@ name: CI
 
 on:
     pull_request:
+        paths-ignore:
+            - v2/**
+            - .github/workflows/v2.yml
     push:
         branches:
             - master
+        paths-ignore:
+            - v2/**
+            - .github/workflows/v2.yml
 
 jobs:
     quality:

@@ -27,4 +27,4 @@ Run 005 before 006. They touch different files, but 006 only puts Experience in 
 
 007 stands alone.
 
-Run 008, 009 and 010 in that order. 009 puts its sprites in the stage that 008 creates, and 010 makes that stage async. The 404 folder is untracked, so commit it before running these in a separate worktree.
+Run 008, 009 and 010 in that order. 009 puts its sprites in the stage that 008 creates, and 010 makes that stage async.
