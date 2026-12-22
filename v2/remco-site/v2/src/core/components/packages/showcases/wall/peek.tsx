@@ -1,11 +1,16 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
+import { usePanelMotion } from '@/core/hooks/use-panel-motion'
 import { cn } from '@/core/utils/cn'
+import { easeOutQuint } from '@/core/utils/easing'
 
 const focusable = 'a[href], button, input, select, textarea, [tabindex]'
 const maskedHeight = 40
+const closedHeight = 400
+const fadeHeight = 176
+const timing = { duration: 400, easing: easeOutQuint }
 
 type Props = {
     more: string
@@ -22,7 +27,9 @@ type Props = {
 export function Peek({ more, className, children }: Props) {
     const ref = useRef<HTMLDivElement>(null)
     const clipRef = useRef<HTMLDivElement>(null)
+    const closing = useRef(false)
     const [open, setOpen] = useState(false)
+    const recordPanels = usePanelMotion(open)
 
     useEffect(() => {
         const clip = clipRef.current
@@ -37,24 +44,33 @@ export function Peek({ more, className, children }: Props) {
         }
     }, [open])
 
+    useLayoutEffect(() => {
+        const content = clipRef.current?.firstElementChild
+        if (!closing.current || !(content instanceof HTMLElement)) return
+        closing.current = false
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        const from = `100% ${content.offsetHeight + fadeHeight}px`
+        content.animate({ maskSize: [from, `100% ${closedHeight}px`] }, timing)
+    }, [open])
+
     function toggle() {
+        const clip = clipRef.current
         if (open) ref.current?.scrollIntoView({ block: 'nearest' })
+        if (clip) recordPanels(clip, [clip], timing)
+        closing.current = open
         setOpen(!open)
     }
 
     return (
         <div className={cn('scroll-mt-24', className)} ref={ref}>
             <div
-                className={cn(
-                    'overflow-clip transition-[height] duration-400 ease-(--ease-out-quint) [interpolate-size:allow-keywords]',
-                    open
-                        ? 'h-auto'
-                        : 'h-100 mask-b-from-[calc(100%-11rem)] mask-b-to-[calc(100%-2.5rem)]'
-                )}
+                className={cn('group/peek', open ? 'h-auto' : 'h-100')}
                 data-cut={open ? undefined : ''}
                 ref={clipRef}
             >
-                {children}
+                <div className='group-data-cut/peek:[mask-image:linear-gradient(to_bottom,#000_calc(100%-11rem),transparent_calc(100%-2.5rem))] group-data-cut/peek:[mask-size:100%_25rem] group-data-cut/peek:[mask-repeat:no-repeat] group-data-cut/peek:[clip-path:inset(0_0_calc(100%-25rem)_0)]'>
+                    {children}
+                </div>
             </div>
             <button
                 aria-expanded={open}

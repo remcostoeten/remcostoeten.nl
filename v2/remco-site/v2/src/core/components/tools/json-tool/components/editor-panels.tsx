@@ -101,8 +101,7 @@ export function EditorPanels({ store }: Props) {
                         autoComplete='off'
                         aria-label='JSON to work on'
                         placeholder='Paste JSON here…'
-                        ref={resize.measureRef}
-                        style={resize.style}
+                        {...resize.area}
                         className='h-80 w-full resize-none border-0 bg-transparent p-2 font-mono text-sm leading-relaxed focus-visible:outline-none'
                     />
                 </section>
@@ -153,7 +152,7 @@ export function EditorPanels({ store }: Props) {
 
                     <pre
                         aria-live='polite'
-                        style={resize.style}
+                        {...resize.area}
                         className={cn(
                             'h-80 overflow-auto p-2 font-mono text-sm leading-relaxed transition-opacity',
                             pending && 'opacity-60',

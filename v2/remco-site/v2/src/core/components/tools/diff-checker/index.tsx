@@ -93,7 +93,6 @@ export default function DiffCheckerTool() {
                         value={left}
                         onChange={setLeft}
                         resize={resize}
-                        measure
                     />
                     <TextPanel
                         label={labels.right}

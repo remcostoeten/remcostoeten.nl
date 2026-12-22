@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react'
+import type { CSSProperties, KeyboardEvent, PointerEvent, RefCallback } from 'react'
 
 import { cn } from '@/core/utils/cn'
 
@@ -9,12 +9,15 @@ const MIN_HEIGHT = 120
 const MAX_HEIGHT = 960
 const KEY_STEP = 32
 
-type Drag = { startY: number; startHeight: number }
+type Drag = { startY: number; startHeight: number; height: number | null }
 
 export type ResizableHeight = {
     height: number | null
-    style: CSSProperties | undefined
-    measureRef: (element: HTMLElement | null) => void
+    area: {
+        ref: RefCallback<HTMLElement>
+        style: CSSProperties | undefined
+    }
+    previewHeight: (height: number) => void
     setHeight: (height: number | null) => void
     currentHeight: () => number
 }
@@ -25,23 +28,35 @@ function clamp(value: number): number {
 
 /**
  * @name useResizableHeight
- * @description Holds a user-chosen height for editor areas. Until the user drags, `style` is undefined so the CSS default height applies. Attach `measureRef` to one of the areas so a drag starts from its rendered height.
- * @example const resize = useResizableHeight(); <div ref={resize.measureRef} style={resize.style} />
+ * @description Holds a user-chosen height for editor areas. Spread `area` on every element that shares the height. Until the user drags, the CSS default height applies. `previewHeight` resizes the elements without a render, `setHeight` stores the result.
+ * @example const resize = useResizableHeight(); <div {...resize.area} />
  */
 export function useResizableHeight(): ResizableHeight {
     const [height, setRawHeight] = useState<number | null>(null)
-    const elementRef = useRef<HTMLElement | null>(null)
+    const areasRef = useRef(new Set<HTMLElement>())
 
     function currentHeight() {
-        return height ?? elementRef.current?.getBoundingClientRect().height ?? MIN_HEIGHT
+        const [first] = areasRef.current
+        return height ?? first?.getBoundingClientRect().height ?? MIN_HEIGHT
+    }
+
+    function attach(element: HTMLElement | null) {
+        const areas = areasRef.current
+        if (!element) return
+        areas.add(element)
+        return () => {
+            areas.delete(element)
+        }
+    }
+
+    function previewHeight(next: number) {
+        for (const element of areasRef.current) element.style.height = `${clamp(next)}px`
     }
 
     return {
         height,
-        style: height === null ? undefined : { height },
-        measureRef: (element) => {
-            elementRef.current = element
-        },
+        area: { ref: attach, style: height === null ? undefined : { height } },
+        previewHeight,
         setHeight: (next) => setRawHeight(next === null ? null : clamp(next)),
         currentHeight
     }
@@ -65,17 +80,24 @@ export function ResizeHandle({ resize, label = 'Resize editor height', className
     function onPointerDown(event: PointerEvent<HTMLDivElement>) {
         event.preventDefault()
         event.currentTarget.setPointerCapture(event.pointerId)
-        dragRef.current = { startY: event.clientY, startHeight: resize.currentHeight() }
+        dragRef.current = {
+            startY: event.clientY,
+            startHeight: resize.currentHeight(),
+            height: null
+        }
         setDragging(true)
     }
 
     function onPointerMove(event: PointerEvent<HTMLDivElement>) {
         const drag = dragRef.current
         if (!drag) return
-        resize.setHeight(drag.startHeight + event.clientY - drag.startY)
+        drag.height = drag.startHeight + event.clientY - drag.startY
+        resize.previewHeight(drag.height)
     }
 
     function endDrag() {
+        const height = dragRef.current?.height ?? null
+        if (height !== null) resize.setHeight(height)
         dragRef.current = null
         setDragging(false)
     }

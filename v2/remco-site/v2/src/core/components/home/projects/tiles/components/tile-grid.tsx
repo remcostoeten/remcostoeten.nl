@@ -57,8 +57,10 @@ export function TileGrid({ items }: Props) {
         if (!grid) return
         const observer = new IntersectionObserver(
             (entries) => {
-                for (const entry of entries)
+                for (const entry of entries) {
+                    entry.target.toggleAttribute('data-near', entry.isIntersecting)
                     entry.target.toggleAttribute('data-run', entry.intersectionRatio >= RUN_RATIO)
+                }
             },
             { threshold: [0, RUN_RATIO] }
         )

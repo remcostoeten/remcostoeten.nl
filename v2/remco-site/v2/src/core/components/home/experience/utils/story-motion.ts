@@ -61,11 +61,10 @@ export function startStory(list: StoryList) {
         const line = innerHeight * 0.6 - origin
         if (dirty) {
             for (const row of rows) {
-                const box = row.node.getBoundingClientRect()
-                row.top = box.top - origin
-                row.height = box.height
+                row.top = row.node.offsetTop - list.offsetTop
+                row.height = row.node.offsetHeight
                 const rail = row.glow?.parentElement
-                if (rail) row.railTop = rail.getBoundingClientRect().top - origin
+                if (rail) row.railTop = row.top + rail.offsetTop
             }
             dirty = false
         }

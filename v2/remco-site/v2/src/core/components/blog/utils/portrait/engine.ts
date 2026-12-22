@@ -17,6 +17,7 @@ const SAMPLE_SECONDS = 0.135
 const MIN_REGION = 9
 const MIN_FRAME_MS = 15
 const MIN_TOUCH_FRAME_MS = 30
+const IDLE_FRAME_MS = 32
 const MAX_PIXEL_RATIO = 2
 const WIDTH_STEP = 16
 
@@ -47,7 +48,7 @@ async function buildStage(scene: Scene, art: HTMLCanvasElement, font: string, wi
 
 /**
  * @name mountPortrait
- * @description Builds the animated portrait in short tasks at the resolution it is shown at, then runs it until the signal aborts. It pauses off screen and, under reduced motion, draws one still frame that only redraws on input.
+ * @description Builds the animated portrait in short tasks at the resolution it is shown at, then runs it until the signal aborts. It draws at 30 fps until the pointer is on it, pauses off screen and, under reduced motion, draws one still frame that only redraws on input.
  * @example await mountPortrait(canvas, 'monospace', controller.signal)
  */
 export async function mountPortrait(art: HTMLCanvasElement, font: string, signal: AbortSignal) {
@@ -142,7 +143,8 @@ export async function mountPortrait(art: HTMLCanvasElement, font: string, signal
     function tick(now: number) {
         frame = 0
         if (!visible || document.hidden) return
-        if (last && now - last < minFrame) return wake()
+        const gap = scene.tracking || scene.press ? minFrame : max(minFrame, IDLE_FRAME_MS)
+        if (last && now - last < gap) return wake()
         const still = reduceMotion.matches
         const seconds = last && !still ? min(0.05, (now - last) / 1000) : 0
         last = now

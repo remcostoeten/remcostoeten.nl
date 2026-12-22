@@ -2,6 +2,8 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 
+import { usePanelMotion } from '@/core/hooks/use-panel-motion'
+
 import { startStory, type StoryList } from '../utils/story-motion'
 
 type Props = {
@@ -11,10 +13,19 @@ type Props = {
 
 type Roles = {
     open: number
-    toggle: (index: number) => void
+    toggle: (index: number, anchor: HTMLElement) => void
 }
 
 const RolesContext = createContext<Roles>({ open: -1, toggle: () => {} })
+
+/**
+ * @name rolePanelId
+ * @description Builds the element id of the panel that belongs to a timeline role.
+ * @example document.getElementById(rolePanelId(0));
+ */
+export function rolePanelId(index: number) {
+    return `role-panel-${index}`
+}
 
 /**
  * @name useRoles
@@ -28,9 +39,15 @@ export function useRoles() {
 export function TimelineTrack({ initialOpen, children }: Props) {
     const ref = useRef<HTMLOListElement>(null)
     const [open, setOpen] = useState(initialOpen)
+    const recordPanels = usePanelMotion(open)
 
-    function toggle(index: number) {
-        setOpen((current) => (current === index ? -1 : index))
+    function toggle(index: number, anchor: HTMLElement) {
+        const changing = open === index ? [index] : [open, index]
+        recordPanels(
+            anchor,
+            changing.flatMap((role) => document.getElementById(rolePanelId(role)) ?? [])
+        )
+        setOpen(open === index ? -1 : index)
     }
 
     useEffect(() => {

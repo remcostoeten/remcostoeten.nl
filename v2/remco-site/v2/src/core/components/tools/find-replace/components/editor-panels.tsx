@@ -79,6 +79,8 @@ export function EditorPanels({ store }: Props) {
     const currentMarkRef = useRef<HTMLElement>(null)
     const fileInputRef = useRef<HTMLInputElement>(null)
     const splitRef = useRef<HTMLDivElement>(null)
+    const inputPanelRef = useRef<HTMLElement>(null)
+    const outputPanelRef = useRef<HTMLElement>(null)
     const [splitPercent, setSplitPercent] = useState(50)
 
     const resize = useResizableHeight()
@@ -171,17 +173,23 @@ export function EditorPanels({ store }: Props) {
         const container = splitRef.current
         if (!container) return
         const rect = container.getBoundingClientRect()
+        let next: number | null = null
 
         const handleMove = (moveEvent: globalThis.PointerEvent) => {
             const percent = ((moveEvent.clientX - rect.left) / rect.width) * 100
-            setSplitPercent(Math.min(80, Math.max(20, percent)))
+            next = Math.min(80, Math.max(20, percent))
+            if (inputPanelRef.current) inputPanelRef.current.style.flexBasis = `${next}%`
+            if (outputPanelRef.current) outputPanelRef.current.style.flexBasis = `${100 - next}%`
         }
         const handleUp = () => {
             window.removeEventListener('pointermove', handleMove)
             window.removeEventListener('pointerup', handleUp)
+            window.removeEventListener('pointercancel', handleUp)
+            if (next !== null) setSplitPercent(next)
         }
         window.addEventListener('pointermove', handleMove)
         window.addEventListener('pointerup', handleUp)
+        window.addEventListener('pointercancel', handleUp)
     }
 
     function handleDividerKeys(event: KeyboardEvent<HTMLDivElement>) {
@@ -203,6 +211,7 @@ export function EditorPanels({ store }: Props) {
         <div className='tool-panel flex flex-col p-[4px]'>
             <div ref={splitRef} className='flex flex-col @3xl:flex-row @3xl:items-stretch'>
                 <section
+                    ref={inputPanelRef}
                     aria-label='Original input'
                     className='relative flex min-w-0 flex-col'
                     style={{ flexBasis: hasInput ? `${splitPercent}%` : '100%' }}
@@ -237,11 +246,7 @@ export function EditorPanels({ store }: Props) {
                         </div>
                     </header>
 
-                    <div
-                        ref={resize.measureRef}
-                        style={resize.style}
-                        className='relative h-56 grow @3xl:h-72'
-                    >
+                    <div {...resize.area} className='relative h-56 grow @3xl:h-72'>
                         {highlightingEnabled && (
                             <div
                                 ref={overlayRef}
@@ -310,6 +315,7 @@ export function EditorPanels({ store }: Props) {
                         />
 
                         <section
+                            ref={outputPanelRef}
                             aria-label='Output'
                             className={cn(
                                 'flex min-w-0 flex-col border-t border-(--color-border-subtle) @3xl:border-t-0',
@@ -375,7 +381,7 @@ export function EditorPanels({ store }: Props) {
                                 </div>
                             </header>
 
-                            <div style={resize.style} className='relative h-56 grow @3xl:h-72'>
+                            <div {...resize.area} className='relative h-56 grow @3xl:h-72'>
                                 <textarea
                                     readOnly
                                     value={displayedOutput}

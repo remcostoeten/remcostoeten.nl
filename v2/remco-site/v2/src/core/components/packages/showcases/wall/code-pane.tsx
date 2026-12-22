@@ -1,6 +1,6 @@
 'use client'
 
-import { memo, useEffect, useRef } from 'react'
+import { memo, useEffect, useRef, type CSSProperties } from 'react'
 
 import { hangingIndent } from '@/core/components/packages/code/hanging-indent'
 import { HighlightedLine } from '@/core/components/packages/code/highlight'
@@ -106,7 +106,8 @@ export function CodePane({ code, prompt, docs, language, switched = false, class
     const { status, copy } = useCopy(code)
     const { status: promptStatus, copy: copyPrompt } = useCopy(prompt)
     const lineCount = code.split('\n').length
-    const { frameRef, contentRef, clipped, cut, height, expanded, toggle } = useClippedHeight()
+    const { frameRef, contentRef, clipped, cut, height, shown, expanded, toggle } =
+        useClippedHeight()
     const canToggle = cut || (clipped && expanded)
 
     useEffect(() => {
@@ -153,16 +154,15 @@ export function CodePane({ code, prompt, docs, language, switched = false, class
             ref={ref}
         >
             <div
-                className={cn(
-                    'shrink-0 grow',
-                    clipped && 'overflow-clip',
-                    cut && 'mask-b-from-[calc(100%-9rem)] mask-b-to-[calc(100%-2.5rem)]'
-                )}
+                className='group/frame shrink-0 grow'
                 data-cut={cut ? '' : undefined}
                 ref={frameRef}
-                style={{ height }}
+                style={{ height, '--frame-height': `${shown}px` } as CSSProperties}
             >
-                <div ref={contentRef}>
+                <div
+                    className='group-data-cut/frame:[mask-image:linear-gradient(to_bottom,#000_calc(100%-9rem),transparent_calc(100%-2.5rem))] group-data-cut/frame:[mask-size:100%_var(--frame-height)] group-data-cut/frame:[mask-repeat:no-repeat] group-data-cut/frame:[clip-path:inset(0_0_calc(100%-var(--frame-height))_0)]'
+                    ref={contentRef}
+                >
                     <CodeHover
                         key={language}
                         className={cn(
@@ -194,7 +194,7 @@ export function CodePane({ code, prompt, docs, language, switched = false, class
             ) : null}
             <div className='grid h-11 shrink-0 grid-cols-2 border-t border-(--color-border-subtle) font-mono text-[11px]'>
                 <CopyAction
-                    className='group-hover:not-group-has-[[data-copy=prompt]:hover]:bg-foreground/3 group-hover:not-group-has-[[data-copy=prompt]:hover]:text-foreground'
+                    className='group-hover:not-has-[+:hover]:bg-foreground/3 group-hover:not-has-[+:hover]:text-foreground'
                     idle='Copy code'
                     onCopy={() => void copy()}
                     shortcut='C'

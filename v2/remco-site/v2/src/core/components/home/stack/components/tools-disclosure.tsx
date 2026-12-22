@@ -1,6 +1,9 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { useId, useRef, useState, type MouseEvent } from 'react'
+
+import { SlidePanel } from '@/core/components/ui/slide-panel'
+import { usePanelMotion } from '@/core/hooks/use-panel-motion'
 
 type Props = {
     lead: React.ReactNode
@@ -10,6 +13,13 @@ type Props = {
 export function ToolsDisclosure({ lead, children }: Props) {
     const [open, setOpen] = useState(false)
     const panelId = useId()
+    const panelRef = useRef<HTMLDivElement>(null)
+    const recordPanels = usePanelMotion(open)
+
+    function toggle(event: MouseEvent<HTMLButtonElement>) {
+        if (panelRef.current) recordPanels(event.currentTarget, [panelRef.current])
+        setOpen(!open)
+    }
 
     return (
         <>
@@ -22,7 +32,7 @@ export function ToolsDisclosure({ lead, children }: Props) {
                             aria-controls={panelId}
                             aria-expanded={open}
                             className='group inline-flex cursor-pointer items-center gap-1.5 rounded-sm border bg-(--color-button-bg) px-2 py-1 align-middle text-xs font-medium text-foreground transition-colors outline-none hover:bg-(--color-button-bg-hover) focus-visible:bg-(--color-button-bg-hover)'
-                            onClick={() => setOpen((current) => !current)}
+                            onClick={toggle}
                             type='button'
                         >
                             <span>{open ? 'Show Less' : 'Show All'}</span>
@@ -45,16 +55,9 @@ export function ToolsDisclosure({ lead, children }: Props) {
                     </span>
                 </p>
             </div>
-            <div
-                className='grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out data-open:grid-rows-[1fr] data-open:opacity-100 motion-reduce:transition-none'
-                data-open={open ? '' : undefined}
-                id={panelId}
-                inert={!open}
-            >
-                <div className='overflow-hidden'>
-                    <div className='mt-4'>{children}</div>
-                </div>
-            </div>
+            <SlidePanel id={panelId} open={open} ref={panelRef}>
+                <div className='mt-4'>{children}</div>
+            </SlidePanel>
         </>
     )
 }

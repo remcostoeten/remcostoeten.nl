@@ -39,6 +39,7 @@ function Rail() {
     return (
         <span
             aria-hidden='true'
+            data-stretch=''
             className='pointer-events-none absolute top-8 bottom-0 left-[14.5px] w-px overflow-hidden'
         >
             <span className='rail absolute inset-0 text-(--color-border-subtle)' />

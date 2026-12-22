@@ -47,8 +47,7 @@ export function InputPanel({ store, resize }: Props) {
                 autoComplete='off'
                 aria-label='Text to extract from'
                 placeholder='Paste text, HTML, markdown or a wall of links…'
-                ref={resize.measureRef}
-                style={resize.style}
+                {...resize.area}
                 className='h-80 w-full resize-none border-0 bg-transparent p-2 font-mono text-sm leading-relaxed focus-visible:outline-none'
             />
 

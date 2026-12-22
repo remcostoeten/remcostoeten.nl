@@ -40,7 +40,7 @@ export function LinkChip({ targetId, text }: Props) {
             onBlur={() => mark(false)}
             onClick={onClick}
             aria-label={text}
-            className='group/link rounded-md outline-none'
+            className='job-link group/link rounded-md outline-none'
         >
             <Award label={text}>
                 <svg

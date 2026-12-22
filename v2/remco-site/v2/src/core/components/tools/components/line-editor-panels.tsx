@@ -100,11 +100,7 @@ export function LineEditorPanels({
                             </PanelAction>
                         </div>
                     </header>
-                    <div
-                        ref={resize.measureRef}
-                        style={resize.style}
-                        className='relative h-56 grow @3xl:h-72'
-                    >
+                    <div {...resize.area} className='relative h-56 grow @3xl:h-72'>
                         <textarea
                             value={input}
                             onChange={(event) => onInputChange(event.target.value)}
@@ -139,7 +135,7 @@ export function LineEditorPanels({
                             </PanelAction>
                         </div>
                     </header>
-                    <div style={resize.style} className='relative h-56 grow @3xl:h-72'>
+                    <div {...resize.area} className='relative h-56 grow @3xl:h-72'>
                         <textarea
                             readOnly
                             value={output}

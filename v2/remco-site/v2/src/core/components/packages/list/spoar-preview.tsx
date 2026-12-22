@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 
 import { useInView } from '@/core/hooks/use-in-view'
 import { cn } from '@/core/utils/cn'
+import { easeDrawer } from '@/core/utils/easing'
 
 type Tab = 'logs' | 'visitors' | 'speed'
 
@@ -57,6 +58,7 @@ const vitals = [
 ]
 
 const MAX_ROWS = 7
+const ROW_MS = 400
 const MIN_ONLINE = 1
 const MAX_ONLINE = visitors.length
 const START_SECONDS = 14 * 3600 + 2 * 60 + 8
@@ -90,6 +92,8 @@ function clampOnline(value: number) {
 
 export function SpoarPreview() {
     const ref = useRef<HTMLDivElement>(null)
+    const listRef = useRef<HTMLUListElement>(null)
+    const slide = useRef<Animation>(null)
     const entered = useInView(ref, { rootMargin: '0px 0px -20% 0px', once: true })
     const isInView = useInView(ref, { rootMargin: '0px 0px -20% 0px' })
     const [tab, setTab] = useState<Tab>('logs')
@@ -135,6 +139,20 @@ export function SpoarPreview() {
         schedule(900)
         return () => window.clearTimeout(timer)
     }, [isInView])
+
+    useLayoutEffect(() => {
+        const list = listRef.current
+        const row = list?.firstElementChild
+        if (!list?.parentElement || !(row instanceof HTMLElement) || rows === seed) return
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+        const offset =
+            list.getBoundingClientRect().top - list.parentElement.getBoundingClientRect().top
+        slide.current?.cancel()
+        slide.current = list.animate(
+            { translate: [`0 ${offset - row.offsetHeight}px`, '0 0'] },
+            { duration: ROW_MS, easing: easeDrawer }
+        )
+    }, [rows])
 
     function trackClick() {
         setTab('logs')
@@ -203,12 +221,12 @@ export function SpoarPreview() {
                 </div>
                 <div className='relative min-h-0 flex-1 overflow-hidden'>
                     {tab === 'logs' && (
-                        <ul>
+                        <ul ref={listRef}>
                             {rows.map((row) => (
                                 <li
                                     key={row.id}
                                     className={cn(
-                                        'flex h-7 items-center gap-3 overflow-hidden border-b border-border/30 px-3 transition-[height,opacity,background-color] [transition-duration:400ms,400ms,1600ms] ease-(--pk-ease-drawer) motion-reduce:transition-none starting:h-0 starting:opacity-0',
+                                        'flex h-7 items-center gap-3 overflow-hidden border-b border-border/30 px-3 transition-[opacity,background-color] [transition-duration:400ms,1600ms] ease-(--pk-ease-drawer) motion-reduce:transition-none starting:opacity-0',
                                         row.own
                                             ? 'bg-emerald-500/10'
                                             : 'bg-transparent starting:bg-foreground/10'
@@ -267,7 +285,7 @@ export function SpoarPreview() {
                                                     '--bar-delay': `${index * 80}ms`
                                                 } as CSSProperties
                                             }
-                                            className='block h-full w-[calc(var(--score)*100%)] bg-emerald-500/70 transition-[width] delay-[var(--bar-delay)] duration-700 ease-(--pk-ease-drawer) motion-reduce:transition-none starting:w-0'
+                                            className='block h-full origin-left scale-x-(--score) bg-emerald-500/70 transition-[scale] delay-[var(--bar-delay)] duration-700 ease-(--pk-ease-drawer) motion-reduce:transition-none starting:scale-x-0'
                                         />
                                     </span>
                                     <span className='w-12 text-right text-[#a1a1a1] tabular-nums'>

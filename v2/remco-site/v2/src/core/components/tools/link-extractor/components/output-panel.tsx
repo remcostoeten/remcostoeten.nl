@@ -129,7 +129,7 @@ export function OutputPanel({ store, resize }: Props) {
             </div>
 
             <ol
-                style={resize.style}
+                {...resize.area}
                 className={cn(
                     'h-80 overflow-auto p-2 font-mono text-sm leading-relaxed transition-opacity',
                     pending && 'opacity-60'

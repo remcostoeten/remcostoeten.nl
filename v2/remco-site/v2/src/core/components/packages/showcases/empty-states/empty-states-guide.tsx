@@ -77,7 +77,7 @@ function Part({ name, text, side, className, children }: PartProps) {
     return (
         <div
             className={cn(
-                'transition-opacity duration-200 ease-out max-sm:contents sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center sm:group-has-[[data-label]:hover]/parts:not-has-[[data-label]:hover]:opacity-25',
+                'pk-part transition-opacity duration-200 ease-out max-sm:contents sm:grid sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center',
                 className
             )}
         >
@@ -150,7 +150,7 @@ export function EmptyStatesGuide() {
             <Section id='anatomy' title='What goes in an empty state block'>
                 <LoopWhileVisible
                     className={cn(
-                        'group/parts flex flex-col px-6 py-7 text-center max-sm:text-left sm:pb-11 sm:text-left',
+                        'pk-parts flex flex-col px-6 py-7 text-center max-sm:text-left sm:pb-11 sm:text-left',
                         tokens
                     )}
                 >

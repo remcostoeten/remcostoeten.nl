@@ -332,3 +332,9 @@
         transform: translateY(-20px);
     }
 }
+
+@media (min-width: 640px) {
+    .pk-parts:has([data-label]:hover) > .pk-part:not(:has([data-label]:hover)) {
+        opacity: 0.25;
+    }
+}

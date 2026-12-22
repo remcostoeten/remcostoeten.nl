@@ -731,9 +731,14 @@
     animation-play-state: paused;
 }
 
-[data-scrolling] .ob :is(.ob-run, .ob-packet, .ob-steam, .ob-route),
+[data-scrolling] .group\/object .ob *,
 .group\/object:is(:not([data-run]), [inert]) .ob * {
     animation-play-state: paused;
+}
+
+/* A paused animation still costs paint and commit time, so tiles off screen drop theirs */
+.group\/object:not([data-near]) .ob * {
+    animation-name: none !important;
 }
 
 @keyframes odo-roll {
@@ -747,7 +752,7 @@
         animation: none;
     }
 
-    /* Inline animation shorthands in the scenes reset play-state, so this needs !important */
+    /* The scene styles are more specific than this rule, so it needs !important */
     .ob * {
         animation-play-state: paused !important;
     }

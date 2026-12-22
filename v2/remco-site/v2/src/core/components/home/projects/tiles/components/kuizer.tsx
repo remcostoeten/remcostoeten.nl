@@ -126,6 +126,14 @@ function sweep() {
     return `@keyframes kz-sweep{0%{stroke-dashoffset:1;opacity:1}${stops.join('')}${percent(RESET)}{stroke-dashoffset:0;opacity:1}${percent(RESET + 0.8)}{stroke-dashoffset:0;opacity:0}${percent(RESET + 0.81)},100%{stroke-dashoffset:1;opacity:0}}`
 }
 
+function loop(name: string) {
+    return {
+        animationName: name,
+        animationDuration: `${LOOP}s`,
+        animationIterationCount: 'infinite'
+    }
+}
+
 function suck({ arrive }: Pile, index: number) {
     const regrow = RESET + 0.4 + index * 0.25
     return `@keyframes kz-pile-${index}{0%,${percent(arrive - 0.1)}{transform:none;opacity:1;animation-timing-function:cubic-bezier(0.5,0,0.75,0)}${percent(arrive + 0.7)},${percent(regrow)}{transform:scale(0.35);opacity:0;animation-timing-function:cubic-bezier(0.23,1,0.32,1)}${percent(regrow + 0.7)},100%{transform:none;opacity:1}}`
@@ -205,7 +213,7 @@ function PileGroup({ pile, index }: { pile: Pile; index: number }) {
         <g
             className='kz-pile'
             style={{
-                animation: `kz-pile-${index} ${LOOP}s infinite`,
+                ...loop(`kz-pile-${index}`),
                 transformOrigin: `${cx}px ${cy}px`
             }}
         >
@@ -274,7 +282,7 @@ function Gauge() {
                 <text
                     className={`ob-label kz-read ${index > 0 ? 'ob-label-hot' : ''}`}
                     key={value}
-                    style={{ animation: `kz-read-${index} ${LOOP}s infinite` }}
+                    style={loop(`kz-read-${index}`)}
                     x={labelX - 18}
                     y={labelY}
                 >

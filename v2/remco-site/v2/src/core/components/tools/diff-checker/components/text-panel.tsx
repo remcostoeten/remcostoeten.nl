@@ -60,10 +60,9 @@ type Props = {
     value: string
     onChange: (text: string) => void
     resize: ResizableHeight
-    measure?: boolean
 }
 
-export function TextPanel({ label, value, onChange, resize, measure }: Props) {
+export function TextPanel({ label, value, onChange, resize }: Props) {
     const fileInputRef = useRef<HTMLInputElement>(null)
 
     const { dragging, dropProps } = useFileDrop((result) => {
@@ -103,11 +102,7 @@ export function TextPanel({ label, value, onChange, resize, measure }: Props) {
                 </div>
             </header>
 
-            <div
-                ref={measure ? resize.measureRef : undefined}
-                style={resize.style}
-                className='relative h-40 grow @3xl:h-64'
-            >
+            <div {...resize.area} className='relative h-40 grow @3xl:h-64'>
                 <textarea
                     value={value}
                     onChange={(event) => onChange(event.target.value)}
