@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
+import { useReducedMotion } from '@/core/hooks/use-reduced-motion'
 import { easeDrawer } from '@/core/utils/easing'
 
 export type TileItem = {
@@ -45,6 +46,7 @@ export function TileGrid({ items }: Props) {
     const running = useRef<Animation[]>([])
     const panelRef = useRef<HTMLDivElement>(null)
     const focusPanel = useRef(false)
+    const still = useReducedMotion()
 
     useEffect(() => {
         if (!focusPanel.current) return
@@ -98,6 +100,7 @@ export function TileGrid({ items }: Props) {
         const anchorTop = snapshot.rects.get(snapshot.anchor)?.top ?? 0
         const shift = snapshot.anchor.getBoundingClientRect().top - anchorTop
         if (Math.abs(shift) >= 1) scrollBy({ top: shift, behavior: 'instant' })
+        if (still) return
 
         const { rects, offsets } = measure(grid)
         for (const [tile, after] of rects) {
@@ -146,7 +149,7 @@ export function TileGrid({ items }: Props) {
                 )
             }
         }
-    }, [open])
+    }, [open, still])
 
     function choose(slug: string, anchor: HTMLElement | null) {
         const grid = gridRef.current
@@ -193,7 +196,7 @@ export function TileGrid({ items }: Props) {
                                 tabIndex={-1}
                             >
                                 <div
-                                    className='h-full starting:-translate-x-6 starting:opacity-0'
+                                    className='h-full starting:opacity-0 motion-safe:starting:-translate-x-6'
                                     style={{
                                         transition: `opacity 320ms ease-out 120ms, translate ${DURATION}ms ${easeDrawer} 40ms`
                                     }}

@@ -51,7 +51,7 @@ export function Swap({ peek, main, alt }: SwapProps) {
             <span
                 className={cn(
                     'col-start-1 row-start-1 grid min-w-0 content-center gap-1 transition-[opacity,transform] duration-200 ease-out',
-                    peek && 'pointer-events-none -translate-y-1 opacity-0'
+                    peek && 'pointer-events-none opacity-0 motion-safe:-translate-y-1'
                 )}
             >
                 {main}
@@ -61,7 +61,7 @@ export function Swap({ peek, main, alt }: SwapProps) {
                     aria-hidden={!peek}
                     className={cn(
                         'col-start-1 row-start-1 grid min-w-0 content-center gap-1 transition-[opacity,transform] duration-200 ease-out',
-                        !peek && 'pointer-events-none translate-y-1 opacity-0'
+                        !peek && 'pointer-events-none opacity-0 motion-safe:translate-y-1'
                     )}
                 >
                     {alt}

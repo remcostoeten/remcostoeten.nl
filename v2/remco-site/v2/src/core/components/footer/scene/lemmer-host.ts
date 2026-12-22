@@ -43,7 +43,7 @@ function connect(canvas: HTMLCanvasElement, init: Extract<HostMessage, { type: '
 
 /**
  * @name mountLemmerScene
- * @description Mounts the Lemmer footer. The scene draws in a worker on an OffscreenCanvas, so its frames cost the page nothing. When the worker cannot start or paints nothing within two seconds, `onFailure` asks the caller to remount with `renderer`, which draws the scene on the main thread. This side keeps the clock reels, the weather readout and the reveal of the footer content, and forwards scroll, size, visibility and pointer input to the worker.
+ * @description Mounts the Lemmer footer. With `renderer` the scene draws on the main thread. Without it the scene draws in a worker on an OffscreenCanvas, and when the worker cannot start or paints nothing within two seconds, `onFailure` asks the caller to remount with `renderer`. This side keeps the clock reels, the weather readout and the reveal of the footer content, and forwards scroll, size, visibility and pointer input to the worker.
  * @example
  * const destroy = mountLemmerScene({ renderer, onFailure, space, foot, canvas, inner, clock, readout, weather });
  * destroy();

@@ -20,7 +20,8 @@ const CLOCK_SLOTS = [
 ] as const
 
 export function FooterStage({ children, summary, weather }: Props) {
-    const [local, setLocal] = useState(false)
+    // The worker's OffscreenCanvas stays black in Brave, so the scene starts on the main thread.
+    const [local, setLocal] = useState(true)
     const spaceRef = useRef<HTMLElement>(null)
     const footRef = useRef<HTMLDivElement>(null)
     const canvasRef = useRef<HTMLCanvasElement>(null)

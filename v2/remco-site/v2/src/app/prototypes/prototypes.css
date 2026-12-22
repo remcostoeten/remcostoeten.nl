@@ -1,0 +1,4 @@
+@import 'tailwindcss/theme' layer(theme);
+@import '../theme.css';
+@import 'tailwindcss/utilities' layer(utilities) source('../..');
+@source not "../../v1";

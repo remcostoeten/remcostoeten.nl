@@ -334,7 +334,7 @@ const TOOL_SEO_CONTENT = {
             },
             {
                 question: 'How large can the video be?',
-                answer: 'Up to 900 MB. Conversion runs in your browser with FFmpeg, so long or high-resolution videos take a while on slower devices. Trimming first makes it faster.'
+                answer: 'Up to 500 MB. Conversion runs in your browser with FFmpeg, so long or high-resolution videos take a while on slower devices. Trimming first makes it faster.'
             },
             {
                 question: 'Is my video uploaded?',
@@ -398,7 +398,7 @@ const TOOL_SEO_CONTENT = {
             },
             {
                 question: 'Which video formats work?',
-                answer: 'MP4, MOV, MKV, WebM and AVI, up to 900 MB.'
+                answer: 'MP4, MOV, MKV, WebM and AVI, up to 500 MB.'
             },
             {
                 question: 'Is my video uploaded?',
