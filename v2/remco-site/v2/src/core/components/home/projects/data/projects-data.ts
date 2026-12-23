@@ -32,6 +32,7 @@ export type Project = {
     stack: readonly string[]
     site: ProjectLink
     github: Href
+    post: string
 } & ({ scene: ProjectScene; shot?: never } | { shot: ProjectShot; scene?: never })
 
 export const projects: readonly Project[] = [
@@ -53,6 +54,7 @@ export const projects: readonly Project[] = [
         stack: ['Rust', 'Tauri', 'React', 'SQLite'],
         site: { label: 'Open in browser', href: 'https://skriuw.com/app' },
         github: 'https://github.com/remcostoeten/skriuw',
+        post: 'skriuw-a-year-and-1700-commits',
         scene: {
             dark: '/projects/skriuw-board-dark.webp',
             light: '/projects/skriuw-board-light.webp',
@@ -79,6 +81,7 @@ export const projects: readonly Project[] = [
         stack: ['Rust', 'Tauri', 'React', 'Monaco'],
         site: { label: 'Try the demo', href: 'https://doradb.app/app' },
         github: 'https://github.com/remcostoeten/dora',
+        post: 'dora-one-interface-twelve-databases',
         scene: {
             dark: '/projects/dora-dark.webp',
             light: '/projects/dora-light.webp',
@@ -105,6 +108,7 @@ export const projects: readonly Project[] = [
         stack: ['TypeScript', 'Hono', 'Postgres'],
         site: { label: 'Docs', href: 'https://analytics.remcostoeten.nl' },
         github: 'https://github.com/remcostoeten/analytics',
+        post: 'spoar-analytics-on-your-own-postgres',
         shot: {
             src: '/projects/spoar-visitors.webp',
             width: 915,
@@ -130,6 +134,7 @@ export const projects: readonly Project[] = [
         stack: ['Rust', 'GTK 4', 'Wayland'],
         site: { label: 'Website', href: 'https://remcostoeten.github.io/kiekje/' },
         github: 'https://github.com/remcostoeten/kiekje',
+        post: 'kiekje-screenshots-from-a-frozen-frame',
         shot: {
             src: '/projects/kiekje-editor.webp',
             width: 1100,
@@ -155,6 +160,7 @@ export const projects: readonly Project[] = [
         stack: ['Rust', 'GPUI', 'Ratatui'],
         site: { label: 'Website', href: 'https://kuizer.app' },
         github: 'https://github.com/remcostoeten/kuizer',
+        post: 'kuizer-a-disk-cleaner-that-checks-twice',
         shot: {
             src: '/projects/kuizer-artifacts.webp',
             width: 1100,
