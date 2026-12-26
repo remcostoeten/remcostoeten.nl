@@ -16,6 +16,6 @@ export async function GET(_request: Request, { params }: Context) {
     return renderComponentOg({
         heading: pkg.name,
         subtitle: pkg.tagline,
-        footer: `remcostoeten.nl/packages/${pkg.slug}`
+        footer: `remcostoeten.com/packages/${pkg.slug}`
     })
 }

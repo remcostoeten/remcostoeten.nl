@@ -75,7 +75,7 @@ export function githubHeaders() {
     return {
         Accept: 'application/vnd.github+json',
         Authorization: `Bearer ${token}`,
-        'User-Agent': 'remcostoeten.nl'
+        'User-Agent': 'remcostoeten.com'
     }
 }
 

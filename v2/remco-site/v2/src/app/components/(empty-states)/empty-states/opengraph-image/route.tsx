@@ -5,7 +5,7 @@ export function GET() {
     return renderComponentOg({
         heading: 'Empty states for React',
         subtitle: `${stateCount} animated React empty state blocks · shadcn & Tailwind v4`,
-        footer: 'remcostoeten.nl/components/empty-states',
+        footer: 'remcostoeten.com/components/empty-states',
         headingSize: 96
     })
 }

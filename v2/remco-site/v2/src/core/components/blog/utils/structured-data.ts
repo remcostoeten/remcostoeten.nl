@@ -1,4 +1,5 @@
 import { site } from '@/core/configs/site-config'
+import { personRef } from '@/core/seo/structured-data'
 import type { BlogPost } from '@/types/semantics'
 
 /**
@@ -17,7 +18,6 @@ export function postImagePath(slug: string): `/${string}` {
  */
 export function blogPostingJsonLd(post: BlogPost) {
     const url = new URL(`/blog/${post.slug}`, site.url).toString()
-    const author = { '@type': 'Person', name: site.name, url: site.url }
     const data = {
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
@@ -31,8 +31,8 @@ export function blogPostingJsonLd(post: BlogPost) {
         inLanguage: 'en',
         articleSection: post.topic,
         keywords: post.tags.length > 0 ? post.tags.join(', ') : undefined,
-        author,
-        publisher: author
+        author: personRef,
+        publisher: personRef
     }
     return JSON.stringify(data).replace(/</g, '\\u003c')
 }

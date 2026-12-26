@@ -5,7 +5,7 @@
 	"title": "Check Icon",
 	"description": "Animated check icon. Gap runs from tail to tip.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

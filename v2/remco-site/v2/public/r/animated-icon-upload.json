@@ -5,7 +5,7 @@
 	"title": "Upload Icon",
 	"description": "Animated upload icon. Pulls the tray back and shoots up.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

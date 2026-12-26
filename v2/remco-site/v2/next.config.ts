@@ -44,18 +44,6 @@ const nextConfig: NextConfig = {
     },
     redirects() {
         return [
-            {
-                source: '/:path*',
-                has: [{ type: 'host', value: 'remcostoeten.nl' }],
-                destination: 'https://www.remcostoeten.nl/:path*',
-                permanent: true
-            },
-            {
-                source: '/:path*',
-                has: [{ type: 'host', value: 'remcostoeten.com' }],
-                destination: 'https://www.remcostoeten.com/:path*',
-                permanent: true
-            },
             ...['empty-states', 'animated-icons', 'gpui-empty-states'].map((slug) => ({
                 source: `/packages/${slug}`,
                 destination: `/components/${slug}`,

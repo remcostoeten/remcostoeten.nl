@@ -5,7 +5,7 @@
 	"title": "Download Icon",
 	"description": "Animated download icon. Arrow drops into the tray.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

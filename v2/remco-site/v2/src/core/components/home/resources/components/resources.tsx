@@ -18,7 +18,7 @@ type Props = {
     href: '/components/empty-states' | '/components/animated-icons'
 }
 
-const registryBase = 'https://www.remcostoeten.nl/r/'
+const registryBase = 'https://www.remcostoeten.com/r/'
 
 function ResourceCard({ stage, title, count, description, registry, href }: Props) {
     const url = `${registryBase}${registry}.json`

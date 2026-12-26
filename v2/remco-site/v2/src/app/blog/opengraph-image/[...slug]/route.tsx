@@ -83,7 +83,7 @@ export async function GET(_request: Request, { params }: Props) {
                     </div>
                 </div>
                 <div style={{ display: 'flex', fontSize: 22, color: '#737373' }}>
-                    {`remcostoeten.nl/blog/${post.slug}`}
+                    {`remcostoeten.com/blog/${post.slug}`}
                 </div>
             </div>
         </div>,

@@ -5,7 +5,7 @@
 	"title": "Attachment Icon",
 	"description": "Animated attachment icon. Clip dangles from its top bend.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

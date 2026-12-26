@@ -1,4 +1,5 @@
 import { site } from '@/core/configs/site-config'
+import { personRef } from '@/core/seo/structured-data'
 import type { IsoDate, ToolCategory } from '@/types/semantics'
 
 type ToolJsonLdInput = {
@@ -46,7 +47,7 @@ export function toolJsonLd({
         browserRequirements: 'Requires JavaScript and a modern web browser.',
         isAccessibleForFree: true,
         offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
-        creator: { '@type': 'Person', name: site.name, url: site.url },
+        creator: personRef,
         dateModified: updatedAt,
         featureList
     })

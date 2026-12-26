@@ -21,7 +21,7 @@ type RegistryItem = {
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const output = join(root, 'public/r')
-const origin = 'https://www.remcostoeten.nl'
+const origin = 'https://www.remcostoeten.com'
 const source = 'src/core/components/packages'
 
 function registryFile(path: string, target: string): RegistryFile {

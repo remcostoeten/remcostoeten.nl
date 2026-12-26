@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import { site } from '@/core/configs/site-config'
 import { pageSEO, type SEOImage } from '@/core/seo/metadata'
+import { personRef } from '@/core/seo/structured-data'
 
 import {
     packagePath,
@@ -67,7 +68,7 @@ export function packageJsonLd(
                 sameAs: extras.sameAs ?? [pkg.npmUrl, pkg.registryUrl, pkg.docsUrl].filter(Boolean),
                 isAccessibleForFree: true,
                 keywords: (extras.keywords ?? pkg.keywords).join(', '),
-                author: { '@type': 'Person', name: site.name, url: site.url }
+                author: personRef
             },
             {
                 '@type': 'BreadcrumbList',

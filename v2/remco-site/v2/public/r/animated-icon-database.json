@@ -5,7 +5,7 @@
 	"title": "Database Icon",
 	"description": "Animated database icon. Every row sinks one level.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

@@ -5,7 +5,7 @@
 	"title": "Mail Icon",
 	"description": "Animated mail icon. Flap flips open, then shuts.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

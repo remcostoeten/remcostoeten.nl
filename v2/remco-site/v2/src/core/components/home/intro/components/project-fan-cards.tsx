@@ -421,7 +421,7 @@ function ChartScene() {
                 >
                     <span className='flex h-[22px] shrink-0 items-center border-b border-(--color-border-subtle) px-2'>
                         <span className='min-w-0 flex-1 truncate font-jetbrains_mono text-[9px] text-muted-foreground'>
-                            remcostoeten.nl
+                            remcostoeten.com
                             <span className='text-foreground'>{spoarRoutes[0].path}</span>
                         </span>
                     </span>

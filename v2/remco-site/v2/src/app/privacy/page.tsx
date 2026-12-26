@@ -17,7 +17,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     return pageSEO({
         title: 'Privacy policy',
         description:
-            'What remcostoeten.nl processes when you visit: no accounts, analytics or tracking cookies, only hosting logs, browser storage for the tools and a few third-party map and media services. Available in English and Dutch.',
+            'What remcostoeten.com processes when you visit: no accounts, analytics or tracking cookies, only hosting logs, browser storage for the tools and a few third-party map and media services. Available in English and Dutch.',
         path: language === 'nl' ? '/privacy?lang=nl' : '/privacy',
         languages: { en: '/privacy', nl: '/privacy?lang=nl', 'x-default': '/privacy' }
     })
@@ -30,7 +30,7 @@ const en: LegalCopy = {
     title: 'Privacy policy',
     updatedLabel: 'Updated',
     updated: 'December 20, 2026',
-    lead: 'This site has no accounts, no analytics, no contact form and no tracking cookies. This page lists the little that is still processed when you visit remcostoeten.nl, and by whom.',
+    lead: 'This site has no accounts, no analytics, no contact form and no tracking cookies. This page lists the little that is still processed when you visit remcostoeten.com, and by whom.',
     related: {
         href: '/terms',
         label: 'Terms of service',
@@ -115,7 +115,7 @@ const nl: LegalCopy = {
     title: 'Privacyverklaring',
     updatedLabel: 'Bijgewerkt',
     updated: '20 december 2026',
-    lead: 'Deze site heeft geen accounts, geen bezoekstatistieken, geen contactformulier en geen trackingcookies. Hier staat het weinige dat nog wel wordt verwerkt als je remcostoeten.nl bezoekt, en door wie.',
+    lead: 'Deze site heeft geen accounts, geen bezoekstatistieken, geen contactformulier en geen trackingcookies. Hier staat het weinige dat nog wel wordt verwerkt als je remcostoeten.com bezoekt, en door wie.',
     related: {
         href: '/terms',
         label: 'Gebruiksvoorwaarden',
