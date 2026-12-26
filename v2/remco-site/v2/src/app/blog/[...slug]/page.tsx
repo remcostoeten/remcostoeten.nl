@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { PostBody } from '@/core/components/blog/components/post-body'
 import { postHero } from '@/core/components/blog/components/post-hero'
+import { PostWord } from '@/core/components/blog/components/post-word'
 import {
     formatPostDate,
     getAdjacentPosts,
@@ -107,6 +108,7 @@ export default async function BlogPostPage({ params }: Props) {
             />
             <PageHeader
                 art={postHero(post.slug)}
+                entry={post.word ? <PostWord entry={post.word} /> : undefined}
                 lead={post.summary || undefined}
                 meta={
                     <>

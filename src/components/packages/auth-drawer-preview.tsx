@@ -76,7 +76,7 @@ export function AuthDrawerPreview() {
 					<span className="h-px flex-1 bg-border" />
 				</div>
 				<span className="mt-2.5 flex h-7 w-full items-center border border-border bg-background px-2 font-mono text-[10px] text-muted-foreground">
-					demo@remcostoeten.nl
+					demo@remcostoeten.com
 				</span>
 			</div>
 			<div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-card from-15% to-transparent" />

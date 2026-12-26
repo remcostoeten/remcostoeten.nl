@@ -51,6 +51,8 @@ const output = new URL(
     import.meta.url
 )
 const today = new Date().toISOString().slice(0, 10)
+const minLanguageShare = 0.005
+const maxLanguages = 8
 
 // Installers and Linux archives, without the .app.tar.gz files that only the updater fetches.
 const installer = /(?<!\.app)\.(appimage|deb|rpm|dmg|exe|msi|flatpak|tar\.gz)$/i
@@ -96,6 +98,13 @@ async function readProject({ slug, repo, packages }: Source) {
     const pages: Release[][] = JSON.parse(
         gh(['--paginate', '--slurp', `repos/remcostoeten/${repo}/releases?per_page=100`])
     )
+    const bytes: Record<string, number> = JSON.parse(gh([`repos/remcostoeten/${repo}/languages`]))
+    const total = Object.values(bytes).reduce((sum, count) => sum + count, 0)
+    const languages = Object.entries(bytes)
+        .filter(([, count]) => count / total >= minLanguageShare)
+        .toSorted(([, a], [, b]) => b - a)
+        .slice(0, maxLanguages)
+        .map(([name]) => name)
     const { repository } = graph.data
     const { history } = repository.defaultBranchRef.target
     const releases = pages.flat().filter((release) => !release.draft)
@@ -120,6 +129,7 @@ async function readProject({ slug, repo, packages }: Source) {
         commits: history.totalCount,
         merged: repository.merged.totalCount,
         releases: releases.length,
+        languages,
         pulls: pulls
             .filter((pull) => pull.mergedAt >= complete)
             .map((pull) => ({

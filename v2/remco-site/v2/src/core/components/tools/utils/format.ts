@@ -42,3 +42,15 @@ export function stem(filename: string): string {
     const index = filename.lastIndexOf('.')
     return index === -1 ? filename : filename.slice(0, index)
 }
+
+/**
+ * @name formatTimecode
+ * @description Formats seconds as minutes, seconds and hundredths, e.g. `1:04.25`.
+ * @example formatTimecode(video.currentTime)
+ */
+export function formatTimecode(seconds: number): string {
+    const safe = Number.isFinite(seconds) ? Math.max(0, seconds) : 0
+    const minutes = Math.floor(safe / 60)
+    const rest = (safe - minutes * 60).toFixed(2).padStart(5, '0')
+    return `${minutes}:${rest}`
+}

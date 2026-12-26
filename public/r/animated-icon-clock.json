@@ -5,7 +5,7 @@
 	"title": "Clock Icon",
 	"description": "Animated clock icon. Hands sweep.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

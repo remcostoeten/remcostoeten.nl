@@ -23,8 +23,8 @@ type Ripple = (x: number, y: number, amp: number) => void
 const TAU = Math.PI * 2
 const CLOUD_SCALE = 0.25
 const CLOUD_STEP_S = 1 / 15
-const PUFF_W = 256
-const PUFF_H = 112
+export const PUFF_W = 256
+export const PUFF_H = 112
 const PUFF_TEX_W = 128
 const PUFF_TEX_H = 56
 const MOON_HALF = 84
@@ -57,7 +57,12 @@ function tintPuff(blobs: number[][], tone: string, warm: boolean) {
     return puff
 }
 
-function makePuff(): Puff {
+/**
+ * @name makePuff
+ * @description Paints one random cloud twice, dark against the night and light for the side the moon reaches.
+ * @example const { dark, light } = makePuff();
+ */
+export function makePuff(): Puff {
     const blobs = Array.from({ length: 11 }, (_, i) => {
         const k = i / 10
         const swell = Math.sin(k * Math.PI)
@@ -71,7 +76,12 @@ function makePuff(): Puff {
     return { dark: tintPuff(blobs, '#2c2c30', true), light: tintPuff(blobs, '#d2d2c8', false) }
 }
 
-function makeFlake() {
+/**
+ * @name makeFlake
+ * @description Paints the soft round snowflake that snow in the footer is stamped from.
+ * @example const flake = makeFlake();
+ */
+export function makeFlake() {
     const flake = new OffscreenCanvas(1, 1)
     flake.width = 16
     flake.height = 16
@@ -133,7 +143,12 @@ function makeMoon(phase: number) {
     return sprite
 }
 
-function drawSkater(
+/**
+ * @name drawSkater
+ * @description Draws one skater on the frozen harbour, with `stroke` from 0 to 1 for how far the back leg pushes off.
+ * @example drawSkater(context, 40, 300, 1, 1, 0.5);
+ */
+export function drawSkater(
     c: OffscreenCanvasRenderingContext2D,
     x: number,
     y: number,

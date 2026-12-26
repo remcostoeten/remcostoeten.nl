@@ -1,9 +1,3 @@
-@property --edge-travel {
-    syntax: '<length>';
-    inherits: false;
-    initial-value: 0px;
-}
-
 .ps-col {
     position: relative;
     max-width: 672px;
@@ -13,17 +7,26 @@
     overflow-y: clip;
 }
 
+.ps-edges {
+    display: none;
+}
+
 @supports (animation-timeline: scroll()) {
-    .ps-col::before,
-    .ps-col::after {
-        --edge-travel: inherit;
-        content: '';
+    .ps-edges {
         position: absolute;
-        top: 0;
+        inset: 0 -1px;
         z-index: 41;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        pointer-events: none;
+    }
+
+    .ps-edges i {
+        position: sticky;
+        top: 0;
         width: 1px;
         height: 180px;
-        pointer-events: none;
         background: linear-gradient(
             to bottom,
             transparent,
@@ -36,23 +39,11 @@
         animation-fill-mode: both;
         animation-timeline: scroll(root);
     }
-
-    .ps-col::before {
-        left: -1px;
-    }
-
-    .ps-col::after {
-        right: -1px;
-    }
 }
 
 @keyframes ps-edge-run {
-    from {
-        transform: translateY(0);
-    }
-
     to {
-        transform: translateY(var(--edge-travel));
+        transform: translateY(calc(100vh - 180px));
     }
 }
 

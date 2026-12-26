@@ -1,4 +1,4 @@
-import type { BlogPost, BlogTopic, IsoDate } from '@/types/semantics'
+import type { BlogPost, BlogTopic, IsoDate, PostWord } from '@/types/semantics'
 
 import { isDraft, splitFrontmatter } from '../utils/frontmatter'
 import { readPostFiles, type PostFile } from './post-files'
@@ -30,6 +30,19 @@ function readDate(value: unknown, file: string): IsoDate | undefined {
     return text as IsoDate
 }
 
+function readWord(value: unknown, file: string): PostWord | undefined {
+    if (value === undefined || value === null) return undefined
+    const entry = (typeof value === 'object' ? value : {}) as Record<string, unknown>
+    const word = readString(entry.word)
+    const kind = readString(entry.kind)
+    const language = readString(entry.language)
+    const meaning = readString(entry.meaning)
+    if (!word || !kind || !language || !meaning) {
+        throw new Error(`${file}: word needs word, kind, language and meaning`)
+    }
+    return { word, say: readString(entry.say), kind, language, meaning }
+}
+
 function readTopic(file: string, value: unknown, tags: readonly string[]): BlogTopic {
     const explicit = BLOG_TOPICS.find(
         (topic) => topic.toLowerCase() === readString(value)?.toLowerCase()
@@ -42,7 +55,7 @@ function readTopic(file: string, value: unknown, tags: readonly string[]): BlogT
 
 function readPost({ file, raw }: PostFile): BlogPost | null {
     const { data, body: source } = splitFrontmatter(raw)
-    if (isDraft(file, data)) return null
+    if (isDraft(file, data) && process.env.NODE_ENV === 'production') return null
 
     const title = readString(data.title)
     const publishedAt = readDate(data.publishedAt, file)
@@ -61,7 +74,8 @@ function readPost({ file, raw }: PostFile): BlogPost | null {
         tags,
         topic: readTopic(file, data.topic, tags),
         readMinutes: Math.max(1, Math.ceil(source.split(/\s+/).length / 200)),
-        source
+        source,
+        word: readWord(data.word, file)
     }
 }
 

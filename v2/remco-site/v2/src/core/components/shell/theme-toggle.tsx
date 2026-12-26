@@ -1,7 +1,8 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
+import { useRef, useSyncExternalStore } from 'react'
 
+import { useShortcutMap } from '@/core/components/tools/shared/use-shortcut-map'
 import { easeOutQuint } from '@/core/utils/easing'
 import { noop } from '@/core/utils/noop'
 
@@ -42,7 +43,7 @@ function applyTheme() {
     for (const listener of listeners) listener()
 }
 
-function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
+function toggleTheme(button: HTMLButtonElement) {
     const root = document.documentElement
     if (!document.startViewTransition) {
         applyTheme()
@@ -52,7 +53,7 @@ function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
         document.startViewTransition(applyTheme)
         return
     }
-    const box = event.currentTarget.getBoundingClientRect()
+    const box = button.getBoundingClientRect()
     const x = box.left + box.width / 2
     const y = box.top + box.height / 2
     const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
@@ -80,14 +81,27 @@ function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
 
 export function ThemeToggle() {
     const dark = useSyncExternalStore(subscribe, isDark, () => true)
+    const button = useRef<HTMLButtonElement>(null)
+
+    useShortcutMap({
+        theme: {
+            keys: 't',
+            handler: () => {
+                if (button.current) toggleTheme(button.current)
+            },
+            options: { repeat: false }
+        }
+    })
 
     return (
         <button
+            aria-keyshortcuts='t'
             aria-label='Dark theme'
             aria-pressed={dark}
             className="group/glyph relative size-5 cursor-pointer text-muted-foreground transition-colors outline-none after:absolute after:-inset-1 after:content-[''] hover:text-foreground focus-visible:text-foreground"
-            onClick={toggleTheme}
-            title='Toggle theme'
+            onClick={(event) => toggleTheme(event.currentTarget)}
+            ref={button}
+            title='Toggle theme (T)'
             type='button'
         >
             <svg

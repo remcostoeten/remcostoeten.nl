@@ -15,9 +15,14 @@ function variantLabel(_index: number, name: EmptyStateName) {
     return `Illustration::${name}`
 }
 
-export function GpuiStage() {
+type Props = {
+    href: `/${string}`
+}
+
+export function GpuiStage({ href }: Props) {
     return (
         <EmptyStateCycle
+            href={href}
             first={firstGpuiState}
             label={variantLabel}
             load={loadStates}

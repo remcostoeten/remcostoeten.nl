@@ -1,15 +1,24 @@
 {
-    "syncedAt": "2026-12-16",
+    "syncedAt": "2026-12-25",
     "projects": [
         {
             "slug": "skriuw",
             "repo": "skriuw",
             "since": "2025-10-30",
-            "downloads": 5825,
-            "commits": 1707,
-            "merged": 398,
+            "downloads": 6304,
+            "commits": 1711,
+            "merged": 399,
             "releases": 59,
+            "languages": ["TypeScript", "Rust", "JavaScript", "CSS"],
             "pulls": [
+                {
+                    "number": 744,
+                    "title": "feat(ai): add free on-device dictation with an inline bar",
+                    "opened": "2026-12-16T20:34:55Z",
+                    "merged": "2026-12-16T20:35:02Z",
+                    "additions": 2578,
+                    "commits": ["2026-12-16T20:34:47Z"]
+                },
                 {
                     "number": 743,
                     "title": "chore(ui): compose class names with cnfast in one shared cn",
@@ -320,33 +329,12 @@
                     "merged": "2026-11-10T22:43:26Z",
                     "additions": 324,
                     "commits": ["2026-11-10T22:20:50Z"]
-                },
-                {
-                    "number": 587,
-                    "title": "feat(workspace): redesign the share dialog as a ledger",
-                    "opened": "2026-11-10T22:43:11Z",
-                    "merged": "2026-11-10T22:43:15Z",
-                    "additions": 223,
-                    "commits": ["2026-11-10T22:23:23Z"]
-                },
-                {
-                    "number": 586,
-                    "title": "feat(workspace): redesign the trash view as a ledger",
-                    "opened": "2026-11-10T22:42:59Z",
-                    "merged": "2026-11-10T22:43:02Z",
-                    "additions": 734,
-                    "commits": ["2026-11-10T22:23:35Z"]
-                },
-                {
-                    "number": 582,
-                    "title": "feat(desktop): check for and install updates from inside the app",
-                    "opened": "2026-11-10T20:34:46Z",
-                    "merged": "2026-11-10T22:17:12Z",
-                    "additions": 310,
-                    "commits": ["2026-11-10T20:38:54Z"]
                 }
             ],
             "direct": [
+                "2026-12-17T19:29:41Z",
+                "2026-12-17T19:29:07Z",
+                "2026-12-16T10:18:36Z",
                 "2026-12-13T09:43:28Z",
                 "2026-12-13T03:38:55Z",
                 "2026-12-13T00:37:37Z",
@@ -519,409 +507,385 @@
             "slug": "dora",
             "repo": "dora",
             "since": "2025-05-11",
-            "downloads": 7981,
-            "commits": 782,
-            "merged": 198,
-            "releases": 52,
+            "downloads": 8628,
+            "commits": 847,
+            "merged": 253,
+            "releases": 53,
+            "languages": ["TypeScript", "Rust", "JavaScript", "CSS", "Go", "Shell"],
             "pulls": [
                 {
-                    "number": 317,
-                    "title": "feat(onboarding): keep the tour closed when the address has tour=0",
-                    "opened": "2026-12-11T13:55:55Z",
-                    "merged": "2026-12-11T14:08:51Z",
-                    "additions": 63,
-                    "commits": ["2026-12-11T13:55:40Z", "2026-12-11T14:04:24Z"]
+                    "number": 378,
+                    "title": "Write the release notes for v0.49.0",
+                    "opened": "2026-12-21T13:47:07Z",
+                    "merged": "2026-12-21T14:15:28Z",
+                    "additions": 187,
+                    "commits": ["2026-12-21T13:46:58Z"]
                 },
                 {
-                    "number": 315,
-                    "title": "perf(typecheck): run the typecheck on TypeScript 7",
-                    "opened": "2026-12-07T21:01:47Z",
-                    "merged": "2026-12-07T21:23:08Z",
-                    "additions": 17,
-                    "commits": ["2026-12-07T21:01:41Z"]
+                    "number": 367,
+                    "title": "Share the studio controls and the provider connect flows",
+                    "opened": "2026-12-20T20:15:08Z",
+                    "merged": "2026-12-21T13:57:18Z",
+                    "additions": 3317,
+                    "commits": ["2026-12-21T13:45:58Z", "2026-12-21T13:45:58Z"]
                 },
                 {
-                    "number": 312,
-                    "title": "feat(settings): Settings v2 redesign, workspace/grid/editor controls & maintenance tools",
-                    "opened": "2026-12-06T05:50:45Z",
-                    "merged": "2026-12-06T12:03:48Z",
-                    "additions": 2930,
-                    "commits": ["2026-12-06T11:57:22Z"]
+                    "number": 368,
+                    "title": "Use one type scale and one set of status colors",
+                    "opened": "2026-12-20T20:21:28Z",
+                    "merged": "2026-12-21T13:45:55Z",
+                    "additions": 905,
+                    "commits": ["2026-12-21T12:40:34Z", "2026-12-21T13:25:38Z"]
                 },
                 {
-                    "number": 313,
-                    "title": "docs(readme): add browser app link and agent access MCP section",
-                    "opened": "2026-12-06T11:45:17Z",
-                    "merged": "2026-12-06T11:49:40Z",
-                    "additions": 19,
-                    "commits": ["2026-12-06T11:45:03Z"]
+                    "number": 377,
+                    "title": "Bring the release checklist and plan up to date",
+                    "opened": "2026-12-21T13:26:05Z",
+                    "merged": "2026-12-21T13:43:06Z",
+                    "additions": 47,
+                    "commits": ["2026-12-21T13:32:58Z"]
                 },
                 {
-                    "number": 311,
-                    "title": "feat(settings): one section at a time with new groups and section reset",
-                    "opened": "2026-12-06T05:30:21Z",
-                    "merged": "2026-12-06T05:56:32Z",
-                    "additions": 1287,
+                    "number": 362,
+                    "title": "Import and seed rows in chunks and account for every row",
+                    "opened": "2026-12-20T19:24:35Z",
+                    "merged": "2026-12-21T12:38:48Z",
+                    "additions": 1876,
+                    "commits": ["2026-12-21T12:20:40Z", "2026-12-21T12:27:12Z"]
+                },
+                {
+                    "number": 366,
+                    "title": "Patch row counts after a write instead of reloading the schema",
+                    "opened": "2026-12-20T20:05:16Z",
+                    "merged": "2026-12-21T12:16:56Z",
+                    "additions": 1897,
+                    "commits": ["2026-12-21T11:40:30Z", "2026-12-21T11:59:13Z"]
+                },
+                {
+                    "number": 376,
+                    "title": "Keep an open editor and the selection on their rows after a reload",
+                    "opened": "2026-12-21T11:18:37Z",
+                    "merged": "2026-12-21T11:34:24Z",
+                    "additions": 515,
                     "commits": [
-                        "2026-12-06T05:50:40Z",
-                        "2026-12-06T05:50:40Z",
-                        "2026-12-06T05:52:39Z"
+                        "2026-12-21T11:18:34Z",
+                        "2026-12-21T11:24:50Z",
+                        "2026-12-21T11:25:01Z"
                     ]
                 },
                 {
-                    "number": 309,
-                    "title": "feat(studio): configurable window control position",
-                    "opened": "2026-12-04T10:21:58Z",
-                    "merged": "2026-12-06T05:47:29Z",
-                    "additions": 99,
-                    "commits": ["2026-12-04T10:28:59Z"]
-                },
-                {
-                    "number": 310,
-                    "title": "refactor(ai): send a real messages array to providers",
-                    "opened": "2026-12-04T10:22:03Z",
-                    "merged": "2026-12-04T10:33:22Z",
-                    "additions": 214,
-                    "commits": ["2026-12-04T10:21:48Z"]
-                },
-                {
-                    "number": 307,
-                    "title": "feat(studio): theme switcher in the bottom bar",
-                    "opened": "2026-12-04T10:10:24Z",
-                    "merged": "2026-12-04T10:18:34Z",
-                    "additions": 193,
-                    "commits": ["2026-12-04T10:15:03Z"]
-                },
-                {
-                    "number": 308,
-                    "title": "fix(ai): prefer live model lists and report unknown pricing",
-                    "opened": "2026-12-04T10:10:52Z",
-                    "merged": "2026-12-04T10:18:26Z",
-                    "additions": 92,
-                    "commits": ["2026-12-04T10:10:48Z", "2026-12-04T10:14:49Z"]
-                },
-                {
-                    "number": 306,
-                    "title": "feat(provider): add Microsoft SQL Server support",
-                    "opened": "2026-12-04T09:03:57Z",
-                    "merged": "2026-12-04T10:08:37Z",
-                    "additions": 2853,
-                    "commits": ["2026-12-04T09:29:52Z"]
-                },
-                {
-                    "number": 305,
-                    "title": "feat(ai): add custom OpenAI-compatible provider",
-                    "opened": "2026-12-03T22:50:58Z",
-                    "merged": "2026-12-03T23:32:27Z",
-                    "additions": 321,
-                    "commits": ["2026-12-03T22:59:17Z"]
-                },
-                {
-                    "number": 303,
-                    "title": "Streamline CI and release workflows",
-                    "opened": "2026-12-03T18:44:53Z",
-                    "merged": "2026-12-03T23:07:21Z",
-                    "additions": 93,
+                    "number": 354,
+                    "title": "Roll back failed grid writes exactly and only report saved ones",
+                    "opened": "2026-12-20T17:39:16Z",
+                    "merged": "2026-12-21T11:16:15Z",
+                    "additions": 2780,
                     "commits": [
-                        "2026-12-03T18:44:38Z",
-                        "2026-12-03T22:38:43Z",
-                        "2026-12-03T22:41:36Z",
-                        "2026-12-03T22:43:08Z"
+                        "2026-12-21T10:36:47Z",
+                        "2026-12-21T10:55:11Z",
+                        "2026-12-21T10:58:00Z"
                     ]
                 },
                 {
-                    "number": 302,
-                    "title": "fix(web): make the browser studio look like the desktop app",
-                    "opened": "2026-11-27T01:12:56Z",
-                    "merged": "2026-11-27T01:23:50Z",
-                    "additions": 446,
-                    "commits": ["2026-11-27T01:16:41Z"]
+                    "number": 375,
+                    "title": "Survive an index or constraint dropped while the schema loads",
+                    "opened": "2026-12-21T10:49:18Z",
+                    "merged": "2026-12-21T11:04:04Z",
+                    "additions": 20,
+                    "commits": ["2026-12-21T10:49:15Z", "2026-12-21T10:52:12Z"]
                 },
                 {
-                    "number": 301,
-                    "title": "perf: faster startup, grid scroll and view switches in WebKitGTK",
-                    "opened": "2026-11-24T22:05:48Z",
-                    "merged": "2026-11-24T22:52:42Z",
-                    "additions": 472,
+                    "number": 374,
+                    "title": "Update the level-up plan and release checklist",
+                    "opened": "2026-12-21T10:34:29Z",
+                    "merged": "2026-12-21T10:45:50Z",
+                    "additions": 100,
+                    "commits": ["2026-12-21T10:34:25Z"]
+                },
+                {
+                    "number": 372,
+                    "title": "Prevent SQL console edits and deletes from targeting the wrong row",
+                    "opened": "2026-12-21T08:55:38Z",
+                    "merged": "2026-12-21T10:33:44Z",
+                    "additions": 2851,
+                    "commits": ["2026-12-21T09:56:20Z", "2026-12-21T10:16:11Z"]
+                },
+                {
+                    "number": 369,
+                    "title": "fix: fix storage/credential migration bugs and prune redundant tests",
+                    "opened": "2026-12-20T20:31:32Z",
+                    "merged": "2026-12-21T10:07:34Z",
+                    "additions": 1457,
                     "commits": [
-                        "2026-11-24T22:08:24Z",
-                        "2026-11-24T22:08:24Z",
-                        "2026-11-24T22:31:24Z",
-                        "2026-11-24T22:34:01Z",
-                        "2026-11-24T22:36:18Z",
-                        "2026-11-24T22:45:52Z"
+                        "2026-12-21T09:10:04Z",
+                        "2026-12-21T09:10:04Z",
+                        "2026-12-21T09:10:04Z",
+                        "2026-12-21T09:23:41Z",
+                        "2026-12-21T09:40:17Z",
+                        "2026-12-21T09:55:50Z"
                     ]
                 },
                 {
-                    "number": 300,
-                    "title": "feat(mcp): add agent access through a local MCP server",
-                    "opened": "2026-11-23T01:29:45Z",
-                    "merged": "2026-11-23T02:51:51Z",
-                    "additions": 6386,
-                    "commits": ["2026-11-23T02:23:40Z"]
+                    "number": 373,
+                    "title": "Wait for the schema refresh before the keyboard test ends",
+                    "opened": "2026-12-21T09:24:33Z",
+                    "merged": "2026-12-21T09:35:11Z",
+                    "additions": 6,
+                    "commits": ["2026-12-21T09:24:30Z"]
                 },
                 {
-                    "number": 299,
-                    "title": "ci(release): cut releases from Release Render instead of the dispatch workflow",
-                    "opened": "2026-11-22T01:31:47Z",
-                    "merged": "2026-11-22T01:32:06Z",
-                    "additions": 169,
-                    "commits": ["2026-11-22T01:32:50Z"]
-                },
-                {
-                    "number": 298,
-                    "title": "fix(release): publish Flatpak bundles as run artifacts, not release assets",
-                    "opened": "2026-11-18T17:34:28Z",
-                    "merged": "2026-11-18T17:34:36Z",
-                    "additions": 35,
-                    "commits": ["2026-11-18T17:35:23Z"]
-                },
-                {
-                    "number": 297,
-                    "title": "fix(release): stage the universal duckdb_helper for macOS bundling",
-                    "opened": "2026-11-18T15:09:05Z",
-                    "merged": "2026-11-18T15:12:07Z",
-                    "additions": 9,
-                    "commits": ["2026-11-18T15:10:08Z"]
-                },
-                {
-                    "number": 291,
-                    "title": "feat(data-grid): add page, edge and go-to-cell navigation",
-                    "opened": "2026-11-18T08:15:46Z",
-                    "merged": "2026-11-18T11:23:25Z",
-                    "additions": 815,
-                    "commits": ["2026-11-18T11:24:23Z"]
-                },
-                {
-                    "number": 296,
-                    "title": "feat(data-grid): add a generated cheat sheet and live announcements",
-                    "opened": "2026-11-18T08:54:13Z",
-                    "merged": "2026-11-18T11:24:20Z",
-                    "additions": 1388,
-                    "commits": ["2026-11-18T11:25:17Z"]
-                },
-                {
-                    "number": 294,
-                    "title": "feat(data-grid): add dry run shortcuts, staged revert and unified undo and redo",
-                    "opened": "2026-11-18T08:38:51Z",
-                    "merged": "2026-11-18T11:23:58Z",
-                    "additions": 1964,
-                    "commits": ["2026-11-18T11:24:56Z"]
-                },
-                {
-                    "number": 292,
-                    "title": "feat(data-grid): select rows, columns and page ranges from the keyboard",
-                    "opened": "2026-11-18T08:18:19Z",
-                    "merged": "2026-11-18T11:23:35Z",
-                    "additions": 373,
-                    "commits": ["2026-11-18T11:24:33Z"]
-                },
-                {
-                    "number": 295,
-                    "title": "feat(data-grid): make the header row keyboard focusable",
-                    "opened": "2026-11-18T08:44:00Z",
-                    "merged": "2026-11-18T11:24:09Z",
-                    "additions": 667,
-                    "commits": ["2026-11-18T11:25:07Z"]
-                },
-                {
-                    "number": 293,
-                    "title": "feat(data-grid): add keyboard row and cell actions and menu access",
-                    "opened": "2026-11-18T08:27:38Z",
-                    "merged": "2026-11-18T11:23:46Z",
-                    "additions": 1453,
-                    "commits": ["2026-11-18T11:24:44Z"]
-                },
-                {
-                    "number": 290,
-                    "title": "refactor(data-grid): drive the grid keymap from a command table",
-                    "opened": "2026-11-18T08:09:57Z",
-                    "merged": "2026-11-18T11:20:43Z",
-                    "additions": 1392,
-                    "commits": ["2026-11-18T08:11:01Z"]
-                },
-                {
-                    "number": 289,
-                    "title": "fix(duckdb): implement soft delete and undo",
-                    "opened": "2026-11-18T07:40:01Z",
-                    "merged": "2026-11-18T08:07:43Z",
-                    "additions": 82,
-                    "commits": ["2026-11-18T07:41:05Z", "2026-11-18T07:49:02Z"]
-                },
-                {
-                    "number": 285,
-                    "title": "feat(release): ship every channel and the arm64 builds",
-                    "opened": "2026-11-17T19:43:00Z",
-                    "merged": "2026-11-17T23:43:14Z",
-                    "additions": 1928,
-                    "commits": ["2026-11-17T23:20:58Z"]
-                },
-                {
-                    "number": 287,
-                    "title": "feat(orm-cockpit): redesign the schema diff view",
-                    "opened": "2026-11-17T20:59:27Z",
-                    "merged": "2026-11-17T20:59:36Z",
-                    "additions": 2800,
-                    "commits": ["2026-11-17T21:00:10Z"]
-                },
-                {
-                    "number": 286,
-                    "title": "feat(settings): redesign the settings view",
-                    "opened": "2026-11-17T20:55:26Z",
-                    "merged": "2026-11-17T20:55:34Z",
-                    "additions": 989,
-                    "commits": ["2026-11-17T20:56:23Z"]
-                },
-                {
-                    "number": 288,
-                    "title": "feat(docker): redesign the containers view",
-                    "opened": "2026-11-17T20:59:54Z",
-                    "merged": "2026-11-17T21:00:24Z",
-                    "additions": 3534,
-                    "commits": ["2026-11-17T21:00:57Z"]
-                },
-                {
-                    "number": 284,
-                    "title": "feat(studio): new side rail icons, splash snapshot and batched row writes",
-                    "opened": "2026-11-16T20:05:00Z",
-                    "merged": "2026-11-16T20:07:10Z",
-                    "additions": 1788,
+                    "number": 356,
+                    "title": "fix(neon): support orgs, branch databases/roles, pooled/direct URIs, and per-step errors",
+                    "opened": "2026-12-20T17:49:18Z",
+                    "merged": "2026-12-21T09:07:21Z",
+                    "additions": 2533,
                     "commits": [
-                        "2026-11-14T23:27:56Z",
-                        "2026-11-16T18:50:27Z",
-                        "2026-11-16T19:47:38Z",
-                        "2026-11-16T20:07:29Z"
+                        "2026-12-21T08:33:36Z",
+                        "2026-12-21T08:49:35Z",
+                        "2026-12-21T08:50:58Z"
                     ]
                 },
                 {
-                    "number": 282,
-                    "title": "feat(kv): TLS without verification, cluster mode and SSH tunnels for Redis",
-                    "opened": "2026-11-15T02:50:30Z",
-                    "merged": "2026-11-15T04:48:31Z",
-                    "additions": 1023,
-                    "commits": [
-                        "2026-11-15T02:49:43Z",
-                        "2026-11-15T02:54:14Z",
-                        "2026-11-15T04:35:16Z"
-                    ]
-                },
-                {
-                    "number": 279,
-                    "title": "feat(docs): rebuild /docs on the docs-boilerplate UI",
-                    "opened": "2026-11-05T14:02:59Z",
-                    "merged": "2026-11-15T04:31:17Z",
-                    "additions": 5126,
-                    "commits": [
-                        "2026-11-05T14:03:47Z",
-                        "2026-11-05T14:15:53Z",
-                        "2026-11-15T02:47:04Z",
-                        "2026-11-15T02:49:47Z"
-                    ]
-                },
-                {
-                    "number": 280,
-                    "title": "perf: GPU rendering on Linux and single-commit interactions",
-                    "opened": "2026-11-14T22:33:50Z",
-                    "merged": "2026-11-15T03:45:01Z",
-                    "additions": 8595,
-                    "commits": [
-                        "2026-11-14T23:08:24Z",
-                        "2026-11-15T02:44:09Z",
-                        "2026-11-15T02:49:30Z"
-                    ]
-                },
-                {
-                    "number": 283,
-                    "title": "fix(ci): green master after #278 and the ubuntu-latest 26.04 switch",
-                    "opened": "2026-11-15T02:52:55Z",
-                    "merged": "2026-11-15T02:54:06Z",
-                    "additions": 4,
-                    "commits": ["2026-11-15T02:53:52Z"]
-                },
-                {
-                    "number": 281,
-                    "title": "feat(desktop): paint the last session's shell on the launch splash",
-                    "opened": "2026-11-14T23:37:45Z",
-                    "merged": "2026-11-14T23:38:02Z",
-                    "additions": 1063,
-                    "commits": ["2026-11-14T23:27:56Z"]
-                },
-                {
-                    "number": 276,
-                    "title": "feat(onboarding): polished tour spotlight and anchored card",
-                    "opened": "2026-11-05T10:11:25Z",
-                    "merged": "2026-11-05T10:13:30Z",
+                    "number": 371,
+                    "title": "Bundle the marketing site fonts",
+                    "opened": "2026-12-21T08:55:29Z",
+                    "merged": "2026-12-21T09:07:03Z",
                     "additions": 192,
-                    "commits": ["2026-11-05T09:41:56Z"]
+                    "commits": ["2026-12-21T08:55:26Z"]
                 },
                 {
-                    "number": 278,
-                    "title": "feat(studio): illustrated empty states across the app",
-                    "opened": "2026-11-05T10:15:00Z",
-                    "merged": "2026-11-05T10:15:58Z",
-                    "additions": 1279,
-                    "commits": ["2026-11-05T10:15:42Z"]
+                    "number": 361,
+                    "title": "Correct the README, security docs and site titles",
+                    "opened": "2026-12-20T19:13:08Z",
+                    "merged": "2026-12-21T01:28:59Z",
+                    "additions": 156,
+                    "commits": ["2026-12-21T01:18:03Z"]
                 },
                 {
-                    "number": 277,
-                    "title": "chore: ignore the oxfmt reformat in git blame",
-                    "opened": "2026-11-05T10:11:56Z",
-                    "merged": "2026-11-05T10:13:27Z",
-                    "additions": 2,
-                    "commits": ["2026-11-05T10:12:53Z"]
+                    "number": 350,
+                    "title": "Guard SQL result edits and patch results in place",
+                    "opened": "2026-12-20T17:19:23Z",
+                    "merged": "2026-12-21T01:17:57Z",
+                    "additions": 3187,
+                    "commits": ["2026-12-20T22:52:18Z"]
+                },
+                {
+                    "number": 370,
+                    "title": "Keep a cancelled query cancelled",
+                    "opened": "2026-12-21T00:48:29Z",
+                    "merged": "2026-12-21T01:15:20Z",
+                    "additions": 46,
+                    "commits": ["2026-12-21T00:48:25Z"]
+                },
+                {
+                    "number": 358,
+                    "title": "fix: distinguish connection, table, Turso, and Docker states",
+                    "opened": "2026-12-20T18:03:53Z",
+                    "merged": "2026-12-20T22:57:10Z",
+                    "additions": 710,
+                    "commits": [
+                        "2026-12-20T22:35:17Z",
+                        "2026-12-20T22:35:17Z",
+                        "2026-12-20T22:35:17Z",
+                        "2026-12-20T22:46:18Z"
+                    ]
+                },
+                {
+                    "number": 364,
+                    "title": "fix(a11y): keyboard reachability, control names, Radix dialogs, and reduced motion",
+                    "opened": "2026-12-20T19:37:12Z",
+                    "merged": "2026-12-20T22:49:28Z",
+                    "additions": 1157,
+                    "commits": ["2026-12-20T22:37:18Z", "2026-12-20T22:37:24Z"]
+                },
+                {
+                    "number": 355,
+                    "title": "ci: enforce perf invariants, marketing checks, and ignored live DB tests",
+                    "opened": "2026-12-20T17:45:58Z",
+                    "merged": "2026-12-20T22:49:06Z",
+                    "additions": 44,
+                    "commits": ["2026-12-20T22:35:34Z", "2026-12-20T22:35:34Z"]
+                },
+                {
+                    "number": 360,
+                    "title": "feat: raise focus surface tints to 3:1 contrast across all themes",
+                    "opened": "2026-12-20T19:10:05Z",
+                    "merged": "2026-12-20T22:36:14Z",
+                    "additions": 16,
+                    "commits": ["2026-12-20T19:10:01Z"]
+                },
+                {
+                    "number": 359,
+                    "title": "fix: raise theme contrast to WCAG AA and enable dark variant across all dark themes",
+                    "opened": "2026-12-20T19:09:18Z",
+                    "merged": "2026-12-20T22:35:58Z",
+                    "additions": 482,
+                    "commits": ["2026-12-20T19:09:14Z"]
+                },
+                {
+                    "number": 363,
+                    "title": "feat: cell edit discoverability, pre-edit read-only reasons, and status bar save states",
+                    "opened": "2026-12-20T19:26:48Z",
+                    "merged": "2026-12-20T22:34:42Z",
+                    "additions": 668,
+                    "commits": [
+                        "2026-12-20T19:26:45Z",
+                        "2026-12-20T19:38:18Z",
+                        "2026-12-20T21:36:39Z"
+                    ]
+                },
+                {
+                    "number": 357,
+                    "title": "fix(sql-console): accurate running, slow-query, and cancelled states",
+                    "opened": "2026-12-20T17:56:28Z",
+                    "merged": "2026-12-20T22:34:24Z",
+                    "additions": 486,
+                    "commits": [
+                        "2026-12-20T17:56:24Z",
+                        "2026-12-20T21:35:42Z",
+                        "2026-12-20T21:35:52Z"
+                    ]
+                },
+                {
+                    "number": 365,
+                    "title": "perf: lazy-load settings, tour, changelog, AI mocks, and Docker services",
+                    "opened": "2026-12-20T19:43:45Z",
+                    "merged": "2026-12-20T22:34:08Z",
+                    "additions": 212,
+                    "commits": ["2026-12-20T19:43:42Z", "2026-12-20T19:47:59Z"]
+                },
+                {
+                    "number": 352,
+                    "title": "Bundle latin fonts for every font pair and stop blocking first paint",
+                    "opened": "2026-12-20T17:26:26Z",
+                    "merged": "2026-12-20T22:33:51Z",
+                    "additions": 156,
+                    "commits": ["2026-12-20T17:26:22Z"]
+                },
+                {
+                    "number": 351,
+                    "title": "Exclude browser demo and PGlite from packaged desktop builds",
+                    "opened": "2026-12-20T17:23:35Z",
+                    "merged": "2026-12-20T22:33:35Z",
+                    "additions": 149,
+                    "commits": ["2026-12-20T17:23:32Z"]
+                },
+                {
+                    "number": 353,
+                    "title": "Remove artificial delays from mock adapter, Docker demo, and provider demo",
+                    "opened": "2026-12-20T17:28:02Z",
+                    "merged": "2026-12-20T22:33:19Z",
+                    "additions": 4,
+                    "commits": ["2026-12-20T17:27:58Z"]
+                },
+                {
+                    "number": 349,
+                    "title": "Use the full GPL 3.0 text and one license identifier",
+                    "opened": "2026-12-20T13:08:28Z",
+                    "merged": "2026-12-20T22:33:03Z",
+                    "additions": 698,
+                    "commits": ["2026-12-20T13:08:25Z"]
+                },
+                {
+                    "number": 345,
+                    "title": "Add the level-up plan and release checklist",
+                    "opened": "2026-12-20T12:47:23Z",
+                    "merged": "2026-12-20T22:32:47Z",
+                    "additions": 397,
+                    "commits": [
+                        "2026-12-20T12:47:20Z",
+                        "2026-12-20T13:09:53Z",
+                        "2026-12-20T13:28:12Z",
+                        "2026-12-20T21:38:33Z",
+                        "2026-12-20T21:38:49Z"
+                    ]
+                },
+                {
+                    "number": 347,
+                    "title": "Isolate grid batch writes on shared connections",
+                    "opened": "2026-12-20T12:56:25Z",
+                    "merged": "2026-12-20T22:32:31Z",
+                    "additions": 722,
+                    "commits": [
+                        "2026-12-20T12:56:21Z",
+                        "2026-12-20T12:56:21Z",
+                        "2026-12-20T12:56:21Z",
+                        "2026-12-20T13:01:51Z"
+                    ]
+                },
+                {
+                    "number": 346,
+                    "title": "Build Linux installers from any branch",
+                    "opened": "2026-12-20T12:49:29Z",
+                    "merged": "2026-12-20T22:32:05Z",
+                    "additions": 159,
+                    "commits": ["2026-12-20T12:49:20Z", "2026-12-20T12:50:52Z"]
+                },
+                {
+                    "number": 348,
+                    "title": "Stop the SQL console from running or overwriting the wrong thing",
+                    "opened": "2026-12-20T13:02:09Z",
+                    "merged": "2026-12-20T13:35:57Z",
+                    "additions": 4362,
+                    "commits": ["2026-12-20T13:02:06Z", "2026-12-20T13:25:17Z"]
+                },
+                {
+                    "number": 344,
+                    "title": "Fix UI actions that saved, deleted or reported the wrong thing",
+                    "opened": "2026-12-20T12:32:05Z",
+                    "merged": "2026-12-20T12:56:57Z",
+                    "additions": 3152,
+                    "commits": ["2026-12-20T12:32:02Z", "2026-12-20T12:43:34Z"]
+                },
+                {
+                    "number": 338,
+                    "title": "Open local SQLite files with upstream SQLite",
+                    "opened": "2026-12-19T22:53:35Z",
+                    "merged": "2026-12-19T23:18:05Z",
+                    "additions": 234,
+                    "commits": ["2026-12-19T22:53:32Z"]
+                },
+                {
+                    "number": 337,
+                    "title": "Remove the unused Vercel deployment files",
+                    "opened": "2026-12-19T22:43:54Z",
+                    "merged": "2026-12-19T23:17:56Z",
+                    "additions": 1,
+                    "commits": ["2026-12-19T22:43:50Z"]
+                },
+                {
+                    "number": 336,
+                    "title": "Add the license decision to the roadmap",
+                    "opened": "2026-12-19T22:41:47Z",
+                    "merged": "2026-12-19T22:53:49Z",
+                    "additions": 6,
+                    "commits": ["2026-12-19T22:41:44Z"]
+                },
+                {
+                    "number": 333,
+                    "title": "Replace em dashes in the studio's UI text",
+                    "opened": "2026-12-19T22:04:02Z",
+                    "merged": "2026-12-19T22:42:20Z",
+                    "additions": 95,
+                    "commits": ["2026-12-19T22:03:59Z", "2026-12-19T22:04:09Z"]
                 }
             ],
             "direct": [
-                "2026-12-11T02:13:30Z",
-                "2026-12-11T00:04:31Z",
-                "2026-12-11T00:03:29Z",
-                "2026-12-10T21:11:57Z",
-                "2026-12-10T21:11:57Z",
-                "2026-12-10T21:11:57Z",
-                "2026-12-10T21:11:57Z",
-                "2026-12-10T21:11:57Z",
-                "2026-12-10T20:58:17Z",
-                "2026-12-10T20:58:17Z",
-                "2026-12-10T20:58:13Z",
-                "2026-12-10T20:52:21Z",
-                "2026-12-10T20:52:21Z",
-                "2026-12-10T20:03:10Z",
-                "2026-12-10T20:03:10Z",
-                "2026-12-10T20:03:10Z",
-                "2026-12-10T20:03:10Z",
-                "2026-12-10T20:03:10Z",
-                "2026-12-07T21:59:24Z",
-                "2026-12-07T20:48:24Z",
-                "2026-12-07T19:16:09Z",
-                "2026-12-07T19:11:08Z",
-                "2026-12-07T17:30:46Z",
-                "2026-12-06T19:25:56Z",
-                "2026-12-06T19:18:06Z",
-                "2026-12-03T20:05:57Z",
-                "2026-12-03T17:52:08Z",
-                "2026-11-19T22:45:54Z",
-                "2026-11-19T21:42:47Z",
-                "2026-11-19T21:35:00Z",
-                "2026-11-18T22:30:10Z",
-                "2026-11-18T20:20:44Z",
-                "2026-11-18T19:55:15Z",
-                "2026-11-18T19:40:34Z",
-                "2026-11-18T16:52:48Z",
-                "2026-11-18T07:15:55Z",
-                "2026-11-17T23:45:54Z",
-                "2026-11-17T20:33:11Z",
-                "2026-11-17T20:29:02Z",
-                "2026-11-17T20:22:34Z",
-                "2026-11-17T20:07:30Z",
-                "2026-11-17T19:15:12Z",
-                "2026-11-15T05:34:50Z",
-                "2026-11-15T04:49:19Z",
-                "2026-11-15T04:49:52Z",
-                "2026-11-15T04:32:13Z",
-                "2026-11-14T20:40:45Z",
-                "2026-11-14T20:37:15Z"
+                "2026-12-24T14:16:53Z",
+                "2026-12-24T09:35:37Z",
+                "2026-12-23T23:55:31Z",
+                "2026-12-23T22:08:54Z",
+                "2026-12-21T15:21:37Z",
+                "2026-12-21T14:15:46Z",
+                "2026-12-20T12:16:17Z",
+                "2026-12-20T12:01:30Z",
+                "2026-12-20T02:03:13Z",
+                "2026-12-20T02:03:13Z"
             ],
             "tags": [
+                {
+                    "name": "v0.49.0",
+                    "at": "2026-12-21T15:20:49Z"
+                },
                 {
                     "name": "v0.48.0",
                     "at": "2026-12-11T02:13:00Z"
@@ -1037,10 +1001,6 @@
                 {
                     "name": "v0.29.0",
                     "at": "2026-06-15T19:03:15Z"
-                },
-                {
-                    "name": "v0.28.0",
-                    "at": "2026-06-14T14:10:55Z"
                 }
             ]
         },
@@ -1048,11 +1008,129 @@
             "slug": "spoar",
             "repo": "analytics",
             "since": "2026-02-12",
-            "downloads": 5957,
-            "commits": 370,
-            "merged": 250,
-            "releases": 25,
+            "downloads": 8965,
+            "commits": 382,
+            "merged": 262,
+            "releases": 33,
+            "languages": ["TypeScript", "MDX", "CSS", "JavaScript"],
             "pulls": [
+                {
+                    "number": 369,
+                    "title": "fix(api): call fetch unbound so Worker-side GitHub and CrUX calls work",
+                    "opened": "2026-12-21T17:58:24Z",
+                    "merged": "2026-12-21T18:08:31Z",
+                    "additions": 22,
+                    "commits": ["2026-12-21T17:53:10Z", "2026-12-21T18:02:27Z"]
+                },
+                {
+                    "number": 355,
+                    "title": "chore(release): version packages",
+                    "opened": "2026-12-18T13:56:42Z",
+                    "merged": "2026-12-19T01:58:39Z",
+                    "additions": 14,
+                    "commits": ["2026-12-19T00:11:01Z"]
+                },
+                {
+                    "number": 367,
+                    "title": "feat(analytics): compare traffic and explore visitor journeys",
+                    "opened": "2026-12-18T23:44:23Z",
+                    "merged": "2026-12-19T00:10:02Z",
+                    "additions": 1316,
+                    "commits": ["2026-12-19T00:04:29Z"]
+                },
+                {
+                    "number": 353,
+                    "title": "chore(release): version packages",
+                    "opened": "2026-12-18T10:59:59Z",
+                    "merged": "2026-12-18T13:55:54Z",
+                    "additions": 8,
+                    "commits": ["2026-12-18T10:59:56Z"]
+                },
+                {
+                    "number": 354,
+                    "title": "fix(api): document members routes, allow PUT in CORS and share one local app factory",
+                    "opened": "2026-12-18T11:02:48Z",
+                    "merged": "2026-12-18T13:55:32Z",
+                    "additions": 1348,
+                    "commits": ["2026-12-18T11:02:42Z"]
+                },
+                {
+                    "number": 352,
+                    "title": "refactor: share types and helpers across engine, api and dashboard",
+                    "opened": "2026-12-18T10:42:23Z",
+                    "merged": "2026-12-18T10:58:45Z",
+                    "additions": 3156,
+                    "commits": ["2026-12-18T10:42:14Z"]
+                },
+                {
+                    "number": 351,
+                    "title": "chore(release): version packages",
+                    "opened": "2026-12-17T19:46:08Z",
+                    "merged": "2026-12-17T22:21:28Z",
+                    "additions": 24,
+                    "commits": ["2026-12-17T19:52:20Z"]
+                },
+                {
+                    "number": 350,
+                    "title": "refactor(sdk): reuse contract types and export the types public signatures use",
+                    "opened": "2026-12-17T19:38:54Z",
+                    "merged": "2026-12-17T19:51:00Z",
+                    "additions": 537,
+                    "commits": [
+                        "2026-12-17T19:45:00Z",
+                        "2026-12-17T19:45:04Z",
+                        "2026-12-17T19:45:04Z",
+                        "2026-12-17T19:45:04Z",
+                        "2026-12-17T19:45:04Z",
+                        "2026-12-17T19:45:04Z"
+                    ]
+                },
+                {
+                    "number": 349,
+                    "title": "refactor(dashboard): share repeated read, link, popover and card code",
+                    "opened": "2026-12-17T19:38:50Z",
+                    "merged": "2026-12-17T19:45:31Z",
+                    "additions": 1007,
+                    "commits": [
+                        "2026-12-17T19:22:02Z",
+                        "2026-12-17T19:22:54Z",
+                        "2026-12-17T19:22:54Z",
+                        "2026-12-17T19:23:06Z",
+                        "2026-12-17T19:23:29Z",
+                        "2026-12-17T19:23:45Z"
+                    ]
+                },
+                {
+                    "number": 348,
+                    "title": "refactor: take enum, paging and reply types from one source",
+                    "opened": "2026-12-17T19:38:36Z",
+                    "merged": "2026-12-17T19:44:56Z",
+                    "additions": 1467,
+                    "commits": [
+                        "2026-12-17T19:35:30Z",
+                        "2026-12-17T19:35:30Z",
+                        "2026-12-17T19:35:30Z",
+                        "2026-12-17T19:35:30Z",
+                        "2026-12-17T19:35:31Z",
+                        "2026-12-17T19:35:31Z"
+                    ]
+                },
+                {
+                    "number": 346,
+                    "title": "feat: write tokens and external alerts for deploy tools",
+                    "opened": "2026-12-16T15:30:17Z",
+                    "merged": "2026-12-16T15:45:04Z",
+                    "additions": 1350,
+                    "commits": ["2026-12-16T15:36:27Z"]
+                },
+                {
+                    "number": 343,
+                    "title": "chore(release): version packages",
+                    "opened": "2026-12-12T18:56:26Z",
+                    "merged": "2026-12-16T15:46:43Z",
+                    "additions": 15,
+                    "commits": ["2026-12-16T15:46:24Z"]
+                },
                 {
                     "number": 345,
                     "title": "feat(api): read the SEO check and Search Console over MCP",
@@ -1293,113 +1371,42 @@
                     "merged": "2026-12-06T14:25:22Z",
                     "additions": 3519,
                     "commits": ["2026-12-06T14:19:43Z"]
-                },
-                {
-                    "number": 309,
-                    "title": "feat(cli): read the declared events from TypeScript",
-                    "opened": "2026-12-06T14:14:08Z",
-                    "merged": "2026-12-06T14:23:18Z",
-                    "additions": 429,
-                    "commits": ["2026-12-06T14:13:58Z", "2026-12-06T14:17:40Z"]
-                },
-                {
-                    "number": 308,
-                    "title": "feat(sdk): add Vue, Svelte, Solid and Effect adapters",
-                    "opened": "2026-12-06T14:04:25Z",
-                    "merged": "2026-12-06T14:21:40Z",
-                    "additions": 1818,
-                    "commits": [
-                        "2026-12-06T13:50:55Z",
-                        "2026-12-06T14:00:32Z",
-                        "2026-12-06T14:00:32Z",
-                        "2026-12-06T14:04:12Z",
-                        "2026-12-06T14:13:18Z",
-                        "2026-12-06T14:16:15Z"
-                    ]
-                },
-                {
-                    "number": 303,
-                    "title": "feat(reads): add the event catalog route for the schema check",
-                    "opened": "2026-12-06T13:54:13Z",
-                    "merged": "2026-12-06T14:19:14Z",
-                    "additions": 1360,
-                    "commits": ["2026-12-06T14:13:41Z", "2026-12-06T14:13:41Z"]
-                },
-                {
-                    "number": 302,
-                    "title": "feat(annotations): add automatic release annotations and a deploy hook",
-                    "opened": "2026-12-06T13:53:17Z",
-                    "merged": "2026-12-06T14:15:12Z",
-                    "additions": 1604,
-                    "commits": ["2026-12-06T14:10:05Z", "2026-12-06T14:11:03Z"]
-                },
-                {
-                    "number": 307,
-                    "title": "feat(sdk): fill release from build variables",
-                    "opened": "2026-12-06T14:02:26Z",
-                    "merged": "2026-12-06T14:13:28Z",
-                    "additions": 277,
-                    "commits": ["2026-12-06T14:02:11Z"]
-                },
-                {
-                    "number": 306,
-                    "title": "feat(engine): add the traffic anomaly detector and explainer",
-                    "opened": "2026-12-06T13:55:30Z",
-                    "merged": "2026-12-06T14:09:43Z",
-                    "additions": 929,
-                    "commits": ["2026-12-06T13:50:11Z"]
-                },
-                {
-                    "number": 304,
-                    "title": "feat(cli): add the @spoar/cli package with the spoar binary and its configuration",
-                    "opened": "2026-12-06T13:54:27Z",
-                    "merged": "2026-12-06T14:09:40Z",
-                    "additions": 640,
-                    "commits": ["2026-12-06T13:53:53Z"]
-                },
-                {
-                    "number": 301,
-                    "title": "feat(speed): store release on web vitals and filter speed reads by it",
-                    "opened": "2026-12-06T13:41:26Z",
-                    "merged": "2026-12-06T14:09:35Z",
-                    "additions": 274,
-                    "commits": ["2026-12-06T13:41:16Z", "2026-12-06T13:57:50Z"]
-                },
-                {
-                    "number": 300,
-                    "title": "docs(plan): settle decisions 47 to 51 and design their epics",
-                    "opened": "2026-12-06T13:40:12Z",
-                    "merged": "2026-12-06T14:09:32Z",
-                    "additions": 134,
-                    "commits": ["2026-12-06T13:40:02Z"]
-                },
-                {
-                    "number": 265,
-                    "title": "fix(dashboard): retry blocked reads and open the app from the landing button",
-                    "opened": "2026-11-28T11:15:35Z",
-                    "merged": "2026-11-28T11:32:58Z",
-                    "additions": 94,
-                    "commits": ["2026-11-28T11:15:31Z", "2026-11-28T11:19:25Z"]
-                },
-                {
-                    "number": 264,
-                    "title": "docs(plan): cover replay attributes, private bucket and stricter read access",
-                    "opened": "2026-11-26T00:47:06Z",
-                    "merged": "2026-11-26T00:56:05Z",
-                    "additions": 6,
-                    "commits": ["2026-11-26T00:47:03Z", "2026-11-26T00:52:12Z"]
-                },
-                {
-                    "number": 263,
-                    "title": "docs(changelog): add posts for autocapture, MCP, opt-in retention and feature switches",
-                    "opened": "2026-11-26T00:44:24Z",
-                    "merged": "2026-11-26T00:54:04Z",
-                    "additions": 63,
-                    "commits": ["2026-11-26T00:44:21Z", "2026-11-26T00:48:25Z"]
                 }
             ],
             "direct": [],
             "tags": [
+                {
+                    "name": "@spoar/sdk@2.6.2",
+                    "at": "2026-12-19T02:00:24Z"
+                },
+                {
+                    "name": "@spoar/client@2.4.3",
+                    "at": "2026-12-19T02:00:22Z"
+                },
+                {
+                    "name": "@spoar/client@2.4.2",
+                    "at": "2026-12-18T13:58:08Z"
+                },
+                {
+                    "name": "@spoar/sdk@2.6.1",
+                    "at": "2026-12-17T22:22:54Z"
+                },
+                {
+                    "name": "@spoar/debugtools@0.3.1",
+                    "at": "2026-12-17T22:22:51Z"
+                },
+                {
+                    "name": "@spoar/client@2.4.1",
+                    "at": "2026-12-17T22:22:56Z"
+                },
+                {
+                    "name": "@spoar/sdk@2.6.0",
+                    "at": "2026-12-16T15:48:05Z"
+                },
+                {
+                    "name": "@spoar/client@2.4.0",
+                    "at": "2026-12-16T15:48:02Z"
+                },
                 {
                     "name": "@spoar/sdk@2.5.0",
                     "at": "2026-12-12T18:39:12Z"
@@ -1487,18 +1494,6 @@
                 {
                     "name": "analytics-manager-v0.1.0",
                     "at": "2026-08-22T16:54:43Z"
-                },
-                {
-                    "name": "ingestion-v0.2.0",
-                    "at": "2026-07-20T04:46:19Z"
-                },
-                {
-                    "name": "v1.3.0",
-                    "at": "2026-04-22T13:46:34Z"
-                },
-                {
-                    "name": "v1.2.0",
-                    "at": "2026-04-17T19:56:37Z"
                 }
             ]
         },
@@ -1506,10 +1501,11 @@
             "slug": "kiekje",
             "repo": "kiekje",
             "since": "2026-10-03",
-            "downloads": 203,
+            "downloads": 206,
             "commits": 127,
             "merged": 110,
             "releases": 16,
+            "languages": ["Rust", "TypeScript", "Shell", "CSS"],
             "pulls": [
                 {
                     "number": 135,
@@ -1885,10 +1881,20 @@
             "slug": "kuizer",
             "repo": "kuizer",
             "since": "2026-01-25",
-            "downloads": 253,
-            "commits": 207,
+            "downloads": 346,
+            "commits": 214,
             "merged": 50,
-            "releases": 15,
+            "releases": 17,
+            "languages": [
+                "Rust",
+                "TypeScript",
+                "HTML",
+                "MDX",
+                "Python",
+                "CSS",
+                "JavaScript",
+                "Shell"
+            ],
             "pulls": [
                 {
                     "number": 154,
@@ -1913,6 +1919,13 @@
                 }
             ],
             "direct": [
+                "2026-12-18T11:20:00Z",
+                "2026-12-18T11:19:58Z",
+                "2026-12-18T10:46:33Z",
+                "2026-12-18T00:14:37Z",
+                "2026-12-18T00:12:17Z",
+                "2026-12-18T00:12:15Z",
+                "2026-12-17T23:35:13Z",
                 "2026-12-13T14:24:17Z",
                 "2026-12-13T14:22:00Z",
                 "2026-12-13T14:21:57Z",
@@ -2000,16 +2013,17 @@
                 "2026-11-25T17:52:06Z",
                 "2026-11-25T17:51:58Z",
                 "2026-11-25T17:35:37Z",
-                "2026-11-25T16:16:59Z",
-                "2026-11-25T16:07:18Z",
-                "2026-11-25T13:22:10Z",
-                "2026-11-25T12:21:59Z",
-                "2026-11-25T10:34:53Z",
-                "2026-11-25T09:02:45Z",
-                "2026-11-25T08:54:11Z",
-                "2026-11-25T01:24:20Z"
+                "2026-11-25T16:16:59Z"
             ],
             "tags": [
+                {
+                    "name": "v0.3.11",
+                    "at": "2026-12-18T11:14:26Z"
+                },
+                {
+                    "name": "v0.3.10",
+                    "at": "2026-12-18T00:06:08Z"
+                },
                 {
                     "name": "v0.3.9",
                     "at": "2026-12-13T14:17:00Z"

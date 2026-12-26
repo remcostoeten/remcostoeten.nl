@@ -188,11 +188,6 @@ export function Wall<Entry extends WallEntry>({
     }, [query])
 
     useEffect(() => {
-        if (ready && opened && new URLSearchParams(location.search).has(openParam))
-            document.getElementById(opened.below)?.scrollIntoView()
-    }, [ready])
-
-    useEffect(() => {
         if (!openId) return
         function onKeyDown(event: KeyboardEvent) {
             if (event.key === 'Escape') {

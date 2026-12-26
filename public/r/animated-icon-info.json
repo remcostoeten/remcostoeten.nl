@@ -5,7 +5,7 @@
 	"title": "Info Icon",
 	"description": "Animated info icon. Bar stretches, dot hops after.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

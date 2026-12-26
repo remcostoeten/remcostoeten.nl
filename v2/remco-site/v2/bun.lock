@@ -12,6 +12,7 @@
         "@remcostoeten/auth-drawer": "^0.6.0",
         "@remcostoeten/notifier": "^3.0.0",
         "@shikijs/rehype": "^4.6.1",
+        "@spoar/sdk": "^2.6.2",
         "cn": "0.5.2",
         "heic2any": "^0.0.4",
         "leaflet": "^1.9.4",
@@ -406,6 +407,10 @@
     "@sindresorhus/is": ["@sindresorhus/is@7.2.0", "", {}, "sha512-P1Cz1dWaFfR4IR+U13mqqiGsLFf1KbayybWwdd2vfctdV6hDpUkgCY0nKOLLTMSoRd/jJNjtbqzf13K8DCCXQw=="],
 
     "@speed-highlight/core": ["@speed-highlight/core@1.2.24", "", {}, "sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw=="],
+
+    "@spoar/debugtools": ["@spoar/debugtools@0.3.1", "", { "peerDependencies": { "next": ">=15", "react": ">=19", "react-dom": ">=19" }, "optionalPeers": ["next", "react", "react-dom"] }, "sha512-1l9uf1RwSWzlTQKumWgtKDQbHUmnzVIJUZI85G8jUuvZo+qdd8+39ZIMOHp0Lc0uPQfKPcjEFLnWcJRI8+Y4dg=="],
+
+    "@spoar/sdk": ["@spoar/sdk@2.6.2", "", { "dependencies": { "@spoar/debugtools": "^0.3.1", "web-vitals": "6.2.2" }, "peerDependencies": { "@effect/platform": ">=0.94", "@rrweb/record": ">=2.4", "@solidjs/router": ">=0.13", "@sveltejs/kit": ">=2", "@types/react": ">=19", "ai": ">=7", "effect": "^3.10.0", "next": ">=15", "react": ">=19", "solid-js": ">=1.8", "svelte": ">=5", "vue": ">=3.4" }, "optionalPeers": ["@effect/platform", "@rrweb/record", "@solidjs/router", "@sveltejs/kit", "@types/react", "ai", "effect", "next", "react", "solid-js", "svelte", "vue"] }, "sha512-soop0eiFRunEucMZlpRR6sFoPUBKwD83WPaLaZUEn48PNBTt38npAdE5I7sEEKOTl1eSuDfzQxAL4ZYEQWPCRQ=="],
 
     "@swc/helpers": ["@swc/helpers@0.5.24", "", {}, "sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg=="],
 
@@ -1162,6 +1167,8 @@
     "@jridgewell/remapping/@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
 
     "@jridgewell/source-map/@jridgewell/trace-mapping": ["@jridgewell/trace-mapping@0.3.31", "", { "dependencies": { "@jridgewell/resolve-uri": "^3.1.0", "@jridgewell/sourcemap-codec": "^1.4.14" } }, "sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw=="],
+
+    "@spoar/sdk/web-vitals": ["web-vitals@6.2.2", "", {}, "sha512-oto5x6dLEgrRqfcWed+pZEUb2q6ikbFmqF54CRDhI/QGbn+qxC49b4C4OkbH+kb9C3a8shpFD3SgR9kRcs80ZQ=="],
 
     "@tailwindcss/node/lightningcss": ["lightningcss@1.32.0", "", { "dependencies": { "detect-libc": "^2.0.3" }, "optionalDependencies": { "lightningcss-android-arm64": "1.32.0", "lightningcss-darwin-arm64": "1.32.0", "lightningcss-darwin-x64": "1.32.0", "lightningcss-freebsd-x64": "1.32.0", "lightningcss-linux-arm-gnueabihf": "1.32.0", "lightningcss-linux-arm64-gnu": "1.32.0", "lightningcss-linux-arm64-musl": "1.32.0", "lightningcss-linux-x64-gnu": "1.32.0", "lightningcss-linux-x64-musl": "1.32.0", "lightningcss-win32-arm64-msvc": "1.32.0", "lightningcss-win32-x64-msvc": "1.32.0" } }, "sha512-NXYBzinNrblfraPGyrbPoD19C1h9lfI/1mzgWYvXUTe414Gz/X1FD2XBZSZM7rRTrMA8JL3OtAaGifrIKhQ5yQ=="],
 

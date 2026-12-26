@@ -5,7 +5,7 @@
 	"title": "Filter Icon",
 	"description": "Animated filter icon. Knobs slide along tracks.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

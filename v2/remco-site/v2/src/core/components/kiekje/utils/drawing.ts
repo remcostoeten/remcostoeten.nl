@@ -25,7 +25,7 @@ export function bounds(points: Point[]): Box {
     return { x, y, w: r - x, h: b - y }
 }
 
-export function paint(g: CanvasRenderingContext2D, m: Mark) {
+export function paint(g: CanvasRenderingContext2D, m: Mark, under?: CanvasImageSource | null) {
     const { points, tool, color, size, text } = m
     const a = points[0],
         b = points[points.length - 1]
@@ -48,7 +48,9 @@ export function paint(g: CanvasRenderingContext2D, m: Mark) {
             const tmp = document.createElement('canvas')
             tmp.width = Math.max(1, Math.round(w / 12))
             tmp.height = Math.max(1, Math.round(h / 12))
-            tmp.getContext('2d')?.drawImage(g.canvas, x, y, w, h, 0, 0, tmp.width, tmp.height)
+            const small = tmp.getContext('2d')
+            if (under) small?.drawImage(under, x, y, w, h, 0, 0, tmp.width, tmp.height)
+            small?.drawImage(g.canvas, x, y, w, h, 0, 0, tmp.width, tmp.height)
             g.imageSmoothingEnabled = false
             g.drawImage(tmp, x, y, w, h)
             break

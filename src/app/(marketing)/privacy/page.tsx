@@ -4,7 +4,7 @@ import { PrivacyView } from '@/views/marketing/privacy'
 export const metadata = createPageMetadata({
 	title: 'Privacy policy',
 	description:
-		'How I collect, use, and protect your data on remcostoeten.nl.',
+		'How I collect, use, and protect your data on remcostoeten.com.',
 	canonical: '/privacy'
 })
 

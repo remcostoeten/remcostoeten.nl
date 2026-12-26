@@ -5,12 +5,15 @@ import { flushSync } from 'react-dom'
 
 import { EmptyState as EmptyStateView } from '@/core/components/packages/empty-state/empty-state'
 import type { EmptyState, EmptyStateName } from '@/core/components/packages/empty-state/types'
+import { openParam } from '@/core/components/packages/showcases/wall/wall-order'
+import { IntentLink } from '@/core/components/ui/intent-link'
 import { useInView } from '@/core/hooks/use-in-view'
 import { useReducedMotion } from '@/core/hooks/use-reduced-motion'
 import { easeOutQuint } from '@/core/utils/easing'
 import { noop } from '@/core/utils/noop'
 
 type Props = {
+    href: `/${string}`
     first: EmptyState
     load: () => Promise<readonly EmptyState[]>
     label: (index: number, name: EmptyStateName) => string
@@ -62,11 +65,12 @@ function enter(node: HTMLElement) {
     )
 }
 
-export function EmptyStateCycle({ first, load, label, offset = 0 }: Props) {
+export function EmptyStateCycle({ href, first, load, label, offset = 0 }: Props) {
     const stageRef = useRef<HTMLDivElement>(null)
     const viewRef = useRef<HTMLDivElement>(null)
     const indexRef = useRef(0)
     const decoratedRef = useRef(false)
+    const heldRef = useRef(false)
     const inView = useInView(stageRef, { threshold: 0.2 })
     const still = useReducedMotion()
     const [index, setIndex] = useState(0)
@@ -111,7 +115,7 @@ export function EmptyStateCycle({ first, load, label, offset = 0 }: Props) {
         }
 
         function tick() {
-            void next()
+            if (!heldRef.current) void next()
             timer = setTimeout(tick, interval)
         }
 
@@ -124,15 +128,28 @@ export function EmptyStateCycle({ first, load, label, offset = 0 }: Props) {
         }
     }, [inView, load, offset, still])
 
+    function hold() {
+        heldRef.current = true
+    }
+
+    function release() {
+        heldRef.current = false
+    }
+
     return (
         <div
             ref={stageRef}
             className='rs-stage'
             data-live={inView ? '' : undefined}
-            aria-hidden='true'
+            onBlur={release}
+            onFocus={hold}
+            onPointerEnter={hold}
+            onPointerLeave={release}
         >
-            <span className='rs-tag'>{label(index, state.name)}</span>
-            <div ref={viewRef} className='es' inert>
+            <span aria-hidden='true' className='rs-tag'>
+                {label(index, state.name)}
+            </span>
+            <div ref={viewRef} aria-hidden='true' className='es' inert>
                 <EmptyStateView
                     key={state.name}
                     title={state.title}
@@ -142,6 +159,11 @@ export function EmptyStateCycle({ first, load, label, offset = 0 }: Props) {
                     loop={inView && !still}
                 />
             </div>
+            <IntentLink
+                aria-label={`Open the ${state.name} empty state`}
+                className='absolute inset-0 z-2 outline-none'
+                href={`${href}?${openParam}=${state.name.toLowerCase()}`}
+            />
         </div>
     )
 }

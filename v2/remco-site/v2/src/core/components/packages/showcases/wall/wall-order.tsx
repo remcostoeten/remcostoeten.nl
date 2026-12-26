@@ -174,11 +174,11 @@ function closedWall(tiles: readonly string[]): Wall {
 
 function firstWall(entries: readonly WallEntry[], featuredId: string, layout: WallLayout): Wall {
     const asked = new URLSearchParams(location.search).get(openParam)
-    const id = entries.find((entry) => entry.id === asked)?.id ?? null
-    if ((id ?? featuredId) === featuredId && matchMedia(wideQuery).matches)
-        return startingWall(entries, featuredId, layout)
-    const closed = closedWall(entries.map((entry) => entry.id))
-    return id ? rearrange(closed, id, layout) : closed
+    const linked = entries.find((entry) => entry.id === asked)?.id ?? null
+    const id = linked ?? featuredId
+    if (matchMedia(wideQuery).matches) return startingWall(entries, id, layout)
+    const closed = closedWall(pinFeatured(entries, id, layout).map((entry) => entry.id))
+    return linked ? rearrange(closed, linked, layout) : closed
 }
 
 function isPastLimit(panel: Panel | null, layout: WallLayout) {
@@ -291,6 +291,15 @@ export function useWallOrder<Entry extends WallEntry>(
         setColumns(columnCount(layout))
         setReady(true)
     }, [ready])
+
+    // The router keeps a visited page mounted and re-runs effects on return, with a new URL.
+    useLayoutEffect(() => {
+        if (!ready) return
+        const asked = new URLSearchParams(location.search).get(openParam)
+        if (asked === wall.opened?.id || !source.some((entry) => entry.id === asked)) return
+        setMatches(null)
+        setReady(false)
+    }, [])
 
     function move(id: string | null) {
         const next = rearrange(wall, id, layout)

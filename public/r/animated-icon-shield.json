@@ -5,7 +5,7 @@
 	"title": "Shield Icon",
 	"description": "Animated shield icon. Shield gives, mark redraws.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

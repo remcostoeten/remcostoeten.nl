@@ -31,11 +31,11 @@ Requirements:
 
 Build an "origin" signal from the IP address plus OS, coarse geolocation, ISP and possibly more. Then block repeat likes for longer the more confident the match is:
 
-| Match | Block |
-| --- | --- |
-| IP only | 1 hour |
-| IP + origin | about 2 hours |
-| IP + origin + ISP + OS and more, enough to be sure it is the same person | 24 hours |
+| Match                                                                    | Block         |
+| ------------------------------------------------------------------------ | ------------- |
+| IP only                                                                  | 1 hour        |
+| IP + origin                                                              | about 2 hours |
+| IP + origin + ISP + OS and more, enough to be sure it is the same person | 24 hours      |
 
 ## Constraints
 
@@ -48,11 +48,11 @@ Build an "origin" signal from the IP address plus OS, coarse geolocation, ISP an
 
 1. Assess the owner's tiered fingerprint idea: what works, what breaks, and the legal implications.
 2. Propose an approach for each of these:
-   - deduplication
-   - toggle rate limiting
-   - abuse via incognito windows or cleared cookies
-   - cross-device identity
-   - spam in notes and comments
+    - deduplication
+    - toggle rate limiting
+    - abuse via incognito windows or cleared cookies
+    - cross-device identity
+    - spam in notes and comments
 3. Give a data model sketch: tables, unique constraints and what gets stored per like.
 4. Say which Cloudflare features you would use, and why.
 5. Give an honest verdict on what cannot be solved without login.

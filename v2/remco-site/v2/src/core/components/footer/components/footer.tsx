@@ -10,7 +10,7 @@ export async function Footer() {
     const weather = await getLemmerWeather()
 
     return (
-        <FooterStage summary={weather && describeWeather(weather)} weather={weather}>
+        <FooterStage linocut summary={weather && describeWeather(weather)} weather={weather}>
             <FooterNav className='lm-links' />
         </FooterStage>
     )

@@ -4,12 +4,11 @@ import type { ReactNode } from 'react'
 import { EmptyStateStage } from '@/core/components/home/resources/components/empty-state-stage'
 import { IconStage } from '@/core/components/home/resources/components/icon-stage'
 
-import { HighlightedLine } from '../code/highlight'
 import { InstallLine } from '../code/install-line'
-import { LazyDemo } from '../components/lazy-demo'
 import { PackageLinks } from '../components/package-parts'
 import { packagePath, type DeveloperPackage } from '../data/packages'
 import { GpuiStage } from './gpui-stage'
+import { PackagePlate } from './package-plate'
 
 type Props = {
     pkg: DeveloperPackage
@@ -19,54 +18,21 @@ type Props = {
 
 const downloadFormat = new Intl.NumberFormat('en', { notation: 'compact' })
 
-function CodeStage({ pkg }: { pkg: DeveloperPackage }) {
-    return (
-        <div className='pk-stage bg-(--color-project-card-inner)!' aria-hidden='true'>
-            <pre className='p-4 font-mono text-[11px] leading-5 text-[hsl(var(--sh-faint))]'>
-                <code>
-                    {pkg.quickStart.split('\n').map((line, index) => (
-                        <span className='block whitespace-pre' key={`${index}-${line}`}>
-                            <HighlightedLine line={line} />
-                        </span>
-                    ))}
-                </code>
-            </pre>
-            <span className='pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-(--color-project-card-inner) to-transparent' />
-        </div>
-    )
-}
-
 function CardStage({ pkg }: { pkg: DeveloperPackage }): ReactNode {
-    if (pkg.slug === 'analytics')
-        return (
-            <LazyDemo
-                className='pk-stage pointer-events-none z-2 [&_button]:pointer-events-auto'
-                name='spoar-preview'
-            >
-                {null}
-            </LazyDemo>
-        )
-    if (pkg.slug === 'auth-drawer')
-        return (
-            <LazyDemo className='pk-stage' name='auth-drawer-preview'>
-                {null}
-            </LazyDemo>
-        )
-    if (pkg.slug === 'empty-states') return <EmptyStateStage />
-    if (pkg.slug === 'animated-icons')
-        return (
-            <Link
-                aria-hidden='true'
-                className='relative z-2 block'
-                href={packagePath(pkg)}
-                prefetch={false}
-                tabIndex={-1}
-            >
-                <IconStage />
-            </Link>
-        )
-    if (pkg.slug === 'gpui-empty-states') return <GpuiStage />
-    return <CodeStage pkg={pkg} />
+    if (pkg.slug === 'empty-states') return <EmptyStateStage href={packagePath(pkg)} />
+    if (pkg.slug === 'animated-icons') return <IconStage href={packagePath(pkg)} />
+    if (pkg.slug === 'gpui-empty-states') return <GpuiStage href={packagePath(pkg)} />
+    return (
+        <Link
+            aria-hidden='true'
+            className='pk-stage z-2 block'
+            href={packagePath(pkg)}
+            prefetch={false}
+            tabIndex={-1}
+        >
+            <PackagePlate slug={pkg.slug} />
+        </Link>
+    )
 }
 
 export function PackageCard({ pkg, version, downloads }: Props) {

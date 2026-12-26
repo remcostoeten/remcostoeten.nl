@@ -35,6 +35,7 @@ type Props = {
     chooseLabel: string
     inputLabel: string
     onSelect: (files: FileList) => void
+    onClear: () => void
 }
 
 export function MediaDropzone({
@@ -46,7 +47,8 @@ export function MediaDropzone({
     emptyHint,
     chooseLabel,
     inputLabel,
-    onSelect
+    onSelect,
+    onClear
 }: Props) {
     const [dragging, setDragging] = useState(false)
     const [notice, setNotice] = useState<string | null>(null)
@@ -141,6 +143,18 @@ export function MediaDropzone({
                         className='btn shrink-0 rounded-sm px-2.5 py-1.5 disabled:cursor-not-allowed'
                     >
                         Replace
+                    </button>
+                    <button
+                        type='button'
+                        disabled={disabled}
+                        aria-label={`Remove ${selection.name}`}
+                        onClick={() => {
+                            setNotice(null)
+                            onClear()
+                        }}
+                        className='btn shrink-0 rounded-sm px-2.5 py-1.5 disabled:cursor-not-allowed'
+                    >
+                        Remove
                     </button>
                 </div>
                 {noticeLine}

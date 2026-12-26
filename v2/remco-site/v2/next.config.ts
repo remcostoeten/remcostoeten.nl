@@ -1,3 +1,5 @@
+import { execSync } from 'node:child_process'
+
 import type { NextConfig } from 'next'
 
 const root = import.meta.dirname
@@ -10,7 +12,18 @@ const allowedDevOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? '')
     .map((origin) => origin.trim())
     .filter(Boolean)
 
+function releaseName() {
+    try {
+        return execSync('git rev-parse --short=7 HEAD').toString().trim()
+    } catch {
+        return ''
+    }
+}
+
 const nextConfig: NextConfig = {
+    env: {
+        NEXT_PUBLIC_SPOAR_RELEASE: process.env.NEXT_PUBLIC_SPOAR_RELEASE ?? releaseName()
+    },
     turbopack: {
         root,
         rules: {

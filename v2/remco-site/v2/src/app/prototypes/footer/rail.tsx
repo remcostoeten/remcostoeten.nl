@@ -1,13 +1,26 @@
 import Link from 'next/link'
 
 import { ContactLink, ResumeLink } from '@/core/components/footer/components/footer-links'
+import { FooterNav } from '@/core/components/footer/components/footer-nav'
 import { FooterStage } from '@/core/components/footer/components/footer-stage'
 
 import { LandscapeStage } from './interactive-stage'
 import type { Landscape } from './lemmer-scenes'
 import type { Props } from './shared'
 
-export default function Rail({ weather, summary, scene }: Props & { scene?: Landscape }) {
+export default function Rail({
+    weather,
+    summary,
+    scene
+}: Props & { scene?: Landscape | 'linocut' }) {
+    if (scene === 'linocut') {
+        return (
+            <FooterStage linocut weather={weather} summary={summary}>
+                <FooterNav className='lm-links' />
+            </FooterStage>
+        )
+    }
+
     const links = (
         <nav aria-label='Footer' className='lm-links'>
             <ContactLink />

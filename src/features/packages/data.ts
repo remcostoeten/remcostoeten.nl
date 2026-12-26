@@ -674,7 +674,7 @@ upload.on('done', () => notify.update(id, { title: 'Uploaded', progress: 100 }))
 	{
 		slug: 'empty-states',
 		name: 'Empty States',
-		packageName: 'remcostoeten.nl/r/empty-state.json',
+		packageName: 'remcostoeten.com/r/empty-state.json',
 		tagline: 'Empty states with copy, actions and motion.',
 		seoTitle: 'React Empty State Component',
 		seoDescription:
@@ -687,9 +687,9 @@ upload.on('done', () => notify.update(id, { title: 'Uploaded', progress: 100 }))
 			'Tailwind v4',
 			'TypeScript'
 		],
-		registryUrl: 'https://www.remcostoeten.nl/r/empty-state.json',
+		registryUrl: 'https://www.remcostoeten.com/r/empty-state.json',
 		install:
-			'npx shadcn@latest add https://www.remcostoeten.nl/r/empty-state.json',
+			'npx shadcn@latest add https://www.remcostoeten.com/r/empty-state.json',
 		quickStartFile: 'components/records-empty.tsx',
 		quickStart: `import { EmptyState } from '@/components/home/empty-state/empty-state'
 import { RecordIllustration } from '@/components/home/empty-state/illustrations'
@@ -760,7 +760,7 @@ export function RecordsEmpty() {
 	{
 		slug: 'animated-icons',
 		name: 'Animated Icons',
-		packageName: 'remcostoeten.nl/r/animated-icons.json',
+		packageName: 'remcostoeten.com/r/animated-icons.json',
 		tagline: 'Stroke icons whose parts move on hover.',
 		seoTitle: 'Animated SVG Icons for React',
 		seoDescription:
@@ -773,9 +773,9 @@ export function RecordsEmpty() {
 			'CSS keyframes',
 			'TypeScript'
 		],
-		registryUrl: 'https://www.remcostoeten.nl/r/animated-icons.json',
+		registryUrl: 'https://www.remcostoeten.com/r/animated-icons.json',
 		install:
-			'npx shadcn@latest add https://www.remcostoeten.nl/r/animated-icons.json',
+			'npx shadcn@latest add https://www.remcostoeten.com/r/animated-icons.json',
 		quickStartFile: 'components/search-button.tsx',
 		quickStart: `import { useEffect } from 'react'
 import { AnimatedSearchIcon } from '@/components/animated-icons/icons/search'

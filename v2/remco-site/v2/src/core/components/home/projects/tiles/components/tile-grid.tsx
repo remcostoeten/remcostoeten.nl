@@ -25,6 +25,8 @@ type Snapshot = {
 const DURATION = 480
 const RUN_RATIO = 0.35
 const PART_SELECTOR = '[data-tile-art], [data-tile-caption]'
+const TOP_MARGIN = 48
+const BOTTOM_MARGIN = 16
 
 function measure(grid: HTMLElement) {
     const rects = new Map<HTMLElement, DOMRect>()
@@ -37,6 +39,21 @@ function measure(grid: HTMLElement) {
         }
     }
     return { rects, offsets }
+}
+
+function revealDistance(rect: DOMRect) {
+    const room = innerHeight - TOP_MARGIN - BOTTOM_MARGIN
+    if (rect.top < TOP_MARGIN || rect.height > room) return rect.top - TOP_MARGIN
+    if (rect.bottom > innerHeight - BOTTOM_MARGIN) return rect.bottom - innerHeight + BOTTOM_MARGIN
+    return 0
+}
+
+function scrollToOpened(grid: HTMLElement, rects: Map<HTMLElement, DOMRect>, instant: boolean) {
+    const opened = grid.querySelector<HTMLElement>(':scope > article[data-open]')
+    const target = opened ? rects.get(opened) : undefined
+    const distance = target ? revealDistance(target) : 0
+    if (Math.abs(distance) < 1) return
+    scrollBy({ top: distance, behavior: instant ? 'instant' : 'smooth' })
 }
 
 export function TileGrid({ items }: Props) {
@@ -100,7 +117,10 @@ export function TileGrid({ items }: Props) {
         const anchorTop = snapshot.rects.get(snapshot.anchor)?.top ?? 0
         const shift = snapshot.anchor.getBoundingClientRect().top - anchorTop
         if (Math.abs(shift) >= 1) scrollBy({ top: shift, behavior: 'instant' })
-        if (still) return
+        if (still) {
+            scrollToOpened(grid, measure(grid).rects, true)
+            return
+        }
 
         const { rects, offsets } = measure(grid)
         for (const [tile, after] of rects) {
@@ -149,6 +169,8 @@ export function TileGrid({ items }: Props) {
                 )
             }
         }
+
+        scrollToOpened(grid, rects, false)
     }, [open, still])
 
     function choose(slug: string, anchor: HTMLElement | null) {

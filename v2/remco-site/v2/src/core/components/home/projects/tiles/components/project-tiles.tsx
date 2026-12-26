@@ -66,7 +66,13 @@ export function ProjectTiles() {
         return {
             slug: project.slug,
             title: project.title,
-            panel: <ProjectPanel post={getPost(project.post)?.slug} project={project} />,
+            panel: (
+                <ProjectPanel
+                    languages={data?.languages}
+                    post={getPost(project.post)?.slug}
+                    project={project}
+                />
+            ),
             tile: (
                 <>
                     <div className='relative -mx-6 mb-1 flex h-[39.29cqw] items-center overflow-hidden [content-visibility:auto] max-sm:h-[78.57cqw] sm:group-data-open/object:h-auto sm:group-data-open/object:min-h-[39.29cqw] sm:group-data-open/object:grow'>

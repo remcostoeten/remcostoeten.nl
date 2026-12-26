@@ -5,10 +5,12 @@ import { LazyKiekjeTrigger as KiekjeTrigger } from '@/core/components/kiekje/com
 import { cn } from '@/core/utils/cn'
 
 import type { Project } from '../../data/projects-data'
+import { LanguageStack } from './language-stack'
 
 type Props = {
     project: Project
     post?: string
+    languages?: readonly string[]
 }
 
 type QuietLinkProps = {
@@ -52,7 +54,7 @@ function QuietLink({ href, glyph, strong, children }: QuietLinkProps) {
     )
 }
 
-export function ProjectPanel({ project, post }: Props) {
+export function ProjectPanel({ project, post, languages }: Props) {
     const demo = project.slug === 'kiekje'
     const story = post ? (
         <QuietLink glyph='→' href={`/blog/${post}`}>
@@ -87,21 +89,14 @@ export function ProjectPanel({ project, post }: Props) {
                         </dt>
                         <dd className='text-[13px]/[19px] text-foreground/85'>{project.runs}</dd>
                     </div>
-                    <div className='grid grid-cols-[76px_minmax(0,1fr)] items-baseline gap-3 border-t border-[color-mix(in_oklab,var(--foreground)_6%,transparent)] px-6 py-2.5'>
+                    <div className='grid grid-cols-[76px_minmax(0,1fr)] items-center gap-3 border-t border-[color-mix(in_oklab,var(--foreground)_6%,transparent)] px-6 py-2'>
                         <dt className='font-mono text-[11px]/[18px] text-muted-foreground'>
                             Built with
                         </dt>
-                        <dd>
-                            <ul className='flex flex-wrap items-baseline gap-y-0.5 font-mono text-[11.5px]/[19px] text-foreground/85'>
-                                {project.stack.map((tech) => (
-                                    <li
-                                        className="not-last:after:mx-[7px] not-last:after:text-foreground/30 not-last:after:content-['·']"
-                                        key={tech}
-                                    >
-                                        {tech}
-                                    </li>
-                                ))}
-                            </ul>
+                        <dd className='min-w-0'>
+                            <LanguageStack
+                                languages={languages?.length ? languages : project.stack}
+                            />
                         </dd>
                     </div>
                 </dl>

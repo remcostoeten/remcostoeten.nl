@@ -8,6 +8,14 @@ export type IsoDateTime = `${IsoDate}T${string}`
 
 export type BlogTopic = 'Engineering' | 'Guides' | 'Personal'
 
+export type PostWord = {
+    word: string
+    say?: string
+    kind: string
+    language: string
+    meaning: string
+}
+
 export type BlogPost = {
     slug: string
     file: string
@@ -19,6 +27,7 @@ export type BlogPost = {
     topic: BlogTopic
     readMinutes: number
     source: string
+    word?: PostWord
 }
 
 export type ToolCategory = 'text' | 'geo' | 'media'

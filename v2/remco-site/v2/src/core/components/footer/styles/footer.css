@@ -191,3 +191,96 @@ body:has([data-own-footer]) .lm-space {
         color: oklch(98.5% 0 0);
     }
 }
+
+.lm-space[data-linocut] {
+    .lm-fade {
+        display: none;
+    }
+    .lm-in {
+        max-width: 64rem;
+        padding-bottom: 1rem;
+    }
+    .lm-bot {
+        align-items: center;
+        border-color: var(--color-border-subtle);
+    }
+    .lm-links {
+        align-items: center;
+        gap: 0 clamp(1rem, 2vw, 1.5rem);
+        font:
+            500 0.875rem/1.25rem var(--font-figtree),
+            ui-sans-serif,
+            system-ui,
+            sans-serif;
+        text-transform: none;
+        letter-spacing: normal;
+    }
+    .lm-links a {
+        color: var(--color-neutral-300);
+        padding-block: 10px;
+        white-space: nowrap;
+    }
+    .lm-links a:is(:hover, :focus-visible) {
+        color: var(--foreground);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+    .lm-links a[href^='https://github.com']::after {
+        content: '';
+        display: inline-block;
+        width: 0.75rem;
+        height: 0.75rem;
+        margin-left: 3px;
+        vertical-align: middle;
+        background: currentColor;
+        opacity: 0.7;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13 13 3M4 3h9v9' fill='none' stroke='black' stroke-width='1.7'/%3E%3C/svg%3E")
+            center/contain no-repeat;
+    }
+    @media (width > 52rem) {
+        .lm-links a[href='/packages']::before {
+            content: '';
+            display: inline-block;
+            vertical-align: middle;
+            height: 1em;
+            width: 1px;
+            margin-right: clamp(1rem, 2vw, 1.5rem);
+            background: var(--color-neutral-700);
+        }
+    }
+    .lm-now {
+        color: var(--color-neutral-400);
+    }
+    @media (max-width: 52rem) {
+        --lm-h: min(480px, calc(69vw + 8.5rem));
+        .lm-foot canvas {
+            height: calc(100% - 8.5rem);
+        }
+        .lm-bot {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+        }
+        .lm-links {
+            display: grid;
+            grid-template-columns: repeat(4, auto);
+            justify-content: space-between;
+            column-gap: 4px;
+        }
+        .lm-now {
+            align-self: stretch;
+            flex-flow: row wrap;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid rgb(255 255 255 / 16%);
+        }
+    }
+    @media (max-width: 25rem) {
+        .lm-in {
+            padding-inline: 12px;
+        }
+        .lm-links {
+            font-size: 0.75rem;
+        }
+    }
+}

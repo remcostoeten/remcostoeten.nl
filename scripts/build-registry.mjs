@@ -15,7 +15,7 @@ const root = new URL('..', import.meta.url).pathname
 const outDir = join(root, 'public/r')
 const formatConfig = join(root, 'scripts/registry/.oxfmtrc.json')
 const registryUrl = (
-	process.env.REGISTRY_URL ?? 'https://www.remcostoeten.nl/r'
+	process.env.REGISTRY_URL ?? 'https://www.remcostoeten.com/r'
 ).replace(/\/$/, '')
 const iconsDir = 'src/components/animated-icons'
 const iconBase = 'animated-icon-base'
@@ -169,7 +169,7 @@ function build() {
 		const index = {
 			$schema: 'https://ui.shadcn.com/schema/registry.json',
 			name: 'remcostoeten',
-			homepage: 'https://www.remcostoeten.nl',
+			homepage: 'https://www.remcostoeten.com',
 			items: items.map(item => ({
 				...itemFields(item),
 				files: item.files.map(name => registryFile(item, name))

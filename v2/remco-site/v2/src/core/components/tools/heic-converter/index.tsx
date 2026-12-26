@@ -283,6 +283,7 @@ export default function HeicConverter() {
                 chooseLabel='Choose photos'
                 inputLabel='Select HEIC photos'
                 onSelect={selectFiles}
+                onClear={() => selectFiles([])}
             />
 
             <section aria-label='Conversion settings' className='tool-panel p-[4px]'>
