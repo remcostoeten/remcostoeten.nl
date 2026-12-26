@@ -48,7 +48,7 @@ async function lastfmGet<Body extends { message?: string }>(
 		format: 'json'
 	})
 	const response = await fetch(`${LASTFM_API_BASE}?${query}`, {
-		headers: { 'User-Agent': 'remcostoeten.nl' }
+		headers: { 'User-Agent': 'remcostoeten.com' }
 	})
 	const body: Body = await response.json()
 

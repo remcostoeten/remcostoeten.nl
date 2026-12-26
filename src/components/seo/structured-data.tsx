@@ -169,7 +169,7 @@ export function WebsiteStructuredData() {
 		'@type': 'WebSite',
 		'@id': WEBSITE_ID,
 		name: siteTitle,
-		alternateName: ['Remco Stoeten', 'remcostoeten', 'remcostoeten.nl'],
+		alternateName: ['Remco Stoeten', 'remcostoeten', 'remcostoeten.com'],
 		url: baseUrl,
 		inLanguage: 'en',
 		publisher: { '@id': PERSON_ID },

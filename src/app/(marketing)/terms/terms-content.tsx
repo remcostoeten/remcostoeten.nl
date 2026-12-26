@@ -98,7 +98,7 @@ const termsCopy: Record<LegalLanguage, TermsCopy> = {
 		contactTitle: 'Contact',
 		updatedLabel: 'Last updated',
 		overview: [
-			'These terms apply to my personal website and blog, remcostoeten.nl. By accessing or using the site, you agree to them.',
+			'These terms apply to my personal website and blog, remcostoeten.com. By accessing or using the site, you agree to them.',
 			'I run this portfolio and blog as a developer sharing my work and thoughts. I am not a company.'
 		],
 		license:
@@ -143,7 +143,7 @@ const termsCopy: Record<LegalLanguage, TermsCopy> = {
 			heading: 'My content',
 			summary: [
 				'I own the intellectual property in my blog posts, tutorials, and original content. Unless noted otherwise, you can reuse them under the MIT license with attribution.',
-				'When reusing, keep the license intact and credit remcostoeten.nl.'
+				'When reusing, keep the license intact and credit remcostoeten.com.'
 			]
 		},
 		userContent: {
@@ -220,7 +220,7 @@ const termsCopy: Record<LegalLanguage, TermsCopy> = {
 		contactTitle: 'Contact',
 		updatedLabel: 'Laatst bijgewerkt',
 		overview: [
-			'Deze voorwaarden gelden voor mijn persoonlijke website en blog, remcostoeten.nl. Door de site te gebruiken ga je ermee akkoord.',
+			'Deze voorwaarden gelden voor mijn persoonlijke website en blog, remcostoeten.com. Door de site te gebruiken ga je ermee akkoord.',
 			'Ik beheer dit portfolio en blog als ontwikkelaar en deel hier mijn werk en ideeën. Ik ben geen bedrijf.'
 		],
 		license:
@@ -265,7 +265,7 @@ const termsCopy: Record<LegalLanguage, TermsCopy> = {
 			heading: 'Mijn inhoud',
 			summary: [
 				'Mijn blogposts, tutorials en originele inhoud zijn mijn intellectuele eigendom. Tenzij anders vermeld mag je ze onder de MIT-licentie hergebruiken met naamsvermelding.',
-				'Behoud bij hergebruik de licentie en vermeld remcostoeten.nl als bron.'
+				'Behoud bij hergebruik de licentie en vermeld remcostoeten.com als bron.'
 			]
 		},
 		userContent: {

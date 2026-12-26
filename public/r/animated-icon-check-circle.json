@@ -5,7 +5,7 @@
 	"title": "Check circle Icon",
 	"description": "Animated check circle icon. Mark redraws from 60%.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

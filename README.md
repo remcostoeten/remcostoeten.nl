@@ -4,7 +4,7 @@
 
 <h1 align="center">remcostoeten.nl</h1>
 
-<p align="center">Source for <a href="https://remcostoeten.nl">remcostoeten.nl</a>, the personal website, blog and toolbox of Remco Stoeten.</p>
+<p align="center">Source for <a href="https://www.remcostoeten.com">remcostoeten.com</a>, the personal website, blog and toolbox of Remco Stoeten.</p>
 
 <p align="center">
   <img src="https://shieldcn.dev/github/remcostoeten/remcostoeten.nl/ci.svg?font=jetbrains-mono" alt="CI" />

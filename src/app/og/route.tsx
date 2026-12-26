@@ -70,7 +70,7 @@ export function GET(request: Request) {
 							fontFamily: 'ui-monospace, monospace'
 						}}
 					>
-						remcostoeten.nl
+						remcostoeten.com
 					</span>
 				</div>
 			</div>

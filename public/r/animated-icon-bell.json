@@ -5,7 +5,7 @@
 	"title": "Bell Icon",
 	"description": "Animated bell icon. Body rings, clapper lags.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

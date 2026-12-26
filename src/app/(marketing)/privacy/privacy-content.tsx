@@ -71,7 +71,7 @@ const privacyCopy: Record<LegalLanguage, PrivacyCopy> = {
 		updatedLabel: 'Last updated',
 		introTitle: 'About this policy',
 		intro: [
-			'I collect, use, and protect your information as described here when you visit remcostoeten.nl.',
+			'I collect, use, and protect your information as described here when you visit remcostoeten.com.',
 			'I only collect the data I need to improve your experience on this site.'
 		],
 		infoTitle: 'What I collect',
@@ -182,7 +182,7 @@ const privacyCopy: Record<LegalLanguage, PrivacyCopy> = {
 		updatedLabel: 'Laatst bijgewerkt',
 		introTitle: 'Over deze verklaring',
 		intro: [
-			'Ik verzamel, gebruik en bescherm je gegevens zoals hier beschreven wanneer je remcostoeten.nl bezoekt.',
+			'Ik verzamel, gebruik en bescherm je gegevens zoals hier beschreven wanneer je remcostoeten.com bezoekt.',
 			'Ik verzamel alleen de gegevens die ik nodig heb om je ervaring op deze site te verbeteren.'
 		],
 		infoTitle: 'Welke gegevens ik verzamel',

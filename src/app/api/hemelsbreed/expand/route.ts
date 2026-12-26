@@ -42,7 +42,7 @@ export async function POST(request: Request) {
 				method: 'GET',
 				redirect: 'manual',
 				headers: {
-					'User-Agent': 'Mozilla/5.0 (compatible; remcostoeten.nl)'
+					'User-Agent': 'Mozilla/5.0 (compatible; remcostoeten.com)'
 				},
 				signal: AbortSignal.timeout(8000)
 			})

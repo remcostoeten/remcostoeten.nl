@@ -26,7 +26,7 @@ type RegistryItem = {
 	registryDependencies?: string[]
 }
 
-const registryBase = 'https://www.remcostoeten.nl/r'
+const registryBase = 'https://www.remcostoeten.com/r'
 const usageTab = 'usage.tsx'
 
 const segment = `h-7 rounded-[5px] border-0 bg-transparent px-3 font-mono text-[10px] text-muted-foreground hover:text-foreground aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-[0_1px_2px_rgb(0_0_0/0.08),0_0_0_1px_var(--color-border)] ${focusable}`
@@ -52,7 +52,7 @@ async function registryFiles(name: string): Promise<RegistryFile[]> {
 
 function aiPrompt(config: ResourceConfig, importBlock: string, usage: string) {
 	return [
-		`Add the ${config.itemNoun} component from the remcostoeten.nl registry to this project.`,
+		`Add the ${config.itemNoun} component from the remcostoeten.com registry to this project.`,
 		'',
 		`Install it with: npx shadcn@latest add ${registryBase}/${config.registryItem}.json`,
 		`The files are placed in ${config.installDir}.`,

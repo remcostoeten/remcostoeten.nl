@@ -1,7 +1,7 @@
 {
 	"$schema": "https://ui.shadcn.com/schema/registry.json",
 	"name": "remcostoeten",
-	"homepage": "https://www.remcostoeten.nl",
+	"homepage": "https://www.remcostoeten.com",
 	"items": [
 		{
 			"name": "empty-state",
@@ -55,7 +55,7 @@
 			"title": "Warning Icon",
 			"description": "Animated warning icon. Triangle wobbles.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -76,7 +76,7 @@
 			"title": "Error Icon",
 			"description": "Animated error icon. Ring presses, bar slams, dot pops.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -97,7 +97,7 @@
 			"title": "Archive Icon",
 			"description": "Animated archive icon. Trays settle into the box.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -118,7 +118,7 @@
 			"title": "Arrow right Icon",
 			"description": "Animated arrow right icon. Head pushes, shaft stretches.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -139,7 +139,7 @@
 			"title": "Attachment Icon",
 			"description": "Animated attachment icon. Clip dangles from its top bend.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -160,7 +160,7 @@
 			"title": "Bell Icon",
 			"description": "Animated bell icon. Body rings, clapper lags.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -181,7 +181,7 @@
 			"title": "Board Icon",
 			"description": "Animated board icon. Columns lift in turn.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -202,7 +202,7 @@
 			"title": "Calendar Icon",
 			"description": "Animated calendar icon. Rings hop, days pop in.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -223,7 +223,7 @@
 			"title": "Check Icon",
 			"description": "Animated check icon. Tick nods.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -244,7 +244,7 @@
 			"title": "Check circle Icon",
 			"description": "Animated check circle icon. Mark redraws from 60%.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -265,7 +265,7 @@
 			"title": "Clock Icon",
 			"description": "Animated clock icon. Hands sweep.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -286,7 +286,7 @@
 			"title": "Close Icon",
 			"description": "Animated close icon. Cross turns a quarter.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -307,7 +307,7 @@
 			"title": "Comment Icon",
 			"description": "Animated comment icon. Bubble pops, dots type.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -328,7 +328,7 @@
 			"title": "Contrast Icon",
 			"description": "Animated contrast icon. Dark half turns over.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -349,7 +349,7 @@
 			"title": "Copy Icon",
 			"description": "Animated copy icon. Sheets fan apart.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -370,7 +370,7 @@
 			"title": "Dashboard Icon",
 			"description": "Animated dashboard icon. Tiles lift in turn.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -391,7 +391,7 @@
 			"title": "Detail panel Icon",
 			"description": "Animated detail panel icon. Rail slides out and back.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -412,7 +412,7 @@
 			"title": "Download Icon",
 			"description": "Animated download icon. Arrow drops into the tray.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -433,7 +433,7 @@
 			"title": "Edit Icon",
 			"description": "Animated edit icon. Pencil scribbles.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -454,7 +454,7 @@
 			"title": "Filter Icon",
 			"description": "Animated filter icon. Knobs slide along tracks.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -475,7 +475,7 @@
 			"title": "Flag Icon",
 			"description": "Animated flag icon. Cloth waves from the pole.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -496,7 +496,7 @@
 			"title": "Heart Icon",
 			"description": "Animated heart icon. Tilts and beats, fill springs in.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -517,7 +517,7 @@
 			"title": "Inbox Icon",
 			"description": "Animated inbox icon. Tray dips, box gives.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -538,7 +538,7 @@
 			"title": "Info Icon",
 			"description": "Animated info icon. Bar stretches, dot hops after.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -559,7 +559,7 @@
 			"title": "Key Icon",
 			"description": "Animated key icon. Turns in the lock.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -580,7 +580,7 @@
 			"title": "Layers Icon",
 			"description": "Animated layers icon. Layers lift in turn.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -601,7 +601,7 @@
 			"title": "Link Icon",
 			"description": "Animated link icon. Links pull apart and snap back.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -622,7 +622,7 @@
 			"title": "List Icon",
 			"description": "Animated list icon. Rows step right in turn.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -643,7 +643,7 @@
 			"title": "Loading Icon",
 			"description": "Animated loading icon. Always ticks round.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -664,7 +664,7 @@
 			"title": "Lock Icon",
 			"description": "Animated lock icon. Shackle lifts, keyhole blinks.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -685,7 +685,7 @@
 			"title": "Mail Icon",
 			"description": "Animated mail icon. Flap flips open, then shuts.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -706,7 +706,7 @@
 			"title": "Monitor Icon",
 			"description": "Animated monitor icon. Screen breathes, stand dips.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -727,7 +727,7 @@
 			"title": "More Icon",
 			"description": "Animated more icon. Dots wave.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -748,7 +748,7 @@
 			"title": "Plus Icon",
 			"description": "Animated plus icon. Cross turns into place.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -769,7 +769,7 @@
 			"title": "Project Icon",
 			"description": "Animated project icon. Flap swings open.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -790,7 +790,7 @@
 			"title": "Refresh Icon",
 			"description": "Animated refresh icon. Loop half-turns.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -811,7 +811,7 @@
 			"title": "Roadmap Icon",
 			"description": "Animated roadmap icon. Bars slide along the axis.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -832,7 +832,7 @@
 			"title": "Search Icon",
 			"description": "Animated search icon. Lens scans, handle redraws.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -853,7 +853,7 @@
 			"title": "Settings Icon",
 			"description": "Animated settings icon. Knobs slide past each other.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -874,7 +874,7 @@
 			"title": "Shield Icon",
 			"description": "Animated shield icon. Shield gives, mark redraws.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -895,7 +895,7 @@
 			"title": "Sidebar Icon",
 			"description": "Animated sidebar icon. Rail slides out and back.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -916,7 +916,7 @@
 			"title": "Star Icon",
 			"description": "Animated star icon. Rocks and swells, fill springs in.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -937,7 +937,7 @@
 			"title": "Tag Icon",
 			"description": "Animated tag icon. Swings on its hole.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -958,7 +958,7 @@
 			"title": "Trash Icon",
 			"description": "Animated trash icon. Lid lifts, slots redraw.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -979,7 +979,7 @@
 			"title": "User Icon",
 			"description": "Animated user icon. Leans over to look.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-base.json"
+				"https://www.remcostoeten.com/r/animated-icon-base.json"
 			],
 			"files": [
 				{
@@ -1000,51 +1000,51 @@
 			"title": "Animated Icons",
 			"description": "Every animated icon at once: React stroke icons whose parts animate with CSS keyframes on hover, focus, a loop or a playIcon() call. No runtime dependencies.",
 			"registryDependencies": [
-				"https://www.remcostoeten.nl/r/animated-icon-alert.json",
-				"https://www.remcostoeten.nl/r/animated-icon-alert-circle.json",
-				"https://www.remcostoeten.nl/r/animated-icon-archive.json",
-				"https://www.remcostoeten.nl/r/animated-icon-arrow-right.json",
-				"https://www.remcostoeten.nl/r/animated-icon-attachment.json",
-				"https://www.remcostoeten.nl/r/animated-icon-bell.json",
-				"https://www.remcostoeten.nl/r/animated-icon-board.json",
-				"https://www.remcostoeten.nl/r/animated-icon-calendar.json",
-				"https://www.remcostoeten.nl/r/animated-icon-check.json",
-				"https://www.remcostoeten.nl/r/animated-icon-check-circle.json",
-				"https://www.remcostoeten.nl/r/animated-icon-clock.json",
-				"https://www.remcostoeten.nl/r/animated-icon-close.json",
-				"https://www.remcostoeten.nl/r/animated-icon-comment.json",
-				"https://www.remcostoeten.nl/r/animated-icon-contrast.json",
-				"https://www.remcostoeten.nl/r/animated-icon-copy.json",
-				"https://www.remcostoeten.nl/r/animated-icon-dashboard.json",
-				"https://www.remcostoeten.nl/r/animated-icon-detail-panel.json",
-				"https://www.remcostoeten.nl/r/animated-icon-download.json",
-				"https://www.remcostoeten.nl/r/animated-icon-edit.json",
-				"https://www.remcostoeten.nl/r/animated-icon-filter.json",
-				"https://www.remcostoeten.nl/r/animated-icon-flag.json",
-				"https://www.remcostoeten.nl/r/animated-icon-heart.json",
-				"https://www.remcostoeten.nl/r/animated-icon-inbox.json",
-				"https://www.remcostoeten.nl/r/animated-icon-info.json",
-				"https://www.remcostoeten.nl/r/animated-icon-key.json",
-				"https://www.remcostoeten.nl/r/animated-icon-layers.json",
-				"https://www.remcostoeten.nl/r/animated-icon-link.json",
-				"https://www.remcostoeten.nl/r/animated-icon-list.json",
-				"https://www.remcostoeten.nl/r/animated-icon-loading.json",
-				"https://www.remcostoeten.nl/r/animated-icon-lock.json",
-				"https://www.remcostoeten.nl/r/animated-icon-mail.json",
-				"https://www.remcostoeten.nl/r/animated-icon-monitor.json",
-				"https://www.remcostoeten.nl/r/animated-icon-more.json",
-				"https://www.remcostoeten.nl/r/animated-icon-plus.json",
-				"https://www.remcostoeten.nl/r/animated-icon-project.json",
-				"https://www.remcostoeten.nl/r/animated-icon-refresh.json",
-				"https://www.remcostoeten.nl/r/animated-icon-roadmap.json",
-				"https://www.remcostoeten.nl/r/animated-icon-search.json",
-				"https://www.remcostoeten.nl/r/animated-icon-settings.json",
-				"https://www.remcostoeten.nl/r/animated-icon-shield.json",
-				"https://www.remcostoeten.nl/r/animated-icon-sidebar.json",
-				"https://www.remcostoeten.nl/r/animated-icon-star.json",
-				"https://www.remcostoeten.nl/r/animated-icon-tag.json",
-				"https://www.remcostoeten.nl/r/animated-icon-trash.json",
-				"https://www.remcostoeten.nl/r/animated-icon-user.json"
+				"https://www.remcostoeten.com/r/animated-icon-alert.json",
+				"https://www.remcostoeten.com/r/animated-icon-alert-circle.json",
+				"https://www.remcostoeten.com/r/animated-icon-archive.json",
+				"https://www.remcostoeten.com/r/animated-icon-arrow-right.json",
+				"https://www.remcostoeten.com/r/animated-icon-attachment.json",
+				"https://www.remcostoeten.com/r/animated-icon-bell.json",
+				"https://www.remcostoeten.com/r/animated-icon-board.json",
+				"https://www.remcostoeten.com/r/animated-icon-calendar.json",
+				"https://www.remcostoeten.com/r/animated-icon-check.json",
+				"https://www.remcostoeten.com/r/animated-icon-check-circle.json",
+				"https://www.remcostoeten.com/r/animated-icon-clock.json",
+				"https://www.remcostoeten.com/r/animated-icon-close.json",
+				"https://www.remcostoeten.com/r/animated-icon-comment.json",
+				"https://www.remcostoeten.com/r/animated-icon-contrast.json",
+				"https://www.remcostoeten.com/r/animated-icon-copy.json",
+				"https://www.remcostoeten.com/r/animated-icon-dashboard.json",
+				"https://www.remcostoeten.com/r/animated-icon-detail-panel.json",
+				"https://www.remcostoeten.com/r/animated-icon-download.json",
+				"https://www.remcostoeten.com/r/animated-icon-edit.json",
+				"https://www.remcostoeten.com/r/animated-icon-filter.json",
+				"https://www.remcostoeten.com/r/animated-icon-flag.json",
+				"https://www.remcostoeten.com/r/animated-icon-heart.json",
+				"https://www.remcostoeten.com/r/animated-icon-inbox.json",
+				"https://www.remcostoeten.com/r/animated-icon-info.json",
+				"https://www.remcostoeten.com/r/animated-icon-key.json",
+				"https://www.remcostoeten.com/r/animated-icon-layers.json",
+				"https://www.remcostoeten.com/r/animated-icon-link.json",
+				"https://www.remcostoeten.com/r/animated-icon-list.json",
+				"https://www.remcostoeten.com/r/animated-icon-loading.json",
+				"https://www.remcostoeten.com/r/animated-icon-lock.json",
+				"https://www.remcostoeten.com/r/animated-icon-mail.json",
+				"https://www.remcostoeten.com/r/animated-icon-monitor.json",
+				"https://www.remcostoeten.com/r/animated-icon-more.json",
+				"https://www.remcostoeten.com/r/animated-icon-plus.json",
+				"https://www.remcostoeten.com/r/animated-icon-project.json",
+				"https://www.remcostoeten.com/r/animated-icon-refresh.json",
+				"https://www.remcostoeten.com/r/animated-icon-roadmap.json",
+				"https://www.remcostoeten.com/r/animated-icon-search.json",
+				"https://www.remcostoeten.com/r/animated-icon-settings.json",
+				"https://www.remcostoeten.com/r/animated-icon-shield.json",
+				"https://www.remcostoeten.com/r/animated-icon-sidebar.json",
+				"https://www.remcostoeten.com/r/animated-icon-star.json",
+				"https://www.remcostoeten.com/r/animated-icon-tag.json",
+				"https://www.remcostoeten.com/r/animated-icon-trash.json",
+				"https://www.remcostoeten.com/r/animated-icon-user.json"
 			],
 			"files": []
 		}

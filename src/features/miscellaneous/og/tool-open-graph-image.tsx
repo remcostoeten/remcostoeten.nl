@@ -142,7 +142,9 @@ export default async function Image({ params, backgroundUrl }: Props) {
 						color: '#a1a1aa'
 					}}
 				>
-					<div style={{ display: 'flex' }}>remcostoeten.nl/tools</div>
+					<div style={{ display: 'flex' }}>
+						remcostoeten.com/tools
+					</div>
 					<div
 						style={{
 							display: 'flex',

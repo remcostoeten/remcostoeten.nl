@@ -5,7 +5,7 @@
 	"title": "Flag Icon",
 	"description": "Animated flag icon. Cloth waves from the pole.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

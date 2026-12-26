@@ -166,7 +166,7 @@ export function SpoarPreview() {
 					<span className="text-muted-foreground">
 						~/
 						<span className="text-foreground/80">
-							remcostoeten.nl
+							remcostoeten.com
 						</span>
 					</span>
 					<span

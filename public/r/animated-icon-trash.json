@@ -5,7 +5,7 @@
 	"title": "Trash Icon",
 	"description": "Animated trash icon. Lid lifts, slots redraw.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

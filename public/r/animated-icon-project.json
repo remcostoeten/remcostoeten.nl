@@ -5,7 +5,7 @@
 	"title": "Project Icon",
 	"description": "Animated project icon. Flap swings open.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

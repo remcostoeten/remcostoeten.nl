@@ -3,7 +3,7 @@
 import { AuthDrawer, AuthProvider, useAuth } from '@remcostoeten/auth-drawer'
 import { createMockAdapter } from '@remcostoeten/auth-drawer/adapters/mock'
 
-const DEMO_EMAIL = 'demo@remcostoeten.nl'
+const DEMO_EMAIL = 'demo@remcostoeten.com'
 const DEMO_PASSWORD = 'password'
 
 const ERROR_COPY: Record<string, string> = {
