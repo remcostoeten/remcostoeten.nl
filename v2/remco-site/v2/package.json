@@ -15,7 +15,7 @@
         "test:e2e": "EXPOSE_TESTING_API=1 next build && playwright test",
         "build:vinext": "vite build",
         "preview:vinext": "vite preview",
-        "smoke": "bun scripts/smoke.ts"
+        "smoke": "NODE_ENV=production bun scripts/smoke.ts"
     },
     "dependencies": {
         "@ffmpeg/ffmpeg": "0.12.15",
