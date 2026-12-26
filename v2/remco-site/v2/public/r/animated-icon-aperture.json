@@ -5,7 +5,7 @@
 	"title": "Aperture Icon",
 	"description": "Animated aperture icon. Six blades close and open.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

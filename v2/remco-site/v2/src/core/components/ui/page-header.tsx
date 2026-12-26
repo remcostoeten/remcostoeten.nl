@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+import { cn } from '@/core/utils/cn'
+
 import { IntentLink } from './intent-link'
 
 type Crumb = {
@@ -13,14 +15,16 @@ type Props = {
     meta?: React.ReactNode
     trail?: readonly Crumb[]
     art?: React.ReactNode
+    entry?: React.ReactNode
 }
 
 /**
  * @name PageHeader
  * @description Top section of a subpage: breadcrumb back to home, serif title, optional meta and lead. With art, the title sits on the left and the art fills the right of the header.
+ * With entry, a dictionary entry for the page's subject sits before the lead.
  * @example <PageHeader title="Blog" lead="Notes on building software." trail={[{ href: "/blog", label: "Blog" }]} />
  */
-export function PageHeader({ title, lead, meta, trail = [], art }: Props) {
+export function PageHeader({ title, lead, meta, trail = [], art, entry }: Props) {
     const repeatsTitle = trail.at(-1)?.label === title
     const crumbs = repeatsTitle ? trail.slice(0, -1) : trail
 
@@ -61,7 +65,13 @@ export function PageHeader({ title, lead, meta, trail = [], art }: Props) {
                         {title}
                     </h1>
                 </div>
-                <div className='flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-6 pt-2 pb-6'>
+                {entry}
+                <div
+                    className={cn(
+                        'flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 px-6 pb-6',
+                        entry ? 'pt-5' : 'pt-2'
+                    )}
+                >
                     {lead ? <p className='ps-lead m-0 max-w-[68ch] text-[15px]'>{lead}</p> : null}
                     {meta ? <p className='ps-meta'>{meta}</p> : null}
                 </div>
@@ -78,6 +88,7 @@ export function PageHeader({ title, lead, meta, trail = [], art }: Props) {
                 </h1>
                 {meta ? <span className='ps-meta'>{meta}</span> : null}
             </div>
+            {entry ? <div className='pt-5'>{entry}</div> : null}
             {lead ? (
                 <div className='px-6 pt-5'>
                     <p className='ps-lead'>{lead}</p>

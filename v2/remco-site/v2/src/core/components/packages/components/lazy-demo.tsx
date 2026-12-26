@@ -10,14 +10,6 @@ const demos = {
     ),
     notifier: lazy(() =>
         import('../demos/notifier-demo').then((module) => ({ default: module.NotifierDemo }))
-    ),
-    'spoar-preview': lazy(() =>
-        import('../list/spoar-preview').then((module) => ({ default: module.SpoarPreview }))
-    ),
-    'auth-drawer-preview': lazy(() =>
-        import('../list/auth-drawer-preview').then((module) => ({
-            default: module.AuthDrawerPreview
-        }))
     )
 }
 

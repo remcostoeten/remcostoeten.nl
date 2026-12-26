@@ -5,7 +5,7 @@
 	"title": "Link Icon",
 	"description": "Animated link icon. Openings run round both links.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

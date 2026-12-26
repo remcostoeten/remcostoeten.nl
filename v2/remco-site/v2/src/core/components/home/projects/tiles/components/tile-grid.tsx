@@ -24,6 +24,8 @@ type Snapshot = {
 const DURATION = 480
 const RUN_RATIO = 0.35
 const PART_SELECTOR = '[data-tile-art], [data-tile-caption]'
+const TOP_MARGIN = 48
+const BOTTOM_MARGIN = 16
 
 function measure(grid: HTMLElement) {
     const rects = new Map<HTMLElement, DOMRect>()
@@ -36,6 +38,13 @@ function measure(grid: HTMLElement) {
         }
     }
     return { rects, offsets }
+}
+
+function revealDistance(rect: DOMRect) {
+    const room = innerHeight - TOP_MARGIN - BOTTOM_MARGIN
+    if (rect.top < TOP_MARGIN || rect.height > room) return rect.top - TOP_MARGIN
+    if (rect.bottom > innerHeight - BOTTOM_MARGIN) return rect.bottom - innerHeight + BOTTOM_MARGIN
+    return 0
 }
 
 export function TileGrid({ items }: Props) {
@@ -145,6 +154,14 @@ export function TileGrid({ items }: Props) {
                     )
                 )
             }
+        }
+
+        const opened = grid.querySelector<HTMLElement>(':scope > article[data-open]')
+        const target = opened ? rects.get(opened) : undefined
+        const distance = target ? revealDistance(target) : 0
+        if (Math.abs(distance) >= 1) {
+            const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+            scrollBy({ top: distance, behavior: reduce ? 'instant' : 'smooth' })
         }
     }, [open])
 

@@ -5,6 +5,7 @@ import { Fragment, useEffect, useRef, useState } from 'react'
 import type { LemmerWeather } from '@/types/semantics'
 
 type Props = {
+    linocut?: boolean
     children: React.ReactNode
     summary: string | null
     weather: LemmerWeather | null
@@ -19,7 +20,7 @@ const CLOCK_SLOTS = [
     { key: 's2', digits: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0] }
 ] as const
 
-export function FooterStage({ children, summary, weather }: Props) {
+export function FooterStage({ linocut = false, children, summary, weather }: Props) {
     const [local, setLocal] = useState(false)
     const spaceRef = useRef<HTMLElement>(null)
     const footRef = useRef<HTMLDivElement>(null)
@@ -46,7 +47,11 @@ export function FooterStage({ children, summary, weather }: Props) {
                 near.disconnect()
                 import('../scene/lemmer-host')
                     .then(async ({ mountLemmerScene }) => {
-                        const renderer = local ? await import('../scene/lemmer-scene') : null
+                        const renderer = linocut
+                            ? await import('../scene/linocut')
+                            : local
+                              ? await import('../scene/lemmer-scene')
+                              : null
                         if (cancelled) return
                         destroy = mountLemmerScene({
                             renderer,
@@ -71,13 +76,22 @@ export function FooterStage({ children, summary, weather }: Props) {
             near.disconnect()
             destroy?.()
         }
-    }, [local, weather])
+    }, [local, weather, linocut])
 
     return (
-        <footer aria-label='Footer' className='lm-space' ref={spaceRef}>
+        <footer
+            aria-label='Footer'
+            className='lm-space'
+            data-linocut={linocut ? '' : undefined}
+            ref={spaceRef}
+        >
             <div className='lm-foot' ref={footRef}>
                 <canvas
-                    aria-label='Lemmer at night: the Woudagemaal steam pumping station on the IJsselmeer, skûtsjes racing under the moon, the Frisian flag on the pier and a white drawbridge in town, in the weather Lemmer has right now'
+                    aria-label={
+                        linocut
+                            ? 'Lemmer by moonlight, with a skûtsje and the lighthouse on the IJsselmeer'
+                            : 'Lemmer at night: the Woudagemaal steam pumping station on the IJsselmeer, skûtsjes racing under the moon, the Frisian flag on the pier and a white drawbridge in town, in the weather Lemmer has right now'
+                    }
                     key={local ? 'local' : 'worker'}
                     ref={canvasRef}
                     role='img'

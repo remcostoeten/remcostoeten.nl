@@ -2,7 +2,7 @@ import { buildPrompt, shadcnStep } from '../wall/build-prompt'
 import type { IconEntry } from './entries'
 import { iconInstall, type IconTrigger, type IconValues } from './usage'
 
-const pageUrl = 'https://www.remcostoeten.nl/components/animated-icons'
+const pageUrl = 'https://www.remcostoeten.com/components/animated-icons'
 
 const triggerSteps: Record<IconTrigger, string> = {
     hover: 'Put `data-icon-trigger` on the button or link around the icon. Call `installIconHover` in one component that stays mounted, such as the layout, so the icon plays on hover and keyboard focus.',

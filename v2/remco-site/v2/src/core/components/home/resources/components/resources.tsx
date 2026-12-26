@@ -18,7 +18,7 @@ type Props = {
     href: '/components/empty-states' | '/components/animated-icons'
 }
 
-const registryBase = 'https://www.remcostoeten.nl/r/'
+const registryBase = 'https://www.remcostoeten.com/r/'
 
 function ResourceCard({ stage, title, count, description, registry, href }: Props) {
     const url = `${registryBase}${registry}.json`
@@ -26,8 +26,16 @@ function ResourceCard({ stage, title, count, description, registry, href }: Prop
         <article className='group ps-card'>
             <i className='ps-marks' aria-hidden='true' />
             <div className='ps-card-in rs-in'>
-                <IntentLink href={href} className='rs-link'>
+                <div className='relative'>
+                    <IntentLink
+                        aria-hidden='true'
+                        className='absolute inset-0 z-1'
+                        href={href}
+                        tabIndex={-1}
+                    />
                     {stage}
+                </div>
+                <IntentLink href={href} className='rs-link'>
                     <div className='rs-body'>
                         <div className='rs-title'>
                             <span>{title}</span>
@@ -68,7 +76,7 @@ export function Resources() {
                 </p>
                 <div className='rs-grid'>
                     <ResourceCard
-                        stage={<EmptyStateStage />}
+                        stage={<EmptyStateStage href='/components/empty-states' />}
                         title='Empty States'
                         count='41 states'
                         description='Empty states with copy, actions and motion.'
@@ -76,7 +84,7 @@ export function Resources() {
                         href='/components/empty-states'
                     />
                     <ResourceCard
-                        stage={<IconStage />}
+                        stage={<IconStage href='/components/animated-icons' />}
                         title='Animated Icons'
                         count='71 icons'
                         description='Stroke icons whose parts move on hover.'

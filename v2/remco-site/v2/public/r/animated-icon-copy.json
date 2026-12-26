@@ -5,7 +5,7 @@
 	"title": "Copy Icon",
 	"description": "Animated copy icon. Sheets close into one, a copy slides off.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

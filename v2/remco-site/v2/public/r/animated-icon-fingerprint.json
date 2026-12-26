@@ -5,7 +5,7 @@
 	"title": "Fingerprint Icon",
 	"description": "Animated fingerprint icon. Ridges are read from the core outwards.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

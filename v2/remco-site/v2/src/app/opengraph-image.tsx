@@ -73,7 +73,7 @@ export default async function Image() {
                     <div style={{ display: 'flex', fontSize: 30, color: '#a3a3a3' }}>{role}</div>
                 </div>
                 <div style={{ display: 'flex', fontSize: 22, color: '#737373' }}>
-                    remcostoeten.nl
+                    remcostoeten.com
                 </div>
             </div>
         </div>,

@@ -5,7 +5,7 @@
 	"title": "Globe Icon",
 	"description": "Animated globe icon. Meridian turns round the globe.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

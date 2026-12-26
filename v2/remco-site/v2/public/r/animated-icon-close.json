@@ -5,7 +5,7 @@
 	"title": "Close Icon",
 	"description": "Animated close icon. Each stroke is struck again.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

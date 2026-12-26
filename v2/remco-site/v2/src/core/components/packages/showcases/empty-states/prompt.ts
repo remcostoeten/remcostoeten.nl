@@ -3,7 +3,7 @@ import { gpuiRequirement } from '../wall/setup'
 import type { DemoEntry } from './entries'
 import type { Framework } from './framework'
 
-const siteUrl = 'https://www.remcostoeten.nl/components'
+const siteUrl = 'https://www.remcostoeten.com/components'
 
 const targetStep =
     'Find the existing view that matches this example and trace how it decides what to render. If the target is unclear, ask which view to update before installing anything.'

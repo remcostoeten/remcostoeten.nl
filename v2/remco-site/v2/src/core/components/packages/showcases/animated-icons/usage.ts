@@ -18,7 +18,7 @@ export const iconDefaults: IconValues = { size: '20', stroke: '1.5', trigger: 'h
 
 export const loopInterval = 1800
 
-const registryBase = 'https://www.remcostoeten.nl/r'
+const registryBase = 'https://www.remcostoeten.com/r'
 const installDir = '@/components/animated-icons'
 
 const reactImports: Record<IconTrigger, string> = {

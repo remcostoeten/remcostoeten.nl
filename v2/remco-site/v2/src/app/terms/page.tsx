@@ -17,7 +17,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     return pageSEO({
         title: 'Terms of service',
         description:
-            'The terms for using remcostoeten.nl: MIT licensed content and code samples, fair use, disclaimers and liability. Available in English and Dutch.',
+            'The terms for using remcostoeten.com: MIT licensed content and code samples, fair use, disclaimers and liability. Available in English and Dutch.',
         path: language === 'nl' ? '/terms?lang=nl' : '/terms',
         languages: { en: '/terms', nl: '/terms?lang=nl', 'x-default': '/terms' }
     })
@@ -30,7 +30,7 @@ const en: LegalCopy = {
     title: 'Terms of service',
     updatedLabel: 'Updated',
     updated: 'December 10, 2026',
-    lead: 'These terms apply to my personal website and blog, remcostoeten.nl. By accessing or using the site, you agree to them. I run this portfolio and blog as a developer sharing my work and thoughts. I am not a company.',
+    lead: 'These terms apply to my personal website and blog, remcostoeten.com. By accessing or using the site, you agree to them. I run this portfolio and blog as a developer sharing my work and thoughts. I am not a company.',
     related: {
         href: '/privacy',
         label: 'Privacy policy',
@@ -104,7 +104,7 @@ const en: LegalCopy = {
                     heading: 'My content',
                     paragraphs: [
                         'I own the intellectual property in my blog posts, tutorials, and original content. Unless noted otherwise, you can reuse them under the MIT license with attribution.',
-                        'When reusing, keep the license intact and credit remcostoeten.nl.'
+                        'When reusing, keep the license intact and credit remcostoeten.com.'
                     ]
                 },
                 {
@@ -208,7 +208,7 @@ const nl: LegalCopy = {
     title: 'Gebruiksvoorwaarden',
     updatedLabel: 'Bijgewerkt',
     updated: '10 december 2026',
-    lead: 'Deze voorwaarden gelden voor mijn persoonlijke website en blog, remcostoeten.nl. Door de site te gebruiken ga je ermee akkoord. Ik beheer dit portfolio en blog als ontwikkelaar en deel hier mijn werk en ideeën. Ik ben geen bedrijf.',
+    lead: 'Deze voorwaarden gelden voor mijn persoonlijke website en blog, remcostoeten.com. Door de site te gebruiken ga je ermee akkoord. Ik beheer dit portfolio en blog als ontwikkelaar en deel hier mijn werk en ideeën. Ik ben geen bedrijf.',
     related: {
         href: '/privacy',
         label: 'Privacyverklaring',
@@ -284,7 +284,7 @@ const nl: LegalCopy = {
                     heading: 'Mijn inhoud',
                     paragraphs: [
                         'Mijn blogposts, tutorials en originele inhoud zijn mijn intellectuele eigendom. Tenzij anders vermeld mag je ze onder de MIT-licentie hergebruiken met naamsvermelding.',
-                        'Behoud bij hergebruik de licentie en vermeld remcostoeten.nl als bron.'
+                        'Behoud bij hergebruik de licentie en vermeld remcostoeten.com als bron.'
                     ]
                 },
                 {

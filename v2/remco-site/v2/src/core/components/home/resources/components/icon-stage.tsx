@@ -15,6 +15,8 @@ import { AnimatedPlanetIcon } from '@/core/components/packages/animated-icons/ic
 import { AnimatedRouteIcon } from '@/core/components/packages/animated-icons/icons/route'
 import { AnimatedVoiceIcon } from '@/core/components/packages/animated-icons/icons/voice'
 import { AnimatedWavesIcon } from '@/core/components/packages/animated-icons/icons/waves'
+import { openParam } from '@/core/components/packages/showcases/wall/wall-order'
+import { IntentLink } from '@/core/components/ui/intent-link'
 import { useInView } from '@/core/hooks/use-in-view'
 import { useReducedMotion } from '@/core/hooks/use-reduced-motion'
 
@@ -111,21 +113,40 @@ const icons: readonly StageIcon[] = [
     { name: 'voice', Icon: AnimatedVoiceIcon }
 ]
 
-export function IconStage() {
+const rows = [icons.slice(0, 9), icons.slice(9)]
+
+type Props = {
+    href: `/${string}`
+}
+
+function reveal(tile: HTMLElement, reverse: boolean) {
+    const set = tile.parentElement
+    const row = set?.parentElement
+    if (!set || !row) return
+    const shift = tile.offsetLeft + tile.offsetWidth / 2 - row.clientWidth / 2
+    const progress = Math.max(0, shift) / set.offsetWidth
+    for (const animation of Array.from(row.children).flatMap((child) => child.getAnimations())) {
+        const duration = Number(animation.effect?.getTiming().duration)
+        animation.currentTime = reverse
+            ? Math.min(duration - 1, (1 - progress) * duration)
+            : progress * duration
+    }
+}
+
+export function IconStage({ href }: Props) {
     const gridRef = useRef<HTMLDivElement>(null)
     const labelRef = useRef<HTMLSpanElement>(null)
     const cellsRef = useRef<(HTMLSpanElement | null)[]>([])
-    const stopTimersRef = useRef<number[]>([])
+    const stopTimersRef = useRef(new Map<HTMLElement, number>())
     const inView = useInView(gridRef, { threshold: 0.2 })
     const reduced = useReducedMotion()
 
-    function play(index: number) {
-        const cell = cellsRef.current[index]
+    function play(cell: HTMLElement | null, name: string) {
         if (!cell) return drawnRun
         cell.removeAttribute('data-play')
         void cell.offsetWidth
         cell.setAttribute('data-play', '')
-        if (labelRef.current) labelRef.current.textContent = icons[index].name
+        if (labelRef.current) labelRef.current.textContent = name
         const icon = cell.querySelector<SVGSVGElement>('.animated-icon')
         let run = drawnRun
         if (icon) {
@@ -135,17 +156,17 @@ export function IconStage() {
                 .map((animation) => Number(animation.effect?.getComputedTiming().endTime ?? 0))
             run = Math.max(drawnRun, ...ends)
         }
-        clearTimeout(stopTimersRef.current[index])
-        stopTimersRef.current[index] = window.setTimeout(
-            () => cell.removeAttribute('data-play'),
-            run
+        clearTimeout(stopTimersRef.current.get(cell))
+        stopTimersRef.current.set(
+            cell,
+            window.setTimeout(() => cell.removeAttribute('data-play'), run)
         )
         return run
     }
 
-    function onPointerEnter(index: number) {
+    function onPointerEnter(cell: HTMLElement, name: string) {
         if (reduced || !matchMedia('(hover: hover) and (pointer: fine)').matches) return
-        play(index)
+        play(cell, name)
     }
 
     useEffect(() => {
@@ -153,7 +174,7 @@ export function IconStage() {
         let index = 0
         let timer = window.setTimeout(step, drawnRun)
         function step() {
-            const run = play(index)
+            const run = play(cellsRef.current[index], icons[index].name)
             index = (index + 1) % icons.length
             timer = window.setTimeout(step, run)
         }
@@ -166,35 +187,61 @@ export function IconStage() {
     }, [])
 
     return (
-        <div className='rs-stage' aria-hidden='true'>
-            <span ref={labelRef} className='rs-tag'>
+        <div className='rs-stage'>
+            <span ref={labelRef} aria-hidden='true' className='rs-tag'>
                 {icons[0].name}
             </span>
-            <div ref={gridRef} className='ai'>
-                {icons.map((icon, index) => (
-                    <span
-                        key={icon.name}
-                        ref={(node) => {
-                            cellsRef.current[index] = node
-                        }}
-                        onPointerEnter={() => onPointerEnter(index)}
-                    >
-                        {'Icon' in icon ? (
-                            <icon.Icon size={18} strokeWidth={1.75} />
-                        ) : (
-                            <svg
-                                viewBox='0 0 24 24'
-                                fill='none'
-                                stroke='currentColor'
-                                strokeWidth='1.75'
-                                strokeLinecap='round'
-                                strokeLinejoin='round'
-                                aria-hidden='true'
+            <div ref={gridRef} className='ai' data-live={inView ? '' : undefined}>
+                {rows.map((row, rowIndex) => (
+                    <div key={row[0].name} className='ai-row'>
+                        {[false, true].map((copy) => (
+                            <div
+                                key={String(copy)}
+                                aria-hidden={copy || undefined}
+                                className='ai-set'
                             >
-                                {icon.body}
-                            </svg>
-                        )}
-                    </span>
+                                {row.map((icon) => (
+                                    <span
+                                        key={icon.name}
+                                        data-tip={icon.name}
+                                        ref={(node) => {
+                                            if (!copy) cellsRef.current[icons.indexOf(icon)] = node
+                                        }}
+                                        onFocus={(event) => {
+                                            if (!event.target.matches(':focus-visible')) return
+                                            reveal(event.currentTarget, rowIndex === 1)
+                                            if (!reduced) play(event.currentTarget, icon.name)
+                                        }}
+                                        onPointerEnter={(event) =>
+                                            onPointerEnter(event.currentTarget, icon.name)
+                                        }
+                                    >
+                                        {'Icon' in icon ? (
+                                            <icon.Icon size={18} strokeWidth={1.75} />
+                                        ) : (
+                                            <svg
+                                                viewBox='0 0 24 24'
+                                                fill='none'
+                                                stroke='currentColor'
+                                                strokeWidth='1.75'
+                                                strokeLinecap='round'
+                                                strokeLinejoin='round'
+                                                aria-hidden='true'
+                                            >
+                                                {icon.body}
+                                            </svg>
+                                        )}
+                                        <IntentLink
+                                            aria-label={`Open the ${icon.name} icon`}
+                                            className='absolute inset-0 rounded-[inherit] outline-none'
+                                            href={`${href}?${openParam}=${icon.name}`}
+                                            tabIndex={copy ? -1 : undefined}
+                                        />
+                                    </span>
+                                ))}
+                            </div>
+                        ))}
+                    </div>
                 ))}
             </div>
         </div>

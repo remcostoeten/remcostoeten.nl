@@ -1,9 +1,15 @@
 import type { ReactNode } from 'react'
 
+import { PlateHero } from './heroes/plate'
 import { PortraitHero } from './heroes/portrait'
 
 const heroes: Record<string, ReactNode> = {
-    'personal-software-is-so-back': <PortraitHero />
+    'personal-software-is-so-back': <PortraitHero />,
+    'skriuw-a-year-and-1700-commits': <PlateHero subject='skriuw' />,
+    'dora-one-interface-twelve-databases': <PlateHero subject='dora' />,
+    'spoar-analytics-on-your-own-postgres': <PlateHero subject='spoar' />,
+    'kiekje-screenshots-from-a-frozen-frame': <PlateHero subject='kiekje' />,
+    'kuizer-a-disk-cleaner-that-checks-twice': <PlateHero subject='kuizer' />
 }
 
 /**

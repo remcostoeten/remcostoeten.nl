@@ -59,8 +59,10 @@ a Dutch frontend developer and software engineer.
   build bundles the posts: `vite.config.mts` swaps `post-files` and
   `post-content` for their `.vite` variants, and `vite/blog-posts.ts`
   compiles the MDX at build time.
-- `worker/localize.ts` rewrites site origins for the `.com` domain.
-- Production for remcostoeten.nl is not on this Worker yet. Don't deploy,
+- `https://www.remcostoeten.com` is the one canonical origin. `worker/index.ts`
+  redirects `.nl`, the `.com` apex and plain `http` to it with path and query.
+  A `next.config.ts` host redirect drops the query string under vinext.
+- Production for remcostoeten.com and .nl is not on this Worker yet. Don't deploy,
   attach domains or change secrets without approval.
 
 ## Performance

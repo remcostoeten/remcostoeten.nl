@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react'
 type ShortcutDefinition = {
     keys: string
     handler: () => void
-    options?: { description?: string }
+    options?: { description?: string; repeat?: boolean }
 }
 
 type ShortcutMapOptions = {
@@ -46,7 +46,7 @@ function matches(combo: ParsedCombo, event: KeyboardEvent) {
 
 /**
  * @name useShortcutMap
- * @description Binds a map of keyboard combos ("mod+shift+h", "f3", "/") to handlers on the window. `mod` is Ctrl or Cmd. Text fields are ignored unless `ignoreInputs` is false.
+ * @description Binds a map of keyboard combos ("mod+shift+h", "f3", "/") to handlers on the window. `mod` is Ctrl or Cmd. Text fields are ignored unless `ignoreInputs` is false. A held key fires again unless the shortcut sets `repeat` to false.
  * @example useShortcutMap({ focus: { keys: "/", handler: () => input.current?.focus() } })
  */
 export function useShortcutMap(
@@ -67,6 +67,7 @@ export function useShortcutMap(
             for (const shortcut of Object.values(latest.current)) {
                 if (!matches(parseCombo(shortcut.keys), event)) continue
                 event.preventDefault()
+                if (event.repeat && shortcut.options?.repeat === false) return
                 shortcut.handler()
                 return
             }

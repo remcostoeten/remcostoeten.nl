@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { PostBody } from '@/core/components/blog/components/post-body'
 import { postHero } from '@/core/components/blog/components/post-hero'
+import { PostWord } from '@/core/components/blog/components/post-word'
 import {
     formatPostDate,
     getAdjacentPosts,
@@ -16,6 +17,7 @@ import { IntentLink } from '@/core/components/ui/intent-link'
 import { PageHeader } from '@/core/components/ui/page-header'
 import { SectionBand } from '@/core/components/ui/section-band'
 import { notFoundMetadata, pageSEO } from '@/core/seo/metadata'
+import { breadcrumbJsonLd } from '@/core/seo/tool-structured-data'
 import type { BlogPost } from '@/types/semantics'
 
 type Props = {
@@ -93,8 +95,20 @@ export default async function BlogPostPage({ params }: Props) {
                 type='application/ld+json'
                 dangerouslySetInnerHTML={{ __html: blogPostingJsonLd(post) }}
             />
+            <script
+                type='application/ld+json'
+                dangerouslySetInnerHTML={{
+                    __html: breadcrumbJsonLd([
+                        { name: 'Home', path: '/' },
+                        { name: 'Blog', path: '/blog' },
+                        { name: post.topic, path: `/blog/topics/${topicSlug(post.topic)}` },
+                        { name: post.title, path: `/blog/${post.slug}` }
+                    ])
+                }}
+            />
             <PageHeader
                 art={postHero(post.slug)}
+                entry={post.word ? <PostWord entry={post.word} /> : undefined}
                 lead={post.summary || undefined}
                 meta={
                     <>

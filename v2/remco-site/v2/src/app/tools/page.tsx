@@ -6,7 +6,7 @@ import { pageSEO } from '@/core/seo/metadata'
 import { breadcrumbJsonLd, toolListJsonLd } from '@/core/seo/tool-structured-data'
 
 export const metadata = pageSEO({
-    title: 'Tools',
+    title: 'Free browser tools for text, maps and media',
     description:
         'Small browser tools by Remco Stoeten: find and replace, diff checker, JSON formatter, SVG to React, link extractor, map tools and HEIC, GIF and video converters. Everything runs on your device.',
     path: '/tools'

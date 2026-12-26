@@ -64,7 +64,7 @@ While there is no magic number, posts between 1,500 and 2,500 words tend to rank
 Reviewing and updating your best-performing content every 6-12 months is a great strategy. Update the `updatedAt` date in your frontmatter when you do!
 </details>
 
-## Real-World Case Study: Optimizing remcostoeten.nl
+## Real-World Case Study: Optimizing remcostoeten.com
 
 To prove that structure and code quality matter, we spent the last sprint aggressively optimizing this very website.
 

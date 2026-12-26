@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef, useState, lazy, Suspense } from 'react'
+import { useEffect, useRef, useState, lazy, Suspense, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
 import { loadReader, record } from '../utils/capture'
@@ -27,7 +27,13 @@ const labels = {
 const bar =
     'flex flex-wrap items-center gap-1 rounded-lg bg-[#080808] p-1.5 text-[13px] leading-5 text-neutral-300 shadow-lg [&_button]:cursor-pointer [&_button]:rounded-md [&_button]:px-3 [&_button]:py-1.5 [&_button]:hover:bg-white/10 [&_button]:focus-visible:bg-white/20'
 
-export function KiekjeTrigger({ mode }: { mode?: Mode }) {
+type Props = {
+    mode?: Mode
+    children?: ReactNode
+    className?: string
+}
+
+export function KiekjeTrigger({ mode, children, className }: Props) {
     const [frame, setFrame] = useState<Promise<HTMLCanvasElement>>()
     const [current, setCurrent] = useState<Mode>('region')
     const [notice, setNotice] = useState('')
@@ -91,26 +97,43 @@ export function KiekjeTrigger({ mode }: { mode?: Mode }) {
     }
     return (
         <>
-            <div className={bar}>
-                {(mode ? [mode] : (['region', 'ocr', 'color', 'record'] as Mode[])).map((item) => (
-                    <button
-                        type='button'
-                        disabled={!!frame || !!recording}
-                        key={item}
-                        className={
-                            item === 'region' ? 'bg-[#fe5101] text-white hover:bg-orange-600!' : ''
-                        }
-                        onClick={() => start(item)}
-                        onFocus={preload}
-                        onPointerEnter={preload}
-                    >
-                        {labels[item]}
-                    </button>
-                ))}
-                {!!gallery.length && (
-                    <button onClick={() => setOpen(!open)}>Gallery ({gallery.length})</button>
-                )}
-            </div>
+            {children ? (
+                <button
+                    className={className}
+                    disabled={!!frame || !!recording}
+                    onClick={() => start(mode ?? 'region')}
+                    onFocus={preload}
+                    onPointerEnter={preload}
+                    type='button'
+                >
+                    {children}
+                </button>
+            ) : (
+                <div className={bar}>
+                    {(mode ? [mode] : (['region', 'ocr', 'color', 'record'] as Mode[])).map(
+                        (item) => (
+                            <button
+                                type='button'
+                                disabled={!!frame || !!recording}
+                                key={item}
+                                className={
+                                    item === 'region'
+                                        ? 'bg-[#fe5101] text-white hover:bg-orange-600!'
+                                        : ''
+                                }
+                                onClick={() => start(item)}
+                                onFocus={preload}
+                                onPointerEnter={preload}
+                            >
+                                {labels[item]}
+                            </button>
+                        )
+                    )}
+                    {!!gallery.length && (
+                        <button onClick={() => setOpen(!open)}>Gallery ({gallery.length})</button>
+                    )}
+                </div>
+            )}
             {open && (
                 <div className='flex flex-wrap gap-2'>
                     {gallery.map((url) => (

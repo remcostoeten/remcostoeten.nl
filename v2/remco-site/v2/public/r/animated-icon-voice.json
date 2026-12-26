@@ -5,7 +5,7 @@
 	"title": "Voice Icon",
 	"description": "Animated voice icon. A wave runs through the bars.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

@@ -311,7 +311,7 @@ export function mountLemmerScene({
         send({
             type: 'size',
             width: foot.clientWidth,
-            height: foot.clientHeight,
+            height: canvas.clientHeight,
             dpr: devicePixelRatio
         })
         reveal()
@@ -327,6 +327,7 @@ export function mountLemmerScene({
     send({ type: 'hidden', value: document.hidden })
     onScreen.observe(space)
     resize.observe(foot)
+    resize.observe(canvas)
     docResize.observe(document.documentElement)
     canvas.addEventListener('pointermove', onPointerMove)
     canvas.addEventListener('click', onCanvasClick)

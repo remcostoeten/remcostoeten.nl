@@ -13,6 +13,12 @@ function stateLabel(index: number, name: EmptyStateName) {
     return `state ${String(index + 1).padStart(2, '0')} · ${name}`
 }
 
-export function EmptyStateStage() {
-    return <EmptyStateCycle first={firstEmptyState} label={stateLabel} load={loadStates} />
+type Props = {
+    href: `/${string}`
+}
+
+export function EmptyStateStage({ href }: Props) {
+    return (
+        <EmptyStateCycle href={href} first={firstEmptyState} label={stateLabel} load={loadStates} />
+    )
 }

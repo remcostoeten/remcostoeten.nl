@@ -9,6 +9,7 @@ export type Frontmatter = {
     topic?: unknown
     draft?: unknown
     slug?: unknown
+    word?: unknown
 }
 
 // Splits a leading YAML frontmatter block from the markdown body.

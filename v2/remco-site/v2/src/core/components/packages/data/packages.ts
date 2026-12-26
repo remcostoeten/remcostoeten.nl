@@ -689,7 +689,7 @@ upload.on('done', () => notify.update(id, { title: 'Uploaded', progress: 100 }))
     {
         slug: 'empty-states',
         name: 'Empty States',
-        packageName: 'remcostoeten.nl/r/empty-state.json',
+        packageName: 'remcostoeten.com/r/empty-state.json',
         tagline: 'Empty states with copy, actions and motion.',
         seoTitle: 'React Empty State Components and Blocks',
         seoDescription: `${stateCount} animated React empty state blocks for lists, searches, inboxes and uploads. Install them with shadcn or copy the JSX. Built with Tailwind v4.`,
@@ -703,10 +703,10 @@ upload.on('done', () => notify.update(id, { title: 'Uploaded', progress: 100 }))
             'Tailwind v4',
             'TypeScript'
         ],
-        registryUrl: 'https://www.remcostoeten.nl/r/empty-state.json',
+        registryUrl: 'https://www.remcostoeten.com/r/empty-state.json',
         sourceUrl: 'https://github.com/remcostoeten/remcostoeten.nl',
         updatedAt: '2026-12-13',
-        install: 'npx shadcn@latest add https://www.remcostoeten.nl/r/empty-state.json',
+        install: 'npx shadcn@latest add https://www.remcostoeten.com/r/empty-state.json',
         quickStartFile: 'components/records-empty.tsx',
         quickStart: `import { EmptyState } from '@/core/components/packages/empty-state/empty-state'
 import { RecordIllustration } from '@/core/components/packages/empty-state/illustrations'
@@ -796,7 +796,7 @@ export function RecordsEmpty() {
     {
         slug: 'animated-icons',
         name: 'Animated Icons',
-        packageName: 'remcostoeten.nl/r/animated-icons.json',
+        packageName: 'remcostoeten.com/r/animated-icons.json',
         tagline: 'Stroke icons whose parts move on hover.',
         seoTitle: 'Animated SVG Icons for React',
         seoDescription: `${iconCount} animated React SVG icons whose parts move on hover, focus or state change. Plain CSS keyframes, no animation library, installed with shadcn.`,
@@ -812,9 +812,9 @@ export function RecordsEmpty() {
             'TypeScript'
         ],
         sourceUrl: 'https://github.com/remcostoeten/remcostoeten.nl',
-        registryUrl: 'https://www.remcostoeten.nl/r/animated-icons.json',
+        registryUrl: 'https://www.remcostoeten.com/r/animated-icons.json',
         updatedAt: '2026-12-13',
-        install: 'npx shadcn@latest add https://www.remcostoeten.nl/r/animated-icons.json',
+        install: 'npx shadcn@latest add https://www.remcostoeten.com/r/animated-icons.json',
         quickStartFile: 'components/search-button.tsx',
         quickStart: `import { useEffect } from 'react'
 import { AnimatedSearchIcon } from '@/core/components/packages/animated-icons/icons/search'

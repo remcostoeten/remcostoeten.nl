@@ -32,19 +32,19 @@ export function Intro() {
                             </p>
                         </div>
                     </div>
-                    <p className='font-jetbrains_mono text-[10px] leading-4 text-muted-foreground max-[480px]:hidden'>
-                        52.84° N, 5.71° E
-                    </p>
                 </div>
                 <div className='mt-6 flex flex-col gap-3 text-sm leading-6 text-muted-foreground'>
                     <p className='text-[15px] leading-[1.6] text-foreground/85'>
-                        I'm a software engineer with a degree in graphic design. I spent ten years
-                        on the front end of webshops, government platforms and e-learning. Now I
-                        work full-stack at an automotive company.
+                        I'm a Dutch software engineer with a degree in graphic design. My experience spans B2B and B2C e-commerce, in-house SaaS, large-scale open-source government technology, and e-learning. I currently lead front-end development at a company in the automotive sector, with my work also covering backend development and infrastructure.
                     </p>
                     <p>
-                        I care about how software looks, how fast it responds and whether you can
-                        use it without a mouse.
+                        I hate ugly, slow and in-accessible sites. I care about performance, UI/UX and visually pleasing software
+                    </p>
+
+                    < p>
+                        Besides my day job I built <ProjectFan>
+                            <ChromaText>Open source software</ChromaText>
+                        </ProjectFan>
                     </p>
                     <p>
                         After hours I build&nbsp;

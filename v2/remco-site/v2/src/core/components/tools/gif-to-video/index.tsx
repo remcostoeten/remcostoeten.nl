@@ -19,6 +19,7 @@ export default function GifToVideo() {
                 emptyHint={`Animated GIF up to ${MAX_INPUT_MB} MB. Nothing leaves your browser.`}
                 inputLabel='Select a GIF'
                 onSelect={(files) => store.selectFile(files[0] ?? null)}
+                onClear={() => store.selectFile(null)}
             />
             {store.fileUrl && !store.output ? (
                 <figure className='flex flex-col gap-1'>

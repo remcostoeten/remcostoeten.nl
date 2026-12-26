@@ -5,7 +5,7 @@
 	"title": "Command Icon",
 	"description": "Animated command icon. Two gaps run through the loops.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

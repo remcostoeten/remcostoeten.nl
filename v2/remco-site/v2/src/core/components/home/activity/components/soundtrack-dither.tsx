@@ -13,7 +13,8 @@ const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
 const grey: Rgb = [170, 170, 170]
 const cell = 3
 const dot = 1.5
-const growMs = 900
+const growMs = 320
+const shrinkMs = 140
 
 function readCover(image: HTMLImageElement) {
     const size = 12
@@ -51,6 +52,11 @@ async function coverTint(src: string) {
     return data ? vividColor(data) : grey
 }
 
+type Wash = {
+    color: Rgb
+    reach: number
+}
+
 type Surface = {
     context: CanvasRenderingContext2D
     width: number
@@ -67,9 +73,9 @@ function fitCanvas(canvas: HTMLCanvasElement, width: number, height: number): Su
     return { context, width, height }
 }
 
-function paint({ context, width, height }: Surface, [r, g, b]: Rgb, progress: number) {
+function paint({ context, width, height }: Surface, { color: [r, g, b], reach }: Wash) {
     context.clearRect(0, 0, width, height)
-    const radius = Math.min(width * 0.7, 480) * progress
+    const radius = Math.min(width * 0.7, 480) * reach
     if (radius <= 0) return
     context.fillStyle = `rgb(${r} ${g} ${b} / 0.5)`
     const firstColumn = Math.max(0, Math.floor((width - radius) / cell))
@@ -88,42 +94,49 @@ function paint({ context, width, height }: Surface, [r, g, b]: Rgb, progress: nu
 
 export function SoundtrackDither({ image }: Props) {
     const ref = useRef<HTMLCanvasElement>(null)
+    const washRef = useRef<Wash>({ color: grey, reach: 0 })
 
     useEffect(() => {
         const canvas = ref.current
         if (!canvas) return
         let frame = 0
         let cancelled = false
-        let tint: Rgb | null = null
         let surface: Surface | null = null
+        const wash = washRef.current
         const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+        const tinted = coverTint(image).catch(() => grey)
 
-        function grow(color: Rgb) {
+        function spread(to: number, duration: number, done?: () => void) {
+            const from = wash.reach
             const start = performance.now()
             function draw(now: number) {
-                const elapsed = still ? 1 : Math.min(Math.max((now - start) / growMs, 0), 1)
-                if (surface) paint(surface, color, 1 - (1 - elapsed) ** 3)
+                const elapsed =
+                    duration > 0 ? Math.min(Math.max((now - start) / duration, 0), 1) : 1
+                wash.reach = from + (to - from) * (1 - (1 - elapsed) ** 3)
+                if (surface) paint(surface, wash)
                 if (elapsed < 1) frame = requestAnimationFrame(draw)
+                else done?.()
             }
             draw(start)
+        }
+
+        function enter() {
+            void tinted.then((color) => {
+                if (cancelled) return
+                wash.color = color
+                spread(1, still ? 0 : growMs)
+            })
         }
 
         const observer = new ResizeObserver(([entry]) => {
             const { width, height } = entry.contentRect
             surface = fitCanvas(canvas, width, height)
-            if (!tint || !surface) return
-            cancelAnimationFrame(frame)
-            paint(surface, tint, 1)
+            if (surface) paint(surface, wash)
         })
         observer.observe(canvas)
 
-        void coverTint(image)
-            .catch(() => grey)
-            .then((color) => {
-                if (cancelled) return
-                tint = color
-                grow(color)
-            })
+        if (still) enter()
+        else spread(0, shrinkMs * wash.reach, enter)
 
         return () => {
             cancelled = true

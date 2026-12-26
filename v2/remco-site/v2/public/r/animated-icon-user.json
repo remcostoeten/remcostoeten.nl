@@ -5,7 +5,7 @@
 	"title": "User Icon",
 	"description": "Animated user icon. Leans over to look.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

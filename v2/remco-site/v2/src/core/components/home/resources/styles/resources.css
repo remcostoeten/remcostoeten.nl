@@ -37,6 +37,11 @@
     );
 }
 
+.rs-stage:has(> a:focus-visible) .rs-tag {
+    color: var(--foreground);
+    text-decoration: underline;
+}
+
 .rs-tag {
     position: absolute;
     top: 8px;
@@ -183,16 +188,77 @@
     max-width: 300px;
 }
 
+.rs-stage:has(> .ai) {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: clip;
+}
+
 .ai {
-    display: grid;
-    grid-template-columns: repeat(12, 14px);
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
     gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+.ai-row {
+    display: flex;
+}
+
+.ai-set {
+    position: relative;
+    display: flex;
+    flex: none;
+    justify-content: space-around;
+    gap: 6px;
+    min-width: 100%;
+    padding-right: 6px;
+    animation: ai-scroll 24s linear infinite;
+}
+
+.ai-row + .ai-row .ai-set {
+    animation-direction: reverse;
+}
+
+.ai:not([data-live]) .ai-set,
+.ai:focus-within .ai-set {
+    animation-play-state: paused;
+}
+
+@media (hover: hover) {
+    .ai:hover .ai-set {
+        animation-play-state: paused;
+    }
+}
+
+@keyframes ai-scroll {
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-row {
+        justify-content: center;
+    }
+
+    .ai-set {
+        animation: none;
+    }
+
+    .ai-set[aria-hidden] {
+        display: none;
+    }
 }
 
 .ai span {
+    position: relative;
     display: grid;
-    grid-column: span 2;
+    flex: none;
     place-items: center;
+    width: 36px;
     height: 36px;
     border: 1px solid var(--color-border-subtle);
     border-radius: 8px;
@@ -208,8 +274,58 @@
     border-color: color-mix(in oklab, var(--foreground) 22%, transparent);
 }
 
-.ai span:nth-child(7) {
+.ai span:nth-child(10) {
     grid-column: 2 / span 2;
+}
+
+.ai span:has(> a:hover),
+.ai span:has(> a:focus-visible) {
+    z-index: 3;
+    color: var(--foreground);
+    border-color: color-mix(in oklab, var(--foreground) 45%, transparent);
+}
+
+.ai span[data-tip]::after {
+    --tip-x: -50%;
+    content: attr(data-tip);
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    padding: 2px 6px;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 4px;
+    background: var(--color-page-bg);
+    font: 400 10px/14px var(--font-jetbrains_mono);
+    color: var(--foreground);
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    translate: var(--tip-x) 3px;
+    transition:
+        opacity 120ms ease,
+        translate 120ms ease,
+        visibility 120ms;
+}
+
+.ai span[data-tip]:has(> a:focus-visible)::after {
+    opacity: 1;
+    visibility: visible;
+    translate: var(--tip-x) 0;
+}
+
+@media (hover: hover) {
+    .ai span[data-tip]:hover::after {
+        opacity: 1;
+        visibility: visible;
+        translate: var(--tip-x) 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ai span[data-tip]::after {
+        transition-property: opacity, visibility;
+    }
 }
 
 .ai svg {

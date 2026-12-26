@@ -43,7 +43,7 @@ async function loadGoogleFont(family: string, weight: number, text: string) {
  * @description Renders the 1200 by 630 social card of a component or package page: a serif heading, a subtitle and the page address on the dark site background. Falls back to the default font when Google Fonts cannot be reached, and retries the font a minute later.
  * @example
  * export function GET() {
- *     return renderComponentOg({ heading: 'Animated icons for React', subtitle, footer: 'remcostoeten.nl/components/animated-icons' })
+ *     return renderComponentOg({ heading: 'Animated icons for React', subtitle, footer: 'remcostoeten.com/components/animated-icons' })
  * }
  */
 export async function renderComponentOg({ heading, subtitle, footer, headingSize = 84 }: OgCard) {

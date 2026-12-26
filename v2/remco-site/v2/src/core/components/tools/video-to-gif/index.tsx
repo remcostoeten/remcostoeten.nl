@@ -21,6 +21,7 @@ export default function VideoToGif() {
                 emptyHint={`MP4, MOV, MKV, WEBM or AVI up to ${MAX_INPUT_MB} MB. Nothing leaves your browser.`}
                 inputLabel='Select a video'
                 onSelect={(files) => store.selectFile(files[0] ?? null)}
+                onClear={() => store.selectFile(null)}
             />
             {store.fileUrl ? (
                 <MediaTrimPanel

@@ -5,7 +5,7 @@
 	"title": "Flask Icon",
 	"description": "Animated flask icon. Bubbles rise out of the neck.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

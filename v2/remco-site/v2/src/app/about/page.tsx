@@ -6,6 +6,7 @@ import { PageHeader } from '@/core/components/ui/page-header'
 import { SectionBand } from '@/core/components/ui/section-band'
 import { site } from '@/core/configs/site-config'
 import { pageSEO } from '@/core/seo/metadata'
+import { personJsonLd } from '@/core/seo/structured-data'
 import type { Href } from '@/types/semantics'
 
 export const metadata = pageSEO({
@@ -97,6 +98,10 @@ export default function AboutPage() {
 
     return (
         <>
+            <script
+                dangerouslySetInnerHTML={{ __html: personJsonLd('/about') }}
+                type='application/ld+json'
+            />
             <PageHeader
                 lead='Dutch software engineer who started in graphic design and ended up ten years deep in front-end.'
                 meta={`${site.jobTitle} · Netherlands`}

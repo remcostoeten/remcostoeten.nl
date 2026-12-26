@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
+import { PlateHero } from '@/core/components/blog/components/heroes/plate'
 import { npmPackages } from '@/core/components/packages/data/packages'
-import { PackagesHero } from '@/core/components/packages/list/packages-hero'
 import { PackagesList } from '@/core/components/packages/list/packages-list'
 import { PageHeader } from '@/core/components/ui/page-header'
 import { RevealSection } from '@/core/components/ui/reveal-section'
@@ -23,7 +23,7 @@ export default function PackagesPage() {
     return (
         <>
             <PageHeader
-                art={<PackagesHero />}
+                art={<PlateHero subject='packages' />}
                 lead={
                     <>
                         Small, focused React and TypeScript tools built from problems I kept running

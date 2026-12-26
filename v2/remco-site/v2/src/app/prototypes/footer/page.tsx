@@ -25,11 +25,11 @@ async function Picked({ searchParams }: Props) {
             <Activity />
         </div>
     )
-    if (scene === undefined && v === undefined) {
+    if (scene === 'linocut' || (scene === undefined && v === undefined)) {
         return (
             <div className='flex min-h-dvh flex-col justify-end'>
                 {activity}
-                <Panorama weather={weather} summary={summary} />
+                <Panorama scene={scene} weather={weather} summary={summary} />
             </div>
         )
     }
@@ -50,10 +50,8 @@ export default function Page({ searchParams }: Props) {
         <div className='footer-studies'>
             <style>{`
                 .ps-col:has(.footer-studies) { max-width: none; border: 0; }
-                .ps-col:has(.footer-studies) > :is(.ps-bar, .ps-rail, .ps-cursor),
-                .ps-col:has(.footer-studies) ~ .lm-space,
-                .ps-col:has(.footer-studies)::before,
-                .ps-col:has(.footer-studies)::after { display: none; }
+                .ps-col:has(.footer-studies) > :is(.ps-bar, .ps-rail, .ps-cursor, .ps-edges),
+                .ps-col:has(.footer-studies) ~ .lm-space { display: none; }
             `}</style>
             <Suspense>
                 <Picked searchParams={searchParams} />

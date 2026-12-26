@@ -5,7 +5,7 @@
 	"title": "Terminal Icon",
 	"description": "Animated terminal icon. Scrolls up and types the next line.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

@@ -5,7 +5,7 @@
 	"title": "Heart Icon",
 	"description": "Animated heart icon. Fills up and drains.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

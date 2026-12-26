@@ -5,7 +5,7 @@
 	"title": "Archive Icon",
 	"description": "Animated archive icon. Lid opens on its back hinge.",
 	"registryDependencies": [
-		"https://www.remcostoeten.nl/r/animated-icon-base.json"
+		"https://www.remcostoeten.com/r/animated-icon-base.json"
 	],
 	"files": [
 		{

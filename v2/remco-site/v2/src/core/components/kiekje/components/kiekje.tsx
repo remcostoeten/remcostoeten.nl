@@ -12,6 +12,11 @@ const colors = ['#fe5101', '#e52b2b', '#ffd60a', '#2fbf71', '#2f80ed', '#ffffff'
 const panel =
     'fixed flex max-w-[98vw] -translate-x-1/2 items-center gap-0.5 overflow-x-auto rounded-lg border border-[#0d0d0d] bg-[#040404] p-1.5 whitespace-nowrap text-[#a0a0a0] [&_button]:cursor-pointer [&_button]:rounded-md [&_button]:hover:bg-white/10 [&_button]:focus-visible:bg-white/20 [&_button]:focus-visible:outline-none'
 const empty: Mark[] = []
+const still = [
+    '**:[animation-play-state:paused]!',
+    '[&_*::before]:[animation-play-state:paused]!',
+    '[&_*::after]:[animation-play-state:paused]!'
+]
 function clamp(n: number, max: number) {
     return Math.max(0, Math.min(n, max))
 }
@@ -43,6 +48,7 @@ export default function Kiekje({ session }: Props) {
     const [snap, setSnap] = useState<Box>()
     const [working, setWorking] = useState(false)
     const flash = useRef<HTMLDivElement>(null)
+    const shutter = useRef<HTMLAudioElement>(null)
     const magnifier = useRef<HTMLCanvasElement>(null)
     const [hex, setHex] = useState('')
     const source = session?.frame
@@ -53,6 +59,9 @@ export default function Kiekje({ session }: Props) {
         },
         []
     )
+    useEffect(() => {
+        shutter.current = new Audio('/kiekje/capture.oga')
+    }, [])
     const canvas = useRef<HTMLCanvasElement>(null)
     const frame = useRef<HTMLCanvasElement | null>(null)
     const [screen, setScreen] = useState(() =>
@@ -132,6 +141,7 @@ export default function Kiekje({ session }: Props) {
             const { overflow, scrollbarGutter } = root.style
             if (root.clientWidth < innerWidth) root.style.scrollbarGutter = 'stable'
             root.style.overflow = 'hidden'
+            root.classList.add(...still)
             function cancel() {
                 session?.close('Viewport changed. Capture again.')
             }
@@ -140,6 +150,7 @@ export default function Kiekje({ session }: Props) {
                 closed = true
                 root.style.overflow = overflow
                 root.style.scrollbarGutter = scrollbarGutter
+                root.classList.remove(...still)
                 window.removeEventListener('resize', cancel)
             }
         }
@@ -179,8 +190,8 @@ export default function Kiekje({ session }: Props) {
         const g = canvas.current?.getContext('2d')
         if (!g) return
         g.clearRect(0, 0, screen.w, screen.h)
-        if (frame.current) g.drawImage(frame.current, 0, 0)
-        for (const m of visible) paint(g, m)
+        if (!source && frame.current) g.drawImage(frame.current, 0, 0)
+        for (const m of visible) paint(g, m, frame.current)
     }
     function reset(start = false, msg = '') {
         generation.current++
@@ -376,9 +387,7 @@ export default function Kiekje({ session }: Props) {
             const chosen = crop?.w && crop.h ? crop : snap
             if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
                 flash.current?.animate([{ opacity: 0.16 }, { opacity: 0 }], { duration: 140 })
-            void new Audio('/kiekje/capture.oga')
-                .play()
-                .catch(() => setMessage('Sound unavailable'))
+            void shutter.current?.play().catch(() => setMessage('Sound unavailable'))
             if (chosen && session?.mode === 'record') {
                 session.record(chosen)
                 return
@@ -399,15 +408,14 @@ export default function Kiekje({ session }: Props) {
         }
         setWorking(true)
         try {
-            if (source && !frame.current) {
-                frame.current = await source
-                draw()
-            }
-            if (!canvas.current) return
+            if (source && !frame.current) frame.current = await source
+            if (!canvas.current || !frame.current) return
             const out = document.createElement('canvas')
             out.width = region.w
             out.height = region.h
-            out.getContext('2d')?.drawImage(canvas.current, -region.x, -region.y)
+            const flat = out.getContext('2d')
+            flat?.drawImage(frame.current, -region.x, -region.y)
+            flat?.drawImage(canvas.current, -region.x, -region.y)
             if (label === 'Copy text') {
                 setMessage('Reading text…')
                 const token = generation.current
