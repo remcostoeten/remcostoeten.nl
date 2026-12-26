@@ -25,6 +25,7 @@
         "@remcostoeten/auth-drawer": "^0.6.0",
         "@remcostoeten/notifier": "^3.0.0",
         "@shikijs/rehype": "^4.6.1",
+        "@spoar/sdk": "^2.6.2",
         "cn": "0.5.2",
         "heic2any": "^0.0.4",
         "leaflet": "^1.9.4",

@@ -1,3 +1,5 @@
+import { execSync } from 'node:child_process'
+
 import type { NextConfig } from 'next'
 
 const root = import.meta.dirname
@@ -10,7 +12,18 @@ const allowedDevOrigins = (process.env.ALLOWED_DEV_ORIGINS ?? '')
     .map((origin) => origin.trim())
     .filter(Boolean)
 
+function releaseName() {
+    try {
+        return execSync('git rev-parse --short=7 HEAD').toString().trim()
+    } catch {
+        return ''
+    }
+}
+
 const nextConfig: NextConfig = {
+    env: {
+        NEXT_PUBLIC_SPOAR_RELEASE: process.env.NEXT_PUBLIC_SPOAR_RELEASE ?? releaseName()
+    },
     turbopack: {
         root,
         rules: {
@@ -44,18 +57,6 @@ const nextConfig: NextConfig = {
     },
     redirects() {
         return [
-            {
-                source: '/:path*',
-                has: [{ type: 'host', value: 'remcostoeten.nl' }],
-                destination: 'https://www.remcostoeten.nl/:path*',
-                permanent: true
-            },
-            {
-                source: '/:path*',
-                has: [{ type: 'host', value: 'remcostoeten.com' }],
-                destination: 'https://www.remcostoeten.com/:path*',
-                permanent: true
-            },
             ...['empty-states', 'animated-icons', 'gpui-empty-states'].map((slug) => ({
                 source: `/packages/${slug}`,
                 destination: `/components/${slug}`,

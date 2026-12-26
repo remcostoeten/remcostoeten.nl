@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Figtree } from 'next/font/google'
 import localFont from 'next/font/local'
 
+import { SiteAnalytics } from '@/core/components/analytics/components/site-analytics'
 import { Footer } from '@/core/components/footer/components/footer'
 import { ChromeGate } from '@/core/components/shell/chrome-gate'
 import { Shell } from '@/core/components/shell/shell'
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                     <Shell>{children}</Shell>
                     <Footer />
                 </ChromeGate>
+                <SiteAnalytics />
             </body>
         </html>
     )
