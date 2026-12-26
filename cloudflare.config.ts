@@ -18,12 +18,7 @@ export default defineConfig({
 		observability: {
 			enabled: true
 		},
-		domains: [
-			'remcostoeten.nl',
-			'www.remcostoeten.nl',
-			'remcostoeten.com',
-			'www.remcostoeten.com'
-		],
+		workersDev: false,
 		triggers: [triggers.scheduled({ schedule: '17 * * * *' })],
 		assets: {
 			htmlHandling: 'none',
