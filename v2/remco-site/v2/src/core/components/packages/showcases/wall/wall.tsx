@@ -31,6 +31,9 @@ import { WallSearch } from './wall-search'
 import { WallSteps } from './wall-steps'
 import { WallTile } from './wall-tile'
 
+const FavoriteError = dynamic(() =>
+    import('./favorite-error').then((module) => module.FavoriteError)
+)
 const FavoriteToast = dynamic(() =>
     import('./favorite-toast').then((module) => module.FavoriteToast)
 )
@@ -43,6 +46,7 @@ export type WallDetailProps<Entry extends WallEntry> = {
     editing: boolean
     onEditingChange: (editing: boolean) => void
     onClose: () => void
+    favorite: React.ReactNode
 }
 
 export type WallFinder = {
@@ -55,6 +59,8 @@ export type WallFinder = {
 export type WallFavorites = {
     ids: readonly string[]
     notes: Readonly<Record<string, string>>
+    failures: number
+    count: (id: string) => number
     toggle: (id: string) => void
     note: (id: string, message: string) => void
 }
@@ -167,6 +173,24 @@ export function Wall<Entry extends WallEntry>({
                 ?.focus({ preventScroll: true })
     }
 
+    function favoriteButton(entry: Entry, placement: 'tile' | 'dense' | 'detail') {
+        if (!favorites) return null
+        const active = favorites.ids.includes(entry.id)
+        return (
+            <FavoriteButton
+                active={active}
+                count={favorites.count(entry.id)}
+                name={entry.name}
+                onToggle={() => {
+                    if (!active)
+                        setLastFavorite({ id: entry.id, name: entry.name, key: Date.now() })
+                    favorites.toggle(entry.id)
+                }}
+                placement={placement}
+            />
+        )
+    }
+
     useLayoutEffect(() => {
         const snapshot = snapshotRef.current
         const refocus = refocusRef.current
@@ -261,23 +285,7 @@ export function Wall<Entry extends WallEntry>({
                             <Fragment key={entry.id}>
                                 <WallTile
                                     dense={dense}
-                                    favorite={
-                                        favorites ? (
-                                            <FavoriteButton
-                                                active={favorites.ids.includes(entry.id)}
-                                                name={entry.name}
-                                                onToggle={() => {
-                                                    if (!favorites.ids.includes(entry.id))
-                                                        setLastFavorite({
-                                                            id: entry.id,
-                                                            name: entry.name,
-                                                            key: Date.now()
-                                                        })
-                                                    favorites.toggle(entry.id)
-                                                }}
-                                            />
-                                        ) : null
-                                    }
+                                    favorite={favoriteButton(entry, dense ? 'dense' : 'tile')}
                                     hidden={hidden}
                                     hoverPlays={hoverPlays}
                                     id={entry.id}
@@ -306,6 +314,7 @@ export function Wall<Entry extends WallEntry>({
                                         <Detail
                                             editing={editing}
                                             entry={entry}
+                                            favorite={favoriteButton(entry, 'detail')}
                                             install={install.command}
                                             onClose={() => open(null)}
                                             onEditingChange={setEditing}
@@ -343,6 +352,7 @@ export function Wall<Entry extends WallEntry>({
                 </button>
                 <MoreBelow docs={docs} gridRef={gridRef} openId={openId} />
             </div>
+            {favorites?.failures ? <FavoriteError failures={favorites.failures} /> : null}
             {favorites && lastFavorite ? (
                 <FavoriteToast
                     isFavorite={(id) => favorites.ids.includes(id)}

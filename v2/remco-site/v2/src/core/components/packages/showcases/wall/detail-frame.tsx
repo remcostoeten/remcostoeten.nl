@@ -15,6 +15,7 @@ type Props = {
     onEditingChange: (editing: boolean) => void
     onClose: () => void
     onReset?: () => void
+    favorite?: React.ReactNode
     code: string
     prompt: string
     docs: ReadonlyMap<string, SymbolDoc>
@@ -45,6 +46,7 @@ export function DetailFrame({
     onEditingChange,
     onClose,
     onReset,
+    favorite,
     code,
     prompt,
     docs,
@@ -117,6 +119,7 @@ export function DetailFrame({
                                 Reset
                             </button>
                         ) : null}
+                        {favorite}
                     </div>
                 </div>
                 {editing ? (

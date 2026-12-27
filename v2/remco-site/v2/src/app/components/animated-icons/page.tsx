@@ -3,6 +3,7 @@ import { IconsGuide } from '@/core/components/packages/showcases/animated-icons/
 import { IconsWall } from '@/core/components/packages/showcases/animated-icons/icons-wall'
 import { iconCount } from '@/core/components/packages/showcases/animated-icons/meta'
 import { packageJsonLd, packageMetadata } from '@/core/components/packages/utils/package-seo'
+import { getFavoriteCounts } from '@/core/services/favorites/get-favorite-counts'
 
 import '@/core/components/packages/styles/packages.css'
 
@@ -17,7 +18,9 @@ export const metadata = packageMetadata(pkg, {
 
 export const instant = true
 
-export default function AnimatedIconsPage() {
+export default async function AnimatedIconsPage() {
+    const counts = await getFavoriteCounts('animated-icons')
+
     return (
         <>
             <script
@@ -31,7 +34,7 @@ export default function AnimatedIconsPage() {
                 }}
             />
             <div className='[--font-geist:var(--font-figtree)]'>
-                <IconsWall install={pkg.install} />
+                <IconsWall counts={counts} install={pkg.install} />
             </div>
             <IconsGuide />
         </>

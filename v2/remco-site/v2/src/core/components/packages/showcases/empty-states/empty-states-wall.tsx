@@ -2,6 +2,7 @@
 
 import { EmptyState } from '@/core/components/packages/empty-state/empty-state'
 import { LensIllustration } from '@/core/components/packages/empty-state/motion-illustrations'
+import type { FavoriteCounts } from '@/types/semantics'
 
 import { useWallFavorites } from '../wall/use-wall-favorites'
 import { Wall, type WallFinder } from '../wall/wall'
@@ -14,6 +15,7 @@ import { FrameworkSwitch } from './framework-switch'
 import { WallDetail } from './wall-detail'
 
 type Props = {
+    counts: FavoriteCounts
     installs: Record<Framework, string>
 }
 
@@ -55,9 +57,9 @@ function hasNoEntrance(entry: DemoEntry) {
     return entry.defaults.animated === 'off'
 }
 
-export function EmptyStatesWall({ installs }: Props) {
+export function EmptyStatesWall({ counts, installs }: Props) {
     const { framework } = useFramework()
-    const favorites = useWallFavorites('empty-states')
+    const favorites = useWallFavorites('empty-states', counts)
 
     return (
         <Wall

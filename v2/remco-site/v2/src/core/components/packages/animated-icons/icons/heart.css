@@ -14,7 +14,7 @@
     }
 
     &[data-icon='heart'][data-filled] [data-part='level'] {
-        animation-name: icon-heart-slosh;
+        animation-name: none;
     }
 
     &[data-icon='heart'] [data-part='wave'] {
@@ -33,12 +33,6 @@
     }
     100% {
         transform: translateY(20px);
-    }
-}
-
-@keyframes icon-heart-slosh {
-    45% {
-        transform: translateY(6.5px);
     }
 }
 

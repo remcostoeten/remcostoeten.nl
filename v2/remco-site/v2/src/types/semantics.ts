@@ -131,3 +131,7 @@ export type SoundtrackEntry = {
     activity: RepoActivity
     track: Track
 }
+
+export type FavoriteScope = 'animated-icons' | 'empty-states'
+
+export type FavoriteCounts = Readonly<Record<string, number>>

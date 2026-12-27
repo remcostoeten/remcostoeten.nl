@@ -5,8 +5,10 @@ import { useEffect } from 'react'
 import { installIconHover } from '@/core/components/packages/animated-icons/icon-frame'
 import { AnimatedSearchIcon } from '@/core/components/packages/animated-icons/icons/search'
 import { EmptyState } from '@/core/components/packages/empty-state/empty-state'
+import type { FavoriteCounts } from '@/types/semantics'
 
 import { TermLink } from '../wall/term-link'
+import { useWallFavorites } from '../wall/use-wall-favorites'
 import { Wall, type WallFinder } from '../wall/wall'
 import { WallHeader, wallLinkClass } from '../wall/wall-header'
 import { iconEntries, type IconEntry } from './entries'
@@ -14,6 +16,7 @@ import { iconFinder } from './find-icons'
 import { IconDetail } from './icon-detail'
 
 type Props = {
+    counts: FavoriteCounts
     install: string
 }
 
@@ -75,8 +78,9 @@ function drawHeader() {
     )
 }
 
-export function IconsWall({ install }: Props) {
+export function IconsWall({ counts, install }: Props) {
     useEffect(() => installIconHover(), [])
+    const favorites = useWallFavorites('animated-icons', counts)
 
     return (
         <Wall
@@ -84,6 +88,7 @@ export function IconsWall({ install }: Props) {
             dense
             docs={docs}
             entries={iconEntries}
+            favorites={favorites}
             featuredId='search'
             finder={finder}
             header={drawHeader}

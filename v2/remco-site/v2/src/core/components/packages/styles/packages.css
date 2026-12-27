@@ -327,6 +327,16 @@
     }
 }
 
+@keyframes pk-heart-spark {
+    from {
+        translate: 0 -7px;
+    }
+    to {
+        translate: 0 -17px;
+        scale: 0;
+    }
+}
+
 @keyframes pk-heart-pop {
     0% {
         transform: scale(1);

@@ -21,6 +21,7 @@
         "@ffmpeg/ffmpeg": "0.12.15",
         "@ffmpeg/util": "0.12.2",
         "@mdx-js/mdx": "^3.1.1",
+        "@neondatabase/serverless": "^1.2.2",
         "@number-flow/react": "^0.6.2",
         "@remcostoeten/auth-drawer": "^0.6.0",
         "@remcostoeten/notifier": "^3.0.0",
