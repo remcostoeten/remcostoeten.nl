@@ -47,7 +47,7 @@ a Dutch frontend developer and software engineer.
 
 ## Deploys
 
-- The v2 site runs on the Cloudflare test Worker `remcostoeten-nl-v2`
+- The v2 site runs on the Cloudflare Worker `remcostoeten-nl-v2`
   through vinext and the `cf` CLI. Secrets: `GITHUB_TOKEN`, `DATABASE_URL`,
   `FAVORITE_SECRET` and the Spotify client id, secret and refresh token.
 - `.github/workflows/v2.yml` lints, typechecks, builds and smoke tests the
@@ -62,8 +62,9 @@ a Dutch frontend developer and software engineer.
 - `https://www.remcostoeten.com` is the one canonical origin. `worker/index.ts`
   redirects `.nl`, the `.com` apex and plain `http` to it with path and query.
   A `next.config.ts` host redirect drops the query string under vinext.
-- Production for remcostoeten.com and .nl is not on this Worker yet. Don't deploy,
-  attach domains or change secrets without approval.
+- This Worker serves production for remcostoeten.com and .nl, so a push to
+  `v2-site` goes live. Don't deploy, attach domains or change secrets without
+  approval.
 
 ## Performance
 
