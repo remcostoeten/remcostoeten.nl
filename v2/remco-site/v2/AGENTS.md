@@ -48,8 +48,8 @@ a Dutch frontend developer and software engineer.
 ## Deploys
 
 - The v2 site runs on the Cloudflare test Worker `remcostoeten-nl-v2`
-  through vinext and the `cf` CLI. Secrets: `GITHUB_TOKEN`, `DATABASE_URL` and
-  the Spotify client id, secret and refresh token.
+  through vinext and the `cf` CLI. Secrets: `GITHUB_TOKEN`, `DATABASE_URL`,
+  `FAVORITE_SECRET` and the Spotify client id, secret and refresh token.
 - `.github/workflows/v2.yml` lints, typechecks, builds and smoke tests the
   Worker on every pull request that touches this folder, and deploys it on a
   push to `v2-site`. It needs the `CLOUDFLARE_API_TOKEN` and
@@ -78,9 +78,9 @@ a Dutch frontend developer and software engineer.
 ## Not built yet
 
 Custom analytics and a protected Better Auth/Postgres admin. There is no
-admin database in v2. Only the favorite totals of the component walls are
-stored, in the `v2026_component_favorites` table of the Neon database the old
-site uses. v2 owns `v2026_` tables: their SQL lives next to the service that
+admin database in v2. Only the favorite votes of the component walls are
+stored, one per entry per visitor network, in the
+`v2026_component_favorite_votes` table of the Neon database the old site uses. v2 owns `v2026_` tables: their SQL lives next to the service that
 reads them, and the root `drizzle.config.ts` ignores the prefix. Confirm
 requirements before connecting services or changing data.
 

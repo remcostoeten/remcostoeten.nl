@@ -37,7 +37,8 @@ export default defineConfig({
             SPOTIFY_CLIENT_SECRET: bindings.secret(),
             SPOTIFY_REFRESH_TOKEN: bindings.secret(),
             RA_SECRET: bindings.secret(),
-            DATABASE_URL: bindings.secret()
+            DATABASE_URL: bindings.secret(),
+            FAVORITE_SECRET: bindings.secret()
         }
     })
 })

@@ -29,7 +29,7 @@ const en: LegalCopy = {
     path: '/privacy',
     title: 'Privacy policy',
     updatedLabel: 'Updated',
-    updated: 'December 26, 2026',
+    updated: 'December 27, 2026',
     lead: 'This site has no accounts, no contact form and no cookies. It counts visits with Spoar, my own self-hosted analytics. This page lists what is processed when you visit remcostoeten.com, and by whom.',
     related: {
         href: '/terms',
@@ -54,6 +54,16 @@ const en: LegalCopy = {
                     paragraphs: [
                         'Spoar records the pages you open, the site you came from, your country and city, your browser and device type, page speed, errors and clicks on outbound links. Your browser keeps a random visitor id in local storage and a session id in session storage, which are sent with these records.',
                         'Your IP address is used to find the location and is stored only as a hash that changes every day. The data is kept in my own database, hosted by Neon, is not used for advertising and is not deleted automatically. If your browser sends Do Not Track or Global Privacy Control, nothing is recorded.'
+                    ]
+                }
+            ]
+        },
+        {
+            title: 'Favorites',
+            blocks: [
+                {
+                    paragraphs: [
+                        'When you favorite a component, the site stores which one, together with a keyed hash of your IP address, so that one connection counts once. The address itself is not stored and only the total is shown. Removing the favorite deletes the record. The records are kept in my database, hosted by Neon.'
                     ]
                 }
             ]
@@ -101,7 +111,7 @@ const en: LegalCopy = {
             blocks: [
                 {
                     paragraphs: [
-                        "Under the GDPR you can ask what personal data I hold about you and have it corrected or deleted. Apart from Cloudflare's logs and the visit statistics, which do not contain your name, I hold none.",
+                        "Under the GDPR you can ask what personal data I hold about you and have it corrected or deleted. Apart from Cloudflare's logs, the visit statistics and the favorites, none of which contain your name, I hold none.",
                         EMAIL
                     ]
                 }
@@ -125,7 +135,7 @@ const nl: LegalCopy = {
     path: '/privacy',
     title: 'Privacyverklaring',
     updatedLabel: 'Bijgewerkt',
-    updated: '26 december 2026',
+    updated: '27 december 2026',
     lead: 'Deze site heeft geen accounts, geen contactformulier en geen cookies. Bezoeken worden geteld met Spoar, mijn eigen zelfgehoste statistieken. Hier staat wat er wordt verwerkt als je remcostoeten.com bezoekt, en door wie.',
     related: {
         href: '/terms',
@@ -150,6 +160,16 @@ const nl: LegalCopy = {
                     paragraphs: [
                         "Spoar legt vast welke pagina's je opent, vanaf welke site je komt, je land en plaats, je browser en type apparaat, de laadsnelheid, fouten en klikken op externe links. Je browser bewaart een willekeurig bezoekers-id in local storage en een sessie-id in session storage, die met deze gegevens worden meegestuurd.",
                         'Je IP-adres wordt gebruikt om de locatie te bepalen en wordt alleen bewaard als een hash die elke dag verandert. De gegevens staan in mijn eigen database, gehost door Neon, worden niet voor advertenties gebruikt en worden niet automatisch verwijderd. Als je browser Do Not Track of Global Privacy Control meestuurt, wordt er niets vastgelegd.'
+                    ]
+                }
+            ]
+        },
+        {
+            title: 'Favorieten',
+            blocks: [
+                {
+                    paragraphs: [
+                        'Als je een component als favoriet markeert, bewaart de site welke dat is, samen met een versleutelde hash van je IP-adres, zodat één verbinding één keer telt. Het adres zelf wordt niet bewaard en alleen het totaal is zichtbaar. Haal je de favoriet weg, dan wordt de regel verwijderd. De gegevens staan in mijn database, gehost door Neon.'
                     ]
                 }
             ]
@@ -197,7 +217,7 @@ const nl: LegalCopy = {
             blocks: [
                 {
                     paragraphs: [
-                        'Onder de AVG kun je vragen welke persoonsgegevens ik van je heb en die laten corrigeren of verwijderen. Afgezien van de logs bij Cloudflare en de bezoekstatistieken, waar je naam niet in staat, heb ik er geen.',
+                        'Onder de AVG kun je vragen welke persoonsgegevens ik van je heb en die laten corrigeren of verwijderen. Afgezien van de logs bij Cloudflare, de bezoekstatistieken en de favorieten, waar je naam niet in staat, heb ik er geen.',
                         EMAIL
                     ]
                 }
