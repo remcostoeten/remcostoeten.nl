@@ -46,76 +46,6 @@
     color: rgb(255 255 255 / 0.16);
 }
 
-.fan-card {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    width: 96px;
-    height: 64px;
-    overflow: hidden;
-    border-radius: 4px;
-    box-shadow:
-        0 0 0 1px rgb(255 255 255 / 0.1),
-        0 4px 6px -1px rgb(255 255 255 / 0.1),
-        0 2px 4px -2px rgb(255 255 255 / 0.1);
-    transform-origin: bottom;
-    transform: translate(-50%, 12px) rotate(0deg) scale(0.9);
-    opacity: 0;
-    transition:
-        transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
-        opacity 0.2s ease-out;
-}
-
-.fan-card * {
-    animation-play-state: paused;
-}
-
-.fan-trigger:focus-visible .fan-card,
-.fan-trigger:has(:focus-visible) .fan-card {
-    transform: translate(calc(-50% + var(--x)), calc(-100% + var(--y, 0px))) rotate(var(--r))
-        scale(1);
-    opacity: 1;
-}
-
-.fan-trigger:focus-visible .fan-card * {
-    animation-play-state: running;
-}
-
-@starting-style {
-    .fan-trigger:focus-visible .fan-card,
-    .fan-trigger:has(:focus-visible) .fan-card {
-        transform: translate(-50%, 12px) rotate(0deg) scale(0.9);
-        opacity: 0;
-    }
-}
-
-@media (hover: hover) and (pointer: fine) {
-    .fan-trigger:hover .fan-card {
-        transform: translate(calc(-50% + var(--x)), calc(-100% + var(--y, 0px))) rotate(var(--r))
-            scale(1);
-        opacity: 1;
-    }
-
-    .fan-trigger:hover .fan-card * {
-        animation-play-state: running;
-    }
-
-    @starting-style {
-        .fan-trigger:hover .fan-card {
-            transform: translate(-50%, 12px) rotate(0deg) scale(0.9);
-            opacity: 0;
-        }
-    }
-
-    .fan-trigger:hover .fan-card:nth-child(2) {
-        transition-delay: 40ms;
-    }
-
-    .fan-trigger:hover .fan-card:nth-child(3) {
-        transition-delay: 80ms;
-    }
-}
-
 .flip-char {
     display: inline-block;
     backface-visibility: hidden;
@@ -129,15 +59,224 @@
     }
 }
 
-@keyframes beam-drift {
-    to {
-        translate: 60% 0;
+#intro {
+    --faint: #3a3a3a;
+    --ugly-ink: #e1e1fe;
+    --ugly-warm: #ffb005;
+}
+
+:root:not(.dark) #intro {
+    --faint: #c6c6c6;
+    --ugly-ink: #0358f7;
+    --ugly-warm: #9a5b00;
+}
+
+#intro :is([data-late='name'], [data-late='role'], [data-late='lead']) {
+    transition:
+        color 160ms ease,
+        filter 160ms ease,
+        transform 200ms var(--ease-out-quint);
+}
+
+#intro .btn {
+    transition:
+        color 200ms ease,
+        background-color 200ms ease,
+        border-color 200ms ease,
+        border-radius 160ms ease,
+        filter 160ms ease,
+        scale 160ms var(--ease-out-quint),
+        transform 160ms var(--ease-out-quint);
+}
+
+#intro .ps-mono {
+    transition:
+        color 160ms ease,
+        filter 160ms ease,
+        transform 200ms var(--ease-out-quint);
+}
+
+#intro[data-mode='ugly'] {
+    .ps-mono {
+        border: 1px dashed #fa3d1d;
+        border-radius: 0 16px 2px 12px;
+        color: var(--ugly-warm);
+        transform: rotate(-14deg) scale(1.08);
+    }
+
+    [data-late='name'] {
+        color: var(--ugly-ink);
+        font: 500 18px/28px var(--font-jetbrains_mono);
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        text-decoration: underline wavy #c679c4;
+    }
+
+    [data-late='role'] {
+        color: var(--ugly-warm);
+        font-family: var(--font-reckless);
+        letter-spacing: 0.14em;
+        transform: translate(34px, 2px) rotate(2deg);
+    }
+
+    [data-late='lead'] {
+        color: var(--ugly-ink);
+        text-align: center;
+        transform: rotate(-1.4deg);
+    }
+
+    [data-late='lead'] a {
+        color: #fa3d1d;
+        text-decoration: underline wavy #ffb005;
+    }
+
+    [data-late='github'] .btn {
+        background: #0358f7;
+        border-radius: 0;
+        color: #fff;
+        transform: translateY(3px) rotate(-5deg);
+    }
+
+    [data-late='linkedin'] .btn {
+        background: #ffb005;
+        border-radius: 999px;
+        color: #111010;
+        transform: translateY(-4px) scale(1.12);
+    }
+
+    [data-late='resume'] .btn {
+        background: #c679c4;
+        border: 1px dashed #111010;
+        border-radius: 14px 0;
+        color: #111010;
+        transform: rotate(4deg);
+    }
+
+    [data-late='email'] .btn {
+        background: #fa3d1d;
+        border: 1px dashed #e1e1fe;
+        border-radius: 2px;
+        color: #fff;
+        transform: translate(9px, 5px) rotate(-2deg);
     }
 }
 
-@keyframes dash-flow {
+#intro[data-mode='dim'] {
+    :is([data-late='name'], [data-late='role'], [data-late='lead']),
+    :is([data-late='role'] span, [data-late='lead'] a, [data-late='lead'] svg) {
+        color: var(--faint);
+        text-decoration-color: transparent;
+    }
+
+    :is([data-late='name'], [data-late='role'], [data-late='lead']),
+    .ps-mono {
+        filter: blur(0.9px);
+    }
+
+    .ps-mono {
+        color: var(--faint);
+    }
+
+    .btn {
+        background: var(--color-page-bg);
+        border-color: var(--color-card-bg);
+        color: transparent;
+        filter: blur(0.6px);
+    }
+
+    .btn svg {
+        color: var(--faint);
+    }
+}
+
+[data-late='mark'] {
+    --late: 0.8s;
+}
+
+[data-late='name'] {
+    --late: 0.9s;
+}
+
+[data-late='role'] {
+    --late: 1.5s;
+}
+
+[data-late='lead'] {
+    --late: 2.5s;
+}
+
+[data-late='github'] {
+    --late: 3.1s;
+}
+
+[data-late='linkedin'] {
+    --late: 3.3s;
+}
+
+[data-late='resume'] {
+    --late: 3.45s;
+}
+
+[data-late='email'] {
+    --late: 3.6s;
+}
+
+#intro[data-mode='slow'] [data-late]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        var(
+            --bar,
+            linear-gradient(var(--color-card-bg), var(--color-card-bg)) left center / 100% 14px
+                no-repeat
+        ),
+        var(--color-page-bg);
+    pointer-events: none;
+    animation:
+        late-arrive 1ms linear var(--late) forwards,
+        late-pulse 900ms ease-in-out infinite alternate;
+}
+
+#intro[data-mode='slow'] [data-late='role']::after {
+    --bar: linear-gradient(var(--color-card-bg), var(--color-card-bg)) left center / 80% 8px
+        no-repeat;
+}
+
+#intro[data-mode='slow'] [data-late='lead']::after {
+    --bar: repeating-linear-gradient(
+        var(--color-page-bg) 0 7px,
+        var(--color-card-bg) 7px 17px,
+        var(--color-page-bg) 17px 24px
+    );
+}
+
+#intro[data-mode='slow'] [data-late='mark']::after {
+    inset: -6px;
+    --bar: linear-gradient(var(--color-card-bg), var(--color-card-bg)) center / 44px 44px no-repeat;
+}
+
+#intro[data-mode='slow']
+    :is(
+        [data-late='github'],
+        [data-late='linkedin'],
+        [data-late='resume'],
+        [data-late='email']
+    )::after {
+    border-radius: 6px;
+    --bar: linear-gradient(var(--color-card-bg), var(--color-card-bg)) 0 0 / 100% 100%;
+}
+
+@keyframes late-arrive {
     to {
-        stroke-dashoffset: -20;
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@keyframes late-pulse {
+    to {
+        filter: brightness(1.35);
     }
 }
 
@@ -147,12 +286,12 @@
         animation: none;
     }
 
-    .fan-card {
-        transition: opacity 0.2s ease-out;
+    #intro :is([data-late], .ps-mono, .btn) {
+        transition-property: color, background-color, border-color, filter;
     }
 
-    .fan-card * {
-        animation: none;
+    #intro[data-mode='slow'] [data-late]::after {
+        animation: late-arrive 1ms linear var(--late) forwards;
     }
 }
 

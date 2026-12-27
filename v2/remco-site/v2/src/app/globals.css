@@ -265,17 +265,6 @@ main > .ps-sec ~ .ps-sec {
     color: var(--foreground);
 }
 
-@keyframes chroma-sweep {
-    0% {
-        background-position: 100% 0;
-        animation-timing-function: ease-in-out;
-    }
-    33.33%,
-    to {
-        background-position: 0 0;
-    }
-}
-
 @keyframes glyph-wag {
     0%,
     100% {
@@ -318,11 +307,6 @@ main > .ps-sec ~ .ps-sec {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .chroma-text {
-        animation: none;
-        background-position: 0 0;
-    }
-
     *,
     *::before,
     *::after {
