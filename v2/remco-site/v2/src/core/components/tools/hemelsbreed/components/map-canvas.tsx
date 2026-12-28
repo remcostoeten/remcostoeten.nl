@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { KeyboardEvent } from 'react'
 
 import type * as L from 'leaflet'
 
@@ -89,6 +90,7 @@ export function MapCanvas({
     const readyRef = useRef(false)
     const rafRef = useRef<number | null>(null)
     const heatAnchorRef = useRef<L.LatLng | null>(null)
+    const [measured, setMeasured] = useState('')
 
     const circlesRef = useRef(circles)
     circlesRef.current = circles
@@ -288,6 +290,17 @@ export function MapCanvas({
         state.pins.push(pin)
 
         if (state.points.length === 2) drawMeasure()
+        else setMeasured('First point set. Choose a second point.')
+    }
+
+    function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+        const map = mapRef.current
+        if (event.key !== 'Enter' || event.target !== event.currentTarget || !map) return
+        if (!measuring && !editable) return
+        event.preventDefault()
+        const center = map.getCenter()
+        if (measuring) handleMeasureClick(center)
+        else onAddRef.current(center.lat, center.lng)
     }
 
     function drawMeasure() {
@@ -307,6 +320,7 @@ export function MapCanvas({
 
         const km = haversineKm(a.lat, a.lng, b.lat, b.lng)
         const deg = bearing(a.lat, a.lng, b.lat, b.lng)
+        setMeasured(`Distance ${formatKm(km)}, bearing ${compass(deg)}.`)
         const mid = leaflet.latLng((a.lat + b.lat) / 2, (a.lng + b.lng) / 2)
         state.label = leaflet
             .marker(mid, {
@@ -326,6 +340,7 @@ export function MapCanvas({
         state.label?.remove()
         state.pins.forEach((pin) => pin.remove())
         measureRef.current = { points: [], line: null, label: null, pins: [] }
+        setMeasured('')
     }
 
     function syncEstimate() {
@@ -488,18 +503,29 @@ export function MapCanvas({
             <div
                 ref={containerRef}
                 className={cn(
-                    'relative w-full overflow-hidden rounded-[3px] border border-(--color-border-subtle) bg-muted/40',
+                    'group/map relative w-full overflow-hidden rounded-[3px] border border-(--color-border-subtle) bg-muted/40',
                     expanded ? 'h-[560px] @3xl:h-[80vh]' : 'h-[420px] @3xl:h-[560px]'
                 )}
                 role='application'
-                aria-label='Interactive radius map of the Netherlands'
+                aria-label='Interactive radius map of the Netherlands. Arrow keys pan, plus and minus zoom, Enter places a point at the centre while editing or measuring.'
+                onKeyDown={onKeyDown}
             >
+                <span
+                    aria-hidden
+                    className={cn(
+                        'pointer-events-none absolute top-1/2 left-1/2 z-[450] hidden size-3 -translate-1/2 rounded-full border-2 border-white',
+                        (measuring || editable) && 'group-focus-visible/map:block'
+                    )}
+                />
                 <canvas
                     ref={heatRef}
                     aria-hidden
                     className='pointer-events-none absolute inset-0 z-[350]'
                 />
             </div>
+            <p role='status' className='sr-only'>
+                {measured}
+            </p>
         </div>
     )
 }

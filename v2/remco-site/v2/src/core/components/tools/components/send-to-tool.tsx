@@ -41,6 +41,7 @@ export function SendToTool({
     const router = useRouter()
     const [open, setOpen] = useState(false)
     const rootRef = useRef<HTMLDivElement>(null)
+    const triggerRef = useRef<HTMLButtonElement>(null)
 
     const targets = useMemo(() => LOCATION_RECEIVERS.filter((slug) => slug !== from), [from])
 
@@ -87,8 +88,22 @@ export function SendToTool({
     }
 
     return (
-        <div ref={rootRef} className={cn('relative shrink-0', className)}>
+        <div
+            ref={rootRef}
+            className={cn('relative shrink-0', className)}
+            onKeyDown={(event) => {
+                if (event.key !== 'Escape' || !open) return
+                event.stopPropagation()
+                setOpen(false)
+                triggerRef.current?.focus()
+            }}
+            onBlur={(event) => {
+                const next = event.relatedTarget
+                if (next && !event.currentTarget.contains(next)) setOpen(false)
+            }}
+        >
             <Button
+                ref={triggerRef}
                 type='button'
                 variant='outline'
                 size={size}
@@ -96,7 +111,6 @@ export function SendToTool({
                 onClick={() => setOpen((value) => !value)}
                 disabled={disabled}
                 aria-expanded={open}
-                aria-haspopup='menu'
             >
                 <Send aria-hidden className='size-3.5' />
                 {label}
@@ -104,19 +118,15 @@ export function SendToTool({
             </Button>
 
             {open && (
-                <div
-                    role='menu'
-                    className='absolute top-full right-0 z-[1000] mt-1 w-56 border border-(--color-border-subtle) bg-(--color-card-bg) p-1 shadow-lg'
-                >
+                <div className='absolute top-full right-0 z-[1000] mt-1 w-56 border border-(--color-border-subtle) bg-(--color-card-bg) p-1 shadow-lg'>
                     {targets.map((target) => {
                         const tool = getToolBySlug(target)
                         return (
                             <button
                                 key={target}
                                 type='button'
-                                role='menuitem'
                                 onClick={() => send(target)}
-                                className='flex w-full flex-col gap-0.5 rounded-sm px-2 py-1.5 text-left hover:bg-(--color-button-bg-hover)'
+                                className='flex w-full flex-col gap-0.5 rounded-sm px-2 py-1.5 text-left outline-none hover:bg-(--color-button-bg-hover) focus-visible:bg-(--color-button-bg-hover)'
                             >
                                 <span className='text-sm'>{nameOf(target)}</span>
                                 {tool && (

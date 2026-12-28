@@ -314,6 +314,18 @@ main > .ps-sec ~ .ps-sec {
     }
 }
 
+html[data-motion='paused'] *:not(.ob *),
+html[data-motion='paused'] *:not(.ob *)::before,
+html[data-motion='paused'] *:not(.ob *)::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+}
+
+html[data-motion='paused'] .ob * {
+    animation-play-state: paused !important;
+}
+
 .ps-crumb {
     outline: none;
     transition: color 150ms ease;

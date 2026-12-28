@@ -137,10 +137,7 @@ export function FilterControls({ store }: Props) {
                 </Button>
             </div>
 
-            <p
-                role={result.error === null ? undefined : 'alert'}
-                className='min-h-4 text-xs text-red-400'
-            >
+            <p role='alert' className='min-h-4 text-xs text-red-400'>
                 {result.error}
             </p>
         </section>

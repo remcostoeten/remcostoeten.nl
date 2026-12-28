@@ -2,6 +2,7 @@
 
 import nextDynamic from 'next/dynamic'
 import { useMemo, useState } from 'react'
+import type { KeyboardEvent } from 'react'
 
 import { Check, Clipboard, Download, RotateCcw, WandSparkles } from 'lucide-react'
 
@@ -58,6 +59,20 @@ export function CodeOutput({
     )
     const code = tab === 'individual' ? individual : combined
     const filename = tab === 'individual' ? (item?.filename ?? 'component.tsx') : 'icons.tsx'
+    function onTabKeys(event: KeyboardEvent<HTMLDivElement>) {
+        const tabs = ['individual', 'combined', 'package'] as const
+        const current = tabs.indexOf(tab)
+        const next = {
+            ArrowLeft: (current + 2) % 3,
+            ArrowRight: (current + 1) % 3,
+            Home: 0,
+            End: 2
+        }[event.key]
+        if (next === undefined) return
+        event.preventDefault()
+        setTab(tabs[next])
+        event.currentTarget.querySelectorAll('button')[next]?.focus()
+    }
     async function copy() {
         if (await onCopy(code)) {
             setCopied(true)
@@ -121,21 +136,30 @@ export function CodeOutput({
                     </button>
                 </div>
             </div>
-            <div role='tablist' className='flex border-b text-[11px]'>
+            <div role='tablist' className='flex border-b text-[11px]' onKeyDown={onTabKeys}>
                 {(['individual', 'combined', 'package'] as const).map((value) => (
                     <button
                         key={value}
                         role='tab'
+                        id={`code-tab-${value}`}
+                        aria-controls='code-panel'
                         aria-selected={tab === value}
+                        tabIndex={tab === value ? 0 : -1}
                         type='button'
                         onClick={() => setTab(value)}
-                        className={`px-3 py-2 capitalize ${tab === value ? 'border-b-2 border-foreground' : 'text-muted-foreground'}`}
+                        className={`px-3 py-2 capitalize outline-none focus-visible:bg-foreground/10 focus-visible:text-foreground ${tab === value ? 'border-b-2 border-foreground' : 'text-muted-foreground'}`}
                     >
                         {value}
                     </button>
                 ))}
             </div>
-            <div className='min-h-0 grow overflow-auto border-x border-b'>
+            <div
+                id='code-panel'
+                role='tabpanel'
+                aria-labelledby={`code-tab-${tab}`}
+                tabIndex={0}
+                className='min-h-0 grow overflow-auto border-x border-b outline-none focus-visible:border-foreground/45'
+            >
                 {tab === 'package' ? (
                     <pre className='min-h-full bg-[#111] p-4 font-mono text-xs leading-6 text-neutral-200'>
                         generated-icons.zip

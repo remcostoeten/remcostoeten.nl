@@ -76,7 +76,9 @@ export function Soundtrack({ entries: recent }: Props) {
             onBlur={onBlur}
             onFocus={() => setHeld(true)}
             onPointerEnter={() => setHeld(true)}
-            onPointerLeave={() => setHeld(false)}
+            onPointerLeave={() => {
+                if (!ref.current?.querySelector(':focus-visible')) setHeld(false)
+            }}
         >
             <i className='ps-marks' aria-hidden='true' />
             <SoundtrackNotes active={visible} cardRef={ref} entry={entry} now={now} />
@@ -97,7 +99,7 @@ export function Soundtrack({ entries: recent }: Props) {
                 <div className='flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:gap-5'>
                     <a
                         aria-label={`${track.name} by ${track.artist}`}
-                        className='relative block h-20 w-32 shrink-0 outline-none'
+                        className='group/cover relative block h-20 w-32 shrink-0 outline-none'
                         href={trackHref(track)}
                         onBlur={() => setPeeking(false)}
                         onFocus={() => setPeeking(true)}
@@ -118,7 +120,7 @@ export function Soundtrack({ entries: recent }: Props) {
                         </span>
                         <Image
                             alt=''
-                            className='relative size-20 rounded-[3px] object-cover shadow-[4px_0_16px_#000a]'
+                            className='relative size-20 rounded-[3px] object-cover shadow-[4px_0_16px_#000a] transition-[filter] group-focus-visible/cover:brightness-60'
                             height={80}
                             sizes='80px'
                             src={track.image}

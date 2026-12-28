@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import {
     AnimatePresence,
@@ -44,7 +44,12 @@ export function FavoriteToast({ last, isFavorite, noteFor, onNote }: Props) {
     const drag = useDragControls()
     const [item, setItem] = useState<FavoriteEvent | null>(null)
     const [open, setOpen] = useState(false)
-    const [held, setHeld] = useState(false)
+    const [hovered, setHovered] = useState(false)
+    const [focused, setFocused] = useState(false)
+    const toastRef = useRef<HTMLDivElement>(null)
+    const originRef = useRef<Element | null>(null)
+    const keyboardRef = useRef(false)
+    const held = hovered || focused
     const [touched, setTouched] = useState(false)
     const [sentFor, setSentFor] = useState<number | null>(null)
     const shown = open && item !== null && isFavorite(item.id)
@@ -52,6 +57,10 @@ export function FavoriteToast({ last, isFavorite, noteFor, onNote }: Props) {
 
     useEffect(() => {
         if (!last || touched) return
+        const origin = document.activeElement
+        originRef.current = origin
+        keyboardRef.current =
+            !origin || origin === document.body || origin.matches(':focus-visible')
         setItem(last)
         setOpen(true)
     }, [last])
@@ -68,7 +77,16 @@ export function FavoriteToast({ last, isFavorite, noteFor, onNote }: Props) {
         return () => window.clearTimeout(timer)
     }, [sent])
 
+    function returnFocus() {
+        if (!toastRef.current?.contains(document.activeElement)) return
+        const origin = originRef.current
+        if (origin instanceof HTMLElement) origin.focus({ preventScroll: true })
+    }
+
     function close() {
+        returnFocus()
+        setFocused(false)
+        setHovered(false)
         setOpen(false)
         setTouched(false)
     }
@@ -99,14 +117,22 @@ export function FavoriteToast({ last, isFavorite, noteFor, onNote }: Props) {
                             if (info.offset.y > 48 || (info.offset.y > 8 && info.velocity.y > 110))
                                 close()
                         }}
+                        onBlur={(event) => {
+                            if (!event.currentTarget.contains(event.relatedTarget))
+                                setFocused(false)
+                        }}
+                        onFocus={() => {
+                            if (keyboardRef.current) setFocused(true)
+                        }}
                         onInput={() => setTouched(true)}
                         onKeyDown={(event) => {
                             if (event.key !== 'Escape') return
                             event.stopPropagation()
                             close()
                         }}
-                        onPointerEnter={() => setHeld(true)}
-                        onPointerLeave={() => setHeld(false)}
+                        onPointerEnter={() => setHovered(true)}
+                        onPointerLeave={() => setHovered(false)}
+                        ref={toastRef}
                         style={{ x: '-50%' }}
                         transition={alive}
                     >
@@ -182,6 +208,7 @@ export function FavoriteToast({ last, isFavorite, noteFor, onNote }: Props) {
                                                     label={`What do you like about ${item.name}?`}
                                                     onSend={(message) => {
                                                         onNote(item.id, message)
+                                                        returnFocus()
                                                         setSentFor(item.key)
                                                     }}
                                                 />

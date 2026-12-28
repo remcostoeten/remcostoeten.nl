@@ -10,7 +10,7 @@ slug: 'spotify-oauth2-working-setup'
 
 Accessing the Spotify API requires configuring OAuth2. It is not overly complex, although Spotify adds a few extra steps compared to providers like GitHub or Google. These differences cost me hours of debugging due to browser caching and redirect quirks, so I’m documenting the full workflow to save you time.
 
-### In this guide we will
+## In this guide we will
 
 - create a Spotify developer application
 - configure redirect and callback URLs

@@ -66,7 +66,7 @@ export function SoundtrackRail({ count, index, live, running, onPick }: Props) {
                             <Dots
                                 className='flex-1'
                                 durationMs={slideMs}
-                                onEnd={() => onPick((index + 1) % count)}
+                                onEnd={rotating ? () => onPick((index + 1) % count) : undefined}
                                 running={running && rotating && !paused}
                             />
                         ) : (

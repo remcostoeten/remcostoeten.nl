@@ -9,6 +9,14 @@
     filter: invert(1) hue-rotate(180deg);
 }
 
+.plate-art:focus-visible {
+    filter: brightness(1.3) saturate(1.25);
+}
+
+:root:not(.dark) .plate-art:focus-visible {
+    filter: invert(1) hue-rotate(180deg) brightness(0.8) saturate(1.25);
+}
+
 .portrait-art ~ h1 {
     --title-glow: #ffd498;
     --title-line: #d9502c;

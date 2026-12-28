@@ -12,7 +12,7 @@ draft: false
 
 gh-select 2.5.0 has just been released.
 
-<Video src="/blog/gh-select-demo.mp4" width="1200" height="680" loop muted autoPlay playsInline className="my-8" />
+<Video src="/blog/gh-select-demo.mp4" description="Screen recording without sound: gh-select in a terminal. It filters my repositories, searches GitHub for charmbracelet/bubbletea, opens the actions menu, selects the examples and tutorials folders for a partial clone and previews the README." width="1200" height="680" loop muted autoPlay playsInline className="my-8" />
 
 It's a `gh` extension that lists your repos, your starred repos and all of GitHub in one searchable list. Pick one to clone, open or pull it, read its releases, or browse its files without cloning. Mark folders and it clones only those.
 

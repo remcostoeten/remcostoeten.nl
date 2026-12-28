@@ -54,6 +54,7 @@ export function MapsBar({
     const [renamingId, setRenamingId] = useState<string | null>(null)
     const [draftName, setDraftName] = useState('')
     const rootRef = useRef<HTMLDivElement>(null)
+    const triggerRef = useRef<HTMLButtonElement>(null)
 
     const active = maps.find((map) => map.id === activeMapId) ?? null
 
@@ -66,6 +67,27 @@ export function MapsBar({
         return () => window.removeEventListener('mousedown', onClick)
     }, [open])
 
+    function close() {
+        setOpen(false)
+        triggerRef.current?.focus()
+    }
+
+    function focusMap(id: string) {
+        requestAnimationFrame(() =>
+            rootRef.current?.querySelector<HTMLButtonElement>(`[data-map="${id}"]`)?.focus()
+        )
+    }
+
+    function remove(id: string, index: number) {
+        onDelete(id)
+        requestAnimationFrame(() => {
+            const rows = rootRef.current?.querySelectorAll<HTMLButtonElement>('[data-map]')
+            if (rows?.length && document.activeElement === document.body)
+                rows[Math.min(index, rows.length - 1)].focus()
+            else if (document.activeElement === document.body) triggerRef.current?.focus()
+        })
+    }
+
     function commitRename(id: string) {
         const trimmed = draftName.trim()
         if (trimmed) onRename(id, trimmed)
@@ -73,24 +95,37 @@ export function MapsBar({
     }
 
     return (
-        <div ref={rootRef} className='relative flex items-center gap-2'>
+        <div
+            ref={rootRef}
+            className='relative flex items-center gap-2'
+            onKeyDown={(event) => {
+                if (event.key === 'Escape' && open) close()
+            }}
+            onBlur={(event) => {
+                const next = event.relatedTarget
+                if (next && !event.currentTarget.contains(next)) setOpen(false)
+            }}
+        >
             <Button
+                ref={triggerRef}
                 type='button'
                 variant='outline'
                 size='sm'
                 className='h-9 min-w-0 flex-1 justify-between gap-2'
                 onClick={() => setOpen((value) => !value)}
                 aria-expanded={open}
-                aria-haspopup='menu'
             >
                 <span className='flex min-w-0 items-center gap-2'>
                     <MapIcon aria-hidden className='size-4 shrink-0' />
                     <span className='truncate'>{active ? active.name : 'Unsaved map'}</span>
                     {dirty && (
-                        <span
-                            aria-label='Unsaved changes'
-                            className='size-1.5 shrink-0 rounded-full bg-amber-400'
-                        />
+                        <>
+                            <span
+                                aria-hidden
+                                className='size-1.5 shrink-0 rounded-full bg-amber-400'
+                            />
+                            <span className='sr-only'>Unsaved changes</span>
+                        </>
                     )}
                 </span>
                 <ChevronDown aria-hidden className='size-4 shrink-0 opacity-60' />
@@ -109,10 +144,7 @@ export function MapsBar({
             </Button>
 
             {open && (
-                <div
-                    role='menu'
-                    className='absolute top-full left-0 z-[1000] mt-1 w-[min(20rem,80vw)] border border-(--color-border-subtle) bg-(--color-card-bg) p-1.5 shadow-lg'
-                >
+                <div className='absolute top-full left-0 z-[1000] mt-1 w-[min(20rem,80vw)] border border-(--color-border-subtle) bg-(--color-card-bg) p-1.5 shadow-lg'>
                     <div className='flex gap-1.5 border-b border-(--color-border-subtle) p-1 pb-2'>
                         <Button
                             type='button'
@@ -121,7 +153,7 @@ export function MapsBar({
                             className='h-8 flex-1 justify-start gap-1.5 text-xs'
                             onClick={() => {
                                 onNew()
-                                setOpen(false)
+                                close()
                             }}
                         >
                             <FilePlus2 aria-hidden className='size-3.5' />
@@ -134,7 +166,7 @@ export function MapsBar({
                             className='h-8 flex-1 justify-start gap-1.5 text-xs'
                             onClick={() => {
                                 onSaveAsNew()
-                                setOpen(false)
+                                close()
                             }}
                         >
                             <SaveAll aria-hidden className='size-3.5' />
@@ -148,7 +180,7 @@ export function MapsBar({
                         </p>
                     ) : (
                         <ul className='max-h-72 overflow-y-auto py-1' role='list'>
-                            {maps.map((map) => {
+                            {maps.map((map, index) => {
                                 const isActive = map.id === activeMapId
                                 const isRenaming = map.id === renamingId
                                 return (
@@ -168,10 +200,17 @@ export function MapsBar({
                                                         setDraftName(event.target.value)
                                                     }
                                                     onKeyDown={(event) => {
+                                                        if (
+                                                            event.key !== 'Enter' &&
+                                                            event.key !== 'Escape'
+                                                        )
+                                                            return
+                                                        event.preventDefault()
+                                                        event.stopPropagation()
                                                         if (event.key === 'Enter')
                                                             commitRename(map.id)
-                                                        if (event.key === 'Escape')
-                                                            setRenamingId(null)
+                                                        else setRenamingId(null)
+                                                        focusMap(map.id)
                                                     }}
                                                     onBlur={() => commitRename(map.id)}
                                                     className='h-7 flex-1 px-1 text-sm'
@@ -180,10 +219,11 @@ export function MapsBar({
                                             ) : (
                                                 <button
                                                     type='button'
-                                                    className='flex min-w-0 flex-1 items-center gap-2 py-1 text-left'
+                                                    data-map={map.id}
+                                                    className='flex min-w-0 flex-1 items-center gap-2 rounded-sm py-1 text-left outline-none focus-visible:bg-foreground/10'
                                                     onClick={() => {
                                                         onOpen(map.id)
-                                                        setOpen(false)
+                                                        close()
                                                     }}
                                                 >
                                                     <Check
@@ -219,7 +259,7 @@ export function MapsBar({
                                                             setDraftName(map.name)
                                                             setRenamingId(map.id)
                                                         }}
-                                                        aria-label='Rename map'
+                                                        aria-label={`Rename ${map.name}`}
                                                     >
                                                         <Pencil className='size-3.5' />
                                                     </Button>
@@ -228,8 +268,8 @@ export function MapsBar({
                                                         variant='ghost'
                                                         size='icon'
                                                         className='size-7 text-muted-foreground hover:text-red-400'
-                                                        onClick={() => onDelete(map.id)}
-                                                        aria-label='Delete map'
+                                                        onClick={() => remove(map.id, index)}
+                                                        aria-label={`Delete ${map.name}`}
                                                     >
                                                         <Trash2 className='size-3.5' />
                                                     </Button>

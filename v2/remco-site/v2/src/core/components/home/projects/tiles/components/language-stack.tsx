@@ -96,7 +96,20 @@ export function LanguageStack({ languages }: Props) {
                             } as CSSProperties
                         }
                     >
-                        <span className='flex size-[22px] items-center justify-center rounded-[5px] border border-(--color-border-subtle) bg-(--color-tag-bg) text-foreground/70 shadow-[0_0_0_2px_var(--color-page-bg)] transition-colors duration-200 group-hover/langs:text-(--mark)'>
+                        <span
+                            aria-label={language}
+                            className='flex size-[22px] items-center justify-center rounded-[5px] border border-(--color-border-subtle) bg-(--color-tag-bg) text-foreground/70 shadow-[0_0_0_2px_var(--color-page-bg)] transition-colors duration-200 outline-none group-hover/langs:text-(--mark) focus-visible:border-(--mark) focus-visible:text-(--mark)'
+                            onBlur={hide}
+                            onFocus={() => {
+                                setInstant(true)
+                                setOpen(language)
+                            }}
+                            onKeyDown={(event) => {
+                                if (event.key === 'Escape') hide()
+                            }}
+                            role='img'
+                            tabIndex={0}
+                        >
                             {Icon ? (
                                 <Icon aria-hidden='true' className='size-3' />
                             ) : (
@@ -107,7 +120,6 @@ export function LanguageStack({ languages }: Props) {
                                     {language.slice(0, 2)}
                                 </span>
                             )}
-                            <span className='sr-only'>{language}</span>
                         </span>
                         <span
                             aria-hidden='true'

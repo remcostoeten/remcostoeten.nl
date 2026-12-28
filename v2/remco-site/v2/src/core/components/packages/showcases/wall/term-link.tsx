@@ -49,11 +49,6 @@ export function TermLink({ href, doc, children }: Props) {
                     if (event.currentTarget.matches(':focus-visible'))
                         setAnchor(event.currentTarget)
                 }}
-                onKeyDown={(event) => {
-                    if (event.key !== 'Escape' || !anchor) return
-                    event.stopPropagation()
-                    close()
-                }}
                 onPointerEnter={(event) => {
                     if (event.pointerType !== 'touch') schedule(event.currentTarget)
                 }}
@@ -63,7 +58,15 @@ export function TermLink({ href, doc, children }: Props) {
             >
                 {children}
             </a>
-            <HoverCard anchor={anchor} doc={doc} id={id} onClose={close} role='tooltip' />
+            <HoverCard
+                anchor={anchor}
+                doc={doc}
+                id={id}
+                onClose={close}
+                onEnter={() => clearTimeout(timerRef.current)}
+                onLeave={() => schedule(null)}
+                role='tooltip'
+            />
         </>
     )
 }

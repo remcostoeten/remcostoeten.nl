@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { toast } from '@/core/components/tools/ui/toast'
+import { announce, toast } from '@/core/components/tools/ui/toast'
 
 const DEFAULT_KEY = 'copied'
 
@@ -39,6 +39,7 @@ export function useClipboard(resetAfterMs = 1500) {
                 await navigator.clipboard.writeText(value)
                 markCopied(key)
                 if (successLabel) toast.success(successLabel)
+                else announce('Copied')
                 return true
             } catch {
                 toast.error('Clipboard access was denied')

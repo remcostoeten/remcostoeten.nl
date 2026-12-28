@@ -78,9 +78,6 @@ export function CodeHover({ docs, as: Tag = 'pre', label = 'Code', children, cla
                     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
                         event.preventDefault()
                         step(event.key === 'ArrowRight' ? 1 : -1)
-                    } else if (event.key === 'Escape' && token) {
-                        event.stopPropagation()
-                        setToken(null)
                     }
                 }}
                 onPointerLeave={() => schedule(null)}
@@ -95,7 +92,14 @@ export function CodeHover({ docs, as: Tag = 'pre', label = 'Code', children, cla
             >
                 {children}
             </Tag>
-            <HoverCard anchor={token} doc={doc} onClose={() => setToken(null)} role='status' />
+            <HoverCard
+                anchor={token}
+                doc={doc}
+                onClose={() => setToken(null)}
+                onEnter={() => clearTimeout(timerRef.current)}
+                onLeave={() => schedule(null)}
+                role='status'
+            />
         </>
     )
 }

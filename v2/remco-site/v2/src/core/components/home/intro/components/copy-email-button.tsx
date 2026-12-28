@@ -37,22 +37,33 @@ export function CopyEmailButton({ user, domain }: Props) {
         timerRef.current = window.setTimeout(() => setState('idle'), resetMs[next])
     }
 
+    const announcements: Record<CopyState, string> = {
+        idle: '',
+        copied: 'Email address copied',
+        failed: `Copy failed. The address is ${address}`
+    }
+
     return (
-        <button
-            className='group/glyph btn overflow-hidden rounded-md px-3 py-1 whitespace-nowrap [perspective:400px]'
-            data-copied={state === 'copied' ? '' : undefined}
-            onClick={handleClick}
-            title={
-                state === 'copied'
-                    ? 'Copied to clipboard'
-                    : state === 'failed'
-                      ? 'Copy failed, the address is shown instead'
-                      : undefined
-            }
-            type='button'
-        >
-            <MailGlyph />
-            <RollLabel hint='Say hello' text={labels[state]} />
-        </button>
+        <>
+            <button
+                className='group/glyph btn overflow-hidden rounded-md px-3 py-1 whitespace-nowrap [perspective:400px]'
+                data-copied={state === 'copied' ? '' : undefined}
+                onClick={handleClick}
+                title={
+                    state === 'copied'
+                        ? 'Copied to clipboard'
+                        : state === 'failed'
+                          ? 'Copy failed, the address is shown instead'
+                          : undefined
+                }
+                type='button'
+            >
+                <MailGlyph />
+                <RollLabel hint='Say hello' text={labels[state]} />
+            </button>
+            <span className='sr-only' role='status'>
+                {announcements[state]}
+            </span>
+        </>
     )
 }

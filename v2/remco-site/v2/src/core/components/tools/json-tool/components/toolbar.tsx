@@ -97,7 +97,7 @@ export function Toolbar({ store }: Props) {
                 onToggle={toggleSortKeys}
             />
 
-            <div className='ml-auto flex items-center gap-0.5'>
+            <div className='ml-auto flex flex-wrap items-center justify-end gap-0.5'>
                 <Button
                     variant='ghost'
                     size='sm'

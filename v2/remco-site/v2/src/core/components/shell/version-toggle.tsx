@@ -6,7 +6,7 @@ export function VersionToggle() {
             role='group'
         >
             <a
-                className='transition-colors outline-none hover:text-foreground focus-visible:text-foreground focus-visible:underline focus-visible:underline-offset-3'
+                className="relative transition-colors outline-none after:absolute after:-inset-x-1.5 after:-inset-y-2 after:content-[''] hover:text-foreground focus-visible:text-foreground focus-visible:underline focus-visible:underline-offset-3"
                 href='/v1'
                 title='Show the previous design of the homepage'
             >

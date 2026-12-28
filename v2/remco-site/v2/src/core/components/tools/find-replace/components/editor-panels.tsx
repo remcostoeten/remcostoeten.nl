@@ -218,7 +218,7 @@ export function EditorPanels({ store }: Props) {
                     {...dropProps}
                 >
                     <header className='flex items-center justify-between border-b border-(--color-border-subtle) px-3 py-1'>
-                        <h3 className='font-mono text-[11px] text-muted-foreground'>Input</h3>
+                        <h2 className='font-mono text-[11px] text-muted-foreground'>Input</h2>
                         <div className='flex items-center gap-0.5'>
                             <PasteButton onPaste={commitInput} />
                             <PanelAction
@@ -324,7 +324,7 @@ export function EditorPanels({ store }: Props) {
                             style={{ flexBasis: `${100 - splitPercent}%` }}
                         >
                             <header className='flex items-center justify-between border-b border-(--color-border-subtle) px-3 py-1'>
-                                <h3 className='font-mono text-[11px] text-muted-foreground'>
+                                <h2 className='font-mono text-[11px] text-muted-foreground'>
                                     Output
                                     {store.previewCount !== null && (
                                         <span className='ml-2'>
@@ -340,7 +340,7 @@ export function EditorPanels({ store }: Props) {
                                                   : 's'}
                                         </span>
                                     )}
-                                </h3>
+                                </h2>
                                 <div className='flex items-center gap-0.5'>
                                     <CopyButton
                                         text={displayedOutput}
@@ -391,7 +391,7 @@ export function EditorPanels({ store }: Props) {
                                     spellCheck={false}
                                     className={cn(
                                         EDITOR_TEXT_CLASSES,
-                                        'absolute inset-0 text-muted-foreground'
+                                        'absolute inset-0 text-muted-foreground focus-visible:bg-foreground/5'
                                     )}
                                 />
                             </div>

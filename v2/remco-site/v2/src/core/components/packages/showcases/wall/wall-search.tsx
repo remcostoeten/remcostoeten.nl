@@ -38,7 +38,10 @@ export function WallSearch({ label, query, count, suggest, onChange, onSubmit }:
 
     function pick(step: number) {
         if (!picking) return
-        const index = (picking.index + step + suggestions.length) % suggestions.length
+        const size = matchMedia('(width < 40rem)').matches
+            ? Math.min(narrowLimit, suggestions.length)
+            : suggestions.length
+        const index = (picking.index + step + size) % size
         setPicking({ index, chosen: true })
     }
 
@@ -56,7 +59,7 @@ export function WallSearch({ label, query, count, suggest, onChange, onSubmit }:
         }
         if (current && plain) {
             const accepts =
-                event.key === 'Tab' ||
+                (event.key === 'Tab' && picking?.chosen) ||
                 (event.key === 'ArrowRight' && atEnd) ||
                 (event.key === 'Enter' && picking?.chosen)
             if (accepts || event.key === 'ArrowDown' || event.key === 'ArrowUp') {

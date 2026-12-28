@@ -24,6 +24,9 @@ export function LinkChip({ targetId, text }: Props) {
         if (!target) return
         event.preventDefault()
         target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' })
+        target.tabIndex = -1
+        target.style.outline = 'none'
+        target.focus({ preventScroll: true })
         if (!still)
             target.animate([{ opacity: 0.4 }, { opacity: 1 }], {
                 duration: 700,

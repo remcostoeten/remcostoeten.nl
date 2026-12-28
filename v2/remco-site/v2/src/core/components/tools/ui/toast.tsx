@@ -22,6 +22,8 @@ const MAX_VISIBLE = 3
 
 let entries: readonly ToastEntry[] = []
 let nextId = 1
+let spoken = ''
+let speakTimer = 0
 const listeners = new Set<() => void>()
 
 function emit() {
@@ -49,6 +51,37 @@ function dismiss(id: number) {
     window.setTimeout(() => remove(id), EXIT_MS)
 }
 
+/**
+ * @name announce
+ * @description Reads a short message to screen readers without showing it. The same message twice in a row is read twice.
+ * @example announce('Copied')
+ */
+export function announce(message: string) {
+    window.clearTimeout(speakTimer)
+    spoken = ''
+    emit()
+    speakTimer = window.setTimeout(() => {
+        spoken = message
+        emit()
+    }, 50)
+}
+
+function spokenSnapshot() {
+    return spoken
+}
+
+function emptySpoken() {
+    return ''
+}
+
+function stays(tone: ToastTone) {
+    return tone === 'error' || tone === 'warning'
+}
+
+function isVisible(id: number) {
+    return entries.some((entry) => entry.id === id && !entry.leaving)
+}
+
 function subscribe(listener: () => void) {
     listeners.add(listener)
     return () => {
@@ -66,7 +99,7 @@ function emptySnapshot(): readonly ToastEntry[] {
 
 /**
  * @name toast
- * @description Queues a short status message for the tool's live region. Messages clear themselves after a few seconds.
+ * @description Queues a short status message for the tool's live region. Success and info messages clear themselves after a few seconds; errors and warnings stay until dismissed or Escape.
  * @example toast.success("Copied to clipboard")
  */
 export const toast = {
@@ -74,7 +107,8 @@ export const toast = {
     error: (message: string, options?: ToastOptions) => push('error', message, options),
     info: (message: string, options?: ToastOptions) => push('info', message, options),
     warning: (message: string, options?: ToastOptions) => push('warning', message, options),
-    dismiss
+    dismiss,
+    isVisible
 }
 
 const toneDot: Record<ToastTone, string> = {
@@ -90,9 +124,10 @@ type ItemProps = {
 
 function ToastItem({ entry }: ItemProps) {
     useEffect(() => {
+        if (stays(entry.tone)) return
         const timer = window.setTimeout(() => dismiss(entry.id), LIFETIME_MS)
         return () => window.clearTimeout(timer)
-    }, [entry.id])
+    }, [entry.id, entry.tone])
 
     return (
         <li
@@ -131,14 +166,30 @@ function ToastItem({ entry }: ItemProps) {
 
 export function ToolToaster() {
     const items = useSyncExternalStore(subscribe, snapshot, emptySnapshot)
+    const message = useSyncExternalStore(subscribe, spokenSnapshot, emptySpoken)
+
+    useEffect(() => {
+        function onKeyDown(event: KeyboardEvent) {
+            if (event.key !== 'Escape') return
+            for (const entry of entries) if (stays(entry.tone)) dismiss(entry.id)
+        }
+        window.addEventListener('keydown', onKeyDown)
+        return () => window.removeEventListener('keydown', onKeyDown)
+    }, [])
+
     return (
-        <ol
-            aria-live='polite'
-            className='pointer-events-none fixed right-4 bottom-4 z-50 flex w-[min(320px,calc(100vw-2rem))] flex-col'
-        >
-            {items.map((entry) => (
-                <ToastItem entry={entry} key={entry.id} />
-            ))}
-        </ol>
+        <>
+            <p role='status' className='sr-only'>
+                {message}
+            </p>
+            <ol
+                aria-live='polite'
+                className='pointer-events-none fixed right-4 bottom-4 z-50 flex w-[min(320px,calc(100vw-2rem))] flex-col'
+            >
+                {items.map((entry) => (
+                    <ToastItem entry={entry} key={entry.id} />
+                ))}
+            </ol>
+        </>
     )
 }

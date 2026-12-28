@@ -1,7 +1,7 @@
 'use client'
 
 import { useLayoutEffect, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
+import type { CSSProperties, KeyboardEvent } from 'react'
 
 import { cn } from '@/core/utils/cn'
 
@@ -63,6 +63,23 @@ export function SegmentedControl<T extends string>({
         return () => observer.disconnect()
     }, [])
 
+    function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+        const current = segments.findIndex((segment) => segment.value === value)
+        const last = segments.length - 1
+        const next = {
+            ArrowLeft: current <= 0 ? last : current - 1,
+            ArrowUp: current <= 0 ? last : current - 1,
+            ArrowRight: current >= last ? 0 : current + 1,
+            ArrowDown: current >= last ? 0 : current + 1,
+            Home: 0,
+            End: last
+        }[event.key]
+        if (next === undefined || disabled) return
+        event.preventDefault()
+        onChange(segments[next].value)
+        event.currentTarget.querySelectorAll('button')[next]?.focus()
+    }
+
     const indicatorStyle: CSSProperties | undefined = indicator
         ? { transform: `translateX(${indicator.x}px)`, width: indicator.width }
         : undefined
@@ -72,6 +89,7 @@ export function SegmentedControl<T extends string>({
             ref={groupRef}
             role={tabs ? 'tablist' : 'radiogroup'}
             aria-label={label}
+            onKeyDown={onKeyDown}
             className={cn(
                 'relative inline-flex h-8 items-center gap-0.5 rounded-sm border border-(--color-border-subtle) bg-(--color-card-bg) p-0.5',
                 disabled && 'opacity-60',
@@ -97,6 +115,12 @@ export function SegmentedControl<T extends string>({
                         type='button'
                         role={tabs ? 'tab' : 'radio'}
                         aria-checked={tabs ? undefined : active}
+                        tabIndex={
+                            active ||
+                            (index === 0 && !segments.some((item) => item.value === value))
+                                ? 0
+                                : -1
+                        }
                         aria-selected={tabs ? active : undefined}
                         aria-controls={
                             tabs && idPrefix ? `${idPrefix}-${segment.value}` : undefined
@@ -114,10 +138,10 @@ export function SegmentedControl<T extends string>({
                         disabled={disabled}
                         onClick={() => onChange(segment.value)}
                         className={cn(
-                            'relative inline-flex h-full cursor-pointer items-center rounded-[3px] px-2.5 font-mono text-[11px] outline-none disabled:cursor-not-allowed',
+                            'relative inline-flex h-full cursor-pointer items-center rounded-[3px] px-2 font-mono text-[11px] outline-none disabled:cursor-not-allowed sm:px-2.5',
                             PRESS_CLASSES,
                             active
-                                ? 'text-foreground'
+                                ? 'text-foreground focus-visible:bg-foreground/15'
                                 : 'text-muted-foreground hover:text-foreground focus-visible:bg-(--color-button-bg-hover) focus-visible:text-foreground',
                             active && !indicator && 'bg-(--color-button-bg-hover)'
                         )}

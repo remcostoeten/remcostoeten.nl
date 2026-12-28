@@ -9,6 +9,7 @@ import { Button } from '@/core/components/tools/ui/button'
 import { toast } from '@/core/components/tools/ui/toast'
 import { cn } from '@/core/utils/cn'
 
+import { useSettled } from '../hooks/use-settled'
 import { splitLines } from '../remove-duplicate-lines/utils/remove-duplicate-lines'
 import { CopyButton, PasteButton } from './clipboard-buttons'
 import { ResizeHandle, useResizableHeight } from './resize-handle'
@@ -78,13 +79,20 @@ export function LineEditorPanels({
     outputStatus
 }: Props) {
     const resize = useResizableHeight()
+    const summary = useSettled(
+        output === ''
+            ? ''
+            : [`${plural(splitLines(output).lines.length, 'line')} in output`, outputStatus]
+                  .filter((part) => typeof part === 'string')
+                  .join(', ')
+    )
 
     return (
         <div className='tool-panel flex flex-col p-[4px]'>
             <div className='grid grid-cols-1 divide-y divide-(--color-border-subtle) @3xl:grid-cols-2 @3xl:divide-x @3xl:divide-y-0'>
                 <section aria-label='Input' className='flex min-w-0 flex-col'>
                     <header className='flex items-center justify-between border-b border-(--color-border-subtle) px-3 py-1'>
-                        <h3 className='font-mono text-[11px] text-muted-foreground'>Input</h3>
+                        <h2 className='font-mono text-[11px] text-muted-foreground'>Input</h2>
                         <div className='flex items-center gap-0.5'>
                             <PasteButton onPaste={onInputChange} />
                             <PanelAction
@@ -115,7 +123,7 @@ export function LineEditorPanels({
 
                 <section aria-label='Output' className='flex min-w-0 flex-col'>
                     <header className='flex items-center justify-between border-b border-(--color-border-subtle) px-3 py-1'>
-                        <h3 className='font-mono text-[11px] text-muted-foreground'>Output</h3>
+                        <h2 className='font-mono text-[11px] text-muted-foreground'>Output</h2>
                         <div className='flex items-center gap-0.5'>
                             <CopyButton
                                 text={output}
@@ -142,13 +150,19 @@ export function LineEditorPanels({
                             aria-label='Output text'
                             placeholder={outputPlaceholder}
                             spellCheck={false}
-                            className={cn(TEXTAREA_CLASSES, 'text-muted-foreground')}
+                            className={cn(
+                                TEXTAREA_CLASSES,
+                                'text-muted-foreground focus-visible:bg-foreground/5'
+                            )}
                         />
                     </div>
                     <Counts text={output}>{outputStatus}</Counts>
                 </section>
             </div>
             <ResizeHandle resize={resize} label='Resize the editors' />
+            <p role='status' className='sr-only'>
+                {summary}
+            </p>
         </div>
     )
 }

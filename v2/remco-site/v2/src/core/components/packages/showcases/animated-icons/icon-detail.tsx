@@ -6,9 +6,9 @@ import {
     type AnimatedIconProps,
     playIcon
 } from '@/core/components/packages/animated-icons/icon-frame'
-import { prefersReducedMotion } from '@/core/components/packages/empty-state/illustration-motion'
 import { useCopy } from '@/core/components/packages/hooks/use-copy'
 import { useInView } from '@/core/hooks/use-in-view'
+import { useReducedMotion } from '@/core/hooks/use-reduced-motion'
 import { cn } from '@/core/utils/cn'
 
 import { CopyMark } from '../wall/copy-mark'
@@ -59,6 +59,7 @@ function InstallButton({ entry, side }: InstallProps) {
 export function IconDetail({ entry, ...panel }: WallDetailProps<IconEntry>) {
     const stageRef = useRef<HTMLDivElement>(null)
     const visible = useInView(stageRef)
+    const still = useReducedMotion()
     const [values, setValues] = useState(iconDefaults)
     const { trigger, on } = values
     const edited = JSON.stringify(values) !== JSON.stringify(iconDefaults)
@@ -73,12 +74,12 @@ export function IconDetail({ entry, ...panel }: WallDetailProps<IconEntry>) {
     }
 
     useEffect(() => {
-        if (trigger !== 'loop' || !visible || prefersReducedMotion()) return
+        if (trigger !== 'loop' || !visible || still) return
         const interval = setInterval(() => {
             if (!stageRef.current?.closest('[inert]')) play()
         }, loopInterval)
         return () => clearInterval(interval)
-    }, [trigger, visible])
+    }, [trigger, visible, still])
 
     function press() {
         if (entry.state) setValues((current) => ({ ...current, on: !current.on }))
@@ -111,6 +112,7 @@ export function IconDetail({ entry, ...panel }: WallDetailProps<IconEntry>) {
                 <button
                     {...triggerProps}
                     aria-label={`Play the ${entry.name} icon`}
+                    aria-pressed={entry.state ? on : undefined}
                     className='flex size-32 cursor-pointer items-center justify-center rounded-md text-foreground transition-colors duration-150 ease-out outline-none focus-visible:bg-foreground/6'
                     onClick={press}
                     type='button'
@@ -124,6 +126,7 @@ export function IconDetail({ entry, ...panel }: WallDetailProps<IconEntry>) {
                 ) : (
                     <button
                         {...triggerProps}
+                        aria-pressed={entry.state ? on : undefined}
                         className='inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-md bg-foreground/8 px-3 text-[13px] text-foreground transition-colors duration-150 ease-out outline-none hover:bg-foreground/12 focus-visible:bg-foreground/16'
                         onClick={press}
                         type='button'

@@ -55,7 +55,7 @@ export function PlateHero({ subject }: Props) {
         <canvas
             aria-label={subjects[subject].label}
             className={cn(
-                'portrait-art absolute top-0 left-1/2 block h-auto w-full max-w-none min-w-[536px] -translate-x-1/2 cursor-pointer touch-pan-y touch-pinch-zoom font-mono outline-none select-none',
+                'portrait-art plate-art absolute top-0 left-1/2 block h-auto w-full max-w-none min-w-[536px] -translate-x-1/2 cursor-pointer touch-pan-y touch-pinch-zoom font-mono outline-none select-none',
                 'transition-opacity duration-700 ease-out',
                 ready ? 'opacity-100' : 'opacity-0'
             )}

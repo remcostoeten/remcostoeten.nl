@@ -1,6 +1,6 @@
 'use client'
 
-import { useId } from 'react'
+import { useId, useRef } from 'react'
 
 import { cn } from '@/core/utils/cn'
 
@@ -58,6 +58,13 @@ export function DetailFrame({
     children
 }: Props) {
     const editorId = useId()
+    const editRef = useRef<HTMLButtonElement>(null)
+
+    function reset() {
+        editRef.current?.focus({ preventScroll: true })
+        onReset?.()
+    }
+
     const codeLeft = side === 'right'
     const slide = !still && slideClass
 
@@ -104,7 +111,9 @@ export function DetailFrame({
                                 textButton,
                                 editing ? 'text-foreground' : 'text-muted-foreground'
                             )}
+                            data-edit=''
                             onClick={() => onEditingChange(!editing)}
+                            ref={editRef}
                             type='button'
                         >
                             {editing ? 'Done editing' : 'Edit props'}
@@ -113,7 +122,7 @@ export function DetailFrame({
                         {onReset ? (
                             <button
                                 className={`relative text-muted-foreground ${textButton}`}
-                                onClick={onReset}
+                                onClick={reset}
                                 type='button'
                             >
                                 Reset
@@ -123,7 +132,7 @@ export function DetailFrame({
                     </div>
                 </div>
                 {editing ? (
-                    <div className='min-w-0 sm:order-3 sm:col-span-2' id={editorId}>
+                    <div className='min-w-0 sm:order-3 sm:col-span-2' data-editor='' id={editorId}>
                         {editor}
                     </div>
                 ) : null}

@@ -29,7 +29,7 @@ export function FavoriteButton({ name, active, count, placement, onToggle }: Pro
 
     return (
         <button
-            aria-label={`${active ? `Remove ${name} from favorites` : `Add ${name} to favorites`}, ${count} in total`}
+            aria-label={`Favorite ${name}, ${count} in total`}
             aria-pressed={active}
             className={cn(
                 'z-20 flex cursor-pointer items-center justify-center rounded-full transition-[opacity,scale,filter,color,background-color] duration-150 ease-(--ease-out-quint) outline-none group-hover/tile:scale-100 group-hover/tile:opacity-100 group-hover/tile:blur-none group-hover/tile:duration-200 focus-visible:opacity-100 focus-visible:blur-none active:scale-90 [@media(hover:none)]:scale-100 [@media(hover:none)]:opacity-100 [@media(hover:none)]:blur-none',

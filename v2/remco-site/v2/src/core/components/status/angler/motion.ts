@@ -12,6 +12,7 @@ import {
 } from '@/core/components/blog/data/portrait-scene'
 import { clamp, smooth, TAU } from '@/core/components/blog/utils/portrait/math'
 import { createPen, surface } from '@/core/components/blog/utils/portrait/pen'
+import { stillMotion } from '@/core/utils/still-motion'
 
 import { createEngraving, type Layer } from './engraving'
 import { EYE } from './shape'
@@ -78,7 +79,7 @@ export async function mountAngler(art: HTMLCanvasElement, font: string) {
     let bitten = -DONE
     let blink = 3
     let swallowed = true
-    const still = matchMedia('(prefers-reduced-motion: reduce)')
+    const still = stillMotion()
     const gradients = new Map<string, CanvasGradient>()
     const trails = TONES.map(() => Array.from({ length: LEVELS }, (): number[] => []))
 

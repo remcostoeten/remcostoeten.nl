@@ -3,6 +3,8 @@
 import { getImageProps } from 'next/image'
 import { useEffect, useRef } from 'react'
 
+import { stillMotion } from '@/core/utils/still-motion'
+
 type Rgb = readonly [number, number, number]
 
 type Props = {
@@ -103,7 +105,7 @@ export function SoundtrackDither({ image }: Props) {
         let cancelled = false
         let surface: Surface | null = null
         const wash = washRef.current
-        const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+        const still = stillMotion().matches
         const tinted = coverTint(image).catch(() => grey)
 
         function spread(to: number, duration: number, done?: () => void) {

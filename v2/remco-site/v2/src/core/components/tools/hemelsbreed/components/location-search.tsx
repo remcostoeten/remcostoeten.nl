@@ -28,6 +28,8 @@ export function LocationSearch({ onPick }: Props) {
     const gmaps = useMemo(() => parseGoogleMapsUrl(query), [query])
     const shortLink = useMemo(() => isGoogleMapsShortLink(query), [query])
     const coords = useMemo(() => (gmaps ? null : parseLatLng(query)), [query, gmaps])
+    const listed = open && !coords && !gmaps && !shortLink && suggestions.length > 0
+    const expanded = listed || (open && (coords !== null || gmaps !== null))
 
     useEffect(() => {
         const trimmed = query.trim()
@@ -112,6 +114,11 @@ export function LocationSearch({ onPick }: Props) {
             }
             return
         }
+        if (!open && suggestions.length > 0 && event.key === 'ArrowDown') {
+            event.preventDefault()
+            setOpen(true)
+            return
+        }
         if (!open || suggestions.length === 0) return
         if (event.key === 'ArrowDown') {
             event.preventDefault()
@@ -137,7 +144,11 @@ export function LocationSearch({ onPick }: Props) {
                 />
                 <Input
                     value={query}
-                    onChange={(event) => setQuery(event.target.value)}
+                    onChange={(event) => {
+                        setQuery(event.target.value)
+                        setOpen(true)
+                    }}
+                    onBlur={() => setOpen(false)}
                     onFocus={() =>
                         (coords || gmaps || shortLink || suggestions.length > 0) && setOpen(true)
                     }
@@ -145,6 +156,13 @@ export function LocationSearch({ onPick }: Props) {
                     placeholder='Address, postcode, place or Google Maps link'
                     className='pr-8 pl-8 transition-colors focus-visible:bg-muted/50'
                     aria-label='Search a location in the Netherlands'
+                    role='combobox'
+                    aria-autocomplete='list'
+                    aria-expanded={expanded}
+                    aria-controls={expanded ? 'location-options' : undefined}
+                    aria-activedescendant={
+                        expanded ? `location-option-${listed ? active : 0}` : undefined
+                    }
                     autoComplete='off'
                 />
                 {loading ? (
@@ -165,97 +183,104 @@ export function LocationSearch({ onPick }: Props) {
                 )}
             </div>
 
-            {coords && (
+            {open && coords && (
                 <ul
+                    id='location-options'
                     role='listbox'
                     className='absolute z-[500] mt-1 w-full overflow-auto border border-(--color-border-subtle) bg-(--color-card-bg) shadow-lg'
                 >
-                    <li role='option' aria-selected>
-                        <button
-                            type='button'
-                            onClick={pickCoords}
-                            className='flex w-full items-center gap-2 bg-(--color-button-bg-hover) px-3 py-2 text-left text-sm text-foreground'
-                        >
-                            <Crosshair
-                                aria-hidden
-                                className='size-3.5 shrink-0 text-muted-foreground'
-                            />
-                            <span className='truncate'>
-                                Drop pin at {coords.lat}, {coords.lng}
-                            </span>
-                            <span className='ml-auto shrink-0 text-xs text-muted-foreground'>
-                                lat lng
-                            </span>
-                        </button>
+                    <li
+                        id='location-option-0'
+                        role='option'
+                        aria-selected
+                        onMouseDown={(event) => event.preventDefault()}
+                        onClick={pickCoords}
+                        className='flex w-full cursor-pointer items-center gap-2 bg-(--color-button-bg-hover) px-3 py-2 text-left text-sm text-foreground'
+                    >
+                        <Crosshair
+                            aria-hidden
+                            className='size-3.5 shrink-0 text-muted-foreground'
+                        />
+                        <span className='truncate'>
+                            Drop pin at {coords.lat}, {coords.lng}
+                        </span>
+                        <span className='ml-auto shrink-0 text-xs text-muted-foreground'>
+                            lat lng
+                        </span>
                     </li>
                 </ul>
             )}
 
-            {gmaps && (
+            {open && gmaps && (
                 <ul
+                    id='location-options'
                     role='listbox'
                     className='absolute z-[500] mt-1 w-full overflow-auto border border-(--color-border-subtle) bg-(--color-card-bg) shadow-lg'
                 >
-                    <li role='option' aria-selected>
-                        <button
-                            type='button'
-                            onClick={pickGmaps}
-                            className='flex w-full items-center gap-2 bg-(--color-button-bg-hover) px-3 py-2 text-left text-sm text-foreground'
-                        >
-                            <MapPin
-                                aria-hidden
-                                className='size-3.5 shrink-0 text-muted-foreground'
-                            />
-                            <span className='truncate'>
-                                Drop pin at{' '}
-                                {gmaps.label ?? `${gmaps.lat.toFixed(5)}, ${gmaps.lng.toFixed(5)}`}
-                            </span>
-                            <span className='ml-auto shrink-0 text-xs text-muted-foreground'>
-                                Google Maps
-                            </span>
-                        </button>
+                    <li
+                        id='location-option-0'
+                        role='option'
+                        aria-selected
+                        onMouseDown={(event) => event.preventDefault()}
+                        onClick={pickGmaps}
+                        className='flex w-full cursor-pointer items-center gap-2 bg-(--color-button-bg-hover) px-3 py-2 text-left text-sm text-foreground'
+                    >
+                        <MapPin aria-hidden className='size-3.5 shrink-0 text-muted-foreground' />
+                        <span className='truncate'>
+                            Drop pin at{' '}
+                            {gmaps.label ?? `${gmaps.lat.toFixed(5)}, ${gmaps.lng.toFixed(5)}`}
+                        </span>
+                        <span className='ml-auto shrink-0 text-xs text-muted-foreground'>
+                            Google Maps
+                        </span>
                     </li>
                 </ul>
             )}
 
             {shortLink && !gmaps && (
-                <p
-                    role='status'
-                    className='absolute z-[500] mt-1 w-full border border-(--color-border-subtle) bg-(--color-card-bg) px-3 py-2 text-sm text-muted-foreground shadow-lg'
-                >
+                <p className='absolute z-[500] mt-1 w-full border border-(--color-border-subtle) bg-(--color-card-bg) px-3 py-2 text-sm text-muted-foreground shadow-lg'>
                     Shortened Google Maps links can only be expanded by a server. Open the link in
                     your browser and paste the full address bar URL here instead.
                 </p>
             )}
 
-            {open && !coords && !gmaps && !shortLink && suggestions.length > 0 && (
+            {listed && (
                 <ul
+                    id='location-options'
                     role='listbox'
                     className='absolute z-[500] mt-1 max-h-72 w-full overflow-auto border border-(--color-border-subtle) bg-(--color-card-bg) shadow-lg'
                 >
                     {suggestions.map((suggestion, index) => (
-                        <li key={suggestion.id} role='option' aria-selected={index === active}>
-                            <button
-                                type='button'
-                                onMouseEnter={() => setActive(index)}
-                                onClick={() => pick(suggestion)}
-                                className={cn(
-                                    'flex w-full items-center gap-2 px-3 py-2 text-left text-sm',
-                                    index === active
-                                        ? 'bg-(--color-button-bg-hover) text-foreground'
-                                        : 'text-foreground'
-                                )}
-                            >
-                                <MapPin
-                                    aria-hidden
-                                    className='size-3.5 shrink-0 text-muted-foreground'
-                                />
-                                <span className='truncate'>{suggestion.label}</span>
-                            </button>
+                        <li
+                            key={suggestion.id}
+                            id={`location-option-${index}`}
+                            role='option'
+                            aria-selected={index === active}
+                            onMouseDown={(event) => event.preventDefault()}
+                            onMouseEnter={() => setActive(index)}
+                            onClick={() => pick(suggestion)}
+                            className={cn(
+                                'flex w-full cursor-pointer items-center gap-2 px-3 py-2 text-left text-sm text-foreground',
+                                index === active && 'bg-(--color-button-bg-hover)'
+                            )}
+                        >
+                            <MapPin
+                                aria-hidden
+                                className='size-3.5 shrink-0 text-muted-foreground'
+                            />
+                            <span className='truncate'>{suggestion.label}</span>
                         </li>
                     ))}
                 </ul>
             )}
+
+            <p role='status' className='sr-only'>
+                {shortLink && !gmaps
+                    ? 'Shortened Google Maps links can only be expanded by a server. Paste the full address bar URL instead.'
+                    : listed
+                      ? `${suggestions.length} ${suggestions.length === 1 ? 'suggestion' : 'suggestions'}`
+                      : ''}
+            </p>
         </div>
     )
 }

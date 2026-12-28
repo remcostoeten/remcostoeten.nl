@@ -1,3 +1,5 @@
+import { stillMotion } from '@/core/utils/still-motion'
+
 import { HEIGHT, MAX_DENSITY, WIDTH } from '../../data/portrait-scene'
 import { clamp } from '../portrait/math'
 import { createPen } from '../portrait/pen'
@@ -49,7 +51,7 @@ export async function mountPlate(
     signal: AbortSignal
 ) {
     const minFrame = matchMedia('(pointer: coarse)').matches ? MIN_TOUCH_FRAME_MS : MIN_FRAME_MS
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
+    const reduceMotion = stillMotion()
     const pointer: Pointer = { x: 0, y: 0, active: false }
     let stage = await buildStage(design, art, font, sharpWidth(art))
     if (signal.aborted) return

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 
+import { MotionToggle } from './motion-toggle'
 import { ShellChrome } from './shell-chrome'
 import { ThemeToggle } from './theme-toggle'
 import { VersionToggle } from './version-toggle'
@@ -26,6 +27,7 @@ export function Shell({ children }: Props) {
                 </Link>
                 <div className='ml-auto flex items-center gap-2 [&_svg]:size-4'>
                     <VersionToggle />
+                    <MotionToggle />
                     <ThemeToggle />
                 </div>
             </nav>

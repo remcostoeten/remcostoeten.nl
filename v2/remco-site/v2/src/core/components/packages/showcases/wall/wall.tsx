@@ -118,6 +118,7 @@ export function Wall<Entry extends WallEntry>({
     const [editing, setEditing] = useState(false)
     const { warmId, warm, cancel, cool } = useWarmTile()
     const [query, setQuery] = useState('')
+    const [announcement, setAnnouncement] = useState('')
     const [lastFavorite, setLastFavorite] = useState<FavoriteEvent | null>(null)
     const {
         entries,
@@ -152,6 +153,7 @@ export function Wall<Entry extends WallEntry>({
         if (grid?.contains(document.activeElement))
             refocusRef.current = id ? `[data-wall-row="${id}"] [data-close]` : `#${openId} > button`
         writeParam(id)
+        setAnnouncement('')
         setTouched(true)
     }
 
@@ -162,6 +164,7 @@ export function Wall<Entry extends WallEntry>({
         if (finder && (searching || stillSearching))
             showMatches(stillSearching ? finder.find(next) : null)
         setQuery(next)
+        setAnnouncement('')
     }
 
     function showAll() {
@@ -223,7 +226,10 @@ export function Wall<Entry extends WallEntry>({
             if (event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target)) return
             const row = gridRef.current?.querySelector(`[data-wall-row="${openId}"]`)
             if (!(event.target instanceof Node) || !row?.contains(event.target)) return
-            if (event.key.toLowerCase() === 'e') setEditing((current) => !current)
+            if (event.key.toLowerCase() !== 'e') return
+            if (event.target instanceof Element && event.target.closest('[data-editor]'))
+                row.querySelector<HTMLElement>('[data-edit]')?.focus({ preventScroll: true })
+            setEditing((current) => !current)
         }
         addEventListener('keydown', onKeyDown)
         return () => removeEventListener('keydown', onKeyDown)
@@ -256,13 +262,17 @@ export function Wall<Entry extends WallEntry>({
                         label={finder.label}
                         onChange={changeQuery}
                         onSubmit={() => {
-                            if (searching && entries[0] && entries[0].id !== openId)
-                                open(entries[0].id)
+                            if (!searching || !entries[0] || entries[0].id === openId) return
+                            open(entries[0].id)
+                            setAnnouncement(`${entries[0].name} opened`)
                         }}
                         query={query}
                         suggest={finder.suggest}
                     />
                 ) : null}
+                <p className='sr-only' role='status'>
+                    {announcement}
+                </p>
                 <div
                     className={cn(
                         'relative -mr-px grid grid-flow-dense',
@@ -308,6 +318,7 @@ export function Wall<Entry extends WallEntry>({
                                     <WallRow
                                         below={panel?.below}
                                         id={entry.id}
+                                        name={entry.name}
                                         order={ready && isOpen ? opened?.order : undefined}
                                         state={state}
                                     >

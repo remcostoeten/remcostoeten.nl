@@ -14,7 +14,7 @@ I like writing on physical paper, but I do not like reading it. Post-its fall of
 
 Since I spend half my day in the CLI tweaking dotfiles anyway, I realized that is the one place I always look. Why not show tasks every time my shell loads?
 
-### CLI Workflow
+## CLI Workflow
 
 The simplest task creation is:
 
@@ -119,7 +119,7 @@ On desktop, I get optional OS notifications with sound. Mobile was trickier. I i
 - `todo edit <id> "New description"` edits a task
 - `todo count` shows pending task count
 
-### GUI Counterpart: btwfyi
+## GUI Counterpart: btwfyi
 
 I also built a tool for frontend work: [**btwfyi**](https://github.com/remcostoeten/btwfyi).
 
@@ -129,4 +129,4 @@ By default it renders in dev mode, and it also supports database adapters for te
 
 `bun install btwfyi` to try it.
 
-<Video src="/blog/fyidemo.webm" width="1280" height="920" loop muted autoPlay className="my-8" />
+<Video src="/blog/fyidemo.webm" description="Screen recording without sound: the btwfyi task panel on a project page. The panel is moved around, the line to its target is recoloured in its settings menu and a task opens in a detail dialog." width="1280" height="920" loop muted autoPlay className="my-8" />

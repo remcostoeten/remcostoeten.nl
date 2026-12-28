@@ -132,7 +132,7 @@ export function SvgList({
                         type='button'
                         aria-pressed={filter === value}
                         onClick={() => setFilter(value)}
-                        className='tag cursor-pointer font-normal text-muted-foreground capitalize outline-none focus-visible:border-foreground/40 aria-pressed:border-foreground/40 aria-pressed:text-foreground'
+                        className='tag cursor-pointer font-normal text-muted-foreground capitalize outline-none focus-visible:border-foreground/40 focus-visible:bg-foreground/10 focus-visible:text-foreground aria-pressed:border-foreground/40 aria-pressed:text-foreground'
                     >
                         {value}
                     </button>
@@ -140,6 +140,7 @@ export function SvgList({
             </div>
             <div
                 tabIndex={0}
+                role='region'
                 aria-label='SVG collection'
                 className='max-h-[560px] overflow-y-auto border outline-none focus-visible:border-foreground/45'
                 onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
@@ -231,7 +232,7 @@ function CollectionRow({
             <button
                 type='button'
                 onClick={onFocus}
-                className='min-w-0 grow text-left outline-none focus-visible:border-foreground/45'
+                className='min-w-0 grow text-left outline-none focus-visible:bg-foreground/10'
             >
                 <span className='block truncate text-xs font-medium'>{item.component}</span>
                 <span className='block truncate font-mono text-[10px] text-muted-foreground'>

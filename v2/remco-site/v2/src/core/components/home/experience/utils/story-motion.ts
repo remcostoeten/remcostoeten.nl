@@ -1,3 +1,5 @@
+import { stillMotion } from '@/core/utils/still-motion'
+
 type Row = {
     node: HTMLElement
     fill: HTMLElement | null
@@ -17,7 +19,7 @@ export type StoryList = HTMLElement & { storyStop?: () => void }
  * @example const stop = startStory(document.getElementById('story') as StoryList);
  */
 export function startStory(list: StoryList) {
-    const still = matchMedia('(prefers-reduced-motion: reduce)')
+    const still = stillMotion()
     const markPop: Keyframe[] = [
         { scale: 0.82, rotate: '-8deg', opacity: 0.5, filter: 'blur(1px)' },
         { scale: 1, rotate: '0deg', opacity: 1, filter: 'blur(0)' }

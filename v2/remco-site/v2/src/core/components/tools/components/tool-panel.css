@@ -114,3 +114,7 @@
         translate: 0 -8px;
     }
 }
+
+.leaflet-container .leaflet-control-attribution a {
+    text-decoration: underline;
+}

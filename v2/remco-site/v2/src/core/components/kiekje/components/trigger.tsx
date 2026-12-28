@@ -27,6 +27,25 @@ const labels = {
 const bar =
     'flex flex-wrap items-center gap-1 rounded-lg bg-[#080808] p-1.5 text-[13px] leading-5 text-neutral-300 shadow-lg [&_button]:cursor-pointer [&_button]:rounded-md [&_button]:px-3 [&_button]:py-1.5 [&_button]:hover:bg-white/10 [&_button]:focus-visible:bg-white/20'
 
+function CaptureDialog({ children }: { children: ReactNode }) {
+    const ref = useRef<HTMLDialogElement>(null)
+    useEffect(() => {
+        const dialog = ref.current
+        dialog?.showModal()
+        return () => dialog?.close()
+    }, [])
+    return (
+        <dialog
+            aria-label='Screen capture'
+            className='m-0 size-full max-h-none max-w-none overflow-hidden border-0 bg-transparent p-0 backdrop:bg-transparent'
+            onCancel={(event) => event.preventDefault()}
+            ref={ref}
+        >
+            {children}
+        </dialog>
+    )
+}
+
 type Props = {
     mode?: Mode
     children?: ReactNode
@@ -44,6 +63,7 @@ export function KiekjeTrigger({ mode, children, className }: Props) {
     const [recording, setRecording] = useState<Box>()
     const stop = useRef<Awaited<ReturnType<typeof record>> | undefined>(undefined)
     const urls = useRef<string[]>([])
+    const opener = useRef<HTMLElement>(null)
     useEffect(
         () => () => {
             stop.current?.(true)
@@ -56,7 +76,14 @@ export function KiekjeTrigger({ mode, children, className }: Props) {
         const timer = setTimeout(() => setNotice(''), 3500)
         return () => clearTimeout(timer)
     }, [notice])
+    useEffect(() => {
+        if (frame || recording) return
+        opener.current?.focus({ preventScroll: true })
+        opener.current = null
+    }, [frame, recording])
     function start(next: Mode) {
+        opener.current =
+            document.activeElement instanceof HTMLElement ? document.activeElement : null
         setCurrent(next)
         setNotice('')
         setOpen(false)
@@ -147,21 +174,23 @@ export function KiekjeTrigger({ mode, children, className }: Props) {
                 createPortal(
                     <div data-kiekje-ui=''>
                         {frame && (
-                            <Suspense fallback={null}>
-                                <Editor
-                                    session={{
-                                        frame,
-                                        mode: current,
-                                        close: (msg) => {
-                                            setFrame(undefined)
-                                            setNotice(msg)
-                                        },
-                                        remember,
-                                        read: setReading,
-                                        record: (box) => void begin(box)
-                                    }}
-                                />
-                            </Suspense>
+                            <CaptureDialog>
+                                <Suspense fallback={null}>
+                                    <Editor
+                                        session={{
+                                            frame,
+                                            mode: current,
+                                            close: (msg) => {
+                                                setFrame(undefined)
+                                                setNotice(msg)
+                                            },
+                                            remember,
+                                            read: setReading,
+                                            record: (box) => void begin(box)
+                                        }}
+                                    />
+                                </Suspense>
+                            </CaptureDialog>
                         )}
                         {notice && (
                             <output className={'fixed right-5 bottom-5 z-[9998] ' + bar}>

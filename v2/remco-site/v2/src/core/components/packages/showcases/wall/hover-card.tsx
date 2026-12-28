@@ -15,6 +15,8 @@ type Props = {
     role: 'status' | 'tooltip'
     id?: string
     onClose: () => void
+    onEnter: () => void
+    onLeave: () => void
 }
 
 export const openDelay = 260
@@ -38,7 +40,7 @@ function place(card: HTMLElement, anchor: HTMLElement) {
  * @example
  * <HoverCard anchor={anchor} doc={doc} onClose={() => setAnchor(null)} role="tooltip" />
  */
-export function HoverCard({ anchor, doc, role, id, onClose }: Props) {
+export function HoverCard({ anchor, doc, role, id, onClose, onEnter, onLeave }: Props) {
     const ref = useRef<HTMLSpanElement>(null)
     const closeRef = useRef(onClose)
 
@@ -58,12 +60,20 @@ export function HoverCard({ anchor, doc, role, id, onClose }: Props) {
             if (bottom < 0 || top > innerHeight) close()
             else place(card, anchor)
         }
+        function dismiss(event: KeyboardEvent) {
+            if (event.key !== 'Escape') return
+            event.preventDefault()
+            event.stopPropagation()
+            close()
+        }
         card.showPopover()
         place(card, anchor)
+        addEventListener('keydown', dismiss, { capture: true })
         addEventListener('scroll', follow, { capture: true, passive: true })
         addEventListener('resize', close)
         return () => {
             card.hidePopover()
+            removeEventListener('keydown', dismiss, { capture: true })
             removeEventListener('scroll', follow, { capture: true })
             removeEventListener('resize', close)
         }
@@ -71,8 +81,10 @@ export function HoverCard({ anchor, doc, role, id, onClose }: Props) {
 
     return (
         <span
-            className='pointer-events-none fixed inset-auto m-0 w-max max-w-[min(26rem,calc(100vw-24px))] rounded-md border border-(--color-border-subtle) bg-(--color-card-bg) text-left font-mono text-[11px] leading-4.5 text-[hsl(var(--sh-faint))] shadow-lg transition-opacity duration-120 ease-out [font-variant-ligatures:none] starting:open:opacity-0'
+            className='fixed inset-auto m-0 w-max max-w-[min(26rem,calc(100vw-24px))] rounded-md border border-(--color-border-subtle) bg-(--color-card-bg) text-left font-mono text-[11px] leading-4.5 text-[hsl(var(--sh-faint))] shadow-lg transition-opacity duration-120 ease-out [font-variant-ligatures:none] starting:open:opacity-0'
             id={id}
+            onPointerEnter={onEnter}
+            onPointerLeave={onLeave}
             popover='manual'
             ref={ref}
             role={role}

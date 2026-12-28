@@ -1,6 +1,7 @@
 'use client'
 
 import { fileSelection, MediaDropzone } from '../components/media-dropzone'
+import { PausableGif } from '../components/pausable-gif'
 import { ConvertPanel } from './components/convert-panel'
 import { ACCEPTED_INPUT, MAX_INPUT_MB } from './constants'
 import { useGifToVideoStore } from './hooks/use-gif-to-video-store'
@@ -23,7 +24,7 @@ export default function GifToVideo() {
             />
             {store.fileUrl && !store.output ? (
                 <figure className='flex flex-col gap-1'>
-                    <img
+                    <PausableGif
                         src={store.fileUrl}
                         alt='Source GIF'
                         className='max-h-72 w-fit max-w-full border border-(--color-border-subtle)'

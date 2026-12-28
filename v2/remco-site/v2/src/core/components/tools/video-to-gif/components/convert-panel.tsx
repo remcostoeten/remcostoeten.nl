@@ -5,6 +5,7 @@ import { Download, Eye, Loader2, Wand2 } from 'lucide-react'
 import { Button } from '@/core/components/tools/ui/button'
 
 import { MediaJobStatus } from '../../components/media-job-status'
+import { PausableGif } from '../../components/pausable-gif'
 import { bytesToHuman } from '../../utils/format'
 import type { VideoToGifStore } from '../hooks/use-video-to-gif-store'
 
@@ -23,7 +24,7 @@ export function ConvertPanel({ store }: Props) {
                     size='sm'
                     variant='secondary'
                     className='h-8 gap-1.5 text-xs'
-                    disabled={!canRun}
+                    aria-disabled={!canRun}
                     onClick={() => void store.generatePreview()}
                 >
                     {busy ? (
@@ -36,7 +37,7 @@ export function ConvertPanel({ store }: Props) {
                 <Button
                     size='sm'
                     className='h-8 gap-1.5 text-xs'
-                    disabled={!canRun}
+                    aria-disabled={!canRun}
                     onClick={() => void store.convert()}
                 >
                     <Wand2 aria-hidden className='size-3.5' />
@@ -54,7 +55,7 @@ export function ConvertPanel({ store }: Props) {
 
             {preview && !output ? (
                 <figure className='flex flex-col gap-1'>
-                    <img
+                    <PausableGif
                         src={preview.url}
                         alt={`GIF preview of the first ${preview.seconds.toFixed(1)} seconds`}
                         className='max-h-72 w-fit max-w-full border border-(--color-border-subtle)'
@@ -70,7 +71,7 @@ export function ConvertPanel({ store }: Props) {
 
             {output ? (
                 <figure className='flex flex-col gap-1'>
-                    <img
+                    <PausableGif
                         src={output.url}
                         alt='Converted GIF result'
                         className='max-h-96 w-fit max-w-full border border-(--color-border-subtle)'

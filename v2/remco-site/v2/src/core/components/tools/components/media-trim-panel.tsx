@@ -212,6 +212,8 @@ export function MediaTrimPanel({
     function onKeyDown(event: KeyboardEvent<HTMLElement>) {
         if (!ready || isTyping(event.target) || event.altKey) return
         const onButton = event.target instanceof HTMLButtonElement
+        const onSlider =
+            event.target instanceof HTMLElement && event.target.getAttribute('role') === 'slider'
         const key = event.key.toLowerCase()
         const mod = event.metaKey || event.ctrlKey
         if (mod) {
@@ -221,8 +223,10 @@ export function MediaTrimPanel({
             return
         }
         if ((key === ' ' && !onButton) || key === 'k') togglePlay()
-        else if (key === 'arrowleft') step(event.shiftKey ? -1 : -FRAME_SECONDS)
-        else if (key === 'arrowright') step(event.shiftKey ? 1 : FRAME_SECONDS)
+        else if (key === 'arrowleft' || (onSlider && key === 'arrowdown'))
+            step(event.shiftKey ? -1 : -FRAME_SECONDS)
+        else if (key === 'arrowright' || (onSlider && key === 'arrowup'))
+            step(event.shiftKey ? 1 : FRAME_SECONDS)
         else if (key === 'i') markAt('start')
         else if (key === 'o') markAt('end')
         else if (key === '[') seek(trim.start)
@@ -361,7 +365,7 @@ export function MediaTrimPanel({
             <div className='flex flex-wrap items-center gap-2'>
                 <Button
                     className='h-7 gap-1.5 px-2 text-xs'
-                    disabled={!canUndo}
+                    aria-disabled={!canUndo}
                     onClick={() => onUndo()}
                     size='sm'
                     variant='ghost'
@@ -371,7 +375,7 @@ export function MediaTrimPanel({
                 </Button>
                 <Button
                     className='h-7 gap-1.5 px-2 text-xs'
-                    disabled={isFullSelection || !ready}
+                    aria-disabled={isFullSelection || !ready}
                     onClick={() => onReset()}
                     size='sm'
                     variant='ghost'

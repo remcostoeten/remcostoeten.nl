@@ -2,6 +2,7 @@ import { IntentLink } from '@/core/components/ui/intent-link'
 import type { BlogPost } from '@/types/semantics'
 
 import { formatPostDate } from '../data/posts'
+import { TipDismiss } from './tip-dismiss'
 
 type Props = {
     posts: readonly BlogPost[]
@@ -34,6 +35,7 @@ export function PostStrip({ posts }: Props) {
 
     return (
         <figure className='post-strip relative pt-6' aria-label='Posts on a timeline'>
+            <TipDismiss />
             <div className='relative h-20 border-b border-(--color-border-subtle)'>
                 {years.map((year) => {
                     const left = ((dayOf(`${year}-01-01`) - first) / span) * 100

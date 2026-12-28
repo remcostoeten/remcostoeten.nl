@@ -5,6 +5,7 @@ import { Download, Film, Image as ImageIcon, Loader2 } from 'lucide-react'
 import { Button } from '@/core/components/tools/ui/button'
 
 import { MediaJobStatus } from '../../components/media-job-status'
+import { PausableGif } from '../../components/pausable-gif'
 import { SegmentedControl } from '../../components/segmented-control'
 import { ToggleChip } from '../../components/toggle-chip'
 import { bytesToHuman } from '../../utils/format'
@@ -40,7 +41,7 @@ export function ExportPanel({ store }: Props) {
                 <Button
                     size='sm'
                     className='h-8 gap-1.5 text-xs'
-                    disabled={!canExport}
+                    aria-disabled={!canExport}
                     onClick={() => void store.exportMp4()}
                 >
                     {busy ? (
@@ -54,7 +55,7 @@ export function ExportPanel({ store }: Props) {
                     size='sm'
                     variant='secondary'
                     className='h-8 gap-1.5 text-xs'
-                    disabled={!canExport}
+                    aria-disabled={!canExport}
                     onClick={() => void store.exportGif()}
                 >
                     <ImageIcon aria-hidden className='size-3.5' />
@@ -71,7 +72,7 @@ export function ExportPanel({ store }: Props) {
                         <div className='basis-full' />
                         {output.mime === 'image/gif' ? (
                             <figure className='flex flex-col gap-1'>
-                                <img
+                                <PausableGif
                                     src={output.url}
                                     alt='Rendered GIF result'
                                     className='max-h-96 w-fit max-w-full border border-(--color-border-subtle)'

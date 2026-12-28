@@ -196,7 +196,7 @@ export function TileGrid({ items }: Props) {
                         data-open={isOpen ? '' : undefined}
                         key={item.slug}
                     >
-                        <div className='relative flex w-[50cqw] min-w-0 shrink-0 flex-col px-6 pb-6 max-sm:w-auto'>
+                        <div className='relative flex w-[50cqw] min-w-0 shrink-0 flex-col px-6 pb-6 max-sm:w-auto [&:has(>button:focus-visible)_h3]:text-(--tile-accent)'>
                             {item.tile}
                             {isOpen ? null : (
                                 <button

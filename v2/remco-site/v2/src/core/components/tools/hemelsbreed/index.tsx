@@ -433,7 +433,6 @@ export default function HemelsbreedTool() {
                         size='sm'
                         className='h-9 shrink-0 gap-1.5'
                         onClick={() => setEditing((value) => !value)}
-                        aria-pressed={canEdit}
                         title='Unlock to move, edit and delete circles (or hold E)'
                     >
                         {canEdit ? (
@@ -449,7 +448,6 @@ export default function HemelsbreedTool() {
                         size='sm'
                         className='h-9 shrink-0 gap-1.5'
                         onClick={() => setExpanded((value) => !value)}
-                        aria-pressed={expanded}
                         title='Toggle a bigger map'
                     >
                         {expanded ? (
@@ -477,9 +475,9 @@ export default function HemelsbreedTool() {
                 />
                 <p className='text-xs text-muted-foreground'>
                     {measuring
-                        ? 'Measure mode: click two points to read the hemelsbreed distance and bearing between them.'
+                        ? 'Measure mode: click two points, or focus the map and press Enter to use its centre, to read the hemelsbreed distance and bearing between them.'
                         : canEdit
-                          ? 'Editing: click the map to drop a circle, drag markers to move them. Circles stay put while the map is locked.'
+                          ? 'Editing: click the map or focus it and press Enter to drop a circle. Drag markers or type coordinates to move them. Circles stay put while the map is locked.'
                           : 'Locked: pan and zoom freely without nudging your circles. Toggle Editing or hold E to move, edit or delete them.'}
                 </p>
             </div>

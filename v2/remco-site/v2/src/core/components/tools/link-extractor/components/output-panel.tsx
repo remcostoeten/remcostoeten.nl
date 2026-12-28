@@ -10,6 +10,7 @@ import { cn } from '@/core/utils/cn'
 
 import type { ResizableHeight } from '../../components/resize-handle'
 import { useClipboard } from '../../hooks/use-clipboard'
+import { useSettled } from '../../hooks/use-settled'
 import { INITIAL_VISIBLE_LINES, VISIBLE_LINES_STEP } from '../constants'
 import type { LinkExtractorStore } from '../hooks/use-link-extractor-store'
 import type { Line } from '../types'
@@ -80,11 +81,19 @@ export function OutputPanel({ store, resize }: Props) {
         setVisible(INITIAL_VISIBLE_LINES)
     }
 
+    const summary = useSettled(
+        result.lines.length === 0
+            ? ''
+            : `${result.lines.length} ${result.lines.length === 1 ? 'line' : 'lines'}, ${urls.length} ${urls.length === 1 ? 'link' : 'links'}`
+    )
     const shown = result.lines.slice(0, visible)
     const hidden = result.lines.length - shown.length
 
     return (
         <section aria-label='Output' className='tool-panel flex min-w-0 flex-col p-[4px]'>
+            <p role='status' className='sr-only'>
+                {summary}
+            </p>
             <header className='flex flex-wrap items-center justify-between gap-2 border-b border-(--color-border-subtle) px-2 py-1.5'>
                 <p className='text-xs text-muted-foreground tabular-nums'>
                     {result.lines.length} line

@@ -32,6 +32,9 @@ export function ResumeLink() {
                 event.preventDefault()
                 const still = matchMedia('(prefers-reduced-motion: reduce)').matches
                 target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' })
+                target.tabIndex = -1
+                target.style.outline = 'none'
+                target.focus({ preventScroll: true })
             }}
         >
             Resume

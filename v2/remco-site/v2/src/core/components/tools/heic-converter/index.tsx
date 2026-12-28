@@ -334,7 +334,7 @@ export default function HeicConverter() {
                         <Button
                             size='sm'
                             className='h-8 gap-1.5 text-xs'
-                            disabled={busy}
+                            aria-disabled={busy}
                             onClick={() => void convert()}
                         >
                             {busy ? (
@@ -359,7 +359,7 @@ export default function HeicConverter() {
                             size='sm'
                             variant='ghost'
                             className='ml-auto h-8 gap-1.5 text-xs text-muted-foreground'
-                            disabled={busy}
+                            aria-disabled={busy}
                             onClick={() => selectFiles([])}
                         >
                             <Trash2 aria-hidden className='size-3.5' />

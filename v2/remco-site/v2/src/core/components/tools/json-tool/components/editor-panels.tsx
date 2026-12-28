@@ -9,6 +9,7 @@ import { cn } from '@/core/utils/cn'
 import { PasteButton } from '../../components/clipboard-buttons'
 import { ResizeHandle, useResizableHeight } from '../../components/resize-handle'
 import { useClipboard } from '../../hooks/use-clipboard'
+import { useSettled } from '../../hooks/use-settled'
 import { SAMPLE_INPUT } from '../constants'
 import type { JsonToolStore } from '../hooks/use-json-tool-store'
 
@@ -44,6 +45,17 @@ export function EditorPanels({ store }: Props) {
     const { input, setInput, clearInput, error, stats, output, options, pending } = store
     const { copy, copiedKey } = useClipboard()
     const resize = useResizableHeight()
+    const summary = useSettled(
+        error !== null
+            ? error.line === null
+                ? error.error
+                : `Line ${error.line}, column ${error.column}: ${error.error}`
+            : !output.ok
+              ? output.error
+              : stats === null
+                ? ''
+                : 'Valid JSON'
+    )
 
     return (
         <div className='flex flex-col'>
@@ -58,7 +70,6 @@ export function EditorPanels({ store }: Props) {
                                 'truncate text-xs tabular-nums',
                                 error === null ? 'text-muted-foreground' : 'text-red-400'
                             )}
-                            role={error === null ? undefined : 'alert'}
                         >
                             {error === null
                                 ? stats === null
@@ -151,10 +162,12 @@ export function EditorPanels({ store }: Props) {
                     </header>
 
                     <pre
-                        aria-live='polite'
+                        role='region'
+                        aria-label='Converted output'
+                        tabIndex={0}
                         {...resize.area}
                         className={cn(
-                            'h-80 overflow-auto p-2 font-mono text-sm leading-relaxed transition-opacity',
+                            'h-80 overflow-auto p-2 font-mono text-sm leading-relaxed transition-opacity outline-none focus-visible:bg-foreground/5',
                             pending && 'opacity-60',
                             !output.ok && 'text-red-400'
                         )}
@@ -168,6 +181,9 @@ export function EditorPanels({ store }: Props) {
                 </section>
             </div>
             <ResizeHandle resize={resize} label='Resize input and output' />
+            <p role='status' className='sr-only'>
+                {summary}
+            </p>
         </div>
     )
 }

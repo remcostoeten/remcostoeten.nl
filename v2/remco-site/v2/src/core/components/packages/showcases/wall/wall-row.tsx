@@ -4,6 +4,7 @@ export type RowState = 'warm' | 'open' | 'closed'
 
 type Props = {
     id: string
+    name: string
     below?: string
     order?: number
     state: RowState
@@ -16,14 +17,16 @@ const placement: Record<RowState, string> = {
     closed: 'absolute inset-x-0'
 }
 
-export function WallRow({ id, below, order, state, children }: Props) {
+export function WallRow({ id, name, below, order, state, children }: Props) {
     return (
         <div
+            aria-label={state === 'open' ? name : undefined}
             className={cn('min-w-0 overflow-hidden outline-none', placement[state])}
             data-below={below}
             data-state={state}
             data-wall-row={id}
             inert={state !== 'open'}
+            role={state === 'open' ? 'region' : undefined}
             style={{ order }}
             tabIndex={state === 'open' ? -1 : undefined}
         >

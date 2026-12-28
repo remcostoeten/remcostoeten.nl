@@ -1,5 +1,7 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
+
 import { X } from 'lucide-react'
 
 import { Button } from '@/core/components/tools/ui/button'
@@ -16,6 +18,16 @@ type Props = {
 }
 
 export function MediaJobStatus({ busy, progress, status, progressLabel, onCancel }: Props) {
+    const statusRef = useRef<HTMLParagraphElement>(null)
+    const wasBusy = useRef(busy)
+
+    useEffect(() => {
+        const ended = wasBusy.current && !busy
+        wasBusy.current = busy
+        if (ended && document.activeElement === document.body)
+            statusRef.current?.focus({ preventScroll: true })
+    }, [busy])
+
     return (
         <>
             {busy ? (
@@ -46,10 +58,12 @@ export function MediaJobStatus({ busy, progress, status, progressLabel, onCancel
             ) : null}
 
             <p
+                ref={statusRef}
+                tabIndex={-1}
                 aria-live='polite'
                 role={status.mode === 'error' ? 'alert' : undefined}
                 className={cn(
-                    'text-xs',
+                    'text-xs outline-none',
                     status.mode === 'error'
                         ? 'text-red-400'
                         : status.mode === 'success'

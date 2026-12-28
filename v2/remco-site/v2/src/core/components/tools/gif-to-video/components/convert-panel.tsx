@@ -3,6 +3,7 @@
 import { Download, Loader2, Wand2 } from 'lucide-react'
 
 import { Button } from '@/core/components/tools/ui/button'
+import { useReducedMotion } from '@/core/hooks/use-reduced-motion'
 
 import { MediaJobStatus } from '../../components/media-job-status'
 import { SegmentedControl } from '../../components/segmented-control'
@@ -16,6 +17,7 @@ type Props = {
 
 export function ConvertPanel({ store }: Props) {
     const { busy, file, options, output, progress, status } = store
+    const still = useReducedMotion()
     const savedPct =
         file && output && file.size > 0 ? Math.round((1 - output.size / file.size) * 100) : null
 
@@ -46,7 +48,7 @@ export function ConvertPanel({ store }: Props) {
                 <Button
                     size='sm'
                     className='h-8 gap-1.5 text-xs'
-                    disabled={!file || busy}
+                    aria-disabled={!file || busy}
                     onClick={() => void store.convert()}
                 >
                     {busy ? (
@@ -72,7 +74,7 @@ export function ConvertPanel({ store }: Props) {
                         src={output.url}
                         playsInline
                         controls
-                        autoPlay
+                        autoPlay={!still}
                         muted
                         loop
                         className='max-h-72 w-fit max-w-full border border-(--color-border-subtle) bg-black/40'

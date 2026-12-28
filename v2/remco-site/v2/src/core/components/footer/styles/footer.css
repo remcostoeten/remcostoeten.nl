@@ -34,6 +34,7 @@ body:has([data-own-footer]) .lm-space {
     background: #111010;
     color: oklch(98.5% 0 0);
     color-scheme: dark;
+    --foreground: oklch(98.5% 0 0);
 }
 
 .lm-foot canvas {

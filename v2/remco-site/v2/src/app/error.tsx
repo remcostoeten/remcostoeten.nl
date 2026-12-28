@@ -1,7 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { useEffect, useState, useTransition } from 'react'
+import { useEffect, useRef, useState, useTransition } from 'react'
 
 import { Destinations } from '@/core/components/status/destinations'
 import { StatusPage } from '@/core/components/status/status-page'
@@ -22,6 +22,8 @@ export default function ErrorPage({ error, retry }: Props) {
     const pathname = usePathname()
     const [pending, startTransition] = useTransition()
     const [failedAgain] = useState(() => retriedPath === pathname)
+    const [announced, setAnnounced] = useState(false)
+    const retryRef = useRef<HTMLButtonElement>(null)
     const digest = errorDigest(error)
 
     useEffect(() => {
@@ -32,7 +34,15 @@ export default function ErrorPage({ error, retry }: Props) {
         retriedPath = null
     }, [])
 
+    useEffect(() => {
+        if (!failedAgain) return
+        retryRef.current?.focus({ preventScroll: true })
+        const timer = window.setTimeout(() => setAnnounced(true), 100)
+        return () => window.clearTimeout(timer)
+    }, [failedAgain])
+
     function tryAgain() {
+        if (pending) return
         retriedPath = pathname
         startTransition(() => retry())
     }
@@ -44,9 +54,10 @@ export default function ErrorPage({ error, retry }: Props) {
                 action={
                     <>
                         <button
-                            className='btn h-8 min-w-[104px] justify-center rounded-sm px-3 disabled:cursor-default'
-                            disabled={pending}
+                            aria-disabled={pending}
+                            className='btn h-8 min-w-[104px] justify-center rounded-sm px-3 aria-disabled:cursor-default'
                             onClick={tryAgain}
+                            ref={retryRef}
                             type='button'
                         >
                             {pending ? 'Trying again' : 'Try again'}
@@ -60,7 +71,7 @@ export default function ErrorPage({ error, retry }: Props) {
                 }
                 crumb='Error'
                 lead={
-                    failedAgain && !pending
+                    announced && !pending
                         ? 'The page still failed to load.'
                         : 'This page failed to load.'
                 }

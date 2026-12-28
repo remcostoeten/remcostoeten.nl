@@ -77,7 +77,7 @@ export function TextPanel({ label, value, onChange, resize }: Props) {
     return (
         <section aria-label={label} className='relative flex min-w-0 flex-col' {...dropProps}>
             <header className='flex items-center justify-between border-b border-(--color-border-subtle) px-3 py-1'>
-                <h3 className='font-mono text-[11px] text-muted-foreground'>{label}</h3>
+                <h2 className='font-mono text-[11px] text-muted-foreground'>{label}</h2>
                 <div className='flex items-center gap-0.5'>
                     <PasteButton onPaste={onChange} />
                     <PanelAction

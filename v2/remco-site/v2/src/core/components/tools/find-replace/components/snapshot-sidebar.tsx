@@ -56,6 +56,7 @@ function SnapshotItem({
     const [renaming, setRenaming] = useState(false)
     const [draftLabel, setDraftLabel] = useState(snapshot.label)
     const clipboard = useClipboard()
+    const renameRef = useRef<HTMLButtonElement>(null)
 
     function commitRename() {
         if (draftLabel.trim() !== '') {
@@ -65,8 +66,11 @@ function SnapshotItem({
     }
 
     function handleRenameKeys(event: KeyboardEvent<HTMLInputElement>) {
+        if (event.key !== 'Enter' && event.key !== 'Escape') return
+        event.preventDefault()
         if (event.key === 'Enter') commitRename()
-        if (event.key === 'Escape') setRenaming(false)
+        else setRenaming(false)
+        requestAnimationFrame(() => renameRef.current?.focus())
     }
 
     return (
@@ -143,6 +147,7 @@ function SnapshotItem({
                     size='sm'
                     className='size-6 p-0 text-muted-foreground hover:text-foreground'
                     tip='Rename snapshot'
+                    ref={renameRef}
                     onClick={() => {
                         setDraftLabel(snapshot.label)
                         setRenaming(true)
@@ -211,9 +216,15 @@ function SnapshotItem({
                     size='sm'
                     className='size-6 p-0 text-muted-foreground hover:text-red-400'
                     tip='Delete snapshot'
-                    onClick={() => {
+                    onClick={(event) => {
+                        const row = event.currentTarget.closest('li')
+                        const neighbour =
+                            (row?.nextElementSibling ?? row?.previousElementSibling)?.querySelector(
+                                'button'
+                            ) ?? event.currentTarget.closest('aside')?.querySelector('button')
                         store.deleteSnapshot(snapshot.id)
                         toast.success('Snapshot deleted')
+                        requestAnimationFrame(() => neighbour?.focus())
                     }}
                 >
                     <Trash2 aria-hidden className='size-3' />
@@ -273,10 +284,10 @@ export function SnapshotSidebar({ store, onCompare }: Props) {
     return (
         <aside aria-label='Snapshots and history' className='tool-panel flex flex-col gap-3 p-3'>
             <div className='flex items-center justify-between gap-2'>
-                <h3 className='flex items-center gap-1.5 text-xs font-medium text-muted-foreground'>
+                <h2 className='flex items-center gap-1.5 text-xs font-medium text-muted-foreground'>
                     <FileClock aria-hidden className='size-3.5' />
                     History & snapshots
-                </h3>
+                </h2>
                 <Button
                     variant='outline'
                     size='sm'

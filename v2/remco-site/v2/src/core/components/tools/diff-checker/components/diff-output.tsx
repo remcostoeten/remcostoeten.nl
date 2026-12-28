@@ -6,6 +6,7 @@ import { ChevronDown, ChevronUp, Columns2, Rows3 } from 'lucide-react'
 
 import { plural } from '@/core/components/tools/shared/plural'
 import { Button } from '@/core/components/tools/ui/button'
+import { announce } from '@/core/components/tools/ui/toast'
 import { cn } from '@/core/utils/cn'
 
 import { SegmentedControl } from '../../components/segmented-control'
@@ -255,6 +256,7 @@ export function DiffOutput({ leftText, rightText, leftLabel, rightLabel }: Props
         setActiveHunk(clamped)
         const element = containerRef.current?.querySelector(`[data-hunk-start="${clamped}"]`)
         element?.scrollIntoView({ block: 'center' })
+        announce(`Change ${clamped + 1} of ${hunkCount}`)
     }
 
     const seenHunks = new Set<number>()
@@ -317,7 +319,7 @@ export function DiffOutput({ leftText, rightText, leftLabel, rightLabel }: Props
 
             <div
                 ref={containerRef}
-                className='max-h-[32rem] overflow-auto border border-(--color-border-subtle) bg-background/50 font-mono text-xs leading-relaxed'
+                className='max-h-[32rem] overflow-auto border border-(--color-border-subtle) bg-background/50 font-mono text-xs leading-relaxed outline-none focus-visible:border-foreground/45'
                 tabIndex={0}
                 role='region'
                 aria-label='Diff content'
@@ -333,13 +335,15 @@ export function DiffOutput({ leftText, rightText, leftLabel, rightLabel }: Props
                                 <button
                                     key={`collapsed-${row.groupIndex}`}
                                     type='button'
-                                    onClick={() =>
+                                    onClick={() => {
+                                        containerRef.current?.focus({ preventScroll: true })
                                         setExpandedGroups((groups) => {
                                             const next = new Set(groups)
                                             next.add(row.groupIndex)
                                             return next
                                         })
-                                    }
+                                        announce(`${row.count} lines expanded`)
+                                    }}
                                     className='block w-full border-y border-(--color-border-subtle) bg-muted/40 px-3 py-1 text-center text-[11px] text-muted-foreground transition-colors hover:text-foreground focus-visible:border-foreground/45 focus-visible:outline-none'
                                 >
                                     Expand {row.count} unchanged lines

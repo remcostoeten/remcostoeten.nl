@@ -13,7 +13,7 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 }
 
 const base =
-    'inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border text-xs font-medium outline-none [transition:color_200ms_ease,background-color_200ms_ease,border-color_200ms_ease,scale_160ms_var(--ease-out-quint)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 [&_svg]:shrink-0'
+    'inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border text-xs font-medium outline-none [transition:color_200ms_ease,background-color_200ms_ease,border-color_200ms_ease,scale_160ms_var(--ease-out-quint)] active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 aria-disabled:cursor-default aria-disabled:opacity-50 [&_svg]:shrink-0'
 
 const variants = {
     default:
@@ -42,6 +42,7 @@ export function Button({
     tipAlign,
     children,
     ref,
+    onClick,
     ...props
 }: Props) {
     const classes = cn(base, variants[variant], sizes[size], className)
@@ -58,6 +59,7 @@ export function Button({
             ref={ref}
             type='button'
             {...props}
+            onClick={props['aria-disabled'] ? undefined : onClick}
         >
             {children}
         </button>

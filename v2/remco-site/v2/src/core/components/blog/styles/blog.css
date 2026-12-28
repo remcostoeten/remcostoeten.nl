@@ -124,9 +124,17 @@
         transform 150ms var(--ease-out-quint);
 }
 
-.post-strip-bar:is(:hover, :focus-visible) .post-strip-tip {
+.post-strip-bar:is(:hover, :focus-visible):not([data-dismissed]) .post-strip-tip {
     opacity: 1;
+    pointer-events: auto;
     transform: none;
+}
+
+.post-strip-tip::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: 9px;
 }
 
 .post-strip:has(.post-strip-bar:is(:hover, :focus-visible))

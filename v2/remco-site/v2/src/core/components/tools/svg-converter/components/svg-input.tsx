@@ -99,6 +99,8 @@ export function SvgInput({
                 ref={fileRef}
                 className='sr-only'
                 type='file'
+                aria-label='Upload SVG files'
+                tabIndex={-1}
                 accept='.svg,image/svg+xml'
                 multiple
                 onChange={(event) => {
@@ -132,11 +134,9 @@ export function SvgInput({
                     className='max-h-64 min-h-32 w-full resize-y border border-(--color-border-subtle) bg-(--color-project-card-inner) p-3 font-mono text-xs leading-5 transition-colors outline-none focus-visible:border-foreground/45'
                 />
             </div>
-            {message ? (
-                <p role='status' className='mt-2 text-xs text-muted-foreground'>
-                    {message}
-                </p>
-            ) : null}
+            <p role='status' className={message ? 'mt-2 text-xs text-muted-foreground' : 'sr-only'}>
+                {message}
+            </p>
         </section>
     )
 }

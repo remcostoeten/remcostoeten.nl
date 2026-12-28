@@ -185,8 +185,15 @@
 }
 
 .ps-id {
+    position: relative;
     color: var(--foreground);
     letter-spacing: 0.06em;
+}
+
+.ps-id::after {
+    content: '';
+    position: absolute;
+    inset: -9px -4px;
 }
 
 .ps-id span {

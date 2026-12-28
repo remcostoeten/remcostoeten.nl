@@ -6,7 +6,7 @@ import type * as L from 'leaflet'
 import { MapPin, Trash2, Layers, Loader2, LocateFixed, Search, Check } from 'lucide-react'
 
 import { confirmStep } from '@/core/components/tools/shared/confirm-step'
-import { toast } from '@/core/components/tools/ui/toast'
+import { announce, toast } from '@/core/components/tools/ui/toast'
 
 import { PasteButton } from '../components/clipboard-buttons'
 import { SendToTool } from '../components/send-to-tool'
@@ -124,6 +124,10 @@ async function handlePopupCopyClick(event: Event, copyText: CopyText) {
     window.setTimeout(() => trigger.removeAttribute('data-copied'), 1200)
 }
 
+function pinName(p: SavedPoint): string {
+    return p.city ?? `${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}`
+}
+
 function searchErrorMessage(status: number): string {
     if (status === 429) return 'Search is busy. Try again in a moment.'
     return 'Search failed. Try again.'
@@ -145,6 +149,8 @@ export default function CoordinateMarkerTool() {
     const [searchError, setSearchError] = useState<string | null>(null)
     const [showSuggestions, setShowSuggestions] = useState(false)
     const searchRef = useRef<AbortController | null>(null)
+    const inputRef = useRef<HTMLInputElement>(null)
+    const listRef = useRef<HTMLUListElement>(null)
     const [locating, setLocating] = useState(false)
     const { copy, copiedKey } = useClipboard(1200)
 
@@ -159,6 +165,7 @@ export default function CoordinateMarkerTool() {
                 savePoints(next)
                 return next
             })
+            announce(info.city ? `Address found: ${info.city}` : 'No address found for the pin')
         })
     }, [])
 
@@ -178,6 +185,7 @@ export default function CoordinateMarkerTool() {
                 return next
             })
             resolveAddress(id, lat, lng)
+            announce(`Pin added at ${lat.toFixed(5)}, ${lng.toFixed(5)}`)
             return id
         },
         [resolveAddress]
@@ -290,9 +298,10 @@ export default function CoordinateMarkerTool() {
             if (existing) {
                 existing.setLatLng([p.lat, p.lng])
                 existing.setPopupContent(popupHtml(p))
+                existing.getElement()?.setAttribute('title', pinName(p))
             } else {
                 const marker = leaflet
-                    .marker([p.lat, p.lng], { icon: createPinIcon(leaflet) })
+                    .marker([p.lat, p.lng], { icon: createPinIcon(leaflet), title: pinName(p) })
                     .addTo(map)
                     .bindPopup(popupHtml(p), {
                         className: 'crds-popup',
@@ -304,11 +313,17 @@ export default function CoordinateMarkerTool() {
         }
     }
 
-    const removePoint = useCallback((id: string) => {
+    const removePoint = useCallback((id: string, index: number) => {
         setPoints((prev) => {
             const next = prev.filter((p) => p.id !== id)
             savePoints(next)
             return next
+        })
+        announce('Pin removed')
+        requestAnimationFrame(() => {
+            const rows = listRef.current?.querySelectorAll<HTMLButtonElement>('[data-pin]')
+            if (rows?.length) rows[Math.min(index, rows.length - 1)].focus()
+            else inputRef.current?.focus({ preventScroll: true })
         })
     }, [])
 
@@ -383,6 +398,7 @@ export default function CoordinateMarkerTool() {
             setSearchedQuery(null)
             setSuggestions([])
             setShowSuggestions(false)
+            inputRef.current?.focus()
         },
         [addPoint]
     )
@@ -470,7 +486,10 @@ export default function CoordinateMarkerTool() {
                             window.setTimeout(() => setShowSuggestions(false), 150)
                         }}
                         onKeyDown={(e) => {
-                            if (e.key === 'Escape') setShowSuggestions(false)
+                            if (e.key !== 'Escape') return
+                            e.preventDefault()
+                            inputRef.current?.focus()
+                            setShowSuggestions(false)
                         }}
                     >
                         <button
@@ -482,6 +501,7 @@ export default function CoordinateMarkerTool() {
                             <Search aria-hidden className='size-4' />
                         </button>
                         <input
+                            ref={inputRef}
                             type='search'
                             name='place'
                             aria-label='Search for an address, city or place'
@@ -566,18 +586,38 @@ export default function CoordinateMarkerTool() {
                                 )}
                             </div>
                         ) : null}
+                        <p role='status' className='sr-only'>
+                            {searching
+                                ? 'Searching…'
+                                : showSuggestions && searchedQuery !== null && !searchError
+                                  ? `${suggestions.length} result${suggestions.length === 1 ? '' : 's'}`
+                                  : ''}
+                        </p>
                     </form>
 
                     <div className='ps-card'>
                         <div
                             ref={containerRef}
-                            className={`h-[420px] w-full overflow-hidden rounded-[3px] border transition-colors @3xl:h-[560px] ${
+                            className={`group/map h-[420px] w-full overflow-hidden rounded-[3px] border transition-colors @3xl:h-[560px] ${
                                 addMode ? 'border-foreground/40' : 'border-(--color-border-subtle)'
                             }`}
                             style={{ cursor: addMode ? 'crosshair' : '' }}
                             role='application'
-                            aria-label='Interactive map, click to drop a coordinate marker'
-                        />
+                            aria-label='Interactive map. Arrow keys pan, plus and minus zoom. In add mode, click or press Enter to drop a pin at the centre.'
+                            onKeyDown={(event) => {
+                                const map = mapRef.current
+                                if (event.key !== 'Enter' || !addMode || !map) return
+                                if (event.target !== event.currentTarget) return
+                                event.preventDefault()
+                                const center = map.getCenter()
+                                addPoint(center.lat, center.lng)
+                            }}
+                        >
+                            <span
+                                aria-hidden
+                                className={`pointer-events-none absolute top-1/2 left-1/2 z-[450] hidden size-3 -translate-1/2 rounded-full border-2 border-white ${addMode ? 'group-focus-visible/map:block' : ''}`}
+                            />
+                        </div>
                         <div className='absolute top-2 right-2 z-[900] flex items-center gap-2 rounded-md border border-(--color-border-subtle) bg-(--color-card-bg) px-2 py-1.5 shadow-lg shadow-black/40 backdrop-blur'>
                             <button
                                 type='button'
@@ -610,9 +650,9 @@ export default function CoordinateMarkerTool() {
                     </div>
 
                     <p className='text-xs text-muted-foreground'>
-                        Toggle <span className='text-foreground'>Add mode</span>, then click the map
-                        to drop a pin. Search for an address, or click any coordinate or city to
-                        copy. Works worldwide.
+                        Toggle <span className='text-foreground'>Add mode</span>, then click the
+                        map, or focus it and press Enter, to drop a pin. Search for an address, or
+                        click any coordinate or city to copy. Works worldwide.
                     </p>
                 </div>
 
@@ -649,8 +689,11 @@ export default function CoordinateMarkerTool() {
                             map to save a coordinate.
                         </div>
                     ) : (
-                        <ul className='flex max-h-[560px] flex-col gap-2 overflow-y-auto pr-1'>
-                            {points.map((p) => {
+                        <ul
+                            ref={listRef}
+                            className='flex max-h-[560px] flex-col gap-2 overflow-y-auto pr-1'
+                        >
+                            {points.map((p, index) => {
                                 const street = [p.street, p.houseNumber].filter(Boolean).join(' ')
                                 const cityLine = [p.postcode, p.city].filter(Boolean).join(' ')
                                 return (
@@ -661,6 +704,7 @@ export default function CoordinateMarkerTool() {
                                         <div className='flex items-start gap-2 border-b border-(--color-border-subtle) bg-(--color-button-bg) px-3 py-2'>
                                             <MapPin className='mt-0.5 size-3.5 shrink-0 text-foreground/70' />
                                             <button
+                                                data-pin=''
                                                 onClick={() => flyTo(p)}
                                                 className='min-w-0 flex-1 text-left'
                                             >
@@ -685,9 +729,9 @@ export default function CoordinateMarkerTool() {
                                                 )}
                                             </button>
                                             <button
-                                                onClick={() => removePoint(p.id)}
+                                                onClick={() => removePoint(p.id, index)}
                                                 className='shrink-0 rounded p-1 text-muted-foreground transition-colors hover:bg-red-500/10 hover:text-red-400'
-                                                aria-label='Remove pin'
+                                                aria-label={`Remove pin ${pinName(p)}`}
                                             >
                                                 <Trash2 className='size-3.5' />
                                             </button>
@@ -711,6 +755,7 @@ export default function CoordinateMarkerTool() {
                                                     </dt>
                                                     <dd>
                                                         <CopyValue
+                                                            label='city'
                                                             value={cityLine}
                                                             copied={copiedKey === `${p.id}:city`}
                                                             onCopy={() =>
@@ -735,6 +780,7 @@ export default function CoordinateMarkerTool() {
                                             </dt>
                                             <dd>
                                                 <CopyValue
+                                                    label='latitude'
                                                     value={p.lat.toFixed(6)}
                                                     mono
                                                     copied={copiedKey === `${p.id}:lat`}
@@ -748,6 +794,7 @@ export default function CoordinateMarkerTool() {
                                             </dt>
                                             <dd>
                                                 <CopyValue
+                                                    label='longitude'
                                                     value={p.lng.toFixed(6)}
                                                     mono
                                                     copied={copiedKey === `${p.id}:lng`}
@@ -775,11 +822,13 @@ export default function CoordinateMarkerTool() {
 }
 
 function CopyValue({
+    label,
     value,
     onCopy,
     copied,
     mono
 }: {
+    label: string
     value: string
     onCopy: () => void
     copied: boolean
@@ -789,6 +838,7 @@ function CopyValue({
         <button
             type='button'
             onClick={onCopy}
+            aria-label={`Copy ${label} ${value}`}
             title={copied ? 'Copied!' : 'Click to copy'}
             className={`group/copy -mx-1 inline-flex max-w-full items-center gap-1.5 truncate rounded px-1 py-0.5 text-left transition-colors hover:bg-(--color-button-bg) ${
                 mono ? 'font-mono' : ''

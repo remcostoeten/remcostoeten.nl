@@ -26,7 +26,7 @@ export function CheckChip({ checked, onToggle, children, hint, align }: Props) {
             className={cn(
                 'inline-flex h-8 cursor-pointer items-center gap-2 rounded-sm border px-2.5 font-mono text-[11px] outline-none [transition:color_150ms_ease,background-color_150ms_ease,border-color_150ms_ease,scale_160ms_var(--ease-out-quint)] active:scale-[0.97]',
                 checked
-                    ? 'border-foreground/25 bg-(--color-button-bg-hover) text-foreground'
+                    ? 'border-foreground/25 bg-(--color-button-bg-hover) text-foreground focus-visible:border-foreground/70'
                     : 'border-(--color-border-subtle) bg-(--color-card-bg) text-muted-foreground hover:text-foreground focus-visible:border-foreground/45 focus-visible:text-foreground'
             )}
         >

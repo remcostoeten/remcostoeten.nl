@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { KeyboardEvent } from 'react'
 
 import { Copy, Pencil, Pin, Plus, Trash2 } from 'lucide-react'
@@ -32,6 +32,7 @@ export function WorkspaceBar({ store }: Props) {
     const [renamingId, setRenamingId] = useState<string | null>(null)
     const [draftName, setDraftName] = useState('')
 
+    const navRef = useRef<HTMLElement>(null)
     const sorted = [...workspaces].sort((a, b) => Number(b.pinned) - Number(a.pinned))
 
     function startRename(id: string, currentName: string) {
@@ -47,8 +48,14 @@ export function WorkspaceBar({ store }: Props) {
     }
 
     function handleRenameKeys(event: KeyboardEvent<HTMLInputElement>) {
+        if (event.key !== 'Enter' && event.key !== 'Escape') return
+        event.preventDefault()
+        const id = renamingId
         if (event.key === 'Enter') commitRename()
-        if (event.key === 'Escape') setRenamingId(null)
+        else setRenamingId(null)
+        requestAnimationFrame(() =>
+            navRef.current?.querySelector<HTMLButtonElement>(`[data-workspace="${id}"]`)?.focus()
+        )
     }
 
     function removeWorkspace(id: string, name: string) {
@@ -65,7 +72,7 @@ export function WorkspaceBar({ store }: Props) {
     }
 
     return (
-        <nav aria-label='Workspaces' className='flex flex-wrap items-center gap-1.5'>
+        <nav ref={navRef} aria-label='Workspaces' className='flex flex-wrap items-center gap-1.5'>
             <ul role='list' className='flex flex-wrap items-center gap-1.5'>
                 {sorted.map((item) => {
                     const active = item.id === workspace.id
@@ -85,6 +92,7 @@ export function WorkspaceBar({ store }: Props) {
                             ) : (
                                 <button
                                     type='button'
+                                    data-workspace={item.id}
                                     aria-current={active ? 'true' : undefined}
                                     onClick={() => switchWorkspace(item.id)}
                                     onDoubleClick={() => startRename(item.id, item.name)}

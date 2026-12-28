@@ -16,7 +16,7 @@ Once you start writing more often, unfinished posts start piling up in the repo.
 
 Here's what the final experience looks like: the admin can toggle between viewing all posts (including drafts) or just the published ones:
 
-<Video src="/blog/draft-demo.mp4" width="684" height="988" loop muted className="my-8" />
+<Video src="/blog/draft-demo.mp4" description="Screen recording without sound: the previous version of this site. I sign in with GitHub through the :signin command, after which draft posts show up in the list with a Draft label." width="684" height="988" loop muted className="my-8" />
 
 I already had GitHub OAuth in place for a private admin area, plus a server-side admin check based on role and email. That made the draft flow fairly small to implement.
 

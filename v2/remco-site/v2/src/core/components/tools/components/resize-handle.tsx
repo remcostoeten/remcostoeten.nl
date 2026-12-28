@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, PointerEvent, RefCallback } from 'react'
 
 import { cn } from '@/core/utils/cn'
@@ -76,6 +76,9 @@ type Props = {
 export function ResizeHandle({ resize, label = 'Resize editor height', className }: Props) {
     const dragRef = useRef<Drag | null>(null)
     const [dragging, setDragging] = useState(false)
+    const [measured, setMeasured] = useState(MIN_HEIGHT)
+
+    useEffect(() => setMeasured(clamp(resize.currentHeight())), [])
 
     function onPointerDown(event: PointerEvent<HTMLDivElement>) {
         event.preventDefault()
@@ -122,7 +125,7 @@ export function ResizeHandle({ resize, label = 'Resize editor height', className
             aria-label={`${label}. Arrow keys to change, Enter to reset.`}
             aria-valuemin={MIN_HEIGHT}
             aria-valuemax={MAX_HEIGHT}
-            aria-valuenow={resize.height ?? undefined}
+            aria-valuenow={resize.height ?? measured}
             tabIndex={0}
             data-tip='Drag to resize, double-click to reset'
             onPointerDown={onPointerDown}

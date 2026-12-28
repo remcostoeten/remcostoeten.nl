@@ -88,6 +88,12 @@ export function MediaTimeline({
     }
 
     function nudge(event: KeyboardEvent<HTMLDivElement>, edge: TrimEdge) {
+        if (event.key === 'Home' || event.key === 'End') {
+            event.preventDefault()
+            event.stopPropagation()
+            onTrim(rangeFor(trim, edge, event.key === 'Home' ? 0 : duration), edge)
+            return
+        }
         const direction = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key]
         if (!direction) return
         event.preventDefault()
@@ -111,7 +117,7 @@ export function MediaTimeline({
                 )}
                 onKeyDown={(event) => nudge(event, edge)}
                 onKeyUp={(event) => {
-                    if (event.key.startsWith('Arrow')) onCommit()
+                    if (/^(Arrow|Home|End)/.test(event.key)) onCommit()
                 }}
                 onPointerDown={(event) => {
                     event.stopPropagation()

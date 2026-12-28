@@ -86,7 +86,14 @@ export function FooterStage({ linocut = false, children, summary, weather }: Pro
             data-linocut={linocut ? '' : undefined}
             ref={spaceRef}
         >
-            <div className='lm-foot' ref={footRef}>
+            <div
+                className='lm-foot'
+                onFocus={(event) => {
+                    if (event.target.matches(':focus-visible'))
+                        spaceRef.current?.scrollIntoView({ block: 'end' })
+                }}
+                ref={footRef}
+            >
                 <canvas
                     aria-label={
                         linocut
@@ -108,16 +115,16 @@ export function FooterStage({ linocut = false, children, summary, weather }: Pro
                                 title='Live weather in Lemmer. Click to preview weather, double-click to return to live.'
                                 type='button'
                             >
-                                {summary ?? 'Calm'}
+                                <span className='sr-only'>Preview weather: </span>
+                                <span data-weather-label>{summary ?? 'Calm'}</span>
                             </button>
+                            <span aria-live='polite' className='sr-only' data-weather-status />
                             <span className='lm-loc'>
                                 <span>Lemmer ·{'\u00A0'}</span>
-                                <time
-                                    aria-label='00:00:00'
-                                    className='lm-clock'
-                                    dateTime='00:00:00'
-                                    ref={clockRef}
-                                >
+                                <time className='lm-clock' dateTime='00:00:00' ref={clockRef}>
+                                    <span className='sr-only' data-clock-text>
+                                        00:00:00
+                                    </span>
                                     {CLOCK_SLOTS.map((slot, index) => (
                                         <Fragment key={slot.key}>
                                             {index === 2 || index === 4 ? (

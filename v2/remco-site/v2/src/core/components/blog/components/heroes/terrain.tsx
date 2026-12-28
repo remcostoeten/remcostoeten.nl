@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react'
 
+import { stillMotion } from '@/core/utils/still-motion'
+
 const IDLE_MS = 1800
 const RIPPLES = 4
 const MAX_RATIO = 1.25
@@ -166,6 +168,7 @@ export function TerrainHero() {
         let frame = 0
         let visible = false
         let last = begin
+        const still = stillMotion()
 
         function background() {
             let node: HTMLElement | null = canvas!.parentElement
@@ -208,7 +211,7 @@ export function TerrainHero() {
             gl!.uniform1f(uniform.active, active)
             gl!.uniform3fv(uniform.ripple, ripples)
             gl!.drawArrays(gl!.TRIANGLES, 0, 3)
-            frame = requestAnimationFrame(tick)
+            frame = still.matches ? 0 : requestAnimationFrame(tick)
         }
 
         function start() {
@@ -249,7 +252,15 @@ export function TerrainHero() {
             else start()
         }
 
-        const sizes = new ResizeObserver(resize)
+        function redraw() {
+            stop()
+            start()
+        }
+
+        const sizes = new ResizeObserver(() => {
+            resize()
+            redraw()
+        })
         sizes.observe(canvas)
         const views = new IntersectionObserver(([entry]) => {
             visible = entry.isIntersecting
@@ -257,7 +268,11 @@ export function TerrainHero() {
             else stop()
         })
         views.observe(canvas)
-        const theme = new MutationObserver(background)
+        const theme = new MutationObserver(() => {
+            background()
+            redraw()
+        })
+        still.addEventListener('change', redraw)
         theme.observe(document.documentElement, { attributeFilter: ['class'] })
         window.addEventListener('pointermove', move, { passive: true })
         window.addEventListener('pointerdown', press, { passive: true })
@@ -268,6 +283,7 @@ export function TerrainHero() {
             sizes.disconnect()
             views.disconnect()
             theme.disconnect()
+            still.removeEventListener('change', redraw)
             window.removeEventListener('pointermove', move)
             window.removeEventListener('pointerdown', press)
             document.removeEventListener('visibilitychange', visibility)

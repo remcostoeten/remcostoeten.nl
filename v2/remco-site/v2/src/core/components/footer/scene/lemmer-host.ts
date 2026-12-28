@@ -1,3 +1,4 @@
+import { stillMotion } from '@/core/utils/still-motion'
 import type { LemmerWeather } from '@/types/semantics'
 
 import { SCENE_H, type HostMessage, type SceneMessage } from './lemmer-protocol'
@@ -59,7 +60,7 @@ export function mountLemmerScene({
     readout,
     weather
 }: Props) {
-    const reduceQuery = matchMedia('(prefers-reduced-motion: reduce)')
+    const reduceQuery = stillMotion()
     let reduced = reduceQuery.matches
     let worker: Worker | null = null
     let scene: ReturnType<typeof import('./lemmer-scene').createLemmerScene> | undefined
@@ -117,6 +118,9 @@ export function mountLemmerScene({
         }
     )
     let lastClockHms = ''
+    const clockText = clock.querySelector('[data-clock-text]')
+    const weatherLabel = readout.querySelector('[data-weather-label]') ?? readout
+    const weatherStatus = foot.querySelector('[data-weather-status]')
     let clockTimer = 0
     let visible = false
     let preview = -1
@@ -201,7 +205,7 @@ export function mountLemmerScene({
         if (!instant && hms === lastClockHms) return
         lastClockHms = hms
         clock.dateTime = hms
-        clock.setAttribute('aria-label', hms)
+        if (clockText) clockText.textContent = hms
         const digits = [hour[0], hour[1], minute[0], minute[1], second[0], second[1]].map(Number)
         for (let i = 0; i < clockSlots.length; i++) setSlot(clockSlots[i], digits[i], instant)
     }
@@ -216,33 +220,38 @@ export function mountLemmerScene({
         if (!visible || document.hidden) return
         const delay = 1000 - (Date.now() % 1000) + 20
         clockTimer = window.setTimeout(() => {
-            tick(false)
+            tick(reduced)
             scheduleClock()
         }, delay)
     }
 
     function showWeather() {
         const shown = preview < 0 ? null : previews[preview]
-        if (shown) readout.textContent = `${shown.label} · ${preview + 1}/${previews.length}`
-        else readout.textContent = weather ? describeWeather(weather) : 'Calm'
+        if (shown) weatherLabel.textContent = `${shown.label} · ${preview + 1}/${previews.length}`
+        else weatherLabel.textContent = weather ? describeWeather(weather) : 'Calm'
         send({ type: 'preview', index: preview })
+    }
+
+    function announceWeather() {
+        showWeather()
+        if (weatherStatus) weatherStatus.textContent = weatherLabel.textContent
     }
 
     function onReadoutClick() {
         preview = preview + 1 < previews.length ? preview + 1 : -1
-        showWeather()
+        announceWeather()
     }
 
     function onReadoutDblClick() {
         if (preview < 0) return
         preview = -1
-        showWeather()
+        announceWeather()
     }
 
     function onReadoutKeyDown(event: KeyboardEvent) {
         if (event.key !== 'Escape' || preview < 0) return
         preview = -1
-        showWeather()
+        announceWeather()
     }
 
     function onScroll() {
@@ -274,8 +283,8 @@ export function mountLemmerScene({
         }
     }
 
-    function onReduceChange(event: MediaQueryListEvent) {
-        reduced = event.matches
+    function onReduceChange() {
+        reduced = reduceQuery.matches
         send({ type: 'reduced', value: reduced })
         reveal()
     }

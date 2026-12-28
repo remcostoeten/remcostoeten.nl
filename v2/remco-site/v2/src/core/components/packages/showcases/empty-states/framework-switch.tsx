@@ -1,27 +1,18 @@
 'use client'
 
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { useRef, type PointerEvent } from 'react'
 
 import { cn } from '@/core/utils/cn'
 
-import { frameworks, type Framework } from './framework'
+import { frameworks } from './framework'
 import { useFramework } from './framework-context'
 
 type Props = {
     search: string
 }
 
-function isPlainPress(event: PointerEvent) {
-    const modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
-    return event.pointerType === 'mouse' && event.button === 0 && !modified
-}
-
 export function FrameworkSwitch({ search }: Props) {
-    const router = useRouter()
     const { framework, choose } = useFramework()
-    const pressedRef = useRef<Framework | null>(null)
 
     return (
         <nav
@@ -48,17 +39,7 @@ export function FrameworkSwitch({ search }: Props) {
                     href={`${href}${search}`}
                     key={id}
                     onClick={(event) => {
-                        if (pressedRef.current === id) event.preventDefault()
-                        else if (!event.metaKey && !event.ctrlKey && !event.shiftKey) choose(id)
-                        pressedRef.current = null
-                    }}
-                    onPointerDown={(event) => {
-                        pressedRef.current = null
-                        if (!isPlainPress(event)) return
-                        pressedRef.current = id
-                        if (id === framework) return
-                        choose(id)
-                        router.replace(`${href}${search}`, { scroll: false })
+                        if (!event.metaKey && !event.ctrlKey && !event.shiftKey) choose(id)
                     }}
                     prefetch
                     replace

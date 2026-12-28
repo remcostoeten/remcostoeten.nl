@@ -1,4 +1,5 @@
 import { prefersReducedMotion } from '@/core/components/packages/empty-state/illustration-motion'
+import { stillMotion } from '@/core/utils/still-motion'
 
 const settleMs = 150
 
@@ -86,7 +87,10 @@ function onIntersect(entries: IntersectionObserverEntry[]) {
  */
 export function playWhileVisible(tile: HTMLElement | null) {
     if (!tile) return
-    if (tiles.size === 0) addEventListener('scroll', onScroll, { passive: true })
+    if (tiles.size === 0) {
+        addEventListener('scroll', onScroll, { passive: true })
+        stillMotion().addEventListener('change', requestSync)
+    }
     observer ??= new IntersectionObserver(onIntersect)
     tiles.add(tile)
     observer.observe(tile)
@@ -98,6 +102,7 @@ export function playWhileVisible(tile: HTMLElement | null) {
         delete tile.dataset.loop
         if (tiles.size > 0) return
         removeEventListener('scroll', onScroll)
+        stillMotion().removeEventListener('change', requestSync)
         clearTimeout(settleTimer)
         cancelAnimationFrame(syncFrame)
         syncFrame = 0

@@ -245,6 +245,28 @@
     }
 
     .ai-set {
+        flex: 0 1 auto;
+        flex-wrap: wrap;
+        min-width: 0;
+        padding-right: 0;
+        animation: none;
+    }
+
+    .ai-set[aria-hidden] {
+        display: none;
+    }
+}
+
+html[data-motion='paused'] {
+    .ai-row {
+        justify-content: center;
+    }
+
+    .ai-set {
+        flex: 0 1 auto;
+        flex-wrap: wrap;
+        min-width: 0;
+        padding-right: 0;
         animation: none;
     }
 

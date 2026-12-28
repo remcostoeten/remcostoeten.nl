@@ -1,3 +1,5 @@
+import { stillMotion } from '@/core/utils/still-motion'
+
 import { GOLD, HEIGHT, JADE, MAX_DENSITY, WIDTH } from '../../data/portrait-scene'
 import { createAura } from './aura'
 import { createEngraving } from './engraving'
@@ -54,7 +56,7 @@ async function buildStage(scene: Scene, art: HTMLCanvasElement, font: string, wi
 export async function mountPortrait(art: HTMLCanvasElement, font: string, signal: AbortSignal) {
     const scene = createScene()
     const minFrame = matchMedia('(pointer: coarse)').matches ? MIN_TOUCH_FRAME_MS : MIN_FRAME_MS
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
+    const reduceMotion = stillMotion()
     let stage = await buildStage(scene, art, font, sharpWidth(art))
     if (signal.aborted) return stage.field.stop()
     let building = false
@@ -258,6 +260,7 @@ export async function mountPortrait(art: HTMLCanvasElement, font: string, signal
 
     function focus() {
         scene.focused = art.matches(':focus-visible')
+        wake()
     }
 
     show()

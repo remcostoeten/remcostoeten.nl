@@ -10,6 +10,7 @@ import { cn } from '@/core/utils/cn'
 
 import type { RadiusCircle } from '../types'
 import { bearing, compass, formatKm, haversineKm, PALETTE } from '../utils/geo'
+import { CoordinateInput } from './coordinate-input'
 
 type Props = {
     circles: RadiusCircle[]
@@ -37,6 +38,21 @@ export function CircleList({
     onFocus
 }: Props) {
     const rowRefs = useRef<Map<string, HTMLLIElement>>(new Map())
+    const listRef = useRef<HTMLUListElement>(null)
+    const emptyRef = useRef<HTMLParagraphElement>(null)
+
+    function focusRow(index: number) {
+        requestAnimationFrame(() => {
+            const rows = listRef.current?.querySelectorAll<HTMLButtonElement>('[data-select]')
+            if (rows?.length) rows[Math.min(index, rows.length - 1)].focus()
+            else emptyRef.current?.focus()
+        })
+    }
+
+    function move(button: HTMLButtonElement, id: string, direction: -1 | 1) {
+        onReorder(id, direction)
+        requestAnimationFrame(() => button.focus())
+    }
 
     useEffect(() => {
         if (!selectedId) return
@@ -45,7 +61,11 @@ export function CircleList({
 
     if (circles.length === 0) {
         return (
-            <p className='border border-dashed border-(--color-border-subtle) bg-(--color-card-bg) px-3 py-6 text-center text-sm text-muted-foreground'>
+            <p
+                ref={emptyRef}
+                tabIndex={-1}
+                className='border border-dashed border-(--color-border-subtle) bg-(--color-card-bg) px-3 py-6 text-center text-sm text-muted-foreground outline-none'
+            >
                 No circles yet. Search a location or, with editing unlocked, click the map to drop
                 your first radius.
             </p>
@@ -55,7 +75,7 @@ export function CircleList({
     const selected = circles.find((circle) => circle.id === selectedId) ?? null
 
     return (
-        <ul className='flex flex-col gap-2' role='list'>
+        <ul ref={listRef} className='flex flex-col gap-2' role='list'>
             {circles.map((circle, index) => {
                 const isSelected = circle.id === selectedId
                 const distance =
@@ -75,20 +95,30 @@ export function CircleList({
                         }}
                         className={cn(
                             'flex flex-col gap-2 border bg-(--color-card-bg) p-3 transition-colors',
-                            isSelected
-                                ? 'border-(--color-border-subtle)'
-                                : 'border-(--color-border-subtle)'
+                            isSelected ? 'border-foreground/30' : 'border-(--color-border-subtle)'
                         )}
                         onClick={() => onSelect(circle.id)}
                         onMouseEnter={() => onHover(circle.id)}
                         onMouseLeave={() => onHover(null)}
                     >
                         <div className='flex items-center gap-2'>
-                            <span
-                                aria-hidden
-                                className='size-3 shrink-0 rounded-full'
-                                style={{ backgroundColor: circle.color }}
-                            />
+                            <button
+                                type='button'
+                                data-select=''
+                                aria-pressed={isSelected}
+                                aria-label={`Select ${circle.label} at ${circle.lat.toFixed(5)}, ${circle.lng.toFixed(5)}`}
+                                onClick={(event) => {
+                                    event.stopPropagation()
+                                    onSelect(circle.id)
+                                }}
+                                className='flex size-6 shrink-0 items-center justify-center rounded-sm outline-none hover:bg-(--color-button-bg-hover) focus-visible:bg-foreground/20 aria-pressed:bg-(--color-button-bg-hover) aria-pressed:focus-visible:bg-foreground/20'
+                            >
+                                <span
+                                    aria-hidden
+                                    className='size-3 rounded-full'
+                                    style={{ backgroundColor: circle.color }}
+                                />
+                            </button>
                             <Input
                                 autoComplete='off'
                                 value={circle.label}
@@ -151,8 +181,9 @@ export function CircleList({
                                     onClick={(event) => {
                                         event.stopPropagation()
                                         onRemove(circle.id)
+                                        focusRow(index)
                                     }}
-                                    aria-label='Delete circle'
+                                    aria-label={`Delete ${circle.label}`}
                                 >
                                     <Trash2 className='size-3.5' />
                                 </Button>
@@ -203,6 +234,23 @@ export function CircleList({
 
                         {editable && (
                             <div className='flex items-center gap-1.5'>
+                                <CoordinateInput
+                                    label={`Latitude of ${circle.label}`}
+                                    value={circle.lat}
+                                    limit={90}
+                                    onCommit={(lat) => onUpdate(circle.id, { lat })}
+                                />
+                                <CoordinateInput
+                                    label={`Longitude of ${circle.label}`}
+                                    value={circle.lng}
+                                    limit={180}
+                                    onCommit={(lng) => onUpdate(circle.id, { lng })}
+                                />
+                            </div>
+                        )}
+
+                        {editable && (
+                            <div className='flex items-center gap-1.5'>
                                 {PALETTE.map((color) => (
                                     <button
                                         key={color}
@@ -219,14 +267,15 @@ export function CircleList({
                                         )}
                                         style={{ backgroundColor: color }}
                                         aria-label={`Set colour ${color}`}
+                                        aria-pressed={circle.color === color}
                                     />
                                 ))}
                                 <label
                                     className='ml-1 flex size-5 cursor-pointer items-center justify-center rounded-full border border-(--color-border-subtle)'
                                     onClick={(event) => event.stopPropagation()}
-                                    aria-label='Custom colour'
                                 >
                                     <input
+                                        aria-label='Custom colour'
                                         type='color'
                                         value={circle.color}
                                         onChange={(event) =>
@@ -244,10 +293,10 @@ export function CircleList({
                                         variant='ghost'
                                         size='icon'
                                         className='size-6 shrink-0 text-muted-foreground hover:text-foreground'
-                                        disabled={index === 0}
+                                        aria-disabled={index === 0}
                                         onClick={(event) => {
                                             event.stopPropagation()
-                                            onReorder(circle.id, -1)
+                                            move(event.currentTarget, circle.id, -1)
                                         }}
                                         aria-label='Move circle up'
                                     >
@@ -258,10 +307,10 @@ export function CircleList({
                                         variant='ghost'
                                         size='icon'
                                         className='size-6 shrink-0 text-muted-foreground hover:text-foreground'
-                                        disabled={index === circles.length - 1}
+                                        aria-disabled={index === circles.length - 1}
                                         onClick={(event) => {
                                             event.stopPropagation()
-                                            onReorder(circle.id, 1)
+                                            move(event.currentTarget, circle.id, 1)
                                         }}
                                         aria-label='Move circle down'
                                     >

@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
 
+import { stillMotion } from '@/core/utils/still-motion'
+
 export type IllustrationMotion = (node: HTMLElement) => void | (() => void)
 
 export const easeOut = 'cubic-bezier(0.23, 1, 0.32, 1)'
@@ -14,7 +16,7 @@ export const easeInOut = 'cubic-bezier(0.77, 0, 0.175, 1)'
  * if (prefersReducedMotion()) return;
  */
 export function prefersReducedMotion() {
-    return matchMedia('(prefers-reduced-motion: reduce)').matches
+    return stillMotion().matches
 }
 
 /**
@@ -50,6 +52,8 @@ export function useIllustrationMotion(motion: IllustrationMotion) {
             }
         }
 
+        const still = stillMotion()
+        still.addEventListener('change', sync)
         const observer = new MutationObserver(sync)
         for (const host of [node, node.closest('section')])
             if (host) observer.observe(host, { attributeFilter: ['data-loop'] })
@@ -57,6 +61,7 @@ export function useIllustrationMotion(motion: IllustrationMotion) {
 
         return () => {
             observer.disconnect()
+            still.removeEventListener('change', sync)
             stop?.()
         }
     }, [motion])

@@ -57,14 +57,14 @@ function useAnchor(cardRef: RefObject<HTMLElement | null>, entryKey: string) {
         if (!node) return
         let timer: ReturnType<typeof setTimeout> | undefined
         let current: HTMLElement | null = null
-        let shown = false
+        let shown: HTMLElement | null = null
 
         function show(next: HTMLElement | null, delay: number) {
             if (next === current) return
             current = next
             clearTimeout(timer)
             timer = setTimeout(() => {
-                shown = next !== null
+                shown = next
                 setAnchor(next)
             }, delay)
         }
@@ -73,6 +73,11 @@ function useAnchor(cardRef: RefObject<HTMLElement | null>, entryKey: string) {
         }
         function onOver(event: PointerEvent) {
             if (event.pointerType === 'touch') return
+            if (event.target instanceof Element && event.target.closest('[role="tooltip"]')) {
+                clearTimeout(timer)
+                current = shown
+                return
+            }
             pointerY.current = event.clientY
             const next = noteOf(event.target)
             show(next, next ? (shown ? switchDelay : openDelay) : closeDelay)
@@ -86,12 +91,15 @@ function useAnchor(cardRef: RefObject<HTMLElement | null>, entryKey: string) {
         function close() {
             show(null, 0)
         }
+        function leave() {
+            show(null, closeDelay)
+        }
         function onKey(event: KeyboardEvent) {
             if (event.key === 'Escape') close()
         }
 
         node.addEventListener('pointerover', onOver)
-        node.addEventListener('pointerleave', close)
+        node.addEventListener('pointerleave', leave)
         node.addEventListener('focusin', onFocus)
         node.addEventListener('focusout', close)
         addEventListener('keydown', onKey)
@@ -100,7 +108,7 @@ function useAnchor(cardRef: RefObject<HTMLElement | null>, entryKey: string) {
             clearTimeout(timer)
             setAnchor(null)
             node.removeEventListener('pointerover', onOver)
-            node.removeEventListener('pointerleave', close)
+            node.removeEventListener('pointerleave', leave)
             node.removeEventListener('focusin', onFocus)
             node.removeEventListener('focusout', close)
             removeEventListener('keydown', onKey)
@@ -196,7 +204,7 @@ export function SoundtrackNotes({ cardRef, entry, active, now }: Props) {
 
     return (
         <span
-            className='group/note pointer-events-none fixed inset-auto left-0 m-0 w-max max-w-[min(22rem,calc(100vw-24px))] overflow-visible bg-transparent p-0 text-left transition-[opacity,scale,translate] duration-200 ease-(--ease-out-quint) motion-reduce:transition-none starting:open:scale-97 starting:open:opacity-0'
+            className='group/note fixed inset-auto left-0 m-0 w-max max-w-[min(22rem,calc(100vw-24px))] overflow-visible bg-transparent p-0 text-left transition-[opacity,scale,translate] duration-200 ease-(--ease-out-quint) motion-reduce:transition-none starting:open:scale-97 starting:open:opacity-0'
             id={cardId}
             popover='manual'
             ref={ref}

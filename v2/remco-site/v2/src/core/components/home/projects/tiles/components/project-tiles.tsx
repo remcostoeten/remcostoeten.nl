@@ -21,33 +21,39 @@ type Entry = {
     base: ReactNode
     scene: ReactNode
     line: string
+    origin: string
 }
 
 const entries: Record<string, Entry> = {
     skriuw: {
         base: <SkriuwBase />,
         scene: <SkriuwScene />,
-        line: 'Notes, journal and tasks. Works offline.'
+        line: 'Notes, journal and tasks. Works offline.',
+        origin: 'Skriuw is a Frisian verb: to write.'
     },
     dora: {
         base: <DoraBase />,
         scene: <DoraScene />,
-        line: 'One client for eleven databases.'
+        line: 'One client for eleven databases.',
+        origin: 'Dora is a name: the explorah.'
     },
     spoar: {
         base: <SpoarBase />,
         scene: <SpoarScene />,
-        line: 'Web analytics without cookies.'
+        line: 'Web analytics without cookies.',
+        origin: 'Spoar is a Frisian noun: a trail.'
     },
     kiekje: {
         base: <KiekjeBase />,
         scene: <KiekjeScene />,
-        line: 'Capture, mark up and record your Linux screen.'
+        line: 'Capture, mark up and record your Linux screen.',
+        origin: 'Kiekje is a Dutch noun: a snapshot.'
     },
     kuizer: {
         base: <KuizerBase />,
         scene: <KuizerScene />,
-        line: 'Finds the build output and caches you can delete.'
+        line: 'Finds the build output and caches you can delete.',
+        origin: 'Kuizer is a name from Flemish kuisen: a cleaner.'
     }
 }
 
@@ -116,6 +122,7 @@ export function ProjectTiles() {
                             </a>
                         </div>
                         <p className='mt-0.5 text-[13px]/5'>{entry.line}</p>
+                        <p className='sr-only'>{entry.origin}</p>
                         <div className='mt-auto flex items-center justify-between pt-4 text-xs/5 text-muted-foreground'>
                             <DownloadCount value={data?.downloads ?? 0} />
                             {release ? (
