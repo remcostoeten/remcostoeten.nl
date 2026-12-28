@@ -27,6 +27,17 @@ const RUN_RATIO = 0.35
 const PART_SELECTOR = '[data-tile-art], [data-tile-caption]'
 const TOP_MARGIN = 48
 const BOTTOM_MARGIN = 16
+const SETTLE_MS = 100
+
+// Restyling the art to pause it takes about 30 ms, so scrolling stops the clocks of its animations instead.
+function freezeArt(grid: HTMLElement | null) {
+    const art = grid?.querySelectorAll('article[data-run] [data-tile-art]') ?? []
+    const animations = [...art]
+        .flatMap((node) => node.getAnimations({ subtree: true }))
+        .filter((animation) => animation instanceof CSSAnimation)
+    for (const animation of animations) animation.playbackRate = 0
+    return animations
+}
 
 function measure(grid: HTMLElement) {
     const rects = new Map<HTMLElement, DOMRect>()
@@ -74,37 +85,45 @@ export function TileGrid({ items }: Props) {
     useEffect(() => {
         const grid = gridRef.current
         if (!grid) return
+        const waiting = new Map<Element, IntersectionObserverEntry>()
+        let frozen: Animation[] = []
+        let timer = 0
+
+        function settle() {
+            timer = 0
+            for (const [tile, entry] of waiting) {
+                tile.toggleAttribute('data-near', entry.isIntersecting)
+                tile.toggleAttribute('data-run', entry.intersectionRatio >= RUN_RATIO)
+            }
+            waiting.clear()
+            for (const animation of frozen) animation.playbackRate = 1
+            frozen = []
+        }
+
+        function onScroll() {
+            if (!timer) frozen = freezeArt(gridRef.current)
+            clearTimeout(timer)
+            timer = window.setTimeout(settle, SETTLE_MS)
+        }
+
         const observer = new IntersectionObserver(
             (entries) => {
-                for (const entry of entries) {
-                    entry.target.toggleAttribute('data-near', entry.isIntersecting)
-                    entry.target.toggleAttribute('data-run', entry.intersectionRatio >= RUN_RATIO)
-                }
+                for (const entry of entries) waiting.set(entry.target, entry)
+                if (!timer) settle()
             },
             { threshold: [0, RUN_RATIO] }
         )
         for (const tile of grid.querySelectorAll('article')) observer.observe(tile)
-        let timer = 0
-        function resume() {
-            gridRef.current?.removeAttribute('data-scrolling')
-            timer = 0
-        }
-        function pause() {
-            if (!timer) gridRef.current?.setAttribute('data-scrolling', '')
-            clearTimeout(timer)
-            timer = window.setTimeout(resume, 100)
-        }
         const visibility = new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting) addEventListener('scroll', pause, { passive: true })
-            else removeEventListener('scroll', pause)
+            if (entry.isIntersecting) addEventListener('scroll', onScroll, { passive: true })
+            else removeEventListener('scroll', onScroll)
         })
         visibility.observe(grid)
         return () => {
             observer.disconnect()
             visibility.disconnect()
-            removeEventListener('scroll', pause)
+            removeEventListener('scroll', onScroll)
             clearTimeout(timer)
-            grid.removeAttribute('data-scrolling')
         }
     }, [])
 

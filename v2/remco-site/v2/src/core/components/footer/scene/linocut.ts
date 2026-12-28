@@ -11,7 +11,14 @@ import {
     type PlateRequest,
     type Plates
 } from './linocut-plates'
-import { createPress, toInk, type Ink, type Press } from './linocut-press'
+import {
+    createPress,
+    draftProgram,
+    toInk,
+    type Ink,
+    type PlateName,
+    type Press
+} from './linocut-press'
 import { createWeather } from './linocut-weather'
 
 type Options = Parameters<typeof originalScene>[0]
@@ -24,6 +31,7 @@ const LAMP_Y = 102
 const MAX_PIXELS = 3_000_000
 const MAX_WIDTH = 4096
 const REPAINT_DELAY_MS = 150
+const PLATES = ['shore', 'grain', 'atlas'] as const
 const HOT = toInk(INKS.hot)
 const SOFT = toInk(INKS.soft)
 const WALL = toInk(INKS.wall)
@@ -161,10 +169,12 @@ export function createLemmerScene({ canvas, weather, reduced, post }: Options) {
     let air = live
     let plates: Plates<Image> | null = null
     let gl: WebGL2RenderingContext | null = null
+    let draft: ReturnType<typeof draftProgram> | null = null
     let press: Press | null = null
     let sky: ReturnType<typeof createWeather> | null = null
     let water: ReturnType<typeof createWater> | null = null
     let frame = 0
+    let setup = 0
     let last = 0
     let elapsed = 0
     let visible = false
@@ -210,11 +220,27 @@ export function createLemmerScene({ canvas, weather, reduced, post }: Options) {
         frame = requestAnimationFrame(animate)
     }
 
-    function load() {
-        if (!plates || !gl) return
-        press ??= createPress(gl)
-        press.load(plates)
+    function feed(next: Press, names: readonly PlateName[]) {
+        const [name, ...rest] = names
+        if (!plates) return
+        if (name) {
+            next.upload(name, plates[name])
+            if (press) feed(next, rest)
+            else setup = requestAnimationFrame(() => feed(next, rest))
+            return
+        }
+        press = next
+        press.fit(plates)
         sync()
+    }
+
+    function load() {
+        cancelAnimationFrame(setup)
+        if (!plates || !gl) return
+        if (press) return feed(press, PLATES)
+        draft ??= draftProgram(gl)
+        if (draft.ready()) feed(createPress(gl, draft.program), PLATES)
+        else setup = requestAnimationFrame(load)
     }
 
     function print(next: Plates<Image>) {
@@ -231,6 +257,8 @@ export function createLemmerScene({ canvas, weather, reduced, post }: Options) {
     function onLost(event: Event) {
         event.preventDefault()
         cancelAnimationFrame(frame)
+        cancelAnimationFrame(setup)
+        draft = null
         press = null
     }
 
@@ -289,6 +317,7 @@ export function createLemmerScene({ canvas, weather, reduced, post }: Options) {
 
     function dispose() {
         cancelAnimationFrame(frame)
+        cancelAnimationFrame(setup)
         clearTimeout(repaint)
         painter.stop()
         press?.dispose()

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 
 import { useReducedMotion } from '@/core/hooks/use-reduced-motion'
+import { whenIdle } from '@/core/utils/when-idle'
 
 const MARK_STEP = 128
 const TICK_STEP = 8
@@ -42,15 +43,6 @@ function equalizerLevel(band: number, progress: number) {
         Math.sin(time / 330 + band * 0.2)
     const envelope = smoothstep(progress / EQ_ATTACK) * smoothstep((1 - progress) / (1 - EQ_ATTACK))
     return smoothstep(0.5 + noise / 5) * envelope
-}
-
-function whenIdle(callback: () => void) {
-    if ('requestIdleCallback' in window) {
-        const id = requestIdleCallback(callback, { timeout: EQ_IDLE_MS })
-        return () => cancelIdleCallback(id)
-    }
-    const id = setTimeout(callback, 0)
-    return () => clearTimeout(id)
 }
 
 function playBar(rail: HTMLElement, top: number, band: number) {
@@ -198,7 +190,7 @@ export function ShellChrome() {
             }
         }
 
-        const cancel = whenIdle(play)
+        const cancel = whenIdle(play, EQ_IDLE_MS)
         return () => {
             cancel()
             for (const bar of bars) bar.cancel()

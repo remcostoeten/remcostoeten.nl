@@ -5,21 +5,21 @@ import { getPost } from '@/core/components/blog/data/posts'
 import { RowIcon } from '../../components/glyphs'
 import stats from '../../data/project-stats.json'
 import { projects } from '../../data/projects-data'
-import { DoraBase, DoraScene } from './dora'
+import { DoraBase } from './dora'
 import { DownloadCount } from './download-count'
-import { KiekjeBase, KiekjeScene } from './kiekje'
-import { KuizerBase, KuizerScene } from './kuizer'
+import { KiekjeBase } from './kiekje'
+import { KuizerBase } from './kuizer'
 import { ProjectPanel } from './project-panel'
 import { Pulse } from './pulse'
-import { SkriuwBase, SkriuwScene } from './skriuw'
-import { SpoarBase, SpoarScene } from './spoar'
+import { SkriuwBase } from './skriuw'
+import { SpoarBase } from './spoar'
 import { TileGrid, type TileItem } from './tile-grid'
+import { TileScene } from './tile-scene'
 
 import '../styles/tiles.css'
 
 type Entry = {
     base: ReactNode
-    scene: ReactNode
     line: string
     origin: string
 }
@@ -27,31 +27,26 @@ type Entry = {
 const entries: Record<string, Entry> = {
     skriuw: {
         base: <SkriuwBase />,
-        scene: <SkriuwScene />,
         line: 'Notes, journal and tasks. Works offline.',
         origin: 'Skriuw is a Frisian verb: to write.'
     },
     dora: {
         base: <DoraBase />,
-        scene: <DoraScene />,
         line: 'One client for eleven databases.',
         origin: 'Dora is a name: the explorah.'
     },
     spoar: {
         base: <SpoarBase />,
-        scene: <SpoarScene />,
         line: 'Web analytics without cookies.',
         origin: 'Spoar is a Frisian noun: a trail.'
     },
     kiekje: {
         base: <KiekjeBase />,
-        scene: <KiekjeScene />,
         line: 'Capture, mark up and record your Linux screen.',
         origin: 'Kiekje is a Dutch noun: a snapshot.'
     },
     kuizer: {
         base: <KuizerBase />,
-        scene: <KuizerScene />,
         line: 'Finds the build output and caches you can delete.',
         origin: 'Kuizer is a name from Flemish kuisen: a cleaner.'
     }
@@ -94,13 +89,7 @@ export function ProjectTiles() {
                             >
                                 {entry.base}
                             </svg>
-                            <svg
-                                aria-hidden='true'
-                                className='ob relative block size-full will-change-transform'
-                                viewBox='-140 -118 280 220'
-                            >
-                                {entry.scene}
-                            </svg>
+                            <TileScene slug={project.slug} />
                         </div>
                     </div>
                     <div

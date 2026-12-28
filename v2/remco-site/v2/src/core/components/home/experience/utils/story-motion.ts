@@ -1,5 +1,3 @@
-import { stillMotion } from '@/core/utils/still-motion'
-
 type Row = {
     node: HTMLElement
     fill: HTMLElement | null
@@ -15,11 +13,10 @@ export type StoryList = HTMLElement & { storyStop?: () => void }
 
 /**
  * @name startStory
- * @description Paints the experience timeline from the scroll position: logo focus, rail glow and progress. Self-contained so it can also run as an inline script before hydration.
+ * @description Paints the experience timeline from the scroll position: logo focus, rail glow and progress. It also runs as an inline script before hydration, so it may not use anything from outside its own body.
  * @example const stop = startStory(document.getElementById('story') as StoryList);
  */
 export function startStory(list: StoryList) {
-    const still = stillMotion()
     const markPop: Keyframe[] = [
         { scale: 0.82, rotate: '-8deg', opacity: 0.5, filter: 'blur(1px)' },
         { scale: 1, rotate: '0deg', opacity: 1, filter: 'blur(0)' }
@@ -43,6 +40,13 @@ export function startStory(list: StoryList) {
     let settle = 0
     let restY = 0
     let scrolled = false
+
+    function isStill() {
+        return (
+            document.documentElement.dataset.motion === 'paused' ||
+            matchMedia('(prefers-reduced-motion: reduce)').matches
+        )
+    }
 
     function write(node: HTMLElement | null, name: string, value: string) {
         if (!node || written.get(node) === `${name}:${value}`) return
@@ -97,7 +101,7 @@ export function startStory(list: StoryList) {
             const onScreen = logoTop > 0 && logoTop < innerHeight
             row.logo?.toggleAttribute('data-lit', scrolled && onScreen && focus > 0.85)
             const now = progress > 0 && progress < 1
-            if (now && settled && !still.matches && !row.node.hasAttribute('data-now'))
+            if (now && settled && !isStill() && !row.node.hasAttribute('data-now'))
                 row.mark?.animate(markPop, {
                     duration: 520,
                     easing: 'cubic-bezier(0.34, 1.3, 0.64, 1)'

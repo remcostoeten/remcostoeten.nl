@@ -727,11 +727,10 @@
     animation: odo-roll calc(900ms + var(--i) * 180ms) var(--ease-out-quint) 120ms both;
 }
 
-.ps-sec:not([data-shown]) :is(.odo-strip, .ob *) {
+.ps-sec:not([data-shown]) .odo-strip {
     animation-play-state: paused;
 }
 
-[data-scrolling] .group\/object .ob *,
 .group\/object:is(:not([data-run]), [inert]) .ob * {
     animation-play-state: paused;
 }

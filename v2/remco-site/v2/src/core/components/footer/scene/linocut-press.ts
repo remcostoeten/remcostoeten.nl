@@ -1,7 +1,7 @@
 import { HEIGHT, type Plates, type Sprite } from './linocut-plates'
 
 export type Ink = readonly [red: number, green: number, blue: number]
-type PlateName = 'shore' | 'grain' | 'atlas'
+export type PlateName = 'shore' | 'grain' | 'atlas'
 export type Press = ReturnType<typeof createPress>
 
 const FLOATS = 14
@@ -73,15 +73,14 @@ function compile(gl: WebGL2RenderingContext, type: number, source: string) {
 }
 
 /**
- * @name createPress
- * @description Prints the linocut on the graphics card. Every moving part is a rectangle in one buffer, so a frame costs a few draw calls and no pixels on the processor.
+ * @name draftProgram
+ * @description Starts building the shader program without waiting for it. Asking about a program that is still linking freezes the page, so check ready() until it is true and only then call createPress.
  * @example
- * const press = createPress(gl);
- * press.load(plates);
- * press.cover('shore');
- * press.end();
+ * const draft = draftProgram(gl);
+ * if (draft.ready()) createPress(gl, draft.program);
  */
-export function createPress(gl: WebGL2RenderingContext) {
+export function draftProgram(gl: WebGL2RenderingContext) {
+    const parallel = gl.getExtension('KHR_parallel_shader_compile')
     const program = gl.createProgram()
     for (const shader of [
         compile(gl, gl.VERTEX_SHADER, VERTEX),
@@ -91,6 +90,26 @@ export function createPress(gl: WebGL2RenderingContext) {
         gl.deleteShader(shader)
     }
     gl.linkProgram(program)
+
+    function ready() {
+        if (!parallel || gl.isContextLost()) return true
+        return Boolean(gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR))
+    }
+
+    return { program, ready }
+}
+
+/**
+ * @name createPress
+ * @description Prints the linocut on the graphics card. Every moving part is a rectangle in one buffer, so a frame costs a few draw calls and no pixels on the processor.
+ * @example
+ * const press = createPress(gl, draft.program);
+ * press.upload('shore', plates.shore);
+ * press.fit(plates);
+ * press.cover('shore');
+ * press.end();
+ */
+export function createPress(gl: WebGL2RenderingContext, program: WebGLProgram) {
     if (!gl.getProgramParameter(program, gl.LINK_STATUS) && !gl.isContextLost())
         throw new Error(gl.getProgramInfoLog(program) ?? 'Shader failed')
 
@@ -123,7 +142,15 @@ export function createPress(gl: WebGL2RenderingContext) {
     let count = 0
     let runCount = 0
 
-    function load(plates: Plates<TexImageSource>) {
+    function upload(name: PlateName, source: TexImageSource) {
+        gl.bindTexture(gl.TEXTURE_2D, textures[name])
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
+    }
+
+    function fit(plates: Plates<TexImageSource>) {
         width = plates.width
         scale = plates.scale
         sprites = plates.sprites
@@ -131,13 +158,6 @@ export function createPress(gl: WebGL2RenderingContext) {
         gl.canvas.height = Math.round(HEIGHT * scale)
         gl.viewport(0, 0, gl.canvas.width, gl.canvas.height)
         gl.uniform3f(paper, width, HEIGHT, scale)
-        for (const name of ['shore', 'grain', 'atlas'] as const) {
-            gl.bindTexture(gl.TEXTURE_2D, textures[name])
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, plates[name])
-            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
-            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
-            gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
-        }
     }
 
     function cut(plate: PlateName, bottom = HEIGHT) {
@@ -273,5 +293,5 @@ export function createPress(gl: WebGL2RenderingContext) {
         gl.deleteProgram(program)
     }
 
-    return { load, end, box, line, ring, stamp, tilt, cover, clip, dispose }
+    return { upload, fit, end, box, line, ring, stamp, tilt, cover, clip, dispose }
 }
