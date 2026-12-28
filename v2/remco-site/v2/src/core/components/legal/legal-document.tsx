@@ -10,6 +10,7 @@ type LegalBlock = {
     paragraphs?: readonly string[]
     list?: readonly string[]
     after?: readonly string[]
+    extra?: React.ReactNode
 }
 
 export type LegalCopy = {
@@ -26,7 +27,7 @@ type Props = {
     copy: LegalCopy
 }
 
-function Block({ heading, paragraphs = [], list = [], after = [] }: LegalBlock) {
+function Block({ heading, paragraphs = [], list = [], after = [], extra }: LegalBlock) {
     return (
         <>
             {heading ? <h3>{heading}</h3> : null}
@@ -43,6 +44,7 @@ function Block({ heading, paragraphs = [], list = [], after = [] }: LegalBlock) 
             {after.map((text) => (
                 <p key={text}>{text}</p>
             ))}
+            {extra}
         </>
     )
 }

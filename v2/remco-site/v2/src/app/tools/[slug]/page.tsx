@@ -81,7 +81,7 @@ export default async function ToolPage({ params }: Props) {
                 ]}
             />
             <SectionBand />
-            <section aria-label={tool.name} className='ps-sec'>
+            <section aria-label={tool.name} className='ps-sec' data-spoar-block=''>
                 <div className='ps-body @container'>
                     <ToolIsland slug={slug} />
                 </div>
