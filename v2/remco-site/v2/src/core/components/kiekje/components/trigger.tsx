@@ -162,7 +162,7 @@ export function KiekjeTrigger({ mode, children, className }: Props) {
                 </div>
             )}
             {open && (
-                <div className='flex flex-wrap gap-2'>
+                <div className='flex flex-wrap gap-2' data-spoar-block=''>
                     {gallery.map((url) => (
                         <button key={url} title='Pin capture' onClick={() => setPin(url)}>
                             <img className='max-h-24 max-w-36' src={url} alt='Captured region' />
@@ -172,7 +172,7 @@ export function KiekjeTrigger({ mode, children, className }: Props) {
             )}
             {(frame || notice || reading || pin || recording) &&
                 createPortal(
-                    <div data-kiekje-ui=''>
+                    <div data-kiekje-ui='' data-spoar-block=''>
                         {frame && (
                             <CaptureDialog>
                                 <Suspense fallback={null}>

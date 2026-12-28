@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { RecordingChoice } from '@/core/components/analytics/components/recording-choice'
 import type { LegalCopy } from '@/core/components/legal/legal-document'
 import {
     LegalPage,
@@ -17,7 +18,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     return pageSEO({
         title: 'Privacy policy',
         description:
-            'What remcostoeten.com processes when you visit: cookieless visit statistics, hosting logs, browser storage for the tools and a few third-party map and media services. Available in English and Dutch.',
+            'What remcostoeten.com processes when you visit: cookieless visit statistics, session recordings you allow, hosting logs, browser storage for the tools and a few third-party map and media services. Available in English and Dutch.',
         path: language === 'nl' ? '/privacy?lang=nl' : '/privacy',
         languages: { en: '/privacy', nl: '/privacy?lang=nl', 'x-default': '/privacy' }
     })
@@ -29,7 +30,7 @@ const en: LegalCopy = {
     path: '/privacy',
     title: 'Privacy policy',
     updatedLabel: 'Updated',
-    updated: 'December 27, 2026',
+    updated: 'December 28, 2026',
     lead: 'This site has no accounts, no contact form and no cookies. It counts visits with Spoar, my own self-hosted analytics. This page lists what is processed when you visit remcostoeten.com, and by whom.',
     related: {
         href: '/terms',
@@ -55,6 +56,23 @@ const en: LegalCopy = {
                         'Spoar records the pages you open, the site you came from, your country and city, your browser and device type, page speed, errors and clicks on outbound links. Your browser keeps a random visitor id in local storage and a session id in session storage, which are sent with these records.',
                         'Your IP address is used to find the location and is stored only as a hash that changes every day. The data is kept in my own database, hosted by Neon, is not used for advertising and is not deleted automatically. If your browser sends Do Not Track or Global Privacy Control, nothing is recorded.'
                     ]
+                }
+            ]
+        },
+        {
+            title: 'Session recordings',
+            blocks: [
+                {
+                    paragraphs: [
+                        'If you choose Allow recording, Spoar records what happens on the pages you visit: clicks, scrolling, pointer movement and the layout, so a visit can be played back. Page text and form fields are replaced with asterisks, and addresses are stored without their query string. Images are not masked, because the recording keeps their address. The file tools are left out.',
+                        'Nothing is recorded before you allow it. Recordings are stored with Cloudflare. Only I and people I give access to my statistics can watch them. They are not deleted automatically, so email me if you want yours deleted. Your choice is remembered in your browser.'
+                    ],
+                    extra: (
+                        <RecordingChoice
+                            done='Recording is off in this browser, and so are the visit statistics.'
+                            label='Stop recording my visits'
+                        />
+                    )
                 }
             ]
         },
@@ -111,7 +129,7 @@ const en: LegalCopy = {
             blocks: [
                 {
                     paragraphs: [
-                        "Under the GDPR you can ask what personal data I hold about you and have it corrected or deleted. Apart from Cloudflare's logs, the visit statistics and the favorites, none of which contain your name, I hold none.",
+                        "Under the GDPR you can ask what personal data I hold about you and have it corrected or deleted. Apart from Cloudflare's logs, the visit statistics, the recordings and the favorites, none of which ask for your name, I hold none.",
                         EMAIL
                     ]
                 }
@@ -135,7 +153,7 @@ const nl: LegalCopy = {
     path: '/privacy',
     title: 'Privacyverklaring',
     updatedLabel: 'Bijgewerkt',
-    updated: '27 december 2026',
+    updated: '28 december 2026',
     lead: 'Deze site heeft geen accounts, geen contactformulier en geen cookies. Bezoeken worden geteld met Spoar, mijn eigen zelfgehoste statistieken. Hier staat wat er wordt verwerkt als je remcostoeten.com bezoekt, en door wie.',
     related: {
         href: '/terms',
@@ -161,6 +179,23 @@ const nl: LegalCopy = {
                         "Spoar legt vast welke pagina's je opent, vanaf welke site je komt, je land en plaats, je browser en type apparaat, de laadsnelheid, fouten en klikken op externe links. Je browser bewaart een willekeurig bezoekers-id in local storage en een sessie-id in session storage, die met deze gegevens worden meegestuurd.",
                         'Je IP-adres wordt gebruikt om de locatie te bepalen en wordt alleen bewaard als een hash die elke dag verandert. De gegevens staan in mijn eigen database, gehost door Neon, worden niet voor advertenties gebruikt en worden niet automatisch verwijderd. Als je browser Do Not Track of Global Privacy Control meestuurt, wordt er niets vastgelegd.'
                     ]
+                }
+            ]
+        },
+        {
+            title: 'Sessie-opnames',
+            blocks: [
+                {
+                    paragraphs: [
+                        "Kies je voor Allow recording, dan legt Spoar vast wat er gebeurt op de pagina's die je bezoekt: klikken, scrollen, bewegingen van de aanwijzer en de opmaak, zodat een bezoek teruggespeeld kan worden. Tekst op de pagina en formuliervelden worden vervangen door sterretjes, en adressen worden zonder querystring bewaard. Afbeeldingen worden niet afgeschermd, want de opname bewaart hun adres. De bestandstools worden niet opgenomen.",
+                        'Zonder je toestemming wordt er niets opgenomen. De opnames staan bij Cloudflare. Alleen ik en mensen die ik toegang geef tot mijn statistieken kunnen ze bekijken. Ze worden niet automatisch verwijderd, dus mail me als je de jouwe weg wilt hebben. Je keuze wordt in je browser onthouden.'
+                    ],
+                    extra: (
+                        <RecordingChoice
+                            done='Opnemen staat uit in deze browser, en de bezoekstatistieken ook.'
+                            label='Stop met opnemen'
+                        />
+                    )
                 }
             ]
         },
@@ -217,7 +252,7 @@ const nl: LegalCopy = {
             blocks: [
                 {
                     paragraphs: [
-                        'Onder de AVG kun je vragen welke persoonsgegevens ik van je heb en die laten corrigeren of verwijderen. Afgezien van de logs bij Cloudflare, de bezoekstatistieken en de favorieten, waar je naam niet in staat, heb ik er geen.',
+                        'Onder de AVG kun je vragen welke persoonsgegevens ik van je heb en die laten corrigeren of verwijderen. Afgezien van de logs bij Cloudflare, de bezoekstatistieken, de opnames en de favorieten, waarvoor je naam niet wordt gevraagd, heb ik er geen.',
                         EMAIL
                     ]
                 }
