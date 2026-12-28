@@ -69,7 +69,7 @@ const en: LegalCopy = {
                     ],
                     extra: (
                         <RecordingChoice
-                            done='Recording is off in this browser, and so are the visit statistics.'
+                            done='Recording is off in this browser.'
                             label='Stop recording my visits'
                         />
                     )
@@ -192,7 +192,7 @@ const nl: LegalCopy = {
                     ],
                     extra: (
                         <RecordingChoice
-                            done='Opnemen staat uit in deze browser, en de bezoekstatistieken ook.'
+                            done='Opnemen staat uit in deze browser.'
                             label='Stop met opnemen'
                         />
                     )

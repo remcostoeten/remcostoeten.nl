@@ -1,9 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import { useState, useSyncExternalStore } from 'react'
+import { useSyncExternalStore } from 'react'
 
-import { canAskToRecord, declineRecording, type RecordingClient } from '../utils/recording-consent'
+import {
+    allowRecording,
+    declineRecording,
+    recordingState,
+    subscribeRecording,
+    type RecordingClient
+} from '../utils/recording-consent'
 
 type Props = {
     client: RecordingClient
@@ -12,19 +18,14 @@ type Props = {
 const button =
     'h-8 cursor-pointer rounded-sm px-3 text-sm outline-none transition-colors duration-150 ease-out'
 
-function subscribe() {
-    return () => undefined
-}
-
 export function RecordingPrompt({ client }: Props) {
-    const askable = useSyncExternalStore(
-        subscribe,
-        () => canAskToRecord(client),
-        () => false
+    const state = useSyncExternalStore(
+        subscribeRecording,
+        () => recordingState(client),
+        () => 'off'
     )
-    const [answered, setAnswered] = useState(false)
 
-    if (!askable || answered) return null
+    if (state !== 'ask') return null
 
     return (
         <aside
@@ -47,20 +48,14 @@ export function RecordingPrompt({ client }: Props) {
             <div className='mt-3 flex gap-2'>
                 <button
                     className={`${button} bg-foreground text-background hover:bg-foreground/85 focus-visible:bg-foreground/75`}
-                    onClick={() => {
-                        client.consent.grant()
-                        setAnswered(true)
-                    }}
+                    onClick={() => allowRecording(client)}
                     type='button'
                 >
                     Allow recording
                 </button>
                 <button
                     className={`${button} text-muted-foreground hover:bg-foreground/8 hover:text-foreground focus-visible:bg-foreground/10 focus-visible:text-foreground`}
-                    onClick={() => {
-                        declineRecording()
-                        setAnswered(true)
-                    }}
+                    onClick={declineRecording}
                     type='button'
                 >
                     No thanks
