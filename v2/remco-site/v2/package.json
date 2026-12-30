@@ -71,7 +71,8 @@
         "unrs-resolver"
     ],
     "patchedDependencies": {
-        "@ffmpeg/ffmpeg@0.12.15": "patches/@ffmpeg%2Fffmpeg@0.12.15.patch"
+        "@ffmpeg/ffmpeg@0.12.15": "patches/@ffmpeg%2Fffmpeg@0.12.15.patch",
+        "vinext@1.4.9": "patches/vinext@1.4.9.patch"
     },
     "trustedDependencies": [
         "sharp",

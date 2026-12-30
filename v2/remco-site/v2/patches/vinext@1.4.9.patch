@@ -1,0 +1,12 @@
+diff --git a/dist/shims/app-router-navigation.js b/dist/shims/app-router-navigation.js
+index 60f3e4a1890264b8f4f26bc4358ee80814f455b1..9b45ea92b539344f30f98fe9aaaa3915f84d2303 100644
+--- a/dist/shims/app-router-navigation.js
++++ b/dist/shims/app-router-navigation.js
+@@ -1131,7 +1131,6 @@ function applyAppRouterScrollFallback(intent) {
+ 		});
+ 		return;
+ 	}
+-	if (intent.targetHoistedInHead) return;
+ 	disableSmoothScrollDuringRouteTransition(() => {
+ 		document.documentElement.scrollTop = 0;
+ 	});
