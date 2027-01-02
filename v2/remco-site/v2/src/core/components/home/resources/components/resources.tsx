@@ -32,7 +32,9 @@ function ResourceCard({ stage, title, count, description, registry, href }: Prop
                         className='absolute inset-0 z-1'
                         href={href}
                         tabIndex={-1}
-                    />
+                    >
+                        <span className='sr-only'>{title}</span>
+                    </IntentLink>
                     {stage}
                 </div>
                 <IntentLink href={href} className='rs-link'>
